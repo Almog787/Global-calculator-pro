@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import {
   solve1DCuttingStock,
   solve2DSheetPacking,
@@ -238,17 +239,17 @@ export default function MaterialCuttingOptimizer() {
   const { lang } = useI18n();
   const c = dict[lang as keyof typeof dict] || dict.en;
 
-  const [mode, setMode] = useState<'2d' | '1d'>('2d');
-  const [kerf, setKerf] = useState(4);
-  const [trimMargin, setTrimMargin] = useState(10);
+  const [mode, setMode] = useUrlState<'2d' | '1d'>('mode', '2d');
+  const [kerf, setKerf] = useUrlState('kerf', 4);
+  const [trimMargin, setTrimMargin] = useUrlState('trim', 10);
 
   // 2D state
-  const [sheetW, setSheetW] = useState(2440);
-  const [sheetH, setSheetH] = useState(1220);
+  const [sheetW, setSheetW] = useUrlState('sheetW', 2440);
+  const [sheetH, setSheetH] = useUrlState('sheetH', 1220);
   const [parts2D, setParts2D] = useState<Part2D[]>(INITIAL_2D);
 
   // 1D state
-  const [stockLength, setStockLength] = useState(6000);
+  const [stockLength, setStockLength] = useUrlState('stockLength', 6000);
   const [parts1D, setParts1D] = useState<Part1D[]>(INITIAL_1D);
 
   const result2D = useMemo(

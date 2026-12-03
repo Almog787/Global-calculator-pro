@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { optimizeTspRoute, RouteStop } from '../../lib/algorithms/graphs';
 import { exportTableToExcel } from '../../lib/export/excelExport';
 import { trackCalculation } from '../../lib/analytics';
@@ -156,7 +157,7 @@ export default function MultiStopRoutePlanner() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const [stops, setStops] = useState<RouteStop[]>(PRESET_IL);
-  const [roundTrip, setRoundTrip] = useState(true);
+  const [roundTrip, setRoundTrip] = useUrlState('roundTrip', true);
   const [lookingUpIdx, setLookingUpIdx] = useState<number | null>(null);
   const lastLookupRef = React.useRef<number>(0);
 

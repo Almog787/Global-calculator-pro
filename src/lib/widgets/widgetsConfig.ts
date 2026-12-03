@@ -895,6 +895,673 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
     category: 'Education & Puzzles',
     icon: 'extension',
     defaultHeight: 760
+  },
+  {
+    id: 'mortgage-affordability',
+    slug: 'calculators/mortgage-affordability',
+    name: {
+      en: 'Mortgage Affordability Calculator',
+      he: 'מחשבון יכולת החזר ומשכנתא מרבית',
+      es: 'Calculadora de Asequibilidad Hipotecaria',
+      fr: 'Calculateur de Capacité d’Emprunt Immobilier',
+      ar: 'حاسبة القدرة على تحمل الرهن العقاري',
+      ru: 'Калькулятор доступной ипотеки'
+    },
+    description: {
+      en: 'Estimate maximum home purchase budget from monthly income, down payment, debts, and interest rates.',
+      he: 'חישוב תקציב רכישת דירה מרבי לפי הכנסה חודשית, הון עצמי, התחייבויות וריבית משכנתא.',
+      es: 'Estima el presupuesto máximo de compra según ingresos mensuales, cuota inicial y tasa de interés.',
+      fr: 'Estimez votre budget immobilier maximal selon revenus mensuels, apport et taux d’emprunt.',
+      ar: 'احسب الحد الأقصى لميزانية شراء المنزل بناءً على الدخل الشهري والدفعة الأولى والفائدة.',
+      ru: 'Расчет максимального бюджета на покупку жилья по доходу, первому взносу и ставке.'
+    },
+    category: 'Finance / Real Estate',
+    icon: 'account_balance',
+    defaultHeight: 680
+  },
+  {
+    id: 'refinance',
+    slug: 'calculators/refinance',
+    name: {
+      en: 'Mortgage Refinance Calculator',
+      he: 'מחשבון מחזור משכנתא וחיסכון',
+      es: 'Calculadora de Refinanciamiento Hipotecario',
+      fr: 'Calculateur de Rachat de Crédit Immobilier',
+      ar: 'حاسبة إعادة تمويل الرهن العقاري',
+      ru: 'Калькулятор рефинансирования ипотеки'
+    },
+    description: {
+      en: 'Calculate monthly payment savings, total interest reduction, and break-even month when refinancing.',
+      he: 'בדיקת כדאיות מחזור משכנתא: חיסכון חודשי, חיסכון בריבית הכוללת ונקודת איזון לעמלות.',
+      es: 'Calcula el ahorro mensual, reducción total de intereses y punto de equilibrio al refinanciar.',
+      fr: 'Calculez l’économie mensuelle, la baisse des intérêts et le seuil de rentabilité du rachat.',
+      ar: 'احسب التوفير الشهري وتقليل الفوائد الإجمالية ونقطة التعادل عند إعادة التمويل.',
+      ru: 'Расчет ежемесячной экономии, снижения переплаты и срока окупаемости рефинансирования.'
+    },
+    category: 'Finance / Real Estate',
+    icon: 'autorenew',
+    defaultHeight: 680
+  },
+  {
+    id: 'vat',
+    slug: 'calculators/vat',
+    name: {
+      en: 'VAT & Sales Tax Calculator',
+      he: 'מחשבון מע״מ (הוספה וחילוץ)',
+      es: 'Calculadora de IVA e Impuestos',
+      fr: 'Calculateur de TVA (HT / TTC)',
+      ar: 'حاسبة ضريبة القيمة المضافة',
+      ru: 'Калькулятор НДС (начисление и выделение)'
+    },
+    description: {
+      en: 'Add or extract Value Added Tax (17%, 18%, 20% or custom rate) with instant net, tax, and gross figures.',
+      he: 'הוספה או חילוץ מע״מ בלחיצה אחת (17%, 18% או שיעור מותאם) עם פירוט סכום נטו, מס וכולל.',
+      es: 'Añade o extrae el IVA (17%, 18%, 21% o personalizado) obteniendo base imponible, cuota y total.',
+      fr: 'Ajoutez ou extrayez la TVA (20%, 10% ou taux libre) pour convertir instantanément HT et TTC.',
+      ar: 'أضف أو استخرج ضريبة القيمة المضافة بنقرة واحدة مع عرض المبلغ الصافي والضريبة والإجمالي.',
+      ru: 'Начисление и выделение НДС по любой ставке с мгновенным расчетом суммы без налога и итога.'
+    },
+    category: 'Work / Taxes',
+    icon: 'receipt_long',
+    defaultHeight: 600
+  },
+  {
+    id: 'break-even',
+    slug: 'calculators/break-even',
+    name: {
+      en: 'Break-Even Point Calculator',
+      he: 'מחשבון נקודת איזון עסקית',
+      es: 'Calculadora de Punto de Equilibrio',
+      fr: 'Calculateur de Seuil de Rentabilité',
+      ar: 'حاسبة نقطة التعادل التجاري',
+      ru: 'Калькулятор точки безубыточности'
+    },
+    description: {
+      en: 'Determine required unit sales and revenue to cover fixed and variable costs and reach profitability.',
+      he: 'חישוב כמות היחידות וההכנסה הנדרשת לכיסוי הוצאות קבועות ומשתנות והגעה לרווחיות.',
+      es: 'Determina las unidades y ventas necesarias para cubrir costos fijos y variables sin pérdidas.',
+      fr: 'Calculez le volume de ventes et le chiffre d’affaires requis pour couvrir vos charges.',
+      ar: 'حدد عدد الوحدات والإيرادات اللازمة لتغطية التكاليف الثابتة والمتغيرة وتحقيق التعادل.',
+      ru: 'Расчет объема продаж и выручки, необходимых для покрытия постоянных и переменных затрат.'
+    },
+    category: 'Math & Commerce',
+    icon: 'balance',
+    defaultHeight: 640
+  },
+  {
+    id: 'inflation',
+    slug: 'calculators/inflation',
+    name: {
+      en: 'Inflation & Purchasing Power Calculator',
+      he: 'מחשבון אינפלציה ושחיקת ערך הכסף',
+      es: 'Calculadora de Inflación y Poder Adquisitivo',
+      fr: 'Calculateur d’Inflation et Pouvoir d’Achat',
+      ar: 'حاسبة التضخم والقوة الشرائية',
+      ru: 'Калькулятор инфляции и покупательной способности'
+    },
+    description: {
+      en: 'Project how annual inflation erodes real purchasing power or increases future living expenses over time.',
+      he: 'חישוב השפעת האינפלציה השנתית על כוח הקנייה האמיתי ועלויות המחיה העתידיות.',
+      es: 'Proyecta cómo la inflación anual reduce el poder adquisitivo real y encarece gastos futuros.',
+      fr: 'Évaluez l’impact de l’inflation annuelle sur le pouvoir d’achat réel et les coûts futurs.',
+      ar: 'احسب كيف يؤثر التضخم السنوي على القوة الشرائية الحقيقية وتكاليف المعيشة المستقبلية.',
+      ru: 'Оценка влияния годовой инфляции на реальную покупательную способность и будущие расходы.'
+    },
+    category: 'Finance / Investing',
+    icon: 'trending_down',
+    defaultHeight: 640
+  },
+  {
+    id: 'credit-card-payoff',
+    slug: 'calculators/credit-card-payoff',
+    name: {
+      en: 'Credit Card Payoff Calculator',
+      he: 'מחשבון סילוק חוב בכרטיס אשראי',
+      es: 'Calculadora de Pago de Tarjeta de Crédito',
+      fr: 'Calculateur de Remboursement Carte de Crédit',
+      ar: 'حاسبة سداد ديون بطاقة الائتمان',
+      ru: 'Калькулятор погашения кредитной карты'
+    },
+    description: {
+      en: 'Calculate months to zero balance and total APR interest paid based on fixed monthly payments.',
+      he: 'חישוב מספר החודשים לסגירת חוב בכרטיס אשראי וסך הריבית שתשולם לפי החזר חודשי.',
+      es: 'Calcula los meses hasta saldar la tarjeta y el interés total según tu pago mensual fijo.',
+      fr: 'Calculez le nombre de mois pour solder votre carte et les intérêts totaux selon la mensualité.',
+      ar: 'احسب الأشهر المتبقية لسداد رصيد البطاقة وإجمالي الفوائد بناءً على الدفعة الشهرية.',
+      ru: 'Расчет срока закрытия долга по кредитной карте и переплаты по процентам при заданном платеже.'
+    },
+    category: 'Finance / Budgeting',
+    icon: 'credit_card',
+    defaultHeight: 660
+  },
+  {
+    id: 'bmr',
+    slug: 'calculators/bmr',
+    name: {
+      en: 'BMR & TDEE Calorie Calculator',
+      he: 'מחשבון BMR וצריכת קלוריות יומית',
+      es: 'Calculadora de TMB y Calorías (TDEE)',
+      fr: 'Calculateur de Métabolisme de Base (BMR)',
+      ar: 'حاسبة معدل الأيض الأساسي والسعرات',
+      ru: 'Калькулятор БМР и суточной нормы калорий'
+    },
+    description: {
+      en: 'Compute Basal Metabolic Rate and daily calorie expenditure targets for weight maintenance, loss, or gain.',
+      he: 'חישוב קצב חילוף החומרים הבסיסי והצריכה הקלורית היומית לחיטוב, שמירה או עלייה במשקל.',
+      es: 'Calcula la tasa metabólica basal y gasto calórico diario según nivel de actividad física.',
+      fr: 'Calculez votre métabolisme de base et vos besoins caloriques quotidiens selon l’activité.',
+      ar: 'احسب معدل الأيض الأساسي واحتياجات السعرات اليومية لفقدان الوزن أو الحفاظ عليه.',
+      ru: 'Расчет базового метаболизма (BMR) и суточного расхода калорий (TDEE) с учетом активности.'
+    },
+    category: 'Health & Fitness',
+    icon: 'local_fire_department',
+    defaultHeight: 660
+  },
+  {
+    id: 'water-intake',
+    slug: 'calculators/water-intake',
+    name: {
+      en: 'Daily Water Intake Calculator',
+      he: 'מחשבון שתיית מים יומית מומלצת',
+      es: 'Calculadora de Consumo Diario de Agua',
+      fr: 'Calculateur d’Hydratation Quotidienne',
+      ar: 'حاسبة احتياج الماء اليومي',
+      ru: 'Калькулятор суточной нормы воды'
+    },
+    description: {
+      en: 'Determine optimal daily hydration volume in liters and cups adjusted for weight, exercise, and climate.',
+      he: 'חישוב כמות המים היומית המומלצת בליטרים ובכוסות לפי משקל גוף, אימונים ואקלים.',
+      es: 'Determina los litros y vasos de agua diarios ideales según peso corporal, ejercicio y clima.',
+      fr: 'Déterminez votre besoin quotidien en eau (litres et verres) selon poids, sport et climat.',
+      ar: 'احسب كمية الماء المثالية يومياً باللترات والأكواب حسب الوزن والنشاط والمناخ.',
+      ru: 'Определение оптимального объема воды в литрах и стаканах по весу, нагрузкам и климату.'
+    },
+    category: 'Health & Fitness',
+    icon: 'water_drop',
+    defaultHeight: 600
+  },
+  {
+    id: 'date-difference',
+    slug: 'calculators/date-difference',
+    name: {
+      en: 'Date Duration & Business Days Calculator',
+      he: 'מחשבון הפרש תאריכים וימי עסקים',
+      es: 'Calculadora de Días entre Fechas',
+      fr: 'Calculateur de Durée et Jours Ouvrés',
+      ar: 'حاسبة الفرق بين التواريخ وأيام العمل',
+      ru: 'Калькулятор разницы дат и рабочих дней'
+    },
+    description: {
+      en: 'Count exact calendar days, weeks, months, weekends, and working business days between two dates.',
+      he: 'ספירת ימים מדויקת, שבועות, חודשים וימי עסקים פעילים בין שני תאריכים נבחרים.',
+      es: 'Cuenta días calendario exactos, semanas, meses y días hábiles entre dos fechas.',
+      fr: 'Comptez les jours exacts, semaines, mois et jours ouvrés entre deux dates données.',
+      ar: 'احسب عدد الأيام والأسابيع والشهور وأيام العمل الدقيقة بين تاريخين محددين.',
+      ru: 'Точный подсчет календарных дней, недель, месяцев и рабочих дней между двумя датами.'
+    },
+    category: 'Personal Tools',
+    icon: 'date_range',
+    defaultHeight: 620
+  },
+  {
+    id: 'bill-splitter',
+    slug: 'calculators/bill-splitter',
+    name: {
+      en: 'Group Bill & Tip Splitter',
+      he: 'מחשבון פיצול חשבון מסעדה וטיפ',
+      es: 'Divisor de Cuenta y Propina en Grupo',
+      fr: 'Partage d’Addition et Pourboire',
+      ar: 'حاسبة تقسيم الفاتورة والإكرامية',
+      ru: 'Разделитель счета и чаевых'
+    },
+    description: {
+      en: 'Split restaurant bills evenly or with custom diner weights, tax, and tip percentages.',
+      he: 'חלוקת חשבון קבוצתית במסעדה כולל טיפ, הנחות או סכומים פרטניים לכל סועד.',
+      es: 'Divide cuentas de restaurante de forma equitativa o personalizada incluyendo propina.',
+      fr: 'Répartissez facilement l’addition entre convives avec pourboire et ajustements individuels.',
+      ar: 'قسّم فاتورة المطعم بالتساوي أو حسب حصة كل شخص مع الإكرامية والضريبة.',
+      ru: 'Удобное деление ресторанного счета между гостями с учетом чаевых и долей.'
+    },
+    category: 'Daily Living',
+    icon: 'group',
+    defaultHeight: 640
+  },
+  {
+    id: 'currency-converter',
+    slug: 'calculators/currency-converter',
+    name: {
+      en: 'Live Currency & FX Converter',
+      he: 'ממיר מטבעות ושערי חליפין חיים',
+      es: 'Conversor de Divisas en Tiempo Real',
+      fr: 'Convertisseur de Devises en Direct',
+      ar: 'محول العملات وأسعار الصرف المباشرة',
+      ru: 'Конвертер валют по актуальному курсу'
+    },
+    description: {
+      en: 'Convert USD, EUR, ILS, GBP, JPY, and major global currencies with live exchange rates and quick comparison.',
+      he: 'המרת דולר, אירו, שקל, ליש״ט ומטבעות מרכזיים בעולם לפי שערים עדכניים בזמן אמת.',
+      es: 'Convierte USD, EUR, ILS, GBP y divisas globales con tipos de cambio actualizados al instante.',
+      fr: 'Convertissez USD, EUR, ILS, GBP et devises mondiales avec des taux de change actualisés.',
+      ar: 'حوّل الدولار واليورو والشيكل والجنيه الإسترليني وأبرز العملات بأسعار صرف فورية.',
+      ru: 'Быстрая конвертация USD, EUR, ILS, GBP, RUB и мировых валют по текущему курсу.'
+    },
+    category: 'Finance / Budgeting',
+    icon: 'currency_exchange',
+    defaultHeight: 620
+  },
+  {
+    id: 'sleep-calculator',
+    slug: 'calculators/sleep-calculator',
+    name: {
+      en: '90-Minute Sleep Cycle Calculator',
+      he: 'מחשבון מחזורי שינה ושעת יקיצה',
+      es: 'Calculadora de Ciclos de Sueño',
+      fr: 'Calculateur de Cycles de Sommeil',
+      ar: 'حاسبة دورات النوم الصحية',
+      ru: 'Калькулятор циклов сна (90 минут)'
+    },
+    description: {
+      en: 'Find optimal bedtimes or wake-up alarms aligned to natural 90-minute REM and deep sleep cycles.',
+      he: 'מציאת שעות שינה והתעוררות אופטימליות המבוססות על מחזורי שינה טבעיים של 90 דקות.',
+      es: 'Encuentra la hora ideal para dormir o despertar según ciclos naturales de sueño de 90 minutos.',
+      fr: 'Trouvez l’heure idéale de coucher ou de réveil alignée sur les cycles naturels de 90 min.',
+      ar: 'اعثر على أفضل أوقات النوم والاستيقاظ المتوافقة مع دورات النوم الطبيعية (90 دقيقة).',
+      ru: 'Подбор идеального времени отхода ко сну или пробуждения по 90-минутным фазам сна.'
+    },
+    category: 'Health & Fitness',
+    icon: 'bedtime',
+    defaultHeight: 620
+  },
+  {
+    id: 'cooking-timer',
+    slug: 'calculators/cooking-timer',
+    name: {
+      en: 'Meat Roasting & Cooking Timer',
+      he: 'מחשבון זמני צלייה ובישול בשר',
+      es: 'Temporizador de Asado y Cocción de Carnes',
+      fr: 'Calculateur de Temps de Cuisson des Viandes',
+      ar: 'حاسبة وقت ودرجة طهي اللحوم',
+      ru: 'Калькулятор времени запекания мяса'
+    },
+    description: {
+      en: 'Compute oven temperature, resting duration, and exact roasting minutes by meat cut, weight, and doneness.',
+      he: 'חישוב טמפרטורת תנור, זמן צלייה מדויק וזמן מנוחה לפי סוג הנתח, המשקל ומידת העשייה.',
+      es: 'Calcula temperatura de horno, tiempo exacto de asado y reposo según corte, peso y punto.',
+      fr: 'Calculez température du four, durée exacte et temps de repos selon viande, poids et cuisson.',
+      ar: 'احسب حرارة الفرن ومدة الشواء والراحة الدقيقة حسب نوع اللحم والوزن ودرجة النضج.',
+      ru: 'Точное время запекания, температура духовки и отдых мяса по виду отруба, весу и прожарке.'
+    },
+    category: 'Daily Living',
+    icon: 'timer',
+    defaultHeight: 640
+  },
+  {
+    id: 'severance-pay',
+    slug: 'calculators/severance-pay',
+    name: {
+      en: 'Severance Pay & Tenure Calculator',
+      he: 'מחשבון פיצויי פיטורים ותק שכר',
+      es: 'Calculadora de Indemnización por Despido',
+      fr: 'Calculateur d’Indemnité de Licenciement',
+      ar: 'حاسبة مكافأة نهاية الخدمة',
+      ru: 'Калькулятор выходного пособия'
+    },
+    description: {
+      en: 'Estimate statutory severance compensation, Section 14 accrued funds, and tax-exempt thresholds by tenure.',
+      he: 'חישוב פיצויי פיטורים מלאים, השלמת סעיף 14, תקרת פטור ממס והודעה מוקדמת לפי ותק.',
+      es: 'Estima la indemnización legal por antigüedad, compensaciones y tramos exentos de impuestos.',
+      fr: 'Estimez l’indemnité légale de départ selon l’ancienneté, le salaire et les seuils fiscaux.',
+      ar: 'احسب مكافأة نهاية الخدمة المستحقة وفترة الإشعار والجزء المعفى من الضريبة حسب الأقدمية.',
+      ru: 'Расчет выходного пособия и компенсации при увольнении с учетом стажа, оклада и льгот.'
+    },
+    category: 'Work / Taxes',
+    icon: 'work_history',
+    defaultHeight: 660
+  },
+  {
+    id: 'auto-loan',
+    slug: 'calculators/auto-loan',
+    name: {
+      en: 'Auto Loan Payment Calculator',
+      he: 'מחשבון הלוואה לרכב ותשלום חודשי',
+      es: 'Calculadora de Préstamo Automotriz',
+      fr: 'Calculateur de Crédit Auto',
+      ar: 'حاسبة قرض السيارة والدفعة الشهرية',
+      ru: 'Калькулятор автокредита'
+    },
+    description: {
+      en: 'Calculate monthly vehicle loan installments, down payment impact, trade-in value, and total interest.',
+      he: 'חישוב החזר חודשי להלוואת רכב, השפעת מקדמה, טרייד-אין ועלות הריבית הכוללת.',
+      es: 'Calcula cuotas mensuales de préstamo para vehículo, efecto del enganche e interés total.',
+      fr: 'Calculez vos mensualités de crédit auto, l’effet de l’apport et le coût total du prêt.',
+      ar: 'احسب القسط الشهري لقرض السيارة وتأثير الدفعة المقدمة وإجمالي الفائدة المدفوعة.',
+      ru: 'Расчет ежемесячного платежа по автокредиту с учетом первоначального взноса и ставки.'
+    },
+    category: 'Auto / Finance',
+    icon: 'directions_car',
+    defaultHeight: 660
+  },
+  {
+    id: 'roi',
+    slug: 'calculators/roi',
+    name: {
+      en: 'ROI & Annualized Return Calculator',
+      he: 'מחשבון תשואה על השקעה (ROI)',
+      es: 'Calculadora de Retorno de Inversión (ROI)',
+      fr: 'Calculateur de Retour sur Investissement (ROI)',
+      ar: 'حاسبة العائد على الاستثمار (ROI)',
+      ru: 'Калькулятор доходности инвестиций (ROI)'
+    },
+    description: {
+      en: 'Measure net profit, Return on Investment percentage, and annualized CAGR across multi-year horizons.',
+      he: 'חישוב רווח נקי, אחוז תשואה על ההשקעה ותשואה שנתית משוקללת (CAGR) לאורך שנים.',
+      es: 'Mide beneficio neto, porcentaje de retorno ROI y tasa anualizada CAGR por período.',
+      fr: 'Mesurez le gain net, le pourcentage de ROI et le rendement annualisé (TCAC) sur la durée.',
+      ar: 'قس صافي الربح ونسبة العائد على الاستثمار والعائد السنوي المركب عبر عدة سنوات.',
+      ru: 'Оценка чистой прибыли, процента ROI и среднегодовой доходности (CAGR) за период.'
+    },
+    category: 'Finance / Investing',
+    icon: 'insights',
+    defaultHeight: 640
+  },
+  {
+    id: 'margin',
+    slug: 'calculators/margin',
+    name: {
+      en: 'Gross Margin & Markup Calculator',
+      he: 'מחשבון מרווח רווח ותמחור (Margin)',
+      es: 'Calculadora de Margen Comercial y Recargo',
+      fr: 'Calculateur de Marge Brute et Coefficient',
+      ar: 'حاسبة هامش الربح ونسبة الزيادة',
+      ru: 'Калькулятор маржинальности и наценки'
+    },
+    description: {
+      en: 'Convert cost of goods and selling price into gross profit margin, markup percentage, and unit profit.',
+      he: 'חישוב אחוז רווח גולמי, תוספת תמחור (Markup) ורווח ליחידה מתוך עלות ומחיר מכירה.',
+      es: 'Convierte costo y precio de venta en margen bruto, porcentaje de recargo y ganancia neta.',
+      fr: 'Calculez marge brute, taux de marque, coefficient multiplicateur et bénéfice unitaire.',
+      ar: 'حوّل التكلفة وسعر البيع إلى هامش ربح إجمالي ونسبة زيادة وربح صافي للوحدة.',
+      ru: 'Расчет валовой маржи, торговой наценки и прибыли с единицы товара по себестоимости и цене.'
+    },
+    category: 'Math & Commerce',
+    icon: 'storefront',
+    defaultHeight: 620
+  },
+  {
+    id: 'cap-rate',
+    slug: 'calculators/cap-rate',
+    name: {
+      en: 'Real Estate Cap Rate & NOI Calculator',
+      he: 'מחשבון תשואת נדל״ן (Cap Rate) ו-NOI',
+      es: 'Calculadora de Tasa de Capitalización (Cap Rate)',
+      fr: 'Calculateur de Taux de Capitalisation (Cap Rate)',
+      ar: 'حاسبة معدل الرسملة العقاري (Cap Rate)',
+      ru: 'Калькулятор ставки капитализации (Cap Rate)'
+    },
+    description: {
+      en: 'Evaluate rental property capitalization rate, Net Operating Income (NOI), and annual operating expense ratio.',
+      he: 'בדיקת כדאיות נכס מניב: חישוב תשואת שכירות נטו (Cap Rate) ורווח תפעולי שנתי (NOI).',
+      es: 'Evalúa la tasa de capitalización inmobiliaria, ingreso operativo neto (NOI) y gastos anuales.',
+      fr: 'Évaluez le taux de capitalisation locatif, le revenu net d’exploitation (NOI) et les charges.',
+      ar: 'قيّم معدل الرسملة للعقار وصافي الدخل التشغيلي (NOI) ونسبة المصروفات السنوية.',
+      ru: 'Оценка доходности арендной недвижимости, чистого операционного дохода (NOI) и Cap Rate.'
+    },
+    category: 'Finance / Real Estate',
+    icon: 'apartment',
+    defaultHeight: 660
+  },
+  {
+    id: 'freelance-net-income',
+    slug: 'calculators/freelance-net-income',
+    name: {
+      en: 'Freelancer & Self-Employed Net Income',
+      he: 'מחשבון הכנסה נטו לעצמאים ופרילנסרים',
+      es: 'Calculadora de Ingreso Neto para Freelancers',
+      fr: 'Calculateur de Revenu Net Freelance',
+      ar: 'حاسبة صافي دخل المستقلين والأعمال الحرة',
+      ru: 'Калькулятор чистого дохода фрилансера'
+    },
+    description: {
+      en: 'Estimate take-home income after business expenses, income tax brackets, social security, and pension.',
+      he: 'הערכת רווח נקי ביד לעוסק מורשה/פטור לאחר הוצאות מוכרות, מס הכנסה, ביטוח לאומי ופנסיה.',
+      es: 'Estima el ingreso neto tras deducir gastos operativos, impuestos sobre la renta y aportes.',
+      fr: 'Estimez votre revenu net disponible après frais professionnels, cotisations et impôts.',
+      ar: 'قدّر الدخل الصافي بعد خصم مصروفات العمل وضريبة الدخل والتأمينات الاجتماعية.',
+      ru: 'Расчет чистого дохода самозанятого или ИП после вычета расходов, налогов и взносов.'
+    },
+    category: 'Work / Taxes',
+    icon: 'laptop_mac',
+    defaultHeight: 680
+  },
+  {
+    id: 'debt-snowball',
+    slug: 'calculators/debt-snowball',
+    name: {
+      en: 'Debt Snowball Payoff Planner',
+      he: 'מחשבון סילוק חובות (שיטת כדור השלג)',
+      es: 'Planificador Bola de Nieve para Deudas',
+      fr: 'Planificateur Boule de Neige pour Dettes',
+      ar: 'مخطط سداد الديون (طريقة كرة الثلج)',
+      ru: 'Калькулятор закрытия долгов (снежный ком)'
+    },
+    description: {
+      en: 'Roll freed payments into remaining balances across multiple debts to accelerate freedom dates and cut interest.',
+      he: 'איחוד וסילוק מדורג של מספר הלוואות במקביל בשיטת כדור השלג לקיצור משך החוב והריבית.',
+      es: 'Acelera la eliminación de múltiples deudas reinvirtiendo cuotas liberadas para ahorrar intereses.',
+      fr: 'Accélérez le remboursement de vos dettes en réallouant les mensualités libérées chaque mois.',
+      ar: 'سرّع سداد الديون المتعددة عبر تدوير الدفعات المتحررة لتقليل إجمالي الفوائد وتقصير المدة.',
+      ru: 'План ускоренного закрытия нескольких кредитов методом снежного кома со снижением переплаты.'
+    },
+    category: 'Finance / Budgeting',
+    icon: 'ac_unit',
+    defaultHeight: 700
+  },
+  {
+    id: 'fuel-split',
+    slug: 'calculators/fuel-split',
+    name: {
+      en: 'Road Trip Fuel & Cost Splitter',
+      he: 'מחשבון עלות דלק והתחלקות בנסיעה',
+      es: 'Calculadora de Combustible y Gastos de Viaje',
+      fr: 'Calculateur de Carburant et Coût de Trajet',
+      ar: 'حاسبة تكلفة الوقود وتقاسم الرحلة',
+      ru: 'Калькулятор расхода топлива и цены поездки'
+    },
+    description: {
+      en: 'Calculate total fuel cost by trip distance, MPG or L/100km economy, and per-passenger share.',
+      he: 'חישוב עלות דלק לנסיעה לפי מרחק, צריכת רכב ממוצעת, מחיר לליטר וחלוקה שווה בין נוסעים.',
+      es: 'Calcula costo total de gasolina por distancia, consumo y reparto equitativo entre pasajeros.',
+      fr: 'Calculez le coût total du carburant selon distance, consommation et partage entre passagers.',
+      ar: 'احسب تكلفة الوقود الإجمالية حسب المسافة واستهلاك السيارة وحصة كل راكب في الرحلة.',
+      ru: 'Расчет стоимости бензина на поездку по расстоянию, расходу и деление трат между пассажирами.'
+    },
+    category: 'Daily Living',
+    icon: 'local_gas_station',
+    defaultHeight: 620
+  },
+  {
+    id: 'goal-savings',
+    slug: 'calculators/goal-savings',
+    name: {
+      en: 'Financial Goal Savings Calculator',
+      he: 'מחשבון חיסכון ליעד כספי מוגדר',
+      es: 'Calculadora de Ahorro para Metas',
+      fr: 'Calculateur d’Épargne par Objectif',
+      ar: 'حاسبة الادخار لتحقيق هدف مالي',
+      ru: 'Калькулятор накопления на финансовую цель'
+    },
+    description: {
+      en: 'Calculate the required monthly deposit or timeline to reach a target savings sum with compound interest.',
+      he: 'חישוב ההפקדה החודשית הנדרשת או זמן ההגעה לסכום יעד כולל תשואת ריבית דריבית.',
+      es: 'Calcula el depósito mensual necesario o plazo exacto para alcanzar tu meta con interés compuesto.',
+      fr: 'Calculez l’épargne mensuelle requise ou la durée nécessaire pour atteindre votre objectif.',
+      ar: 'احسب الإيداع الشهري المطلوب أو المدة الزمنية للوصول إلى هدف الادخار مع الفائدة المركبة.',
+      ru: 'Расчет необходимого ежемесячного взноса или срока для достижения целевой суммы накоплений.'
+    },
+    category: 'Finance / Investing',
+    icon: 'flag',
+    defaultHeight: 660
+  },
+  {
+    id: 'download-time',
+    slug: 'calculators/download-time',
+    name: {
+      en: 'File Download & Transfer Time Calculator',
+      he: 'מחשבון זמן הורדה והעברת קבצים',
+      es: 'Calculadora de Tiempo de Descarga',
+      fr: 'Calculateur de Temps de Téléchargement',
+      ar: 'حاسبة وقت تنزيل ونقل الملفات',
+      ru: 'Калькулятор времени загрузки файлов'
+    },
+    description: {
+      en: 'Estimate transfer duration from file size (MB, GB, TB) and network bandwidth in Mbps or Gbps.',
+      he: 'חישוב זמן הורדה או העלאה משוער לפי גודל קובץ ומהירות חיבור האינטרנט ב-Mbps או Gbps.',
+      es: 'Estima la duración de descarga según el tamaño del archivo y velocidad de red en Mbps o Gbps.',
+      fr: 'Estimez la durée de transfert selon la taille du fichier et le débit réseau en Mbps ou Gbps.',
+      ar: 'احسب مدة تنزيل أو رفع الملفات بناءً على الحجم وسرعة الاتصال بالميجابت أو الجيجابت.',
+      ru: 'Оценка времени скачивания и передачи файла по его объему и пропускной способности сети.'
+    },
+    category: 'Computer Science',
+    icon: 'cloud_download',
+    defaultHeight: 600
+  },
+  {
+    id: 'peltier-cooling',
+    slug: 'calculators/peltier-cooling',
+    name: {
+      en: 'Peltier Thermoelectric Cooling (TEC)',
+      he: 'מחשבון קירור תרמו-אלקטרי פלטייר (TEC)',
+      es: 'Calculadora de Enfriamiento Peltier (TEC)',
+      fr: 'Calculateur Thermique Peltier (TEC)',
+      ar: 'حاسبة التبريد الكهروحراري بلتيير (TEC)',
+      ru: 'Калькулятор элемента Пельтье (TEC)'
+    },
+    description: {
+      en: 'Compute TEC cooling capacity (Qc), electrical power input, heat rejection, and Coefficient of Performance.',
+      he: 'חישוב תפוקת קירור (Qc), הספק חשמלי, פליטת חום ומקדם יעילות (COP) לרכיבי פלטייר.',
+      es: 'Calcula capacidad frigorífica (Qc), potencia eléctrica, disipación térmica y COP en módulos TEC.',
+      fr: 'Calculez capacité de refroidissement (Qc), puissance absorbée, rejet thermique et COP.',
+      ar: 'احسب سعة التبريد (Qc) والطاقة الكهربائية وتبديد الحرارة ومعامل الأداء لوحدات بلتيير.',
+      ru: 'Инженерный расчет холодопроизводительности (Qc), энергопотребления и КПД (COP) модулей Пельтье.'
+    },
+    category: 'Science & Engineering',
+    icon: 'ac_unit',
+    defaultHeight: 680
+  },
+  {
+    id: 'rent-vs-buy',
+    slug: 'calculators/rent-vs-buy',
+    name: {
+      en: 'Rent vs Buy Home Wealth Calculator',
+      he: 'מחשבון השוואת שכירות מול רכישת דירה',
+      es: 'Calculadora Alquilar vs Comprar Vivienda',
+      fr: 'Calculateur Louer ou Acheter un Logement',
+      ar: 'حاسبة مقارنة الإيجار مقابل شراء منزل',
+      ru: 'Калькулятор: аренда или покупка жилья'
+    },
+    description: {
+      en: 'Compare long-term net worth between renting and investing equity versus homeownership and mortgage build-up.',
+      he: 'השוואת הון עצמי צבור לטווח ארוך בין מגורים בשכירות והשקעת ההון מול רכישה עם משכנתא.',
+      es: 'Compara el patrimonio neto a largo plazo entre alquilar e invertir frente a comprar con hipoteca.',
+      fr: 'Comparez le patrimoine net à long terme entre location investie et achat immobilier financé.',
+      ar: 'قارن صافي الثروة طويل الأمد بين الاستئجار مع الاستثمار مقابل شراء عقار بالرهن.',
+      ru: 'Сравнение долгосрочного капитала при аренде с инвестированием и покупке жилья в ипотеку.'
+    },
+    category: 'Finance / Real Estate',
+    icon: 'compare_arrows',
+    defaultHeight: 720
+  },
+  {
+    id: 'stock-options-rsu',
+    slug: 'calculators/stock-options-rsu',
+    name: {
+      en: 'Stock Options & RSU Equity Calculator',
+      he: 'מחשבון אופציות, RSU ומס סעיף 102',
+      es: 'Calculadora de Opciones sobre Acciones y RSU',
+      fr: 'Calculateur de Stock-Options et RSU',
+      ar: 'حاسبة خيارات الأسهم ووحدات RSU',
+      ru: 'Калькулятор опционов и RSU с учетом налогов'
+    },
+    description: {
+      en: 'Model 4-year vesting schedules, strike costs, dilution impact, Section 102 capital gains tax, and exit net.',
+      he: 'סימולטור הבשלת אופציות ו-RSU ל-4 שנים, תוספת מימוש, דילול, מס סעיף 102 ונטו באקזיט.',
+      es: 'Simula calendarios de vesting a 4 años, precio de ejercicio, dilución e impuesto de salida neta.',
+      fr: 'Modélisez le calendrier de vesting sur 4 ans, dilution, fiscalité et gain net à la sortie.',
+      ar: 'احسب جدول استحقاق الأسهم لـ 4 سنوات وسعر التنفيذ والتخفيف والضريبة وصافي الربح.',
+      ru: 'Расчет 4-летнего графика вестинга опционов и RSU, цены страйка, размытия и налога при выходе.'
+    },
+    category: 'Work / Taxes',
+    icon: 'candlestick_chart',
+    defaultHeight: 740
+  },
+  {
+    id: 'purchase-appreciation-tax',
+    slug: 'calculators/purchase-appreciation-tax',
+    name: {
+      en: 'Property Purchase & Appreciation Tax',
+      he: 'מחשבון מס רכישה ומס שבח מקרקעין',
+      es: 'Calculadora de Impuesto de Compra y Plusvalía',
+      fr: 'Calculateur Droits d’Achat et Plus-Value Immobilière',
+      ar: 'حاسبة ضريبة شراء العقار والأرباح الرأسمالية',
+      ru: 'Калькулятор налога на покупку и прирост стоимости'
+    },
+    description: {
+      en: 'Compute tiered property purchase tax brackets (single vs additional home) and linear appreciation tax.',
+      he: 'חישוב מדרגות מס רכישה (דירה יחידה או נוספת) ומס שבח ליניארי כולל ניכוי הוצאות מוכרות.',
+      es: 'Calcula tramos progresivos de impuesto de compra y plusvalía inmobiliaria con gastos deducibles.',
+      fr: 'Calculez les tranches de droits d’acquisition et l’impôt sur la plus-value avec frais déductibles.',
+      ar: 'احسب شرائح ضريبة شراء العقار وضريبة التحسين الرأسمالي مع خصم النفقات المعترف بها.',
+      ru: 'Расчет ступенчатых ставок налога на покупку недвижимости и налога на прирост капитала.'
+    },
+    category: 'Finance / Real Estate',
+    icon: 'real_estate_agent',
+    defaultHeight: 720
+  },
+  {
+    id: 'employer-cost',
+    slug: 'calculators/employer-cost',
+    name: {
+      en: 'Employer Total Cost vs Net Salary',
+      he: 'מחשבון עלות מעסיק מלאה מול שכר נטו',
+      es: 'Calculadora de Costo Patronal vs Salario Neto',
+      fr: 'Calculateur Coût Employeur vs Salaire Net',
+      ar: 'حاسبة تكلفة صاحب العمل مقابل صافي الراتب',
+      ru: 'Калькулятор полной стоимости найма и зарплаты нетто'
+    },
+    description: {
+      en: 'Break down gross salary, employer social contributions, pension, study fund, taxes, and employee net pay.',
+      he: 'פירוט מלא של עלות המעסיק הכוללת (פנסיה, קרן השתלמות, פיצויים וביטוח לאומי) מול שכר נטו.',
+      es: 'Desglosa salario bruto, aportes patronales, pensión, impuestos y salario neto del empleado.',
+      fr: 'Détaillez salaire brut, cotisations patronales, retraite, impôts et salaire net perçu.',
+      ar: 'تفصيل شامل لتكلفة صاحب العمل الإجمالية والمعاش والتأمينات والضرائب وصافي راتب الموظف.',
+      ru: 'Подробный разбор брутто-оклада, взносов работодателя, пенсионных отчислений и суммы на руки.'
+    },
+    category: 'Work / Taxes',
+    icon: 'badge',
+    defaultHeight: 720
+  },
+  {
+    id: 'pregnancy-calculator',
+    slug: 'calculators/pregnancy-calculator',
+    name: {
+      en: 'Pregnancy Week & Due Date Calculator',
+      he: 'מחשבון הריון, שבוע ותאריך לידה משוער',
+      es: 'Calculadora de Embarazo y Fecha de Parto',
+      fr: 'Calculateur de Grossesse et Date d’Accouchement',
+      ar: 'حاسبة الحمل وأسابيع الجنين وموعد الولادة',
+      ru: 'Калькулятор срока беременности и даты родов'
+    },
+    description: {
+      en: 'Track gestational age, estimated due date (EDD), trimester progress, and prenatal scan milestones.',
+      he: 'חישוב גיל ההריון המדויק, תאריך לידה משוער, שליש נוכחי ואבני דרך לבדיקות רפואיות.',
+      es: 'Calcula edad gestacional, fecha probable de parto (FPP), trimestre y hitos prenatales clave.',
+      fr: 'Suivez l’âge gestationnel, la date prévue d’accouchement, le trimestre et le suivi prénatal.',
+      ar: 'احسب عمر الحمل وتاريخ الولادة المتوقع والثلث الحالي ومعالم المتابعة الطبية.',
+      ru: 'Расчет акушерского срока беременности, ПДР, триместра и календаря пренатальных обследований.'
+    },
+    category: 'Health & Fitness',
+    icon: 'pregnant_woman',
+    defaultHeight: 700
   }
 ];
 

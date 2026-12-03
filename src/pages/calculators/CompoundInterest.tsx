@@ -112,6 +112,7 @@ export default function CompoundInterest() {
             es: 'Calculadora de Interés Compuesto',
             fr: 'Intérêts Composés',
             ar: 'حاسبة الفائدة المركبة',
+            ru: 'Калькулятор сложного процента',
           },
           summary: {
             en: mode === 'growth'
@@ -123,6 +124,9 @@ export default function CompoundInterest() {
             es: `${currencyFormat.format(principal)} + ${currencyFormat.format(contribution)}/mes al ${rate}% (${years} años)`,
             fr: `${currencyFormat.format(principal)} + ${currencyFormat.format(contribution)}/mois à ${rate}% (${years} ans)`,
             ar: `رأس المال ${currencyFormat.format(principal)} بفائدة ${rate}% (${years} سنة)`,
+            ru: mode === 'growth'
+              ? `${currencyFormat.format(principal)} + ${currencyFormat.format(contribution)}/мес под ${rate}% (${years} лет)`
+              : `Цель ${currencyFormat.format(targetGoal)} за ${years} лет под ${rate}%`,
           },
           result: {
             en: `Future Value: ${currencyFormat.format(activeFutureValue)}`,
@@ -130,8 +134,9 @@ export default function CompoundInterest() {
             es: `Valor futuro: ${currencyFormat.format(activeFutureValue)}`,
             fr: `Valeur future : ${currencyFormat.format(activeFutureValue)}`,
             ar: `القيمة المستقبلية: ${currencyFormat.format(activeFutureValue)}`,
+            ru: `Итоговая сумма: ${currencyFormat.format(activeFutureValue)}`,
           },
-          path: `/${lang}/compound-interest-calculator?mode=${mode}&principal=${principal}&rate=${rate}&years=${years}&contribution=${contribution}`,
+          path: `/${lang}/compound-interest?mode=${mode}&principal=${principal}&rate=${rate}&years=${years}&contribution=${contribution}`,
           badge: `${years}Y @ ${rate}%`,
         }
       : null

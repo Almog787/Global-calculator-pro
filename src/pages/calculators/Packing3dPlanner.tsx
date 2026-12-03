@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { solve3DBinPacking, Item3D } from '../../lib/algorithms/packing';
 import { exportTableToExcel } from '../../lib/export/excelExport';
 import { trackCalculation } from '../../lib/analytics';
@@ -183,7 +184,7 @@ export default function Packing3dPlanner() {
   const { lang } = useI18n();
   const c = dict[lang as keyof typeof dict] || dict.en;
 
-  const [container, setContainer] = useState({ length: 75, width: 48, height: 30, maxWeight: 23 });
+  const [container, setContainer] = useUrlState({ length: 75, width: 48, height: 30, maxWeight: 23 });
   const [items, setItems] = useState<Item3D[]>(INITIAL_ITEMS);
 
   const result = useMemo(() => solve3DBinPacking(container, items), [container, items]);

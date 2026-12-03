@@ -1,6 +1,6 @@
 # GlobalCalc Pro - Multi-Tool Calculation Suite
 
-> GlobalCalc Pro (https://globalcalcpro.com) provides free, high-precision financial, real estate, health, math, and lifestyle calculation engines with full internationalization (English, Hebrew, Spanish, French, Arabic), professional Excel export, and offline PWA capability.
+> GlobalCalc Pro (https://globalcalcpro.com) provides free, high-precision financial, real estate, health, math, and lifestyle calculation engines with full internationalization (English, Hebrew, Spanish, French, Arabic, and Russian), professional Excel export, and offline PWA capability.
 
 ## Overview
 
@@ -8,11 +8,11 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 
 ## Core Capabilities Added
 
-- **Excel (.xlsx) Multi-Sheet Export**: Instant generation of localized executive summaries and month-by-month / year-by-year amortization schedules for Mortgages and Compound Interest in English, Hebrew, Spanish, French, and Arabic.
+- **Excel (.xlsx) Multi-Sheet Export**: Instant generation of localized executive summaries and month-by-month / year-by-year amortization schedules for Mortgages and Compound Interest in English, Hebrew, Spanish, French, Arabic, and Russian.
 - **High-Precision Decimal Engine**: Elimination of IEEE 754 floating-point inaccuracies over long-term (20-30 year) schedules using Decimal.js arbitrary arithmetic.
 - **Offline Progressive Web App (PWA)**: 100% client-side operation with zero latency and full offline support when installed on desktop, iOS, or Android devices.
 - **Side-by-Side Scenario Comparison**: Interactive Plan A vs Plan B comparisons for Mortgages and Compound Interest with instant differential calculation.
-- **Embeddable Widgets Hub**: Customizable iframe, WordPress, and React widget snippets with dark/light themes and 5 languages.
+- **Embeddable Widgets Hub**: Customizable iframe, WordPress, and React widget snippets across all 66 calculators with dark/light themes and 6 languages.
 
 ## Supported Languages & Base URLs
 
@@ -61,7 +61,7 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 - [Fuel Cost & Trip Splitter](https://globalcalcpro.com/en/calculators/fuel-split): Gasoline costs and carpool expense splitting.
 - [Pregnancy & Due Date Calculator](https://globalcalcpro.com/en/calculators/pregnancy-calculator): Calculate gestational age, estimated due date (EDD), current trimester, fetal growth metrics, and clinical prenatal milestones by LMP, conception, or IVF transfer date.
 - [Cooking & Meat Roasting Timer](https://globalcalcpro.com/en/calculators/cooking-timer): Oven roasting times and temperatures by meat weight.
-- [Embeddable Widgets Hub](https://globalcalcpro.com/en/widgets): Free customizable iframe, WordPress, and React widgets for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 5 languages.
+- [Embeddable Widgets Hub](https://globalcalcpro.com/en/widgets): Free customizable iframe, WordPress, and React widgets across all 66 calculators for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 6 languages.
 
 ## Math & Tech Calculators
 

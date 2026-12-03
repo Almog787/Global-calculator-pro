@@ -95,6 +95,8 @@ function App() {
     { id: 'real-estate', path: `/${lang}/category/real-estate`, label: t.catRealEstate },
     { id: 'health', path: `/${lang}/category/health`, label: t.catHealth },
     { id: 'math', path: `/${lang}/category/math`, label: t.catMath },
+    { id: 'tech', path: `/${lang}/category/tech`, label: t.catTech },
+    { id: 'lifestyle', path: `/${lang}/category/lifestyle`, label: t.catLifestyle },
     { id: 'all', path: `/${lang}/all`, label: t.catAll },
   ];
 
@@ -172,12 +174,12 @@ function App() {
           </div>
 
           {/* Navigation Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.id}
                 to={link.path}
-                className="text-secondary hover:text-primary-container font-label-bold text-label-bold transition-colors cursor-pointer whitespace-nowrap"
+                className="text-secondary hover:text-primary-container font-label-bold text-xs lg:text-label-bold transition-colors cursor-pointer whitespace-nowrap"
               >
                 {link.label}
               </Link>

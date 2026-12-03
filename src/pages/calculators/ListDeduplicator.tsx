@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { findFuzzyDuplicates } from '../../lib/algorithms/textAnalysis';
 import { exportTableToExcel } from '../../lib/export/excelExport';
 import { trackCalculation } from '../../lib/analytics';
@@ -144,7 +145,7 @@ export default function ListDeduplicator() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const [rawText, setRawText] = useState(lang === 'he' ? SAMPLE_HE : SAMPLE_EN);
-  const [threshold, setThreshold] = useState(76);
+  const [threshold, setThreshold] = useUrlState('threshold', 76);
   const [copied, setCopied] = useState(false);
 
   const lines = useMemo(

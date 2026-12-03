@@ -127,6 +127,15 @@ export default function AllCalculators() {
     { id: "lifestyle", label: t.catLifestyle },
   ];
 
+  const categoryLabels: Record<string, string> = {
+    finance: t.catFinance,
+    'real-estate': t.catRealEstate,
+    health: t.catHealth,
+    math: t.catMath,
+    tech: t.catTech,
+    lifestyle: t.catLifestyle,
+  };
+
   const urlParams = new URLSearchParams(location.search);
   const urlSearchQuery = (urlParams.get("q") || urlParams.get("search") || "").trim();
 
@@ -1090,7 +1099,7 @@ export default function AllCalculators() {
                       {style.icon}
                     </span>
                     <span className={`text-[11px] font-label-bold uppercase tracking-wider ${style.badgeText} whitespace-nowrap`}>
-                      {calc.category}
+                      {categoryLabels[calc.category] || calc.category}
                     </span>
                   </div>
                   <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform duration-300 shrink-0">

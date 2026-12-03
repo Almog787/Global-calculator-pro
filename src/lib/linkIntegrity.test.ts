@@ -232,10 +232,9 @@ describe('Link & Route Integrity Test Suite (Dead Links & 404 Prevention)', () =
   });
 
   describe('Cross-Language Route Verification', () => {
-    it('verifies that canonical URLs across all 5 languages resolve without dead links', () => {
-      const sampleCalculators = calculators.slice(0, 10);
+    it('verifies that canonical URLs across all 6 languages resolve without dead links for all calculators', () => {
       VALID_LANGUAGES.forEach((lang) => {
-        sampleCalculators.forEach((calc) => {
+        calculators.forEach((calc) => {
           const localizedUrl = `/${lang}${calc.path}`;
           expect(
             isValidRoute(localizedUrl),

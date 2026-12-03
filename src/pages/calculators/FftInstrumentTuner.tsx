@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import {
   detectPitchAutocorrelation,
   freqToNoteInfo,
@@ -128,7 +129,7 @@ export default function FftInstrumentTuner() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const [listening, setListening] = useState(false);
-  const [a4Hz, setA4Hz] = useState(440);
+  const [a4Hz, setA4Hz] = useUrlState('a4Hz', 440);
   const [pitch, setPitch] = useState<NotePitchInfo | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
 

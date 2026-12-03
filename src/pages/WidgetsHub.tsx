@@ -45,8 +45,48 @@ import {
 } from '../lib/widgets/widgetsConfig';
 import { trackWidgetInteraction } from '../lib/analytics';
 
+const WIDGET_CATEGORY_LABELS: Record<string, Record<'en' | 'he' | 'es' | 'fr' | 'ar' | 'ru', string>> = {
+  'Finance / Real Estate': { en: 'Finance & Real Estate', he: 'פיננסים ונדל״ן', es: 'Finanzas e Inmobiliaria', fr: 'Finances & Immobilier', ar: 'المالية والعقارات', ru: 'Финансы и недвижимость' },
+  'Finance / Investing': { en: 'Investing', he: 'השקעות והון', es: 'Inversiones', fr: 'Investissements', ar: 'الاستثمار', ru: 'Инвестиции' },
+  'Work / Taxes': { en: 'Work & Taxes', he: 'שכר ומסים', es: 'Trabajo e Impuestos', fr: 'Emploi & Fiscalité', ar: 'العمل والضرائب', ru: 'Зарплата и налоги' },
+  'Health & Fitness': { en: 'Health & Fitness', he: 'בריאות וכושר', es: 'Salud y Fitness', fr: 'Santé & Forme', ar: 'الصحة واللياقة', ru: 'Здоровье и фитнес' },
+  'Math & Commerce': { en: 'Math & Commerce', he: 'מתמטיקה ומסחר', es: 'Matemáticas y Comercio', fr: 'Maths & Commerce', ar: 'الرياضيات والتجارة', ru: 'Математика и торговля' },
+  'Science & Tools': { en: 'Science & Units', he: 'מדע ומידות', es: 'Ciencia y Unidades', fr: 'Science & Unités', ar: 'العلوم والوحدات', ru: 'Наука и единицы' },
+  'Daily Living': { en: 'Daily Living', he: 'יום-יום', es: 'Vida Diaria', fr: 'Vie Quotidienne', ar: 'الحياة اليومية', ru: 'Повседневное' },
+  'Personal Tools': { en: 'Personal Tools', he: 'כלים אישיים', es: 'Herramientas Personales', fr: 'Outils Personnels', ar: 'أدوات شخصية', ru: 'Личные инструменты' },
+  'Statistics & Math': { en: 'Statistics & Math', he: 'סטטיסטיקה', es: 'Estadística', fr: 'Statistiques', ar: 'الإحصاء والرياضيات', ru: 'Статистика' },
+  'Algebra & Math': { en: 'Algebra', he: 'אלגברה', es: 'Álgebra', fr: 'Algèbre', ar: 'الجبر', ru: 'Алгебра' },
+  'Computer Science': { en: 'Computer Science', he: 'מדעי המחשב', es: 'Informática', fr: 'Informatique', ar: 'علوم الحاسوب', ru: 'Информатика' },
+  'Geometry & Math': { en: 'Geometry', he: 'גאומטריה', es: 'Geometría', fr: 'Géométrie', ar: 'الهندسة الرياضية', ru: 'Геометрия' },
+  'Linear Algebra & Math': { en: 'Linear Algebra', he: 'אלגברה לינארית', es: 'Álgebra Lineal', fr: 'Algèbre Linéaire', ar: 'الجبر الخطي', ru: 'Линейная алгебра' },
+  'Advanced Math': { en: 'Advanced Math', he: 'מתמטיקה מתקדמת', es: 'Matemática Avanzada', fr: 'Maths Avancées', ar: 'الرياضيات المتقدمة', ru: 'Высшая математика' },
+  'Finance / Pension': { en: 'Retirement & Pension', he: 'פנסיה ופרישה', es: 'Pensiones y Jubilación', fr: 'Retraite & Pension', ar: 'التقاعد والمعاشات', ru: 'Пенсия и накопления' },
+  'Finance / Taxes': { en: 'Capital Taxes', he: 'מיסוי והשקעות', es: 'Impuestos de Capital', fr: 'Fiscalité du Capital', ar: 'ضرائب الأرباح', ru: 'Налоги на капитал' },
+  'Auto / Finance': { en: 'Auto & Leasing', he: 'רכב וליסינג', es: 'Autos y Financiación', fr: 'Auto & Financement', ar: 'السيارات والتمويل', ru: 'Авто и лизинг' },
+  'Science & Engineering': { en: 'Engineering Units', he: 'הנדסה ומדע', es: 'Ingeniería y Ciencia', fr: 'Ingénierie & Science', ar: 'الهندسة والعلوم', ru: 'Инженерия и физика' },
+  'Lifestyle / Global': { en: 'Global Living', he: 'רילוקיישן ועולם', es: 'Costo de Vida Global', fr: 'Coût de la Vie Mondial', ar: 'تكلفة المعيشة العالمية', ru: 'Стоимость жизни' },
+  'Finance / Budgeting': { en: 'Budgeting', he: 'תקציב ובית', es: 'Presupuestos', fr: 'Budget Familial', ar: 'الميزانية', ru: 'Бюджетирование' },
+  'Engineering & CAD': { en: 'Cutting & CAD', he: 'חיתוך וייצור', es: 'Corte y CAD', fr: 'Découpe & CAO', ar: 'القص والتصنيع', ru: 'Раскрой и CAD' },
+  'Logistics & 3D': { en: '3D Packing', he: 'אריזה תלת-ממדית', es: 'Empaque 3D', fr: 'Colisage 3D', ar: 'التعبئة 3D', ru: '3D-упаковка' },
+  'Print & Productivity': { en: 'Print & Labels', he: 'הדפסה ותוויות', es: 'Impresión y Etiquetas', fr: 'Impression & Étiquettes', ar: 'الطباعة والملصقات', ru: 'Печать и этикетки' },
+  'Data & Text': { en: 'Data Cleaning', he: 'ניקוי נתונים', es: 'Limpieza de Datos', fr: 'Nettoyage de Données', ar: 'تنظيف البيانات', ru: 'Очистка данных' },
+  'Developer & Text': { en: 'Code & Diff', he: 'השוואת קוד וטקסט', es: 'Texto y Código', fr: 'Code & Diff', ar: 'النصوص والأكواد', ru: 'Код и сравнение' },
+  'NLP & Text': { en: 'Text Analysis', he: 'ניתוח וסיכום טקסט', es: 'Análisis de Texto', fr: 'Analyse de Texte', ar: 'تحليل النصوص', ru: 'Анализ текста' },
+  'Logistics & Graphs': { en: 'Route Optimization', he: 'מסלולים וגרפים', es: 'Rutas y Grafos', fr: 'Tournées & Graphes', ar: 'المسارات والرسوم', ru: 'Маршруты и графы' },
+  'Project Management': { en: 'Project Planning', he: 'ניהול תלויות', es: 'Gestión de Proyectos', fr: 'Gestion de Projets', ar: 'إدارة المشاريع', ru: 'Управление проектами' },
+  'Design & Media': { en: 'Design & Color', he: 'עיצוב וצבעים', es: 'Diseño y Color', fr: 'Design & Couleurs', ar: 'التصميم والألوان', ru: 'Дизайн и цвета' },
+  'Media Optimization': { en: 'Image Optimization', he: 'כיווץ תמונות', es: 'Optimización de Imagen', fr: 'Compression d’Images', ar: 'ضغط الصور', ru: 'Сжатие изображений' },
+  'Audio & Music': { en: 'Audio & Music', he: 'אודיו ומוזיקה', es: 'Audio y Música', fr: 'Audio & Musique', ar: 'الصوت والموسيقى', ru: 'Аудио и музыка' },
+  'Operations & Scheduling': { en: 'Shift Scheduling', he: 'משמרות וסידורים', es: 'Turnos y Horarios', fr: 'Plannings & Gardes', ar: 'جدولة المناوبات', ru: 'Графики смен' },
+  'Education & Puzzles': { en: 'Puzzles & Worksheets', he: 'חידות ודפי עבודה', es: 'Puzles y Fichas', fr: 'Jeux & Fiches PDF', ar: 'الألغاز وأوراق العمل', ru: 'Головоломки и печать' },
+};
+
 export default function WidgetsHub() {
   const { lang, t } = useI18n();
+  const getLocalizedCategory = (cat: string) =>
+    WIDGET_CATEGORY_LABELS[cat]?.[lang as 'en' | 'he' | 'es' | 'fr' | 'ar' | 'ru'] ||
+    WIDGET_CATEGORY_LABELS[cat]?.en ||
+    cat;
   const location = useLocation();
 
   // Search parameters for deep linking (e.g. /widgets?calc=retirement&theme=dark)
@@ -328,7 +368,7 @@ export default function WidgetsHub() {
       benefit2Title: '100% Free & Zero Server Maintenance',
       benefit2Desc: 'Calculators run completely in the visitor\'s browser. No API keys, no monthly fees, and no server configuration needed.',
       benefit3Title: 'Multi-Language & Fully Responsive',
-      benefit3Desc: 'Flawlessly scales from smartphone screens to ultra-wide displays in English, Hebrew, Spanish, French, and Arabic with native RTL support.',
+      benefit3Desc: 'Flawlessly scales from smartphone screens to ultra-wide displays in English, Hebrew, Spanish, French, Arabic, and Russian with native RTL support.',
       faqTitle: 'Frequently Asked Questions by Publishers & Webmasters',
     },
     he: {
@@ -484,7 +524,7 @@ export default function WidgetsHub() {
       benefit2Title: 'Totalement gratuit et sans maintenance',
       benefit2Desc: 'Fonctionne côté navigateur sans serveur, sans abonnement ni clé API.',
       benefit3Title: 'Multi-langues et design raffiné',
-      benefit3Desc: 'Prend en charge l\'anglais, l\'hébreu, l\'espagnol, le français et l\'arabe.',
+      benefit3Desc: 'Prend en charge l\'anglais, l\'hébreu, l\'espagnol, le français, l\'arabe et le russe.',
       faqTitle: 'Foire Aux Questions',
     },
     ar: {
@@ -924,7 +964,7 @@ export default function WidgetsHub() {
                     : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
                 }`}
               >
-                {cat}
+                {getLocalizedCategory(cat)}
               </button>
             ))}
           </div>
@@ -954,7 +994,7 @@ export default function WidgetsHub() {
                       {widget.icon}
                     </span>
                     <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
-                      {widget.category}
+                      {getLocalizedCategory(widget.category)}
                     </span>
                   </div>
                   <h3 className="font-bold text-stone-900 text-sm mb-1 line-clamp-1">

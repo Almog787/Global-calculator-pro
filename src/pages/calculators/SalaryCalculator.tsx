@@ -19,6 +19,8 @@ import CalculatorGuide from '../../components/CalculatorGuide';
 import ScenarioPresets from '../../components/ScenarioPresets';
 import { Link } from 'react-router-dom';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import ShareActions from '../../components/ShareActions';
 import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
@@ -38,6 +40,7 @@ ChartJS.register(
 
 export default function SalaryCalculator() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['salary'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
   
   const [mode, setMode] = useState<'gross-to-net' | 'net-to-gross'>('gross-to-net');
@@ -123,6 +126,43 @@ export default function SalaryCalculator() {
 
   const defaultCurrency = lang === 'he' ? 'ILS' : lang === 'fr' || lang === 'es' ? 'EUR' : 'USD';
   const currencyFormat = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { style: 'currency', currency: defaultCurrency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+  const historyEntry = {
+    calculatorId: 'salary',
+    title: {
+      en: 'Salary Calculator',
+      he: 'מחשבון שכר',
+      es: 'Calculadora de Salario',
+      fr: 'Calculateur de Salaire',
+      ar: 'حاسبة الراتب',
+      ru: 'Калькулятор зарплаты',
+    },
+    summary: {
+      en: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `Net ${currencyFormat.format(targetNet)}/mo`,
+      he: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `יעד נטו ${currencyFormat.format(targetNet)}/חודש`,
+      es: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `Neto ${currencyFormat.format(targetNet)}/mes`,
+      fr: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `Net ${currencyFormat.format(targetNet)}/mois`,
+      ar: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `صافي ${currencyFormat.format(targetNet)}/شهر`,
+      ru: mode === 'gross-to-net' ? `${currencyFormat.format(amount)} (${frequency})` : `Net ${currencyFormat.format(targetNet)}/мес`,
+    },
+    result: {
+      en: `${currencyFormat.format(results.monthly)} / mo`,
+      he: `${currencyFormat.format(results.monthly)} לחודש`,
+      es: `${currencyFormat.format(results.monthly)} / mes`,
+      fr: `${currencyFormat.format(results.monthly)} / mois`,
+      ar: `${currencyFormat.format(results.monthly)} شهرياً`,
+      ru: `${currencyFormat.format(results.monthly)} / мес`,
+    },
+    path: `/${lang}/salary-calculator?amount=${amount}&frequency=${encodeURIComponent(frequency)}&mode=${mode}`,
+    badge: frequency.toUpperCase(),
+  };
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    saveToHistory();
+    recordCalculation(historyEntry);
+  };
 
   const presets = [
     {
@@ -326,7 +366,7 @@ export default function SalaryCalculator() {
         <ShareActions
           calculatorTitle={t.salaryTitle}
           calculatorPath="/salary-calculator"
-          onSaveHistory={saveToHistory}
+          onSaveHistory={handleSaveHistory}
           historyEntries={getHistory()}
           onLoadHistory={loadFromHistory}
         />

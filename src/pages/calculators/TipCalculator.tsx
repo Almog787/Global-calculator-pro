@@ -1,6 +1,8 @@
 import FAQ from '../../components/FAQ';
 import { useEffect } from 'react';
 import { useUrlState } from '../../hooks/useUrlState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import SEO from '../../components/SEO';
 import Decimal from 'decimal.js';
 import { useI18n } from '../../contexts/i18n';
@@ -14,6 +16,7 @@ import DisclaimerNotice from '../../components/DisclaimerNotice';
 
 export default function TipCalculator() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['tip'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
   const [bill, setBill] = useUrlState<number | ''>('bill', 100);
   const [tipPercent, setTipPercent] = useUrlState<number | ''>('tipPercent', 15);
@@ -54,6 +57,42 @@ export default function TipCalculator() {
 
   const defaultCurrency = lang === 'he' ? 'ILS' : lang === 'fr' || lang === 'es' ? 'EUR' : 'USD';
   const currencyFormat = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { style: 'currency', currency: defaultCurrency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const historyEntry = {
+    calculatorId: 'tip',
+    title: {
+      en: 'Tip Calculator',
+      he: 'מחשבון טיפים',
+      es: 'Calculadora de Propinas',
+      fr: 'Calculateur de Pourboire',
+      ar: 'حاسبة الإكرامية',
+      ru: 'Калькулятор чаевых',
+    },
+    summary: {
+      en: `Bill ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} ppl)`,
+      he: `חשבון ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} סועדים)`,
+      es: `Cuenta ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} pers.)`,
+      fr: `Addition ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} pers.)`,
+      ar: `الفاتورة ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} أشخاص)`,
+      ru: `Счет ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} чел.)`,
+    },
+    result: {
+      en: `${currencyFormat.format(totalPerPerson)} / person`,
+      he: `${currencyFormat.format(totalPerPerson)} לאדם`,
+      es: `${currencyFormat.format(totalPerPerson)} / persona`,
+      fr: `${currencyFormat.format(totalPerPerson)} / pers.`,
+      ar: `${currencyFormat.format(totalPerPerson)} للشخص`,
+      ru: `${currencyFormat.format(totalPerPerson)} / чел.`,
+    },
+    path: `/${lang}/tip-calculator?bill=${Number(bill || 0)}&tipPercent=${Number(tipPercent || 0)}&people=${Number(people || 1)}`,
+    badge: `${tipPercent || 0}% TIP`,
+  };
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    recordCalculation(historyEntry);
+  };
 
   return (
     <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 py-2">
@@ -137,7 +176,11 @@ export default function TipCalculator() {
             </div>
 
             <div className="border-t border-stone-800 pt-4 mt-4">
-              <ShareActions calculatorTitle={t.tipTitle} calculatorPath="/tip-calculator" />
+              <ShareActions
+                calculatorTitle={t.tipTitle}
+                calculatorPath="/tip-calculator"
+                onSaveHistory={handleSaveHistory}
+              />
             </div>
           </div>
         </div>

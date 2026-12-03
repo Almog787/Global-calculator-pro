@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useUrlState } from '../../hooks/useUrlState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import SEO from '../../components/SEO';
 import Decimal from 'decimal.js';
 import { useI18n } from '../../contexts/i18n';
@@ -15,6 +17,7 @@ import CalculatorGuide from '../../components/CalculatorGuide';
 
 export default function PercentageFinder() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['percentage'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
   const isHebrew = lang === 'he';
 
@@ -124,6 +127,78 @@ export default function PercentageFinder() {
   }, [activeTab, val1A, val1B, val2A, val2B, val3A, val3B, val4Price, val4Discount, val5Part, val5Perc]);
 
   const numFormat = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { maximumFractionDigits: 4 });
+
+  const historySummary = (() => {
+    switch (activeTab) {
+      case 'isWhat':
+        return {
+          text: `${val2A || 0} / ${val2B || 0}`,
+          res: `${numFormat.format(res2)}%`,
+          query: `activeTab=isWhat&val2A=${val2A || 0}&val2B=${val2B || 0}`,
+        };
+      case 'change':
+        return {
+          text: `${val3A || 0} → ${val3B || 0}`,
+          res: `${res3 > 0 ? '+' : ''}${numFormat.format(res3)}%`,
+          query: `activeTab=change&val3A=${val3A || 0}&val3B=${val3B || 0}`,
+        };
+      case 'discount':
+        return {
+          text: `${val4Price || 0} - ${val4Discount || 0}%`,
+          res: `${numFormat.format(res4Final)}`,
+          query: `activeTab=discount&val4Price=${val4Price || 0}&val4Discount=${val4Discount || 0}`,
+        };
+      case 'reverse':
+        return {
+          text: `${val5Part || 0} = ${val5Perc || 0}%`,
+          res: `${numFormat.format(res5Total)}`,
+          query: `activeTab=reverse&val5Part=${val5Part || 0}&val5Perc=${val5Perc || 0}`,
+        };
+      case 'of':
+      default:
+        return {
+          text: `${val1A || 0}% × ${val1B || 0}`,
+          res: `${numFormat.format(res1)}`,
+          query: `activeTab=of&val1A=${val1A || 0}&val1B=${val1B || 0}`,
+        };
+    }
+  })();
+
+  const historyEntry = {
+    calculatorId: 'percentage',
+    title: {
+      en: 'Percentage Calculator',
+      he: 'מחשבון אחוזים',
+      es: 'Calculadora de Porcentajes',
+      fr: 'Calculateur de Pourcentage',
+      ar: 'حاسبة النسبة المئوية',
+      ru: 'Калькулятор процентов',
+    },
+    summary: {
+      en: historySummary.text,
+      he: historySummary.text,
+      es: historySummary.text,
+      fr: historySummary.text,
+      ar: historySummary.text,
+      ru: historySummary.text,
+    },
+    result: {
+      en: historySummary.res,
+      he: historySummary.res,
+      es: historySummary.res,
+      fr: historySummary.res,
+      ar: historySummary.res,
+      ru: historySummary.res,
+    },
+    path: `/${lang}/percentage-finder?${historySummary.query}`,
+    badge: historySummary.res,
+  };
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    recordCalculation(historyEntry);
+  };
 
   // Schema.org JSON-LD structured data for SEO
   const jsonLdData = {
@@ -649,7 +724,11 @@ export default function PercentageFinder() {
           </div>
         )}
 
-        <ShareActions />
+        <ShareActions
+          calculatorTitle={t.percFinderTitle}
+          calculatorPath="/percentage-finder"
+          onSaveHistory={handleSaveHistory}
+        />
       </article>
 
       {/* SPECIAL INTERACTIVE SECTION: "How to Use the Percent (%) Key on a Calculator" */}

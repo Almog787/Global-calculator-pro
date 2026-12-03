@@ -14,7 +14,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
   const languages = ['en', 'he', 'es', 'fr', 'ar', 'ru'] as const;
 
   it('should provide a complete catalog of supported widgets', () => {
-    expect(AVAILABLE_WIDGETS.length).toBe(37);
+    expect(AVAILABLE_WIDGETS.length).toBe(66);
 
     const expectedIds = [
       'mortgage',
@@ -53,7 +53,36 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
       'image-compressor-resizer',
       'fft-instrument-tuner',
       'shift-roster-scheduler',
-      'puzzle-worksheet-generator'
+      'puzzle-worksheet-generator',
+      'mortgage-affordability',
+      'refinance',
+      'vat',
+      'break-even',
+      'inflation',
+      'credit-card-payoff',
+      'bmr',
+      'water-intake',
+      'date-difference',
+      'bill-splitter',
+      'currency-converter',
+      'sleep-calculator',
+      'cooking-timer',
+      'severance-pay',
+      'auto-loan',
+      'roi',
+      'margin',
+      'cap-rate',
+      'freelance-net-income',
+      'debt-snowball',
+      'fuel-split',
+      'goal-savings',
+      'download-time',
+      'peltier-cooling',
+      'rent-vs-buy',
+      'stock-options-rsu',
+      'purchase-appreciation-tax',
+      'employer-cost',
+      'pregnancy-calculator'
     ];
     const actualIds = AVAILABLE_WIDGETS.map(w => w.id);
     expect(actualIds).toEqual(expectedIds);

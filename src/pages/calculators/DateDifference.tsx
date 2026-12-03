@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar } from 'lucide-react';
 import { useI18n, Language } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 
 const dict: Record<Language, {
   title: string;
@@ -92,10 +93,12 @@ export default function DateDifference() {
   const { lang } = useI18n();
   const t = dict[lang] || dict.en;
 
-  const [date1, setDate1] = useState<string>(() => new Date().toISOString().split('T')[0]);
-  const [date2, setDate2] = useState<string>(() =>
-    new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-  );
+  const [defaultDates] = useState(() => ({
+    from: new Date().toISOString().split('T')[0],
+    to: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+  }));
+  const [date1, setDate1] = useUrlState<string>('from', defaultDates.from);
+  const [date2, setDate2] = useUrlState<string>('to', defaultDates.to);
 
   const d1 = new Date(date1);
   const d2 = new Date(date2);

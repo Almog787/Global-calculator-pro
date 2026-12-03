@@ -1,6 +1,8 @@
 import FAQ from '../../components/FAQ';
 import { useEffect } from 'react';
 import { useUrlState } from '../../hooks/useUrlState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import SEO from '../../components/SEO';
 import { useI18n } from '../../contexts/i18n';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -11,6 +13,7 @@ import DisclaimerNotice from '../../components/DisclaimerNotice';
 import CalculatorCapabilities from '../../components/CalculatorCapabilities';
 import ExpertReviewBox from '../../components/ExpertReviewBox';
 import CalculatorComparison from '../../components/CalculatorComparison';
+import CalculatorBenchmarkCard from '../../components/CalculatorBenchmarkCard';
 
 const conversions: Record<string, Record<string, (v: number) => number>> = {
   length: {
@@ -31,6 +34,7 @@ const conversions: Record<string, Record<string, (v: number) => number>> = {
 
 export default function UnitConverter() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['unit'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
   const [val, setVal] = useUrlState<number | ''>('val', 1);
   const [cat, setCat] = useUrlState('cat', 'length');
@@ -59,6 +63,44 @@ export default function UnitConverter() {
     length: t.length,
     weight: t.weight,
     temp: t.temp
+  };
+
+  const formattedResult = !isNaN(res) ? numFormat.format(res) : '0';
+  const unitLabels = type.replace('-', ' → ').toUpperCase();
+  const historyEntry = {
+    calculatorId: 'unit',
+    title: {
+      en: 'Unit Converter',
+      he: 'ממיר יחידות',
+      es: 'Conversor de Unidades',
+      fr: 'Convertisseur d\'Unités',
+      ar: 'محول الوحدات',
+      ru: 'Конвертер величин',
+    },
+    summary: {
+      en: `${numericVal} (${unitLabels})`,
+      he: `${numericVal} (${unitLabels})`,
+      es: `${numericVal} (${unitLabels})`,
+      fr: `${numericVal} (${unitLabels})`,
+      ar: `${numericVal} (${unitLabels})`,
+      ru: `${numericVal} (${unitLabels})`,
+    },
+    result: {
+      en: `${formattedResult}`,
+      he: `${formattedResult}`,
+      es: `${formattedResult}`,
+      fr: `${formattedResult}`,
+      ar: `${formattedResult}`,
+      ru: `${formattedResult}`,
+    },
+    path: `/${lang}/unit-converter?val=${numericVal}&cat=${encodeURIComponent(cat)}&type=${encodeURIComponent(type)}`,
+    badge: type.toUpperCase(),
+  };
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    recordCalculation(historyEntry);
   };
 
   return (
@@ -142,7 +184,11 @@ export default function UnitConverter() {
             </div>
 
             <div className="border-t border-stone-800 pt-4 mt-4">
-              <ShareActions calculatorTitle={t.unitTitle} calculatorPath="/unit-converter" />
+              <ShareActions
+                calculatorTitle={t.unitConvTitle}
+                calculatorPath="/unit-converter"
+                onSaveHistory={handleSaveHistory}
+              />
             </div>
           </div>
         </div>
@@ -173,6 +219,8 @@ export default function UnitConverter() {
           </div>
         )}
       </section>
+
+      <CalculatorBenchmarkCard guideKey="unit" calcId="unit" />
 
       <CalculatorCapabilities calcId="unit" />
 

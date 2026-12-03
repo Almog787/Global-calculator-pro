@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { generateSudoku, generateWordSearch } from '../../lib/algorithms/cspPuzzles';
 import { trackCalculation } from '../../lib/analytics';
 import { Grid3x3, Printer, RefreshCw, Eye, EyeOff } from 'lucide-react';
@@ -131,9 +132,9 @@ export default function PuzzleWorksheetGenerator() {
   const { lang } = useI18n();
   const c = dict[lang as keyof typeof dict] || dict.en;
 
-  const [mode, setMode] = useState<'sudoku' | 'wordsearch'>('sudoku');
-  const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
-  const [seed, setSeed] = useState(2026);
+  const [mode, setMode] = useUrlState<'sudoku' | 'wordsearch'>('mode', 'sudoku');
+  const [difficulty, setDifficulty] = useUrlState<'easy' | 'medium' | 'hard'>('difficulty', 'medium');
+  const [seed, setSeed] = useUrlState('seed', 2026);
   const [showKey, setShowKey] = useState(false);
 
   const [wordsRaw, setWordsRaw] = useState(
@@ -141,7 +142,7 @@ export default function PuzzleWorksheetGenerator() {
       ? 'אלגוריתם, מטריצה, גרף, משוואה, היגיון, תכנות'
       : 'ALGORITHM, MATRIX, GRAPH, VECTOR, LOGIC, CIPHER'
   );
-  const [gridSize, setGridSize] = useState(11);
+  const [gridSize, setGridSize] = useUrlState('gridSize', 11);
 
   const sudoku = useMemo(() => generateSudoku(difficulty, seed), [difficulty, seed]);
 

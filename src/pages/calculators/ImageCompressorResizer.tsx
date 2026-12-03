@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { trackCalculation } from '../../lib/analytics';
 import { ImageDown, Upload, Download } from 'lucide-react';
 
@@ -101,9 +102,9 @@ export default function ImageCompressorResizer() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [format, setFormat] = useState<'image/webp' | 'image/jpeg' | 'image/png'>('image/webp');
-  const [quality, setQuality] = useState(0.8);
-  const [maxWidth, setMaxWidth] = useState(1280);
+  const [format, setFormat] = useUrlState<'image/webp' | 'image/jpeg' | 'image/png'>('format', 'image/webp');
+  const [quality, setQuality] = useUrlState('quality', 0.8);
+  const [maxWidth, setMaxWidth] = useUrlState('maxWidth', 1280);
   const [origBytes, setOrigBytes] = useState(0);
   const [compBytes, setCompBytes] = useState(0);
   const [outputUrl, setOutputUrl] = useState<string | null>(null);

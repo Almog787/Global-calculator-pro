@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { extractDominantPaletteKMeans, PaletteColor } from '../../lib/algorithms/mediaAudio';
 import { trackCalculation } from '../../lib/analytics';
 import { Palette, Upload, Copy, Check } from 'lucide-react';
@@ -90,7 +91,7 @@ export default function ImagePaletteExtractor() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [k, setK] = useState(5);
+  const [k, setK] = useUrlState('k', 5);
   const [palette, setPalette] = useState<PaletteColor[]>([]);
   const [copiedCss, setCopiedCss] = useState(false);
 

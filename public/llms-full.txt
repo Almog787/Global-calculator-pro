@@ -199,7 +199,7 @@
   - Width: Responsive 100%, Standard 600px, Sidebar 380px, Custom slider.
   - Height: Adjustable (typically 520px - 740px).
   - Themes: Light and Dark.
-  - Total Supported Widgets: 37 tools (24 classic financial/math/health calculators + 13 algorithmic browser tools).
+  - Total Supported Widgets: 66 tools (all 53 classic financial/real-estate/health/math/tech/lifestyle calculators + 13 algorithmic browser tools).
 
 ### 15. Client-Side Algorithmic Engines (5 Families, 13 Tools)
 - **Material Cutting Optimizer (`/{lang}/calculators/material-cutting-optimizer`)**: Inputs `sheetWidth`, `sheetHeight`, `kerf`, `trimMargin`, and `parts[]` (`width`, `height`, `qty`, `allowRotate`). Outputs sheet placements, efficiency %, total waste, and cut-list CSV/Excel export.

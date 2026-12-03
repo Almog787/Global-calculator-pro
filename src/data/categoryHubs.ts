@@ -178,53 +178,53 @@ export const categoryHubsData: Record<string, CategoryHubInfo> = {
   },
   math: {
     title: {
-      he: "מחשבוני מתמטיקה, אחוזים והמרות",
-      en: "Mathematics, Percentages & Unit Conversion",
-      es: "Calculadoras Matemáticas, Porcentajes y Conversión",
-      fr: "Calculatrices Mathématiques, Pourcentages et Conversions",
-      ar: "حاسبات الرياضيات، النسب المئوية والتحويلات",
-      ru: "Калькуляторы математики, процентов и конвертации величин",
+      he: "מחשבוני מתמטיקה, אחוזים, גרפים והמרות",
+      en: "Mathematics, Percentages, Algorithms & Unit Conversion",
+      es: "Calculadoras Matemáticas, Porcentajes, Algoritmos y Conversión",
+      fr: "Calculatrices Mathématiques, Algorithmes et Conversions",
+      ar: "حاسبات الرياضيات، الخوارزميات، النسب المئوية والتحويلات",
+      ru: "Калькуляторы математики, алгоритмов, процентов и конвертации",
     },
     subtitle: {
-      he: "חישוב הנחות ואחוזים, המרת יחידות מידה מטריות ואימפריאליות, משוואות ריבועיות ואלגברה.",
-      en: "Instant percentage calculations, metric/imperial unit conversions, quadratic solver, and matrix algebra.",
-      es: "Cálculos instantáneos de porcentajes, descuentos, conversiones métricas y álgebra.",
-      fr: "Calculs rapides de pourcentages, remises, conversion d'unités et résolutions d'équations.",
-      ar: "حساب سريع للنسب المئوية والخصومات، تحويل الوحدات القياسية، وحل المعادلات الرياضية.",
-      ru: "Мгновенный расчет процентов и скидок, конвертер метрических и имперских единиц, решение уравнений и матриц.",
+      he: "חישוב הנחות ואחוזים, המרת יחידות, משוואות, אלגברה לינארית ודפי סודוקו להדפסה.",
+      en: "Instant percentages, metric/imperial conversions, matrix algebra, statistics, and CSP puzzle generators.",
+      es: "Cálculos instantáneos de porcentajes, conversiones métricas, álgebra lineal, estadística y generadores de puzles.",
+      fr: "Pourcentages, conversion d'unités, matrices, équations, statistiques et générateurs de grilles Sudoku.",
+      ar: "حساب النسب المئوية، تحويل الوحدات، المصفوفات، الإحصاء ومولدات ألغاز السودوكو.",
+      ru: "Расчет процентов, конвертер величин, матрицы, статистика и генератор головоломок Судоку.",
     },
     introText: {
-      he: "מתמטיקה יומיומית מקיפה אותנו בכל פעולה – החל מחישוב הנחות בקניות ועד לחישוב שינוי באחוזים, המרת יחידות משקל ומרחק, או פתרון משוואות מדעיות מורכבות. מחשבוני המתמטיקה של האתר מבצעים את כל הפעולות באופן מיידי עם פירוט דרך החישוב והסבר מנטלי מהיר. בעזרת מנוע Decimal.js המונע סטיות נקודה עשרונית, תוכלו ליהנות מתוצאות מדויקות ואמינות לכל צורך לימודי, עסקי או יומיומי.",
-      en: "Mathematical precision is essential for daily commerce, scientific modeling, and education. GlobalCalc Pro math tools provide instant solutions with step-by-step formula breakdowns. Powered by arbitrary-precision arithmetic engines, our converters and algebraic solvers eliminate rounding errors across all dimensions.",
-      es: "Herramientas matemáticas rápidas y exactas para calcular porcentajes, convertir unidades y resolver ecuaciones complejas con facilidad.",
-      fr: "Des outils mathématiques précis pour calculer vos remises, convertir des unités de mesure et résoudre des problèmes algébriques.",
-      ar: "حلول رياضية فورية ودقيقة لحساب النسب المئوية، تحويل الوحدات، وحل المعادلات الهندسية والجبرية بسهولة.",
-      ru: "Математическая точность важна в торговле, науке и учебе. Инструменты GlobalCalc Pro выполняют вычисления мгновенно и с пошаговым разбором формул, устраняя погрешности округления благодаря движку Decimal.js.",
+      he: "מתמטיקה יומיומית ומחקר מדעי מבוססים על דיוק חסר פשרות – החל מחישוב הנחות ומס, דרך המרת יחידות הנדסיות, משוואות ריבועיות, מטריצות ורגרסיה לינארית, ועד מחוללי סודוקו ותפזורות מילים המופעלים בדפדפן. בעזרת מנוע Decimal.js ואלגוריתמי Backtracking מקומיים תקבלו תוצאות מיידיות בפרטיות מלאה.",
+      en: "Mathematical precision powers commerce, engineering, and education. GlobalCalc Pro combines Decimal.js percentage and unit tools with quadratic solvers, linear algebra matrices, Z-score statistics, and deterministic Backtracking puzzle worksheet generators running 100% client-side.",
+      es: "Herramientas matemáticas rápidas y exactas para calcular porcentajes, convertir unidades, resolver matrices, estadística y generar tableros de Sudoku con solución única.",
+      fr: "Des outils mathématiques précis pour remises, conversions d'unités, algèbre matricielle, statistiques Z-score et génération de grilles Sudoku imprimables.",
+      ar: "حلول رياضية فورية ودقيقة لحساب النسب المئوية، تحويل الوحدات، حل المعادلات والمصفوفات، ومولدات ألغاز السودوكو والبحث عن الكلمات.",
+      ru: "Математическая точность важна в торговле, науке и учебе. Инструменты GlobalCalc Pro объединяют движок Decimal.js для процентов и конвертации, решение уравнений, матрицы, статистику и генератор головоломок для печати.",
     },
     keyBenefits: {
       he: [
-        "מחשבון אחוזים רב-מצבי: הנחות, תוספות, שינוי באחוזים וחלוקה",
-        "המרת יחידות מידה: אורך, משקל, טמפרטורה, נפח ושטח",
-        "פתרון משוואות ריבועיות ומערכות לינאריות עם פירוט שלבים",
-        "העתקה ושיתוף תוצאות בלחיצת כפתור אחת"
+        "מחשבון אחוזים רב-מצבי והמרת יחידות מדויקת",
+        "פתרון משוואות ריבועיות, מטריצות ורגרסיה לינארית",
+        "מחולל סודוקו (9×9) ותפזורות מילים להדפסה ב-PDF",
+        "העתקה ושיתוף קישורים ישירים בלחיצת כפתור"
       ],
       en: [
-        "Multi-modal percentage engine: discounts, growth, ratio, and reverse percent",
-        "Comprehensive unit converter: length, mass, temperature, volume, and area",
-        "Quadratic and linear system equation solvers with step-by-step proofs",
-        "Instant one-click copy and share functionality"
+        "Multi-modal percentages and exact metric/imperial conversions",
+        "Quadratic, matrix algebra, Z-score, and regression solvers",
+        "Unique-solution 9×9 Sudoku & multilingual word search worksheets",
+        "Clean URL sharing and instant one-click export"
       ],
       ru: [
-        "Многофункциональный калькулятор процентов: скидки, наценки и динамика",
-        "Полный конвертер величин: длина, масса, температура, объем и площадь",
-        "Решение квадратных уравнений и линейных систем с разбором шагов",
-        "Копирование и отправка результатов в один клик"
+        "Многофункциональный калькулятор процентов и конвертер величин",
+        "Решение квадратных уравнений, матриц и линейной регрессии",
+        "Генератор Судоку (9×9) и мультиязычных филвордов для печати PDF",
+        "Удобное сохранение параметров в URL и экспорт результатов"
       ]
     },
     recommendedWorkflow: {
-      he: "השתמשו במחשבון האחוזים לחישוב הנחות ומבצעים, במחשבון המע״מ לחישוב מחיר לפני ואחרי מס, ובממיר היחידות לכל מעבר בין שיטה מטרית לאימפריאלית.",
-      en: "Use Percentage Finder for instant shopping discounts, VAT Calculator for net/gross pricing, and Unit Converter for cross-system engineering standards.",
-      ru: "Используйте калькулятор процентов для расчета скидок, калькулятор НДС для цен с налогом и конвертер величин для перевода систем мер."
+      he: "השתמשו במחשבון האחוזים לחישובים מסחריים, בממירי היחידות להנדסה ומדע, ובמחולל החידות ליצירת דפי עבודה מודפסים לתלמידים.",
+      en: "Use Percentage Finder for retail margins, Scientific Units for engineering precision, and the Puzzle Worksheet Generator for printable classroom sheets.",
+      ru: "Используйте калькулятор процентов для расчетов, научный конвертер для физики и генератор головоломок для печати рабочих листов."
     },
     expertQuote: {
       he: "״מתמטיקה היא השפה שבה נכתב היקום.״ — גלילאו גליליי",
@@ -234,114 +234,114 @@ export const categoryHubsData: Record<string, CategoryHubInfo> = {
   },
   tech: {
     title: {
-      he: "מחשבוני טכנולוגיה, רשתות והנדסה",
-      en: "Technology, Bandwidth & Engineering Calculators",
-      es: "Calculadoras de Tecnología, Redes e Ingeniería",
-      fr: "Calculatrices Technologiques, Réseaux et Ingénierie",
-      ar: "حاسبات التكنولوجيا، الشبكات والهندسة",
-      ru: "Калькуляторы технологий, сетей и инженерии",
+      he: "מחשבוני טכנולוגיה, אלגוריתמים והנדסה בדפדפן",
+      en: "Technology, Algorithmic Solvers & Engineering Tools",
+      es: "Calculadoras de Tecnología, Algoritmos e Ingeniería",
+      fr: "Outils Technologiques, Algorithmes et Ingénierie",
+      ar: "أدوات التكنولوجيا، الخوارزميات والهندسة في المتصفح",
+      ru: "Технологические калькуляторы, алгоритмы и инженерные инструменты",
     },
     subtitle: {
-      he: "זמני הורדה ורוחב פס, ממירי בסיסים בינאריים/הקסדצימליים, אלגברה בינארית וקירור תרמואלקטרי.",
-      en: "Download time benchmarks, binary/hex conversions, bitwise logic operations, and Peltier cooling models.",
-      es: "Cálculo de tiempos de descarga, conversión binaria/hexadecimal y lógica digital.",
-      fr: "Estimation des temps de téléchargement, conversion binaire/hexadécimale et physique thermique.",
-      ar: "حساب سرعة ووقت التحميل، تحويل الأنظمة الثنائية والست عشرية، وتطبيقات الهندسة الإلكترونية.",
-      ru: "Время загрузки и пропускная способность, конвертер систем счисления (BIN/HEX), побитовые операции и охлаждение Пельтье.",
+      he: "אופטימיזציית חיתוך חומרים, אריזת תלת-ממד, מיון טופולוגי, מסלולי TSP, ניקוי CSV וכיווץ תמונות מקומי.",
+      en: "2D/1D cutting optimization, 3D bin packing, Levenshtein CSV deduplication, LCS text diff, TextRank NLP, TSP routing, image optimization, and FFT audio analysis.",
+      es: "Optimización de corte 2D, empaque 3D, limpieza de duplicados CSV, comparador Diff, rutas TSP, compresión de imágenes y análisis FFT.",
+      fr: "Optimisation de découpe 2D, colisage 3D, déduplication CSV, comparateur Diff, résumé TextRank, tournées TSP, compression d'images et accordeur FFT.",
+      ar: "تحسين قص المواد 2D، التعبئة ثلاثية الأبعاد، تنظيف القوائم، مقارنة النصوص، تخطيط المسارات، ضغط الصور وتحليل الترددات.",
+      ru: "Оптимизация раскроя 2D, 3D-упаковка, поиск дубликатов CSV, сравнение кода Diff, маршрутизация TSP, сжатие фото и БПФ-тюнер.",
     },
     introText: {
-      he: "בעולם הדיגיטלי והטכנולוגי, מהנדסים, מפתחי תוכנה ואנשי IT זקוקים לכלים מהירים ומדויקים לחישובי רוחב פס, זמני העברת קבצים, והמרות בין בסיסי ספירה בינאריים (Binary), הקסדצימליים (Hex) ואוקטליים. מחשבוני הטכנולוגיה של GlobalCalc Pro כוללים גם מודלים תרמודינמיים מתקדמים כגון מחשבון קירור פלטייה (Peltier Element) ואלגוריתמים לבדיקת פעולות Bitwise, ומאפשרים לתכנן מערכות חומרה ותוכנה ביעילות מרבית.",
-      en: "Software engineers, network architects, and electronics designers require fast, deterministic computation. GlobalCalc Pro engineering tools cover network throughput, binary and hexadecimal base translations, bitwise logic operators, and thermoelectric Peltier cooling dynamics.",
-      es: "Herramientas de ingeniería y software para calcular transferencias de datos, lógica binaria y modelos termoeléctricos.",
-      fr: "Simulateurs dédiés aux ingénieurs et développeurs pour les débits réseaux, la logique binaire et les conversions de bases.",
-      ar: "أدوات مخصصة للمطورين ومهندسي الشبكات لحساب سرعات النقل، العمليات الثنائية، والأنظمة الرقمية بدقة عالية.",
-      ru: "Разработчикам, сетевым инженерам и специалистам по электронике необходимы быстрые и точные вычисления. Инженерные калькуляторы GlobalCalc Pro охватывают скорость передачи данных, перевод между системами счисления, побитовую логику и термоэлектрические модули Пельтье.",
+      he: "מפתחים, מהנדסים, מעצבים ומנהלי תפעול זקוקים לכלים אלגוריתמיים מדויקים שפועלים מיידית בדפדפן בפרטיות מוחלטת ובמצב אופליין. חבילת הכלים הטכנולוגית של GlobalCalc Pro מאגדת חמישה מנועים קלאסיים: אופטימיזציית חיתוך ואריזה (Bin Packing), עיבוד טקסט וניקוי נתונים (Levenshtein, LCS Diff, TextRank), אלגוריתמי גרפים (TSP ומנהל תלויות טופולוגי), עיבוד מדיה ואודיו (K-Means, WebP/JPEG Canvas, FFT) ופתרון אילוצים — לצד ממירי בסיסים, פעולות Bitwise והנדסה מדעית.",
+      en: "Engineers, developers, designers, and operations planners rely on fast, zero-server browser utilities that keep sensitive files on the device. GlobalCalc Pro unifies five classic client-side algorithm suites—2D Cutting Stock & 3D Bin Packing, Levenshtein CSV Deduplication & Text Diff/TextRank, TSP Routing & Topological Dependency Critical Path, Canvas Image Optimization & FFT Audio Pitch Analysis, and CSP Shift Scheduling—alongside binary logic and scientific unit conversions.",
+      es: "Ingenieros y desarrolladores cuentan con suites algorítmicas 100% locales en el navegador: optimización de corte y carga 3D, limpieza de listas con Levenshtein, comparación Diff y TextRank, rutas TSP, orden topológico, compresión WebP y analizador FFT.",
+      fr: "Développeurs et ingénieurs bénéficient d'outils algorithmiques exécutés localement sans transfert serveur : découpe de panneaux 2D, colisage 3D, déduplication Levenshtein, comparateur Diff, résumé TextRank, optimisation TSP et compression d'images.",
+      ar: "يحصل المطورون والمهندسون على حزمة خوارزميات متكاملة تعمل محلياً داخل المتصفح بخصوصية تامة: قص الألواح والتعبئة ثلاثية الأبعاد، تنظيف قوائم CSV، مقارنة الأكواد، تلخيص المقالات، تخطيط المسارات، وضغط الصور.",
+      ru: "Инженеры, разработчики и дизайнеры получают мощный набор клиентских алгоритмов без загрузки данных на сервер: раскрой материалов 1D/2D, 3D-упаковка, нечёткая очистка CSV по Левенштейну, сравнение Diff, суммаризация TextRank, маршрутизация TSP, критический путь (CPM), сжатие изображений и БПФ-анализ звука.",
     },
     keyBenefits: {
       he: [
-        "חישוב זמני הורדה והעלאה מדויקים לפי מהירות רוחב פס אמיתית",
-        "ממיר בסיסים מיידי: Binary, Hex, Octal, Decimal",
-        "מחשבון פעולות ביטים (Bitwise Operations: AND, OR, XOR, NOT, Shift)",
-        "סימולטור פיזיקלי לקירור תרמואלקטרי (Peltier Module)"
+        "אופטימיזציית חיתוך חומרים (2D/1D), אריזה תלת-ממדית ופריסת מדבקות",
+        "ניקוי כפילויות CSV, השוואת טקסט/קוד (Diff) וסיכום מאמרים (TextRank)",
+        "מתכנן מסלולים (TSP) וניהול תלויות ונתיב קריטי (Topological Sort)",
+        "חילוץ פלטת צבעים (K-Means), כיווץ תמונות מקומי וטיונר תדרים FFT"
       ],
       en: [
-        "Accurate file transfer download estimation factoring protocol overhead",
-        "Multi-base radix converter: Binary, Hex, Octal, and Decimal",
-        "Bitwise operations simulator (AND, OR, XOR, NOT, Bit-shifts)",
-        "Thermoelectric Peltier module cooling coefficient simulation"
+        "2D guillotine sheet cutting, 3D container packing, and A4 label imposition",
+        "Levenshtein CSV deduplication, LCS text diff, and 6-language TextRank NLP",
+        "Nearest-Neighbor + 2-Opt route planning and Topological Critical Path graphs",
+        "K-Means color extraction, Safari-safe Canvas compression, and Web Audio FFT tuner"
       ],
       ru: [
-        "Точный расчет времени загрузки и передачи файлов по реальной скорости канала",
-        "Мгновенный конвертер систем счисления: Binary, Hex, Octal и Decimal",
-        "Калькулятор побитовых операций (AND, OR, XOR, NOT, сдвиги)",
-        "Симулятор термоэлектрического охлаждения Пельтье"
+        "Карты раскроя 1D/2D, 3D-упаковка багажа и печатная раскладка A4",
+        "Дедупликация CSV по Левенштейну, сравнение кода Diff и анализ TextRank",
+        "Оптимизация маршрута 2-Opt (TSP) и критический путь зависимостей",
+        "Палитра K-Means, безопасное сжатие WebP/JPEG и БПФ-анализатор звука"
       ]
     },
     recommendedWorkflow: {
-      he: "השתמשו במחשבון זמני ההורדה להערכת גיבויים והעברת נתונים בענן, ובממיר הבסיסים לניפוח שגיאות ופיתוח תוכנה ברמת ה-Low-Level.",
-      en: "Utilize Download Time to model cloud backup transfer windows, and Base Converter for low-level protocol development.",
-      ru: "Используйте калькулятор времени загрузки для оценки резервного копирования и конвертер оснований для низкоуровневой отладки."
+      he: "בחרו את משפחת האלגוריתם הרלוונטית: חיתוך ואריזה לתפעול וייצור, כלי הטקסט וה-Diff לבדיקות מסמכים וקוד, וגרפים לחיזוי מסלולים וצווארי בקבוק בפרויקטים.",
+      en: "Pair Material Cutting and 3D Packing for manufacturing logistics, run CSV Deduplicator and Text Diff offline for confidential files, or model bottlenecks via Dependency Topological Sort.",
+      ru: "Комбинируйте раскрой листов и 3D-упаковку для логистики, проверяйте конфиденциальные файлы в Diff и очищайте базы в дедупликаторе без отправки в сеть."
     },
     expertQuote: {
-      he: "״קיימים 10 סוגי אנשים בעולם: אלו שמבינים בינארית, ואלו שלא.״",
-      en: "\"There are only 10 types of people in the world: those who understand binary, and those who don't.\"",
-      ru: "«В мире есть 10 типов людей: те, кто понимает двоичную систему, и те, кто нет.»"
+      he: "״האלגוריתם הטוב ביותר הוא זה שרץ קרוב לדאטה — אצל המשתמש בדפדפן, בפרטיות מוחלטת ובמהירות אפסית.״",
+      en: "\"Fast, deterministic algorithms running directly inside the user's browser deliver zero-latency privacy without cloud lock-in.\"",
+      ru: "«Быстрые детерминированные алгоритмы в браузере обеспечивают мгновенный отклик и полную конфиденциальность данных.»"
     }
   },
   lifestyle: {
     title: {
-      he: "מחשבוני לייפסטייל, יום-יום ואירוח",
-      en: "Lifestyle, Everyday & Dining Calculators",
-      es: "Calculadoras de Estilo de Vida y Uso Diario",
-      fr: "Calculatrices Quotidiennes et Art de Vivre",
-      ar: "حاسبات الحياة اليومية والضيافة",
-      ru: "Повседневные калькуляторы для дома, поездок и отдыха",
+      he: "מחשבוני לייפסטייל, משמרות, נסיעות ויצירה",
+      en: "Lifestyle, Shift Scheduling, Travel & Everyday Utilities",
+      es: "Calculadoras de Estilo de Vida, Turnos, Viajes y Uso Diario",
+      fr: "Calculatrices Quotidiennes, Plannings, Voyages et Loisirs",
+      ar: "حاسبات الحياة اليومية، المناوبات، الرحلات والطباعة",
+      ru: "Повседневные калькуляторы для поездок, смен, печати и быта",
     },
     subtitle: {
-      he: "חישוב טיפ ופיצול חשבון במסעדות, חישוב גיל מדויק, מחשבון שינה ומחזורי מנוחה, ומחשבון דלק לנסיעות.",
-      en: "Restaurant tip & bill split, exact age & milestone tracker, sleep sleep-cycle optimizer, and road trip fuel cost.",
-      es: "División de cuentas y propinas, cálculo de edad exacta, ciclos de sueño y consumo de combustible.",
-      fr: "Partage d'addition et pourboires, calcul d'âge exact, cycles de sommeil et budget carburant.",
-      ar: "تقسيم فواتير المطاعم والإكراميات، حساب العمر الدقيق، دورات النوم، ومصاريف الوقود للرحلات.",
-      ru: "Расчет чаевых и деление счета в ресторане, точный возраст, оптимизатор циклов сна и стоимость топлива в поездке.",
+      he: "סידור משמרות הוגן, תכנון מסלולים ואריזת מזוודה 3D, פריסת מדבקות, פיצול חשבונות, שעות שינה וגיל מדויק.",
+      en: "Fair shift rosters, 3D suitcase packing, multi-stop road trips, printable labels, restaurant tips, sleep cycles, and chronological age.",
+      es: "Cuadrantes de turnos justos, empaque 3D de maletas, rutas multi-parada, etiquetas A4, propinas, sueño y edad exacta.",
+      fr: "Plannings d'équipes équilibrés, valise 3D, itinéraires multi-étapes, planches A4, additions, sommeil et calcul d'âge.",
+      ar: "جداول المناوبات العادلة، تعبئة الحقائب ثلاثياً، تخطيط الرحلات، ملصقات الطباعة، الفواتير، النوم والعمر الدقيق.",
+      ru: "Честный график смен, 3D-упаковка чемодана, маршруты с остановками, печать этикеток, чаевые, циклы сна и точный возраст.",
     },
     introText: {
-      he: "ניהול משימות היום-יום וההוצאות המשותפות הופך לפשוט ונעים בעזרת מחשבוני הלייפסטייל של האתר. בין אם אתם יושבים במסעדה עם חברים וצריכים לחשב טיפ ולפצל את החשבון בצורה הוגנת, מתכננים נסיעה ארוכה ורוצים לחלק את עלויות הדלק והאגרות, רוצים לחשב את גילכם המדויק בשנים, חודשים וימים, או לתכנן שעת שינה מושלמת לפי מחזורי שינה (Sleep Cycles) של 90 דקות – הכלים שלנו מותאמים לשימוש מהיר ואינטואיטיבי מהטלפון הנייד.",
-      en: "Daily tasks and shared social expenses are seamless with GlobalCalc Pro lifestyle utilities. Calculate fair dining tips and split checks among friends, estimate road trip fuel allocations, compute precise chronological age down to days and hours, or plan sleep schedules based on 90-minute REM cycles for refreshed mornings.",
-      es: "Facilita tu día a día con herramientas para dividir gastos de restaurantes, calcular combustible, conocer tu edad exacta y optimizar tus ciclos de sueño.",
-      fr: "Optimisez votre quotidien : partagez facilement les additions, suivez vos cycles de sommeil et calculez vos dépenses de trajet entre amis.",
-      ar: "أدوات مريحة وسريعة لتسهيل حياتك اليومية: تقسيم مصاريف السفر والمطاعم، حساب دورات النوم المثالية، وتتبع العمر الدقيق.",
-      ru: "Повседневные расчеты и общие расходы становятся проще с инструментами GlobalCalc Pro. Быстро делите счет в ресторане, оценивайте затраты на топливо в поездках, узнавайте точный возраст или планируйте сон по 90-минутным циклам.",
+      he: "משימות יום-יום, תכנון חופשות ועבודה בצוות הופכים לפשוטים ויעילים בעזרת כלי הלייפסטייל והתכנון החכם של GlobalCalc Pro. משיבוץ הוגן של משמרות לצוות, תכנון מסלול מרובה עצירות (TSP) ואריזה תלת-ממדית של מזוודה או תא מטען, ועד פריסת מדבקות A4, דפי סודוקו להדפסה, חישוב טיפ ופיצול הוצאות דלק, או תכנון שעות שינה לפי מחזורי REM.",
+      en: "Daily logistics, travel planning, and team coordination become effortless with GlobalCalc Pro everyday tools. From fair CSP shift scheduling, multi-stop trip sequencing, 3D trunk/suitcase packing, and A4 sticker sheet printing to fair dining tip splits, shared fuel expenses, and 90-minute REM sleep timing.",
+      es: "Organiza viajes, equipos y tareas diarias sin esfuerzo: planificación justa de turnos, maletas en 3D, optimización de paradas, etiquetas para imprimir, propinas y ciclos de sueño.",
+      fr: "Simplifiez vos projets quotidiens : plannings d'équipe équitables, rangement 3D de valise, tournées multi-étapes, étiquettes A4, partage d'addition et cycles de sommeil.",
+      ar: "اجعل المهام اليومية والرحلات وإدارة الفرق أسهل عبر أدوات متكاملة: جدولة المناوبات العادلة، ترتيب الحقائب ثلاثياً، تخطيط المسارات، طباعة الملصقات، وتقسيم الفواتير.",
+      ru: "Ежедневные задачи, путешествия и координация команды решаются быстрее с инструментами GlobalCalc Pro: от честных графиков смен, 3D-упаковки багажа и маршрутов с остановками до раскладки наклеек А4, разделения счетов и планирования сна.",
     },
     keyBenefits: {
       he: [
-        "מחשבון טיפ ופיצול חשבון כולל תוספת שירות ומספר סועדים",
-        "מחשבון שינה מדעי לפי מחזורי REM של 90 דקות ליקיצה רעננה",
-        "מחשבון פיצול דלק ונסיעות שיתופיות לפי מחיר לליטר ומרחק",
-        "מחשבון גיל מדויק עם ימי הולדת ואבני דרך היסטוריות"
+        "מחולל סידור עבודה ותורנויות הוגן עם אילוצים וייצוא לאקסל",
+        "אריזת מזוודה 3D, מסלול נסיעות מרובה עצירות והוצאות דלק",
+        "פריסת מדבקות וכרטיסים להדפסה (A4/Letter) ומחולל סודוקו",
+        "מחשבוני שינה (REM), טיפ במסעדה, בישול וגיל מדויק"
       ],
       en: [
-        "Dynamic restaurant gratuity and per-person split calculator",
-        "REM 90-minute sleep cycle scheduler for optimal waking alertness",
-        "Shared ride fuel expense division by mileage, consumption, and passenger count",
-        "Exact chronological age calculator with upcoming milestone countdowns"
+        "Conflict-free Backtracking shift scheduler with Excel roster export",
+        "3D suitcase/trunk packing, multi-stop TSP route optimizer, and fuel split",
+        "Printable A4 sticker/label sheets and custom classroom puzzle worksheets",
+        "90-minute REM sleep cycles, tip splitter, roasting timer, and exact age"
       ],
       ru: [
-        "Гибкий расчет чаевых и разделение общего счета на компанию",
-        "Планировщик 90-минутных циклов сна для бодрого пробуждения",
-        "Разделение расходов на бензин в совместных поездках по пробегу",
-        "Калькулятор точного хронологического возраста до дня"
+        "Генератор графика дежурств без накладок с экспортом в Excel",
+        "3D-упаковка чемодана и оптимизация автомаршрута по точкам",
+        "Печатные листы этикеток А4 и генератор головоломок Судоку",
+        "Циклы сна REM, калькулятор чаевых, времени готовки и точного возраста"
       ]
     },
     recommendedWorkflow: {
-      he: "פתחו את מחשבון הטיפ בסיום ארוחה משותפת לחלוקה מהירה, והשתמשו במחשבון השינה לפני השינה לקביעת שעת היקיצה האופטימלית.",
-      en: "Use Tip Calculator at dinner for effortless tab splitting, and consult Sleep Calculator before bedtime for optimal alarm scheduling.",
-      ru: "Используйте калькулятор чаевых для быстрого расчета в кафе и калькулятор сна для выбора лучшего времени пробуждения."
+      he: "תכננו את הרשימה והציוד במתכנן האריזה 3D, סדרו את היעדים במתכנן המסלולים ופצלו הוצאות דלק וארוחות בצורה הוגנת בסיום הדרך.",
+      en: "Pack efficiently with the 3D Suitcase Planner, order your stops via the Multi-Stop Route Optimizer, and split trip fuel and meals cleanly.",
+      ru: "Спланируйте багаж в 3D-упаковщике, постройте оптимальный маршрут по точкам и разделите расходы на топливо и кафе."
     },
     expertQuote: {
-      he: "״ההצלחה בחיים נבנית מהרגלים קטנים ומדויקים שאנו מיישמים בכל יום.״",
-      en: "\"Quality of life improves dramatically through small, optimized daily decisions.\"",
-      ru: "«Качество жизни складывается из небольших, но точных ежедневных решений.»"
+      he: "״סדר ותכנון מראש חוסכים זמן יקר, כסף וחיכוכים מיותרים בכל נסיעה ובכל צוות.״",
+      en: "\"Smart planning saves valuable time, travel distance, and coordination friction across everyday life.\"",
+      ru: "«Грамотное планирование экономит время, километры пути и бюджет в любой поездке и команде.»"
     }
   }
 };

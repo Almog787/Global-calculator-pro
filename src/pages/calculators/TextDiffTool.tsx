@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { computeLineDiff } from '../../lib/algorithms/textAnalysis';
 import { GitCompare, ArrowLeftRight } from 'lucide-react';
 
@@ -119,8 +120,8 @@ export default function TextDiffTool() {
 
   const [leftText, setLeftText] = useState(SAMPLE_CONTRACT_A);
   const [rightText, setRightText] = useState(SAMPLE_CONTRACT_B);
-  const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
-  const [ignoreCase, setIgnoreCase] = useState(false);
+  const [ignoreWhitespace, setIgnoreWhitespace] = useUrlState('ignoreWs', false);
+  const [ignoreCase, setIgnoreCase] = useUrlState('ignoreCase', false);
 
   const diff = useMemo(
     () => computeLineDiff(leftText, rightText, { ignoreWhitespace, ignoreCase }),

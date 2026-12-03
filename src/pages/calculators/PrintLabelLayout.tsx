@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { solvePrintSheetLayout, LabelSpec } from '../../lib/algorithms/packing';
 import { trackCalculation } from '../../lib/analytics';
 import { Printer, Plus, Trash2, FileText } from 'lucide-react';
@@ -118,10 +119,10 @@ export default function PrintLabelLayout() {
   const { lang } = useI18n();
   const c = dict[lang as keyof typeof dict] || dict.en;
 
-  const [paper, setPaper] = useState<'A4' | 'A3' | 'LETTER'>('A4');
-  const [marginMm, setMarginMm] = useState(8);
-  const [gapMm, setGapMm] = useState(4);
-  const [allowRotate, setAllowRotate] = useState(true);
+  const [paper, setPaper] = useUrlState<'A4' | 'A3' | 'LETTER'>('paper', 'A4');
+  const [marginMm, setMarginMm] = useUrlState('marginMm', 8);
+  const [gapMm, setGapMm] = useUrlState('gapMm', 4);
+  const [allowRotate, setAllowRotate] = useUrlState('rotate', true);
   const [labels, setLabels] = useState<LabelSpec[]>(INITIAL_LABELS);
 
   const dims = PAPER_SIZES[paper];

@@ -71,8 +71,14 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
       fs.readFileSync(path.resolve(process.cwd(), 'src/data/calculatorComparisons.json'), 'utf8')
     );
 
+    const { resolveGuideKey } = await import('./calculatorFallbackGuide');
     const benchKeys = Object.keys(benchmarks);
-    expect(benchKeys.length).toBeGreaterThanOrEqual(24);
+    expect(benchKeys.length).toBeGreaterThanOrEqual(calculators.length);
+    for (const calc of calculators) {
+      const gKey = resolveGuideKey(calc);
+      const calcBench = benchmarks[calc.id] || benchmarks[gKey];
+      expect(calcBench, `Missing benchmark entry for calculator "${calc.id}" (guideKey: "${gKey}")`).toBeDefined();
+    }
     for (const key of benchKeys) {
       const entry = benchmarks[key];
       expect(Array.isArray(entry.rows) && entry.rows.length).toBeGreaterThanOrEqual(3);

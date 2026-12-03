@@ -146,7 +146,7 @@ export default function NotFound() {
       color: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20',
     },
     {
-      title: isRtl ? 'כל 36+ המחשבונים' : 'All 36+ Calculators',
+      title: isRtl ? 'כל 65+ המחשבונים' : 'All 65+ Calculators',
       desc: isRtl ? 'עיון בקטלוג המלא לפי קטגוריות' : 'Browse full library by categories',
       icon: 'grid_view',
       path: `/${lang}/all`,

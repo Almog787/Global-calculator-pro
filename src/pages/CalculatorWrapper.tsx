@@ -1,13 +1,14 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import NotFound from './NotFound';
 import Breadcrumbs from '../components/Breadcrumbs';
 import RelatedCalculators from '../components/RelatedCalculators';
 import ShareActions from '../components/ShareActions';
-import { calculators, getCalculatorTitle, getCalculatorDescription } from '../data/calculators';
+import { calculators, dynamicTranslations, getCalculatorTitle, getCalculatorDescription } from '../data/calculators';
 import SkeletonLoader from '../components/SkeletonLoader';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { useI18n } from '../contexts/i18n';
+import { useHistory } from '../contexts/HistoryContext';
 import SEO from '../components/SEO';
 import { SeoOverrideContext, FaqOverrideContext, GuideOverrideContext } from '../contexts/SeoOverrideContext';
 import DisclaimerNotice, { DisclaimerType } from '../components/DisclaimerNotice';
@@ -16,6 +17,7 @@ import FAQ from '../components/FAQ';
 import CalculatorCapabilities from '../components/CalculatorCapabilities';
 import ExpertReviewBox from '../components/ExpertReviewBox';
 import CalculatorComparison from '../components/CalculatorComparison';
+import CalculatorBenchmarkCard from '../components/CalculatorBenchmarkCard';
 import {
   buildCalculatorFallbackFaqs,
   buildCalculatorOverview,
@@ -36,7 +38,9 @@ const INLINE_FAQ_CALC_IDS = new Set(['stock-options-rsu', 'triangle-solver', 'z-
 
 export default function CalculatorWrapper() {
   const { slug } = useParams<{ slug: string }>();
+  const location = useLocation();
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const [hasChildSeo, setHasChildSeo] = useState(false);
   const [hasChildFaq, setHasChildFaq] = useState(false);
   const [hasChildGuide, setHasChildGuide] = useState(false);
@@ -119,6 +123,40 @@ export default function CalculatorWrapper() {
   const overviewContent = shouldRenderFallbackContent
     ? buildCalculatorOverview(calcData, lang, title, description, guideEntry)
     : null;
+
+  const handleSaveHistory = () => {
+    const dynEntry = calcData
+      ? (dynamicTranslations as Record<string, Record<string, { title: string; description: string }>>)[calcData.id]
+      : undefined;
+    recordCalculation({
+      calculatorId: calcData?.id || cleanSlug || 'calculator',
+      title: {
+        en: dynEntry?.en?.title || title,
+        he: dynEntry?.he?.title || title,
+        es: dynEntry?.es?.title || title,
+        fr: dynEntry?.fr?.title || title,
+        ar: dynEntry?.ar?.title || title,
+        ru: dynEntry?.ru?.title || title,
+      },
+      summary: {
+        en: dynEntry?.en?.description || description,
+        he: dynEntry?.he?.description || description,
+        es: dynEntry?.es?.description || description,
+        fr: dynEntry?.fr?.description || description,
+        ar: dynEntry?.ar?.description || description,
+        ru: dynEntry?.ru?.description || description,
+      },
+      result: {
+        en: 'Saved snapshot',
+        he: 'חישוב שמור',
+        es: 'Cálculo guardado',
+        fr: 'Calcul sauvegardé',
+        ar: 'حساب محفوظ',
+        ru: 'Сохраненный расчет',
+      },
+      path: `${location.pathname}${location.search}`,
+    });
+  };
 
   return (
     <div className="w-full">
@@ -209,6 +247,7 @@ export default function CalculatorWrapper() {
 
       {!hasChildGuide && calcData?.id && (
         <>
+          <CalculatorBenchmarkCard guideKey={guideKey} calcId={calcData.id} />
           <ExpertReviewBox
             category={calcData.category || 'finance'}
             className="max-w-4xl mx-auto mt-8"
@@ -227,7 +266,11 @@ export default function CalculatorWrapper() {
       />
 
       <div className="mt-6 mb-8">
-        <ShareActions calculatorTitle={title} calculatorPath={currentPath} />
+        <ShareActions
+          calculatorTitle={title}
+          calculatorPath={currentPath}
+          onSaveHistory={handleSaveHistory}
+        />
       </div>
 
       <RelatedCalculators currentId={currentPath} />

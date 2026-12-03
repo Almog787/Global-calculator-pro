@@ -19,8 +19,8 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
   const { lang, guides, t } = useI18n();
   const notifyChildGuide = useContext(GuideOverrideContext);
   const guide = guides?.[guideKey] || null;
-  const benchmark = benchmarkTables[guideKey] || null;
-  const matchedCalc = calculators.find((c) => resolveGuideKey(c) === guideKey) || null;
+  const matchedCalc = calculators.find((c) => resolveGuideKey(c) === guideKey || c.id === guideKey) || null;
+  const benchmark = benchmarkTables[guideKey] || (matchedCalc ? benchmarkTables[matchedCalc.id] : undefined) || null;
 
   useEffect(() => {
     if (notifyChildGuide) {
@@ -44,8 +44,8 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
     pregnancy: ['/bmi-calculator', '/calculators/water-intake', '/calculators/sleep-calculator', '/calculators/date-difference'],
     'water-intake': ['/bmi-calculator', '/calculators/bmr', '/calculators/sleep-calculator'],
     'sleep-calculator': ['/calculators/water-intake', '/bmi-calculator', '/calculators/date-difference'],
-    'goal-savings': ['/calculators/compound-interest', '/calculators/inflation', '/mortgage-calculator'],
-    inflation: ['/calculators/compound-interest', '/salary-calculator', '/calculators/goal-savings'],
+    'goal-savings': ['/compound-interest', '/calculators/inflation', '/mortgage-calculator'],
+    inflation: ['/compound-interest', '/salary-calculator', '/calculators/goal-savings'],
     'freelance-net-income': ['/salary-calculator', '/calculators/vat', '/calculators/break-even'],
     'debt-snowball': ['/calculators/credit-card-payoff', '/mortgage-calculator', '/calculators/auto-loan'],
     'household-budget': ['/calculators/goal-savings', '/salary-calculator', '/calculators/mortgage-affordability', '/calculators/inflation'],

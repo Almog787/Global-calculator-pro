@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../../contexts/i18n';
+import { useUrlState } from '../../hooks/useUrlState';
 import { summarizeTextRank } from '../../lib/algorithms/textAnalysis';
 import { trackCalculation } from '../../lib/analytics';
 import { Sparkles, Copy, Check } from 'lucide-react';
@@ -112,7 +113,7 @@ export default function TextrankSummarizer() {
   const c = dict[lang as keyof typeof dict] || dict.en;
 
   const [text, setText] = useState(lang === 'he' ? SAMPLE_HE : SAMPLE_EN);
-  const [sentenceCount, setSentenceCount] = useState(3);
+  const [sentenceCount, setSentenceCount] = useUrlState('sentences', 3);
   const [copied, setCopied] = useState(false);
 
   const summary = useMemo(() => summarizeTextRank(text, sentenceCount), [text, sentenceCount]);

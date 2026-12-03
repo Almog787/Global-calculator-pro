@@ -1768,5 +1768,2050 @@
       "ar": "يقيس معدل Cap Rate العائد بدون تمويل؛ إذا كانت فائدة القرض أعلى منه فهذا يعني رافعة مالية سلبية.",
       "ru": "Cap Rate оценивает объект без кредитного плеча; сравнивайте его со ставкой ипотеки, чтобы не уйти в отрицательный леверидж."
     }
+  },
+  "material-cutting-optimizer": {
+    "category": "tech",
+    "title": {
+      "en": "2D Sheet & 1D Linear Cutting Waste Benchmarks by Stock Size",
+      "he": "טבלת השוואת ניצולת ופחת חיתוך לפי מידות לוח ורוחב להב (Kerf)",
+      "es": "Rendimiento y Desperdicio de Corte 2D según Tamaño de Tablero y Sierra",
+      "fr": "Taux d'Utilisation et Chutes en Découpe 2D selon le Panneau et Trait de Scie",
+      "ar": "مقارنة كفاءة قص الألواح والفاقد حسب الأبعاد وسمك المنشار",
+      "ru": "Сравнение эффективности раскроя 2D по формату листа и толщине пропила"
+    },
+    "description": {
+      "en": "Typical material yield when optimizing standard carpentry plywood sheets (2440×1220 mm) and 6m aluminum profiles.",
+      "he": "השפעת בחירת גודל לוח הגלם, רוחב המסור (Kerf) ונעילת כיוון הסיבים על אחוז הניצולת.",
+      "es": "Impacto del formato del tablero, grosor del disco y bloqueo de veta sobre el aprovechamiento del material.",
+      "fr": "Impact du format du panneau, de l'épaisseur de lame et du sens du fil sur le taux d'utilisation.",
+      "ar": "تأثير مقاس اللوح وسمك الشفرة واتجاه الألياف على نسبة استغلال الخامات.",
+      "ru": "Влияние размера листа, ширины реза и запрета поворота деталей на полезный выход материала."
+    },
+    "directAnswer": {
+      "en": "Allowing 90° grain rotation on non-textured MDF or melamine typically increases sheet yield by 6%–14%, while a 4 mm saw kerf consumes ~1.2%–2.5% of gross board area on dense cabinet cut-lists.",
+      "he": "אפשור סיבוב חלקים ב-90° בלוחות MDF או גבס חוסך בממוצע 6%–14% מפחת החיתוך, בעוד מרווח להב של 4 מ״מ גוזל כ-1.5%–2.5% משטח הלוח הכולל.",
+      "es": "Permitir rotación de 90° en tableros sin veta direccional aumenta el rendimiento entre 6% y 14%, reduciendo los tableros comprados.",
+      "fr": "Autoriser la rotation à 90° sur les panneaux sans fil augmente le rendement de 6 % à 14 % en moyenne.",
+      "ar": "السماح بتدوير القطع 90 درجة في الألواح المتجانسة يرفع كفاءة الاستغلال بنسبة 6% إلى 14%.",
+      "ru": "Разрешение поворота деталей на 90° повышает выход годного материала на 6–14%, снижая число закупаемых листов."
+    },
+    "headers": {
+      "en": ["Cutting Scenario", "Blade Kerf", "Typical Sheet Yield", "Primary Driver"],
+      "he": ["תרחיש חיתוך", "עובי להב", "ניצולת ממוצעת", "גורם השפעה עיקרי"],
+      "es": ["Escenario", "Grosor Sierra", "Rendimiento", "Factor Principal"],
+      "fr": ["Scénario", "Trait de Scie", "Rendement", "Facteur Clé"],
+      "ar": ["السيناريو", "سمك المنشار", "نسبة الاستغلال", "العامل الرئيسي"],
+      "ru": ["Сценарий раскроя", "Пропил", "Выход материала", "Главный фактор"]
+    },
+    "rows": [
+      { "label": "2D Free Rotation (MDF / Glass)", "col1": "3–4 mm", "col2": "84% – 92%", "col3": "Flexible 90° nesting" },
+      { "label": "2D Grain-Locked Veneer / Wood", "col1": "4 mm", "col2": "72% – 81%", "col3": "Strict grain orientation" },
+      { "label": "1D 6000mm Profiles / Pipes", "col1": "3 mm", "col2": "88% – 96%", "col3": "Best-Fit Decreasing bins" }
+    ],
+    "expertTip": {
+      "en": "Always add a 10–15 mm edge trim margin on factory panels to strip chipped edges and guarantee perfectly square 90° cabinet cuts.",
+      "he": "הגדירו שולי ניקוי (Trim Margin) של 10–15 מ״מ מסביב ללוח הגלם להסרת שוליים פגומים לפני ביצוע החיתוך המדויק.",
+      "es": "Configura un margen de recorte perimetral de 10–15 mm para sanear bordes antes de cortar las piezas finales.",
+      "fr": "Prévoyez une marge de délignage de 10 à 15 mm pour éliminer les bords abîmés du panneau brut.",
+      "ar": "أضف هامش تشذيب 10–15 مم لإزالة الحواف التالفة وضمان زوايا قائمة دقيقة.",
+      "ru": "Задавайте торцовку краев 10–15 мм для удаления заводских сколов и точной геометрии."
+    }
+  },
+  "packing-3d-planner": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Standard Luggage, Car Trunk & Pallet 3D Volume Benchmarks",
+      "he": "טבלת מידות תקניות ונפחי אריזה במזוודות, תא מטען ומשטחים",
+      "es": "Volúmenes Estándar de Equipaje, Maleteros y Palés Logísticos",
+      "fr": "Volumes Standards de Valises, Coffres et Palettes 3D",
+      "ar": "الأبعاد القياسية للحقائب وصناديق السيارات ومنصات الشحن",
+      "ru": "Стандартные объемы чемоданов, багажников и европаллет"
+    },
+    "description": {
+      "en": "Comparing realistic Extreme-Points 3D packing density across airline carry-ons, large suitcases, SUV trunks, and Euro pallets.",
+      "he": "השוואת נפח שימושי ויעילות מילוי ריאלית במטעני נוסעים ומשטחי שילוח.",
+      "es": "Comparativa de densidad realista de empaquetado 3D en cabinas, maleteros y palés europeos.",
+      "fr": "Comparaison du taux de remplissage réel en colisage 3D pour bagages cabine, soute et palettes.",
+      "ar": "مقارنة نسب الامتلاء العملية للحقائب اليدوية وحقائب السفر ومنصات الشحن.",
+      "ru": "Сравнение реальной плотности 3D-укладки для ручной клади, чемоданов и паллет."
+    },
+    "directAnswer": {
+      "en": "Rigid rectangular boxes pack to roughly 68%–82% of raw container volume in 3D bin packing due to leftover corner gaps, upright fragile restrictions, and airline 23 kg weight limits.",
+      "he": "אריזת קופסאות קשיחות במרחב תלת-ממדי מגיעה לרוב לניצולת נפח של 68%–82% בגלל פערים בפינות, חוקי שבירות (Upright Only) ומגבלת משקל תעופתית של 23 ק״ג.",
+      "es": "Las cajas rígidas logran entre un 68% y 82% de aprovechamiento real de volumen debido a restricciones frágiles y topes de peso.",
+      "fr": "Le chargement 3D de colis rigides atteint typiquement 68 % à 82 % du volume brut à cause des contraintes de maintien vertical et de poids.",
+      "ar": "تصل كفاءة التعبئة ثلاثية الأبعاد للطرود الصلبة إلى نحو 68%–82% بسبب قيود عدم القلب وحدود الوزن.",
+      "ru": "Жёсткие коробки в 3D-укладке обычно заполняют 68–82% объёма из-за ограничений по хрупкости и лимитов веса."
+    },
+    "headers": {
+      "en": ["Container Standard", "Dimensions (cm)", "Gross Volume", "Weight Cap / Target Fill"],
+      "he": ["תקן מכל / תא", "מידות (ס״מ)", "נפח גולמי", "מגבלת משקל / יעד מילוי"],
+      "es": ["Contenedor", "Dimensiones (cm)", "Volumen Bruto", "Peso Máx / Llenado"],
+      "fr": ["Contenant", "Dimensions (cm)", "Volume Brut", "Poids Max / Remplissage"],
+      "ar": ["الحاوية القياسية", "الأبعاد (سم)", "الحجم الكلي", "الوزن الأقصى / الامتلاء"],
+      "ru": ["Стандарт тары", "Габариты (см)", "Объём", "Лимит веса / Заполнение"]
+    },
+    "rows": [
+      { "label": "Cabin Carry-On", "col1": "55 × 40 × 20", "col2": "44 L", "col3": "8–10 kg (~75% fill)" },
+      { "label": "Checked Large Suitcase", "col1": "75 × 48 × 30", "col2": "108 L", "col3": "23 kg (~78% fill)" },
+      { "label": "SUV Car Trunk", "col1": "105 × 95 × 55", "col2": "548 L", "col3": "180 kg (~72% fill)" },
+      { "label": "Euro Pallet Stack", "col1": "120 × 80 × 120", "col2": "1,152 L", "col3": "800 kg (~82% fill)" }
+    ],
+    "expertTip": {
+      "en": "Mark electronics or liquid containers as Upright-Only so the 3D packing heuristic never rotates them onto their sides for tight space fitting.",
+      "he": "סמנו ציוד צילום או בקבוקים כשביר/זקוף (Upright Only) כדי שהאלגוריתם לא יסובב אותם על הצד בחיפוש אחר חיסכון בנפח.",
+      "es": "Marca los objetos frágiles como verticales (Upright-Only) para evitar que el algoritmo los gire lateralmente.",
+      "fr": "Cochez l'option verticalité stricte pour les appareils fragiles afin d'interdire leur rotation sur le côté.",
+      "ar": "فعّل خيار الوضع العمودي للقطع الحساسة لمنع الخوارزمية من تدويرها جانبياً.",
+      "ru": "Отмечайте хрупкие предметы флагом «только вертикально», чтобы алгоритм не переворачивал их на бок."
+    }
+  },
+  "print-label-layout": {
+    "category": "lifestyle",
+    "title": {
+      "en": "A4, A3 & US Letter Sticker Sheet Yield Benchmarks",
+      "he": "טבלת תפוקת מדבקות וכרטיסים בגיליונות A4, A3 ו-Letter",
+      "es": "Capacidad de Etiquetas y Tarjetas por Hoja A4, A3 y Carta",
+      "fr": "Rendement d'Étiquettes et Cartes sur Formats A4, A3 et Letter",
+      "ar": "سعة ورق A4 و A3 و Letter من الملصقات والبطاقات",
+      "ru": "Вместимость наклеек и визиток на листах A4, A3 и Letter"
+    },
+    "description": {
+      "en": "Exact item counts per sheet with 8 mm printer safe margins and 4 mm cutter gutters.",
+      "he": "מספר יחידות מדויק לגיליון עם שולי מדפסת של 8 מ״מ ומרווח חיתוך של 4 מ״מ.",
+      "es": "Cantidad exacta de etiquetas por hoja con márgenes de impresión de 8 mm y separación de 4 mm.",
+      "fr": "Nombre d'éléments par feuille avec marges d'impression de 8 mm et espacement de 4 mm.",
+      "ar": "العدد الدقيق للملصقات بالصفحة مع هوامش طباعة 8 مم وفراغ قص 4 مم.",
+      "ru": "Точное количество макетов на лист при полях 8 мм и зазоре резки 4 мм."
+    },
+    "directAnswer": {
+      "en": "On a standard A4 sheet (210×297 mm) with 8 mm safe margins and 4 mm cutter gap, standard 85×55 mm business cards fit 10 per page (2×5), while 45×45 mm square QR stickers yield up to 20 per page.",
+      "he": "בדף A4 עם שוליים של 8 מ״מ ומרווח 4 מ״מ נכנסים בדיוק 10 כרטיסי ביקור בגודל 85×50 מ״מ בכל גיליון, או עד 20 מדבקות QR מרובעות של 45×45 מ״מ.",
+      "es": "En una hoja A4 con 8 mm de margen y 4 mm de corte caben 10 tarjetas de 85×50 mm o 20 pegatinas de 45×45 mm.",
+      "fr": "Sur du papier A4 avec 8 mm de marge et 4 mm d'espace, on imprime 10 cartes de visite (85×50 mm) ou 20 stickers carrés (45×45 mm).",
+      "ar": "في ورقة A4 بهوامش 8 مم تتسع الصفحة لـ 10 بطاقات عمل (85×50 مم) أو 20 ملصق QR مربع (45×45 مم).",
+      "ru": "На стандартный лист А4 с полями 8 мм и зазором 4 мм помещается 10 визиток (85×50 мм) или 20 квадратных наклеек (45×45 мм)."
+    },
+    "headers": {
+      "en": ["Label Format (mm)", "A4 (210×297)", "US Letter (216×279)", "A3 (297×420)"],
+      "he": ["מידת מדבקה (מ״מ)", "דף A4", "דף US Letter", "דף A3"],
+      "es": ["Tamaño Etiqueta", "A4 (210×297)", "US Letter", "A3 (297×420)"],
+      "fr": ["Format Étiquette", "A4 (210×297)", "US Letter", "A3 (297×420)"],
+      "ar": ["مقاس الملصق", "ورق A4", "ورق Letter", "ورق A3"],
+      "ru": ["Размер этикетки", "A4 (210×297)", "US Letter", "A3 (297×420)"]
+    },
+    "rows": [
+      { "label": "Business Card (85 × 50)", "col1": "10 / sheet", "col2": "10 / sheet", "col3": "24 / sheet" },
+      { "label": "Square QR Seal (45 × 45)", "col1": "20 / sheet", "col2": "20 / sheet", "col3": "48 / sheet" },
+      { "label": "Shipping Label (100 × 150)", "col1": "2 / sheet", "col2": "2 / sheet", "col3": "6 / sheet" }
+    ],
+    "expertTip": {
+      "en": "Set printer scaling to 100% (Actual Size) instead of 'Fit to Page' before exporting PDF so label cutter dimensions remain exact to the millimeter.",
+      "he": "בהדפסה ל-PDF ודאו שבחרתם בקנה מידה 100% (Actual Size) ולא 'התאם לדף', כדי שהמידות המילימטריות של המדבקות יישמרו.",
+      "es": "Elige escala 100% (Tamaño Real) al imprimir en PDF para respetar cada milímetro del troquel.",
+      "fr": "Sélectionnez l'échelle 100 % (Taille réelle) lors de l'export PDF pour préserver les cotes millimétriques.",
+      "ar": "اختر مقياس الطباعة 100% (الحجم الفعلي) عند الحفظ كـ PDF للحفاظ على دقة المليمترات.",
+      "ru": "При печати PDF всегда выставляйте масштаб 100% («Реальный размер»), чтобы сохранить точность в миллиметрах."
+    }
+  },
+  "list-deduplicator": {
+    "category": "tech",
+    "title": {
+      "en": "Levenshtein Similarity Threshold Trade-Off Benchmarks",
+      "he": "טבלת כיול סף דמיון לוינשטיין לניקוי כפילויות ברשימות CSV",
+      "es": "Umbrales de Similitud de Levenshtein para Limpieza de Listas CSV",
+      "fr": "Seuils de Similarité Levenshtein pour Déduplication CSV",
+      "ar": "جدول عتبات التشابه بخوارزمية ليفنشتاين لتنظيف القوائم",
+      "ru": "Сравнение порогов сходства Левенштейна для очистки списков"
+    },
+    "description": {
+      "en": "Selecting the right normalized Levenshtein edit similarity percentage to catch typos without merging distinct contacts.",
+      "he": "כיצד בחירת אחוז הסף משפיעה על לכידת שגיאות כתיב וקיצורים בלי לאחד בטעות רשומות שונות.",
+      "es": "Elección del porcentaje óptimo de similitud para detectar errores tipográficos sin fusionar registros distintos.",
+      "fr": "Réglage du pourcentage optimal de similarité pour capter les fautes de frappe sans faux positifs.",
+      "ar": "اختيار نسبة التشابه المناسبة لالتقاط الأخطاء الإملائية دون دمج أسماء مختلفة.",
+      "ru": "Выбор порога сходства для поиска опечаток и сокращений без ложного слияния разных записей."
+    },
+    "directAnswer": {
+      "en": "A normalized Levenshtein threshold between 75% and 82% reliably merges minor typos, punctuation, and abbreviations ('Acme Corp Ltd' vs 'Acme Corp Limited') while keeping genuinely distinct records separate.",
+      "he": "סף דמיון של 75%–82% לוכד ביעילות שגיאות כתיב, וריאציות ניקוד וקיצורי חברות ('יוסי כהן' מול 'יוסף כהן') מבלי לייצר מיזוגי שווא.",
+      "es": "Un umbral entre 75% y 82% fusiona eficazmente errores tipográficos y abreviaturas evitando falsos positivos.",
+      "fr": "Un seuil compris entre 75 % et 82 % regroupe efficacement fautes de frappe et abréviations sans fusionner des entrées distinctes.",
+      "ar": "نسبة تطابق بين 75% و82% تلتقط الأخطاء المطبعية والاختصارات بدقة دون خلط السجلات المختلفة.",
+      "ru": "Порог 75%–82% надёжно объединяет опечатки и разные формы записи компании, минимизируя ложные совпадения."
+    },
+    "headers": {
+      "en": ["Threshold Range", "Strictness", "Best Catch Profile", "False-Merge Risk"],
+      "he": ["טווח סף", "רמת קפדנות", "מה נלכד בעיקר", "סיכון למיזוג שגוי"],
+      "es": ["Umbral", "Estrictez", "Tipo de Coincidencia", "Riesgo Falso Positivo"],
+      "fr": ["Seuil", "Rigueur", "Cas Captés", "Risque Faux Positif"],
+      "ar": ["نطاق العتبة", "التشدد", "ما يتم رصده", "احتمال الخطأ"],
+      "ru": ["Порог", "Строгость", "Что находит", "Риск ошибки"]
+    },
+    "rows": [
+      { "label": "90% – 100%", "col1": "Very Strict", "col2": "Exact duplicates, whitespace & casing", "col3": "Near Zero" },
+      { "label": "75% – 85%", "col1": "Balanced (Recommended)", "col2": "Typos, suffixes (Ltd/Inc), abbreviations", "col3": "Low" },
+      { "label": "55% – 70%", "col1": "Aggressive", "col2": "Short names or shared prefixes", "col3": "Moderate–High" }
+    ],
+    "expertTip": {
+      "en": "Enable whitespace and diacritic normalization first: cleaning Hebrew Niqqud, Arabic Tashkeel, and extra spaces eliminates 30%+ of duplicates before fuzzy matching even runs.",
+      "he": "הקפידו לנקות ניקוד וסימני פיסוק: כ-30% מהכפילויות ברשימות בעברית ובאנגלית נובעות מרווח כפול, גרשיים או קיצור שונה.",
+      "es": "Normalizar espacios y signos diacríticos elimina más del 30% de duplicados antes de la comparación difusa.",
+      "fr": "La normalisation des espaces et accents supprime déjà plus de 30 % des doublons avant le calcul d'édition.",
+      "ar": "تطبيع الحركات والمسافات يعالج أكثر من 30% من التكرارات فوراً قبل تشغيل المقارنة التقريبية.",
+      "ru": "Предварительная очистка пробелов и знаков препинания снимает свыше 30% дубликатов ещё до нечёткого сравнения."
+    }
+  },
+  "text-diff-tool": {
+    "category": "tech",
+    "title": {
+      "en": "Client-Side LCS Diff Modes & Runtime Complexity Benchmarks",
+      "he": "השוואת מצבי Diff מבוססי אלגוריתם LCS וביצועי דפדפן",
+      "es": "Modos de Comparación LCS Diff y Rendimiento en Navegador",
+      "fr": "Modes de Comparaison LCS Diff et Performance Locale",
+      "ar": "أوضاع مقارنة النصوص بخوارزمية LCS والأداء داخل المتصفح",
+      "ru": "Режимы сравнения LCS Diff и скорость работы в браузере"
+    },
+    "description": {
+      "en": "Why client-side Longest Common Subsequence (LCS) excels for confidential contracts, legal drafts, JSON configs, and code.",
+      "he": "ביצועי והגנת פרטיות בהשוואת מסמכים רגישים, חוזים משפטיים, JSON וקוד מקומית בדפדפן.",
+      "es": "Ventajas de ejecutar comparaciones LCS en el navegador para contratos confidenciales, JSON y código fuente.",
+      "fr": "Pourquoi le Diff LCS local est idéal pour les contrats confidentiels, configurations JSON et extraits de code.",
+      "ar": "مزايا مقارنة العقود والأكواد داخل المتصفح عبر البرمجة الديناميكية LCS دون إرسال البيانات.",
+      "ru": "Преимущества локального сравнения LCS для конфиденциальных договоров, JSON и исходного кода."
+    },
+    "directAnswer": {
+      "en": "Running Myers/LCS dynamic programming inside the browser compares 500–2,000-line contracts and JSON files in under 15 ms with zero network upload—guaranteeing complete GDPR and NDA confidentiality.",
+      "he": "הרצת אלגוריתם LCS מקומית בדפדפן משווה מסמכים וקבצי קוד בני מאות עד אלפי שורות תוך פחות מ-15 אלפיות השנייה בלי שאף תו יישלח לשרת חיצוני.",
+      "es": "La comparación LCS local analiza contratos y archivos JSON de hasta 2,000 líneas en menos de 15 ms sin subir datos a la nube.",
+      "fr": "L'algorithme LCS exécute des comparaisons de 500 à 2 000 lignes en moins de 15 ms en local, préservant la confidentialité absolue.",
+      "ar": "تقارن خوارزمية LCS المحلية مئات الأسطر في أقل من 15 مللي ثانية داخل جهازك دون رفع أي نص للخوادم.",
+      "ru": "Локальный алгоритм LCS сравнивает документы и конфиги объемом 500–2 000 строк быстрее 15 мс при полной защите NDA."
+    },
+    "headers": {
+      "en": ["Document / Code Size", "LCS Runtime", "Data Leaving Device", "Recommended Filter"],
+      "he": ["אורך מסמך / קוד", "זמן ריצה משוער", "מידע היוצא לשרת", "הגדרה מומלצת"],
+      "es": ["Tamaño Documento", "Tiempo LCS", "Envío a Red", "Filtro Recomendado"],
+      "fr": ["Taille Document", "Temps LCS", "Flux Sortant", "Option Conseillée"],
+      "ar": ["حجم المستند", "زمن التنفيذ", "البيانات المرسلة", "الخيار الموصى به"],
+      "ru": ["Размер текста", "Время расчёта", "Отправка в сеть", "Рекомендуемый фильтр"]
+    },
+    "rows": [
+      { "label": "Legal Clauses (50–300 lines)", "col1": "< 3 ms", "col2": "0 Bytes (Local)", "col3": "Default Exact Mode" },
+      { "label": "JSON / YAML Config (300–1,000 lines)", "col1": "4–12 ms", "col2": "0 Bytes (Local)", "col3": "Ignore Whitespace" },
+      { "label": "Full Contract Draft (1,000–2,500 lines)", "col1": "15–45 ms", "col2": "0 Bytes (Local)", "col3": "Ignore Case + Whitespace" }
+    ],
+    "expertTip": {
+      "en": "Toggle 'Ignore Whitespace' when comparing auto-formatted JSON or indented code to isolate genuine semantic modifications.",
+      "he": "הפעילו 'התעלם מרווחים' (Ignore Whitespace) בעת השוואת קבצי JSON או קוד שעברו עיצוב מחדש כדי לראות רק שינויי תוכן אמיתיים.",
+      "es": "Activa 'Ignorar espacios' al comparar código o JSON reformateado para destacar únicamente los cambios reales.",
+      "fr": "Activez l'option 'Ignorer les espaces' sur les fichiers JSON ou codes réindentés afin d'isoler les vrais changements.",
+      "ar": "فعّل خيار تجاهل المسافات عند مقارنة أكواد JSON المنسقة للتركيز على الفروقات الفعلية.",
+      "ru": "Включайте «Игнорировать пробелы» для сравнения форматированного JSON или кода, чтобы видеть только смысловые правки."
+    }
+  },
+  "textrank-summarizer": {
+    "category": "tech",
+    "title": {
+      "en": "Extractive Summarization Benchmarks: TextRank + TF-IDF vs Article Length",
+      "he": "טבלת ביצועים ויחס תמצות של אלגוריתם TextRank + TF-IDF",
+      "es": "Métricas de Resumen Extractivo TextRank + TF-IDF según Longitud",
+      "fr": "Indices de Résumé Extractif TextRank + TF-IDF selon la Longueur",
+      "ar": "معايير تلخيص المقالات الاستخلاصي (TextRank + TF-IDF)",
+      "ru": "Параметры экстрактивной суммаризации TextRank + TF-IDF"
+    },
+    "description": {
+      "en": "How target sentence selection scales from concise news briefs to long research articles across 6 built-in stopword lexicons.",
+      "he": "בחירת מספר משפטי מפתח אופטימלי ביחס לאורך המאמר המקורי ב-6 שפות.",
+      "es": "Elección del número óptimo de frases clave frente a la extensión del texto original.",
+      "fr": "Sélection du nombre optimal de phrases clés selon la taille de l'article.",
+      "ar": "تحديد عدد الجمل المثالي لاستخلاص الأفكار الأساسية حسب طول المقال.",
+      "ru": "Подбор оптимального количества ключевых предложений под объем исходной статьи."
+    },
+    "directAnswer": {
+      "en": "Extracting 3–5 highest-centrality sentences with TextRank compresses a 600–1,200-word article by 75%–85% while preserving primary thesis statements without hallucination.",
+      "he": "חילוץ 3 עד 5 משפטים מובילים בגרף TextRank מתמצת מאמר בן 600–1,200 מילים בכ-75%–85% ושומר על הניסוח המדויק מהמקור ללא הזיות AI.",
+      "es": "Extraer de 3 a 5 frases centrales comprime un texto de 800 palabras en un 80% conservando citas exactas del texto.",
+      "fr": "Extraire 3 à 5 phrases clés par centralité TextRank résume un article de 800 mots à 80 % sans hallucination.",
+      "ar": "استخراج 3–5 جمل مركزية يختصر مقالاً من 800 كلمة بنسبة 80% مع الحفاظ التام على النص الأصلي.",
+      "ru": "Извлечение 3–5 центральных предложений по TextRank сжимает статью на 75–85%, сохраняя точные формулировки без искажений."
+    },
+    "headers": {
+      "en": ["Article Length", "Optimal Summary", "Compression Ratio", "Keyword Top Pick"],
+      "he": ["אורך מאמר", "משפטים לסיכום", "יחס כיווץ", "מיקוד מילות מפתח"],
+      "es": ["Extensión", "Frases Óptimas", "Compresión", "Enfoque TF-IDF"],
+      "fr": ["Longueur", "Phrases Clés", "Compression", "Extraction TF-IDF"],
+      "ar": ["طول المقال", "الجمل المثالية", "نسبة التلخيص", "استخراج الكلمات"],
+      "ru": ["Объем текста", "Число фраз", "Сжатие", "Фокус TF-IDF"]
+    },
+    "rows": [
+      { "label": "Short Brief (150–350 words)", "col1": "2 Sentences", "col2": "~65%", "col3": "Top 5 terms" },
+      { "label": "Standard Article (400–1,000 words)", "col1": "3–4 Sentences", "col2": "~78%", "col3": "Top 6–8 terms" },
+      { "label": "Long Report (1,200+ words)", "col1": "5–7 Sentences", "col2": "~85%", "col3": "Top 10 terms" }
+    ],
+    "expertTip": {
+      "en": "Because TextRank operates strictly on sentence cosine similarity, clean paragraph punctuation ensures accurate sentence boundaries in Hebrew, Arabic, and European languages.",
+      "he": "הקפידו על סימני פיסוק ברורים (נקודות בסוף משפט); אלגוריתם TextRank בונה את גרף הקרבה לפי חלוקת משפטים נקייה.",
+      "es": "Mantén signos de puntuación claros para que el tokenizador separe con precisión cada oración del artículo.",
+      "fr": "Veillez à conserver une ponctuation claire afin que le graphe de similarité segmente correctement chaque phrase.",
+      "ar": "احرص على وجود علامات ترقيم واضحة ليتمكن المحرك من تقسيم الجمل وحساب التشابه بدقة.",
+      "ru": "Следите за знаками препинания: точная сегментация предложений повышает качество графа сходства TextRank."
+    }
+  },
+  "multi-stop-route-planner": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Multi-Stop TSP 2-Opt Distance Reduction Benchmarks",
+      "he": "טבלת חיסכון בקילומטרים באופטימיזציית מסלול TSP + 2-Opt",
+      "es": "Ahorro de Distancia en Rutas Multi-Parada con Algoritmo 2-Opt",
+      "fr": "Réduction de Distance des Tournées Multi-Arrêts par Heuristique 2-Opt",
+      "ar": "وفر المسافات في تخطيط المسارات متعدد المحطات بخوارزمية 2-Opt",
+      "ru": "Экономия пробега при оптимизации маршрута по точкам (TSP + 2-Opt)"
+    },
+    "description": {
+      "en": "Typical mileage saved when re-ordering unoptimized courier, field technician, or road trip itineraries.",
+      "he": "שיפור המרחק הממוצע במעבר מסידור אקראי או גולמי של עצירות לסדר אופטימלי עם ביטול הצטלבויות.",
+      "es": "Reducción habitual de kilómetros al reordenar paradas mediante Vecino Más Cercano y 2-Opt.",
+      "fr": "Kilomètres économisés en supprimant les croisements de parcours via Nearest-Neighbor et 2-Opt.",
+      "ar": "نسبة توفير المسافة عند إعادة ترتيب المحطات وإلغاء التقاطعات عبر 2-Opt.",
+      "ru": "Типичная экономия километров за счет устранения перекрещиваний маршрута алгоритмом 2-Opt."
+    },
+    "directAnswer": {
+      "en": "Combining Nearest-Neighbor initialization with 2-Opt crossing elimination typically shortens unoptimized 6-to-15-stop delivery or travel routes by 18%–35% in total kilometers.",
+      "he": "שילוב של השכן הקרוב (Nearest Neighbor) עם שיפור 2-Opt מקצר בממוצע מסלולי שליחויות או טיול של 6–15 עצירות ב-18% עד 35% מהקילומטראז׳.",
+      "es": "Combinar Vecino Más Cercano con 2-Opt acorta rutas de 6 a 15 paradas entre un 18% y un 35%.",
+      "fr": "L'association Plus Proche Voisin + 2-Opt raccourcit généralement les tournées de 6 à 15 arrêts de 18 % à 35 %.",
+      "ar": "يقلل الجمع بين الجار الأقرب وتحسين 2-Opt مسافة المسارات من 6 إلى 15 محطة بنسبة 18% إلى 35%.",
+      "ru": "Связка ближайшего соседа и 2-Opt в среднем сокращает длину маршрута из 6–15 точек на 18–35%."
+    },
+    "headers": {
+      "en": ["Stop Count", "Naive Order Overhead", "2-Opt Savings Range", "Solver Latency"],
+      "he": ["מספר עצירות", "עודף מסלול גולמי", "חיסכון ממוצע ב-2-Opt", "זמן חישוב"],
+      "es": ["Paradas", "Sobrecoste Inicial", "Ahorro 2-Opt", "Latencia"],
+      "fr": ["Nombre d'Arrêts", "Surplus Initial", "Gain 2-Opt", "Temps Calcul"],
+      "ar": ["عدد التوقفات", "هدر الترتيب العادي", "نسبة التوفير", "زمن الحل"],
+      "ru": ["Число точек", "Перепробег до оптимизации", "Экономия 2-Opt", "Время расчета"]
+    },
+    "rows": [
+      { "label": "4 – 6 Stops", "col1": "+15% – 22%", "col2": "12% – 20%", "col3": "< 1 ms" },
+      { "label": "7 – 12 Stops", "col1": "+25% – 40%", "col2": "20% – 32%", "col3": "1 – 3 ms" },
+      { "label": "13 – 25 Stops", "col1": "+35% – 55%", "col2": "26% – 38%", "col3": "3 – 10 ms" }
+    ],
+    "expertTip": {
+      "en": "Switch off 'Return to Start' (Round Trip) for one-way airport transfers or multi-city road trips so 2-Opt avoids dragging the end point back toward your origin.",
+      "he": "בנסיעה חד-כיוונית (כגון טיול מתגלגל ליעד קצה) בטלו את 'מסלול מעגלי' (Round Trip) כדי שהאלגוריתם לא ימשוך את התחנה האחרונה חזרה לנקודת המוצא.",
+      "es": "Desactiva 'Ida y Vuelta' en rutas lineales hacia un destino final distinto del punto de partida.",
+      "fr": "Désactivez le mode boucle (Round Trip) pour les trajets aller simple afin d'éviter un retour inutile vers le départ.",
+      "ar": "عطّل خيار الرحلة الدائرية في مسارات الاتجاه الواحد حتى لا يجبر الخوارزمية على العودة لنقطة البداية.",
+      "ru": "Отключайте режим кольцевого маршрута (Round Trip) для односторонних поездок без возврата на старт."
+    }
+  },
+  "dependency-topo-planner": {
+    "category": "tech",
+    "title": {
+      "en": "CPM Critical Path & Topological Stage Scheduling Benchmarks",
+      "he": "טבלת תזמון תלויות, גלים מקביליים ומרווח תזמון (Slack) ב-CPM",
+      "es": "Planificación Topológica por Fases Paralelas y Holgura CPM",
+      "fr": "Ordonnancement Topologique, Vagues Parallèles et Marge Critique (CPM)",
+      "ar": "تخطيط تبعيات المشاريع بالموجات المتوازية والمسار الحرج (CPM)",
+      "ru": "Топологическое распараллеливание и резерв времени в методе CPM"
+    },
+    "description": {
+      "en": "How Kahn topological layering uncovers zero-slack critical tasks vs parallel non-critical activities.",
+      "he": "כיצד חישוב מרווחי גמישות (Float/Slack) מבדיל בין משימות קריטיות למשימות הניתנות להרצה במקביל.",
+      "es": "Cómo las capas topológicas y holguras distinguen tareas críticas de actividades paralelizables.",
+      "fr": "Comment le tri topologique identifie les tâches à marge nulle et les vagues parallèles.",
+      "ar": "كيف يكشف الفرز الطوبولوجي المهام الحرجة ذات الهامش الصفري والأنشطة المتوازية.",
+      "ru": "Как топологическая сортировка и расчёт резервов (Slack) выявляют узкие места проекта."
+    },
+    "directAnswer": {
+      "en": "Any task with Total Slack = 0 lies on the Critical Path: delaying it pushes back the entire project completion date, whereas tasks with positive slack can shift or run in parallel waves.",
+      "he": "כל משימה בעלת מרווח גמישות (Slack) של 0 נמצאת על הנתיב הקריטי — עיכוב בה ידחה את סיום הפרויקט כולו, בעוד משימות אחרות ניתנות להרצה במקביל.",
+      "es": "Toda tarea con holgura cero pertenece a la Ruta Crítica: cualquier retraso retrasa el proyecto completo.",
+      "fr": "Toute tâche avec une marge totale nulle appartient au chemin critique et conditionne la date de fin globale.",
+      "ar": "أي مهمة بهامش مرونة يساوي صفراً تقع على المسار الحرج وتؤثر مباشرة على موعد التسليم النهائي.",
+      "ru": "Любая задача с нулевым резервом (Slack = 0) лежит на критическом пути и напрямую сдвигает дату сдачи проекта."
+    },
+    "headers": {
+      "en": ["Task Classification", "Slack (Float)", "Schedule Impact", "Execution Strategy"],
+      "he": ["סיווג משימה", "מרווח (Slack)", "השפעה על תאריך סיום", "אסטרטגיית ביצוע"],
+      "es": ["Tipo de Tarea", "Holgura", "Impacto en Fecha Fin", "Estrategia"],
+      "fr": ["Type de Tâche", "Marge Totale", "Impact Fin Projet", "Stratégie"],
+      "ar": ["تصنيف المهمة", "الهامش المتاح", "التأثير على التسليم", "استراتيجية التنفيذ"],
+      "ru": ["Тип задачи", "Резерв (Slack)", "Влияние на дедлайн", "Стратегия"]
+    },
+    "rows": [
+      { "label": "Critical Path Bottleneck", "col1": "0 Days", "col2": "Immediate 1:1 delay", "col3": "Prioritize & monitor daily" },
+      { "label": "Near-Critical Branch", "col1": "1 – 2 Days", "col2": "High sensitivity", "col3": "Keep buffer alert" },
+      { "label": "Parallel Non-Critical", "col1": "3+ Days", "col2": "Absorbed by slack", "col3": "Schedule during idle waves" }
+    ],
+    "expertTip": {
+      "en": "If the planner flags a Dependency Cycle, break the weakest bidirectional prerequisite edge so Kahn's algorithm can emit a valid acyclic build order.",
+      "he": "אם האלגוריתם מתריע על 'מעגל תלות' (Cycle), הסירו חץ תלות חוזר אחד כדי להפוך את הגרף ל-DAG חוקי ובר-תזמון.",
+      "es": "Si se detecta un ciclo circular, elimina la dependencia mutua más débil para restaurar un grafo acíclico (DAG).",
+      "fr": "En cas de cycle détecté, supprimez la dépendance circulaire superflue pour retrouver un graphe acyclique (DAG).",
+      "ar": "عند اكتشاف دورة دائرية، أزل التبعية المتبادلة لاستعادة مخطط قابل للتنفيذ.",
+      "ru": "При обнаружении цикла зависимостей разорвите взаимную блокировку, чтобы получить корректный DAG-граф."
+    }
+  },
+  "image-palette-extractor": {
+    "category": "tech",
+    "title": {
+      "en": "K-Means Color Quantization & WCAG 2.1 Contrast Benchmarks",
+      "he": "טבלת מדדי ניגודיות WCAG 2.1 וחילוץ צבעים (K-Means)",
+      "es": "Referencia de Paletas K-Means y Ratios de Contraste WCAG 2.1",
+      "fr": "Repères d'Extraction K-Means et Ratios de Contraste WCAG 2.1",
+      "ar": "معايير استخراج الألوان K-Means ونسب التباين WCAG 2.1",
+      "ru": "Пороги контрастности WCAG 2.1 и квантование палитры K-Means"
+    },
+    "description": {
+      "en": "Evaluating extracted HEX/RGB/HSL brand swatches against accessible typography contrast thresholds on white and dark surfaces.",
+      "he": "בדיקת התאמת צבעי מותג שחולצו מתמונה לקריאות תקנית על רקע לבן או כהה.",
+      "es": "Verificación de legibilidad accesible de los códigos HEX extraídos sobre fondos claros y oscuros.",
+      "fr": "Évaluation de l'accessibilité typographique des teintes HEX extraites sur fond blanc ou sombre.",
+      "ar": "تقييم قابلية قراءة النصوص بالألوان المستخرجة على الخلفيات الفاتحة والداكنة.",
+      "ru": "Проверка доступности извлечённых HEX-цветов для текста на светлом и тёмном фоне."
+    },
+    "directAnswer": {
+      "en": "Clustering pixels with K=5 extracts balanced primary, secondary, and accent colors cleanly; for UI text, WCAG 2.1 AA requires at least 4.5:1 contrast (3.0:1 for large headings ≥18pt).",
+      "he": "חילוץ 5 אשכולות צבע (K=5) מפיק פלטת מותג מאוזנת; עבור טקסט ממשק תקן WCAG AA דורש יחס ניגודיות של 4.5:1 לפחות (ו-3.0:1 לכותרות גדולות).",
+      "es": "Agrupar con K=5 extrae una paleta equilibrada; WCAG AA exige contraste mínimo de 4.5:1 para texto normal.",
+      "fr": "Un clustering K=5 révèle les 5 teintes phares ; WCAG AA demande au moins 4,5:1 de contraste pour le texte courant.",
+      "ar": "تقسيم K=5 يستخرج لوحة متوازنة؛ ويتطلب معيار WCAG AA تبايناً لا يقل عن 4.5:1 للنصوص العادية.",
+      "ru": "Кластеризация K=5 даёт сбалансированную палитру; стандарт WCAG AA требует контраст от 4.5:1 для обычного текста."
+    },
+    "headers": {
+      "en": ["WCAG Level / Use", "Normal Text Contrast", "Large Text Contrast", "UI Component Use"],
+      "he": ["רמת WCAG", "טקסט רגיל", "כותרת גדולה", "ייעוד בעיצוב"],
+      "es": ["Nivel WCAG", "Texto Normal", "Texto Grande", "Uso Recomendado"],
+      "fr": ["Niveau WCAG", "Texte Normal", "Grand Titre", "Usage Interface"],
+      "ar": ["مستوى WCAG", "النص العادي", "العناوين الكبيرة", "الاستخدام المقترح"],
+      "ru": ["Уровень WCAG", "Обычный текст", "Крупный текст", "Применение в UI"]
+    },
+    "rows": [
+      { "label": "WCAG AA Minimum", "col1": "≥ 4.5 : 1", "col2": "≥ 3.0 : 1", "col3": "Buttons, body copy, links" },
+      { "label": "WCAG AAA Enhanced", "col1": "≥ 7.0 : 1", "col2": "≥ 4.5 : 1", "col3": "Long-form reading & finance" },
+      { "label": "Decorative Accent (<3.0)", "col1": "Avoid on text", "col2": "Avoid on text", "col3": "Borders, badges, subtle fills" }
+    ],
+    "expertTip": {
+      "en": "Run K=5 first to capture core brand harmony, then test WCAG contrast badges directly against white and black before copying the CSS variables.",
+      "he": "התחילו עם K=5 ובדקו את תגיות הניגודיות מול לבן ושחור לפני העתקת משתני ה-CSS לקוד האתר.",
+      "es": "Comienza con K=5 y revisa las etiquetas WCAG sobre blanco y negro antes de copiar tus variables CSS.",
+      "fr": "Commencez avec K=5 puis contrôlez les ratios WCAG sur blanc et noir avant d'exporter vos variables CSS.",
+      "ar": "ابدأ بـ K=5 وتأكد من مؤشر التباين على الأبيض والأسود قبل نسخ متغيرات CSS.",
+      "ru": "Начните с K=5 и проверьте контраст на белом и чёрном фоне до копирования CSS-переменных."
+    }
+  },
+  "image-compressor-resizer": {
+    "category": "tech",
+    "title": {
+      "en": "WebP vs JPEG vs PNG Compression Size & Quality Benchmarks",
+      "he": "השוואת משקל ואיכות תמונות: WebP מול JPEG ו-PNG בדפדפן",
+      "es": "Comparativa de Peso y Calidad: WebP vs JPEG vs PNG en Navegador",
+      "fr": "Poids et Qualité d'Image : WebP vs JPEG vs PNG sur Canvas",
+      "ar": "مقارنة الحجم والجودة بين WebP و JPEG و PNG داخل المتصفح",
+      "ru": "Сравнение веса и качества WebP, JPEG и PNG в браузере"
+    },
+    "description": {
+      "en": "Typical byte reduction on a 1920×1080 photograph resized to 1280px max width at quality 0.80 inside HTML5 Canvas.",
+      "he": "חיסכון אופייני בנפח תמונת Full HD המוקטנת לרוחב 1280px באיכות 0.80 ישירות בדפדפן.",
+      "es": "Reducción de tamaño típica en fotos Full HD al redimensionar a 1280px con calidad 0.80 en Canvas.",
+      "fr": "Réduction de poids typique sur photo Full HD redimensionnée à 1280px (qualité 0,80) en local.",
+      "ar": "نسبة تصغير حجم الصور القياسية عند تقليص عرضها إلى 1280 بكسل بجودة 0.80.",
+      "ru": "Типичное снижение веса фото при ресайзе до 1280px с качеством 0.80 через Canvas."
+    },
+    "directAnswer": {
+      "en": "Converting an uncompressed or oversized photo to WebP at 0.80 quality shrinks file size by 75%–92% for Core Web Vitals speed; on browsers lacking Canvas WebP encoding (such as Safari), falling back to JPEG preserves ~70%–85% savings.",
+      "he": "המרת תמונה גדולה ל-WebP באיכות 0.80 חוסכת 75%–92% מהמשקל לטעינת אתרים מהירה; בדפדפנים ללא תמיכת Canvas WebP (כמו ספארי) מעבר אוטומטי ל-JPEG משמר חיסכון של 70%–85%.",
+      "es": "Exportar a WebP al 80% ahorra entre 75% y 92% de peso; si Safari carece de WebP en Canvas, el repli a JPEG mantiene ahorros del 70%–85%.",
+      "fr": "L'export WebP à qualité 0,80 réduit le poids de 75 % à 92 % ; sur Safari sans WebP Canvas, le basculement JPEG maintient 70 % à 85 % d'économie.",
+      "ar": "التحويل إلى WebP بجودة 0.80 يوفر 75%–92% من الحجم، ومع البديل التلقائي JPEG في Safari يستمر التوفير حتى 85%.",
+      "ru": "Конвертация в WebP с качеством 0.80 уменьшает вес на 75–92%; на Safari автоматический откат на JPEG сохраняет экономию до 85%."
+    },
+    "headers": {
+      "en": ["Output Format", "Typical Size (1280px)", "Transparency", "Browser Fallback Note"],
+      "he": ["פורמט פלט", "משקל אופייני (1280px)", "שקיפות (Alpha)", "תאימות דפדפן"],
+      "es": ["Formato", "Peso Típico (1280px)", "Transparencia", "Nota Compatibilidad"],
+      "fr": ["Format", "Poids Typique (1280px)", "Transparence", "Compatibilité"],
+      "ar": ["الصيغة", "الحجم التقريبي", "الشفافية", "توافق المتصفح"],
+      "ru": ["Формат", "Типичный вес (1280px)", "Прозрачность", "Совместимость"]
+    },
+    "rows": [
+      { "label": "WebP (q=0.80)", "col1": "65 – 120 KB", "col2": "Yes", "col3": "Auto-switches to JPEG on Safari" },
+      { "label": "JPEG (q=0.80)", "col1": "95 – 170 KB", "col2": "No", "col3": "Universal 100% support" },
+      { "label": "PNG (Lossless)", "col1": "650 – 1,400 KB", "col2": "Yes", "col3": "Best for crisp icons & UI screenshots" }
+    ],
+    "expertTip": {
+      "en": "Cap Max Width at 1280–1600 px for blog articles and e-commerce photos; shrinking pixel dimensions yields bigger savings than over-compressing quality.",
+      "he": "הגבילו רוחב מרבי ל-1280 פיקסלים עבור אתרים ובלוגים — הקטנת הרזולוציה חוסכת יותר נפח מהורדת איכות אגרסיבית.",
+      "es": "Limita el ancho máximo a 1280 px en la web: reducir resolución ahorra más peso que degradar la calidad.",
+      "fr": "Limitez la largeur à 1280 px pour le web : redimensionner réduit davantage le poids que de dégrader la compression.",
+      "ar": "حدّد العرض الأقصى عند 1280 بكسل لمواقع الويب لأن تصغير الأبعاد يوفر حجماً أكبر مع الحفاظ على الحدة.",
+      "ru": "Ограничивайте ширину до 1280 px для сайтов — уменьшение разрешения даёт большую экономию без потери чёткости."
+    }
+  },
+  "fft-instrument-tuner": {
+    "category": "tech",
+    "title": {
+      "en": "Standard Guitar (EADGBE) & Concert A4 Tuning Reference Chart",
+      "he": "טבלת תדרי כיוון גיטרה (EADGBE) ותו הייחוס הקונצרטי A4",
+      "es": "Tabla de Frecuencias de Afinación Estándar de Guitarra (EADGBE) y A4",
+      "fr": "Tableau des Fréquences d'Accordage Guitare (EADGBE) et Diapason A4",
+      "ar": "جدول ترددات ضبط الجيتار القياسي (EADGBE) ومعيار A4",
+      "ru": "Таблица частот стандартного строя гитары (EADGBE) и камертона A4"
+    },
+    "description": {
+      "en": "Exact equal-temperament Hz targets for 6-string guitar, bass, and A4=440 Hz / 432 Hz / 442 Hz orchestration.",
+      "he": "ערכי הרץ מדויקים לכיוון מיתרי גיטרה וכיול A4 (מ-432Hz ועד 444Hz) באמצעות ניתוח אוטוקורלציה ו-FFT.",
+      "es": "Frecuencias exactas en Hz para las 6 cuerdas de guitarra y calibración A4 estándar.",
+      "fr": "Fréquences exactes en Hz pour les 6 cordes de guitare et le diapason A4.",
+      "ar": "الترددات الدقيقة بالهرتز لأوتار الجيتار الستة ومعايرة النغمة المرجعية A4.",
+      "ru": "Точные частоты в Гц для 6 струн гитары и калибровки эталона Ля первой октавы (A4)."
+    },
+    "directAnswer": {
+      "en": "Under standard A4 = 440 Hz equal temperament, guitar open strings resonate at E2 (82.41 Hz), A2 (110.00 Hz), D3 (146.83 Hz), G3 (196.00 Hz), B3 (246.94 Hz), and E4 (329.63 Hz); ±5 cents is considered in tune.",
+      "he": "בכיול תקני של A4 = 440Hz, ששת מיתרי הגיטרה המכוונים הם E2 (82.41Hz) עד E4 (329.63Hz). סטייה של עד ±5 סנט נחשבת לכיוון מדויק.",
+      "es": "Con A4 = 440 Hz, las cuerdas de guitarra vibran de E2 (82.41 Hz) a E4 (329.63 Hz); un margen de ±5 cents es afinación exacta.",
+      "fr": "Avec A4 = 440 Hz, les cordes de guitare vont de E2 (82,41 Hz) à E4 (329,63 Hz) avec une tolérance de ±5 cents.",
+      "ar": "عند ضبط A4 = 440 هرتز، تتراوح أوتار الجيتار بين E2 (82.41 هرتز) و E4 (329.63 هرتز) مع دقة مقبولة ±5 سنت.",
+      "ru": "При эталоне A4 = 440 Гц струны гитары звучат от E2 (82.41 Гц) до E4 (329.63 Гц); допуск ±5 центов считается точным строем."
+    },
+    "headers": {
+      "en": ["Guitar String / Note", "A4 = 440 Hz", "A4 = 442 Hz (Orchestra)", "A4 = 432 Hz"],
+      "he": ["מיתר / תו", "כיול 440Hz תקני", "כיול תזמורת 442Hz", "כיול 432Hz"],
+      "es": ["Cuerda / Nota", "A4 = 440 Hz", "A4 = 442 Hz", "A4 = 432 Hz"],
+      "fr": ["Corde / Note", "A4 = 440 Hz", "A4 = 442 Hz", "A4 = 432 Hz"],
+      "ar": ["الوتر / النغمة", "A4 = 440 Hz", "A4 = 442 Hz", "A4 = 432 Hz"],
+      "ru": ["Струна / Нота", "A4 = 440 Гц", "A4 = 442 Гц", "A4 = 432 Гц"]
+    },
+    "rows": [
+      { "label": "6th String (E2)", "col1": "82.41 Hz", "col2": "82.78 Hz", "col3": "80.91 Hz" },
+      { "label": "5th String (A2)", "col1": "110.00 Hz", "col2": "110.50 Hz", "col3": "108.00 Hz" },
+      { "label": "3rd String (G3)", "col1": "196.00 Hz", "col2": "196.89 Hz", "col3": "192.44 Hz" },
+      { "label": "1st String (E4)", "col1": "329.63 Hz", "col2": "331.13 Hz", "col3": "323.63 Hz" }
+    ],
+    "expertTip": {
+      "en": "Always tune slightly UP to target pitch rather than loosening down to it so string tension locks cleanly in the tuning peg without slipping.",
+      "he": "כוונו תמיד כלפי מעלה (הגבירו מתיחות לכיוון התו המדויק); אם עברתם מעל התו, הרפו מעט ומתחו שוב כלפי מעלה למניעת בריחת כיוון.",
+      "es": "Afina siempre tensando hacia arriba hasta la nota deseada para fijar la tensión en la clavija.",
+      "fr": "Accordez toujours en montant vers la note cible afin que la tension se stabilise sur la mécanique.",
+      "ar": "اضبط الوتر دائماً بالشد للأعلى نحو النغمة المطلوبة لضمان ثبات الضبط وعدم ارتخاء المفتاح.",
+      "ru": "Всегда настраивайте струну с натяжением вверх к нужной ноте, чтобы она не сползала во время игры."
+    }
+  },
+  "shift-roster-scheduler": {
+    "category": "lifestyle",
+    "title": {
+      "en": "CSP Fairness Spread & Staffing Capacity Benchmarks",
+      "he": "טבלת תפוסת צוות ופער הוגנות (Fairness Spread) בסידור משמרות",
+      "es": "Métricas de Equidad y Capacidad en Cuadrantes de Turnos CSP",
+      "fr": "Indicateurs d'Équité et Capacité de Planning par Contraintes (CSP)",
+      "ar": "معايير عدالة توزيع المناوبات والقدرة الاستيعابية للفريق",
+      "ru": "Баланс нагрузки и допустимая вместимость в графиках смен CSP"
+    },
+    "description": {
+      "en": "How employee headcount and blocked shifts affect valid solver feasibility and workload gap (Max − Min shifts).",
+      "he": "השפעת יחס העובדים למול משמרות יומיות ואיסור משמרת כפולה על היתכנות שיבוץ הוגן.",
+      "es": "Impacto de bloqueos y límites semanales sobre la viabilidad y brecha de equidad entre empleados.",
+      "fr": "Impact des indisponibilités sur la faisabilité du planning et l'écart de charge (Max − Min).",
+      "ar": "أثر قيود التفرغ وقاعدة عدم تكرار المناوبة باليوم على توازن العبء بين الموظفين.",
+      "ru": "Влияние выходных дней и правила «1 смена в день» на составление сбалансированного графика."
+    },
+    "directAnswer": {
+      "en": "With the strict one-shift-per-day constraint active, a 3-day morning/evening schedule (6 shifts) needs at least 2 daily workers; adding a 4th worker drops the Fairness Spread gap down to 0–1 shifts.",
+      "he": "תחת חוק איסור שתי משמרות באותו יום, שיבוץ בוקר וערב דורש לפחות 2 עובדים זמינים ביום; בצוות של 4 עובדים הפער המרבי (Spread) יורד ל-0 עד 1 משמרות.",
+      "es": "Con la regla de un turno por día, dos turnos diarios requieren mínimo 2 personas disponibles; con 4 miembros la brecha de equidad cae a 0–1 turnos.",
+      "fr": "Avec la règle d'un poste par jour, deux rotations quotidiennes exigent au moins 2 personnes ; avec 4 membres, l'écart tombe à 0–1 garde.",
+      "ar": "مع قاعدة مناوبة واحدة يومياً، يتطلب الجدول الصباحي والمسائي موظفين اثنين يومياً على الأقل، ومع فريق من 4 ينخفض الفارق إلى 0–1.",
+      "ru": "При правиле одной смены в день для утреннего и вечернего слотов нужно минимум 2 работника; команда из 4 человек снижает разброс нагрузки до 0–1."
+    },
+    "headers": {
+      "en": ["Team Size vs Daily Slots", "Min Shifts / Person", "Expected Spread", "Conflict Risk"],
+      "he": ["גודל צוות מול תקנים", "מכסה מומלצת", "פער הוגנות צפוי", "סיכון סתירה"],
+      "es": ["Tamaño Equipo", "Turnos / Persona", "Brecha Esperada", "Riesgo Conflicto"],
+      "fr": ["Taille Équipe", "Gardes / Membre", "Écart Attendu", "Risque Conflit"],
+      "ar": ["حجم الفريق", "المناوبات للشخص", "فارق العدالة", "احتمال التعارض"],
+      "ru": ["Команда и слоты", "Лимит смен", "Разброс нагрузки", "Риск конфликта"]
+    },
+    "rows": [
+      { "label": "2 Staff (2 Slots/Day)", "col1": "3 Shifts", "col2": "0 (Tight lock)", "col3": "High if any block exists" },
+      { "label": "4 Staff (2 Slots/Day)", "col1": "2 – 3 Shifts", "col2": "0 – 1 Shifts", "col3": "Low (Handles blocks cleanly)" },
+      { "label": "6 Staff (2 Slots/Day)", "col1": "1 – 2 Shifts", "col2": "0 Shifts", "col3": "Very Low (Full flexibility)" }
+    ],
+    "expertTip": {
+      "en": "Because the MRV Backtracking solver tests least-loaded employees first, keep total employee Max Shifts slightly above total weekly slots so blocks never force an impossible schedule.",
+      "he": "כדאי להשאיר סך מכסות משמרות הגבוה ב-20% ממספר המשמרות בפועל, כך שחסימת חופשה של עובד לא תגרום לסתירת אילוצים.",
+      "es": "Mantén la suma de turnos máximos ~20% por encima del total requerido para absorber indisponibilidades sin conflictos.",
+      "fr": "Gardez un total de quotas ~20 % supérieur aux créneaux requis pour absorber facilement les indisponibilités.",
+      "ar": "اجعل مجموع الحدود القصوى للموظفين أعلى بنسبة 20% من إجمالي المناوبات لتفادي تعارض الحظر.",
+      "ru": "Держите суммарный лимит смен на 20% выше фактического числа слотов — это защитит график от неразрешимых блокировок."
+    }
+  },
+  "puzzle-worksheet-generator": {
+    "category": "math",
+    "title": {
+      "en": "Sudoku Difficulty Clue Count & Word Search Grid Size Benchmarks",
+      "he": "טבלת רמות קושי בסודוקו (מספר רמזים) וגודל לוח תפזורת מילים",
+      "es": "Niveles de Pistas en Sudoku y Dimensiones de Sopa de Letras",
+      "fr": "Indices de Difficulté Sudoku et Formats de Grilles Mots Mêlés",
+      "ar": "مستويات صعوبة السودوكو وأحجام شبكات البحث عن الكلمات",
+      "ru": "Сложность Судоку по количеству подсказок и размеры сетки филвордов"
+    },
+    "description": {
+      "en": "Standard unique-solution 9×9 Sudoku clue counts and optimal letter matrix sizes for Hebrew, Arabic, Cyrillic, and Latin word lists.",
+      "he": "יחס הרמזים הגלויים בלוח סודוקו בעל פתרון יחיד והתאמת גודל הלוח לאורך המילים בתפזורת.",
+      "es": "Cantidad de números visibles por dificultad en Sudoku único y dimensiones recomendadas de sopa de letras.",
+      "fr": "Nombre de chiffres pré-remplis par niveau en Sudoku et tailles optimales pour mots mêlés multilingues.",
+      "ar": "عدد الأرقام الظاهرة في السودوكو القياسي وأبعاد الشبكة المناسبة لطول الكلمات.",
+      "ru": "Число стартовых цифр в Судоку с единственным решением и подбор размера матрицы для филворда."
+    },
+    "directAnswer": {
+      "en": "A valid 9×9 Sudoku with a mathematically unique solution provides ~38–44 clues on Easy, ~30–34 clues on Medium, and ~22–26 clues on Hard; word search grids should be at least 2 cells wider than the longest word.",
+      "he": "לוח סודוקו בעל פתרון יחיד כולל כ-38–44 רמזים ברמה קלה, 30–34 בבינונית ו-22–26 ברמה קשה; לוח תפזורת צריך להיות גדול בלפחות 2 תאים מהמילה הארוכה ברשימה.",
+      "es": "Un Sudoku con solución única ofrece ~40 pistas en Fácil, ~32 en Media y ~24 en Difícil; la sopa debe superar en +2 celdas a la palabra más larga.",
+      "fr": "Un Sudoku à solution unique comporte ~40 indices en Facile, ~32 en Moyen et ~24 en Difficile ; la grille de mots doit dépasser d'au moins 2 cases le mot le plus long.",
+      "ar": "يحتوي السودوكو ذو الحل الفريد على ~40 رقماً للسهل و~32 للمتوسط و~24 للصعب؛ ويفضل أن تتجاوز الشبكة أطول كلمة بخانتين على الأقل.",
+      "ru": "Корректный Судоку с единственным решением содержит ~40 цифр (лёгкий), ~32 (средний) и ~24 (сложный); сетка филворда должна быть минимум на 2 клетки больше самого длинного слова."
+    },
+    "headers": {
+      "en": ["Worksheet Setting", "Clues / Grid Size", "Solve Time Target", "Recommended Audience"],
+      "he": ["רמת קושי / תצורה", "רמזים / גודל לוח", "זמן פתרון משוער", "קהל יעד מתאים"],
+      "es": ["Configuración", "Pistas / Tamaño", "Tiempo Estimado", "Público Objetivo"],
+      "fr": ["Réglage", "Indices / Taille", "Durée Estimée", "Public Cible"],
+      "ar": ["الإعداد", "الأرقام / المقاس", "الوقت المتوقع", "الفئة المناسبة"],
+      "ru": ["Режим / Уровень", "Подсказки / Размер", "Время решения", "Для кого подходит"]
+    },
+    "rows": [
+      { "label": "Sudoku Easy", "col1": "38 – 44 Clues", "col2": "5 – 10 min", "col3": "Students & warm-up sheets" },
+      { "label": "Sudoku Medium", "col1": "30 – 34 Clues", "col2": "12 – 20 min", "col3": "Standard daily logic printouts" },
+      { "label": "Sudoku Hard", "col1": "22 – 26 Clues", "col2": "25 – 40 min", "col3": "Advanced Backtracking challenge" },
+      { "label": "Word Search 11×11 to 15×15", "col1": "6 – 14 Words", "col2": "8 – 15 min", "col3": "Classroom vocabulary & bilingual play" }
+    ],
+    "expertTip": {
+      "en": "Save the deterministic numeric Seed value shown above the grid—sharing the same seed reproduces the exact same puzzle and answer key cleanly.",
+      "he": "שמרו את מספר ה-Seed של החידה; הזנת אותו Seed מייצרת מחדש בדיוק את אותו לוח ודף תשובות להדפסה.",
+      "es": "Guarda el número de Seed para regenerar exactamente el mismo tablero y hoja de respuestas en cualquier momento.",
+      "fr": "Notez le numéro de Seed pour régénérer à l'identique la même grille et son corrigé imprimable.",
+      "ar": "احتفظ برقم البذرة (Seed) لإعادة توليد نفس الورقة ومفتاح الحل بدقة لاحقاً.",
+      "ru": "Сохраняйте число Seed — по нему всегда можно заново сгенерировать ту же самую головоломку и лист с ответами."
+    }
+  },
+  "break-even": {
+    "category": "finance",
+    "title": {
+      "en": "Break-Even Volume Benchmarks ($5,000 Fixed Cost/Month)",
+      "he": "טבלת נקודת איזון עסקית לדוגמה (הוצאות קבועות 20,000 ₪ לחודש)",
+      "es": "Tabla de Punto de Equilibrio (Costos Fijos $5,000/mes)",
+      "fr": "Exemples de Seuil de Rentabilité (5 000 € de Charges Fixes)",
+      "ar": "مقارنة نقطة التعادل التجاري (تكاليف ثابتة 5,000 شهرياً)",
+      "ru": "Справочная таблица точки безубыточности (постоянные затраты 5 000)"
+    },
+    "description": {
+      "en": "Required monthly units sold and target revenue to reach zero loss across unit contribution margins.",
+      "he": "כמות היחידות והפדיון החודשי הנדרש לכיסוי הוצאות קבועות בהתאם למרווח התרומה ליחידה.",
+      "es": "Unidades mensuales e ingresos mínimos necesarios según el margen de contribución unitario.",
+      "fr": "Volume mensuel et chiffre d'affaires requis selon la marge sur coût variable unitaire.",
+      "ar": "عدد الوحدات والإيرادات الشهرية اللازمة لتغطية التكاليف الثابتة حسب هامش المساهمة.",
+      "ru": "Необходимый объем продаж в штуках и выручке в зависимости от маржинальной прибыли на единицу."
+    },
+    "directAnswer": {
+      "en": "Break-even units equal Fixed Costs ÷ (Unit Selling Price − Unit Variable Cost). Higher contribution margins dramatically lower the sales volume needed before profit begins.",
+      "he": "נקודת האיזון ביחידות מחושבת כסך ההוצאות הקבועות חלקי תרומת היחידה (מחיר מכירה פחות עלות משתנה ליחידה). הגדלת המרווח ליחידה מקטינה מיידית את יעד המכירות המינימלי.",
+      "es": "El punto de equilibrio en unidades equivale a Costos Fijos ÷ (Precio Unitario − Costo Variable Unitario).",
+      "fr": "Le seuil en quantité vaut Coûts Fixes ÷ (Prix de Vente Unitaire − Coût Variable Unitaire).",
+      "ar": "وحدات نقطة التعادل تساوي التكاليف الثابتة ÷ (سعر البيع للوحدة − التكلفة المتغيرة للوحدة).",
+      "ru": "Точка безубыточности в штуках равна Постоянным затратам, деленным на (Цену единицы − Переменные затраты на единицу)."
+    },
+    "headers": {
+      "en": ["Pricing Scenario", "Unit Contribution", "Break-Even Units", "Break-Even Revenue"],
+      "he": ["תרחיש תמחור", "רווח גולמי ליחידה", "יחידות לאיזון", "פדיון נדרש"],
+      "es": ["Escenario", "Margen Unitario", "Unidades Equilibrio", "Ingresos Mínimos"],
+      "fr": ["Scénario Prix", "Marge Unitaire", "Quantité Seuil", "Chiffre d'Affaires Seuil"],
+      "ar": ["السيناريو", "هامش الوحدة", "وحدات التعادل", "إيراد التعادل"],
+      "ru": ["Сценарий цены", "Маржа с ед.", "Безубыточность (шт.)", "Выручка порога"]
+    },
+    "rows": [
+      { "label": "High-Volume / Low Margin ($25 − $15)", "col1": "$10 / unit", "col2": "500 units", "col3": "$12,500" },
+      { "label": "Balanced Retail ($50 − $25)", "col1": "$25 / unit", "col2": "200 units", "col3": "$10,000" },
+      { "label": "Premium Product ($120 − $40)", "col1": "$80 / unit", "col2": "63 units", "col3": "$7,560" },
+      { "label": "Digital / SaaS Tier ($49 − $4)", "col1": "$45 / unit", "col2": "112 units", "col3": "$5,488" }
+    ],
+    "expertTip": {
+      "en": "Include a realistic monthly buffer (20% above break-even) for taxes, returns, and seasonal dips when setting your sales quota.",
+      "he": "הוסיפו מרווח ביטחון של 15%–20% מעל נקודת האיזון עבור החזרות, מיסים וחודשים חלשים בעת קביעת יעד המכירות.",
+      "es": "Añade un margen de seguridad del 20% sobre el equilibrio para impuestos y estacionalidad.",
+      "fr": "Ajoutez une marge de sécurité de 20 % au-dessus du seuil pour absorber impôts et variations saisonnières.",
+      "ar": "أضف هامش أمان بنسبة 20% فوق نقطة التعادل لتغطية الضرائب والتقلبات الموسمية.",
+      "ru": "Закладывайте запас прочности в 20% выше точки безубыточности на налоги, возвраты и сезонные спады."
+    }
+  },
+  "inflation": {
+    "category": "finance",
+    "title": {
+      "en": "Purchasing Power Erosion by Inflation Rate ($100,000 Baseline)",
+      "he": "טבלת שחיקת כוח הקנייה באינפלציה (על בסיס 100,000 ₪)",
+      "es": "Erosión del Poder Adquisitivo por Inflación (Base $100,000)",
+      "fr": "Érosion du Pouvoir d'Achat par l'Inflation (Base 100 000 €)",
+      "ar": "تآكل القوة الشرائية حسب معدل التضخم (أساس 100,000)",
+      "ru": "Обесценивание капитала при инфляции (база 100 000)"
+    },
+    "description": {
+      "en": "Real future purchasing power of idle cash held without investment yield over 5, 10, and 20 years.",
+      "he": "כוח הקנייה הריאלי של מזומן שאינו מושקע לאורך 5, 10 ו־20 שנה בשיעורי אינפלציה שונים.",
+      "es": "Poder adquisitivo real de efectivo sin rendimiento tras 5, 10 y 20 años.",
+      "fr": "Pouvoir d'achat réel de liquidités non placées après 5, 10 et 20 ans selon l'inflation.",
+      "ar": "القوة الشرائية الحقيقية للنقد غير المستثمر بعد 5 و10 و20 عاماً.",
+      "ru": "Реальная покупательная способность неинвестированных сбережений через 5, 10 и 20 лет."
+    },
+    "directAnswer": {
+      "en": "At 3% annual inflation, $100,000 loses roughly 26% of its purchasing power in 10 years (worth ~$74,409) and nearly 45% in 20 years (worth ~$55,368).",
+      "he": "באינפלציה שנתית של 3%, סכום של 100,000 ₪ מאבד כ־26% מכוח הקנייה שלו תוך 10 שנים (שווה כ־74,409 ₪ בכוח קנייה נוכחי) וכ־45% תוך 20 שנה.",
+      "es": "Con una inflación anual del 3%, $100,000 pierden el 26% de su valor real en 10 años (~$74,409).",
+      "fr": "Avec 3 % d'inflation annuelle, 100 000 € perdent environ 26 % de pouvoir d'achat en 10 ans (~74 409 €).",
+      "ar": "مع تضخم سنوي 3%، تفقد 100,000 نحو 26% من قيمتها الشرائية خلال 10 سنوات (~74,409).",
+      "ru": "При годовой инфляции 3% сумма 100 000 теряет около 26% покупательной способности за 10 лет (остаётся ~74 409)."
+    },
+    "headers": {
+      "en": ["Annual Inflation", "Value After 5 Yrs", "Value After 10 Yrs", "Value After 20 Yrs"],
+      "he": ["אינפלציה שנתית", "כוח קנייה בעוד 5 שנים", "כוח קנייה בעוד 10 שנים", "כוח קנייה בעוד 20 שנה"],
+      "es": ["Inflación Anual", "Valor en 5 Años", "Valor en 10 Años", "Valor en 20 Años"],
+      "fr": ["Inflation Annuelle", "Valeur à 5 Ans", "Valeur à 10 Ans", "Valeur à 20 Ans"],
+      "ar": ["التضخم السنوي", "القيمة بعد 5 سنوات", "القيمة بعد 10 سنوات", "القيمة بعد 20 سنة"],
+      "ru": ["Инфляция в год", "Через 5 лет", "Через 10 лет", "Через 20 лет"]
+    },
+    "rows": [
+      { "label": "2.0% Low Target", "col1": "$90,573", "col2": "$82,035", "col3": "$67,297" },
+      { "label": "3.0% Historical Avg", "col1": "$86,261", "col2": "$74,409", "col3": "$55,368" },
+      { "label": "4.5% Elevated", "col1": "$80,245", "col2": "$64,393", "col3": "$41,464" },
+      { "label": "6.0% High Inflation", "col1": "$74,726", "col2": "$55,839", "col3": "$31,180" }
+    ],
+    "expertTip": {
+      "en": "Always compare your savings account or bond yield after subtracting expected inflation to measure true real return.",
+      "he": "השוו תמיד את תשואת הפיקדון או תיק ההשקעות בניכוי האינפלציה הצפויה והמס כדי לדעת מהי התשואה הריאלית נטו.",
+      "es": "Resta siempre la inflación esperada al rendimiento de tus ahorros para obtener el retorno real.",
+      "fr": "Soustrayez toujours l'inflation attendue de votre rendement nominal pour mesurer le gain réel.",
+      "ar": "اطرح دائماً معدل التضخم من عائد استثمارك لمعرفة العائد الحقيقي الفعلي.",
+      "ru": "Всегда вычитайте инфляцию из номинальной ставки вклада или облигаций, чтобы видеть реальную доходность."
+    }
+  },
+  "date-difference": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Common Calendar Interval & Working-Day Benchmarks",
+      "he": "טבלת השוואת טווחי תאריכים וימי עסקים נפוצים",
+      "es": "Referencia de Intervalos de Fechas y Días Hábiles",
+      "fr": "Repères de Durées Calendaires et Jours Ouvrés",
+      "ar": "مرجع الفترات الزمنية وأيام العمل الشائعة",
+      "ru": "Справочник календарных интервалов и рабочих дней"
+    },
+    "description": {
+      "en": "Typical calendar days, weekend counts, and approximate business working days across standard durations.",
+      "he": "המרה מהירה של טווחי זמן נפוצים לסך ימים קלנדריים, סופי שבוע וימי עבודה פעילים.",
+      "es": "Días calendario, fines de semana y días laborables aproximados para plazos habituales.",
+      "fr": "Nombre approximatif de jours calendaires, week-ends et jours ouvrés pour les durées usuelles.",
+      "ar": "الأيام التقويمية وعطلات نهاية الأسبوع وأيام العمل التقريبية للفترات القياسية.",
+      "ru": "Соотношение календарных дней, выходных и рабочих дней для типовых периодов."
+    },
+    "directAnswer": {
+      "en": "A standard 365-day year contains 52 weeks plus 1 day, yielding ~260–261 weekday business days before local public holidays.",
+      "he": "שנה רגילה בת 365 ימים כוללת 52 שבועות ויום אחד, כלומר כ־260–261 ימי עבודה באמצע השבוע (לפני ניכוי חגים מקומיים).",
+      "es": "Un año estándar de 365 días tiene 52 semanas y 1 día, con unos 260–261 días laborables antes de festivos.",
+      "fr": "Une année standard de 365 jours compte 52 semaines et 1 jour, soit environ 260–261 jours ouvrés hors jours fériés.",
+      "ar": "تتضمن السنة القياسية (365 يوماً) نحو 260–261 يوم عمل فعلي قبل خصم العطلات الرسمية.",
+      "ru": "Обычный год из 365 дней содержит 52 недели и 1 день, что даёт около 260–261 буднего дня без учёта праздников."
+    },
+    "headers": {
+      "en": ["Period", "Calendar Days", "Approx. Weeks", "Weekday Workdays"],
+      "he": ["תקופה", "ימים קלנדריים", "שבועות", "ימי עבודה משוערים"],
+      "es": ["Período", "Días Calendario", "Semanas", "Días Hábiles"],
+      "fr": ["Période", "Jours Calendaires", "Semaines", "Jours Ouvrés Est."],
+      "ar": ["الفترة", "الأيام التقويمية", "الأسابيع", "أيام العمل"],
+      "ru": ["Период", "Календарных дней", "Недель", "Будних дней"]
+    },
+    "rows": [
+      { "label": "1 Business Quarter (Q1–Q4)", "col1": "90 – 92 days", "col2": "~13 weeks", "col3": "64 – 66 days" },
+      { "label": "180-Day Contract Notice", "col1": "180 days", "col2": "25.7 weeks", "col3": "~128 – 130 days" },
+      { "label": "9-Month Academic Year", "col1": "~273 days", "col2": "39 weeks", "col3": "~195 days" },
+      { "label": "Full Leap Year (e.g., 2024 / 2028)", "col1": "366 days", "col2": "52.29 weeks", "col3": "261 – 262 days" }
+    ],
+    "expertTip": {
+      "en": "Remember that leap years occur every 4 years except century years not divisible by 400—always let exact date arithmetic handle February 29.",
+      "he": "שנה מעוברת חלה מדי 4 שנים (בפברואר בן 29 ימים) ולכן בחישובי חוזים ושכירות כדאי תמיד לחשב לפי תאריכי התחלה וסיום מדויקים.",
+      "es": "Usa siempre fechas exactas para incluir años bisiestos y variaciones de meses de 28, 30 o 31 días.",
+      "fr": "Utilisez toujours les dates exactes pour tenir compte automatiquement du 29 février lors des années bissextiles.",
+      "ar": "اعتمد دائماً على التواريخ الدقيقة لاحتساب السنوات الكبيسة واختلاف عدد أيام الشهور تلقائياً.",
+      "ru": "Всегда указывайте точные даты старта и конца, чтобы автоматически учитывать високосные годы и разную длину месяцев."
+    }
+  },
+  "bill-splitter": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Group Dining Bill & Tip Split Benchmarks",
+      "he": "טבלת חלוקת חשבון מסעדה וטיפ לפי מספר סועדים",
+      "es": "Referencia de División de Cuenta y Propina en Grupo",
+      "fr": "Repères de Partage d'Addition et Pourboire en Groupe",
+      "ar": "مرجع تقسيم فاتورة المطعم والإكرامية للمجموعات",
+      "ru": "Примеры деления счёта и чаевых на компанию"
+    },
+    "description": {
+      "en": "Per-person total across typical restaurant bills with standard gratuity percentages and group sizes.",
+      "he": "סכום ממוצע לתשלום לסועד כולל טיפ מקובל במסעדות בהתאם לגודל הקבוצה.",
+      "es": "Importe por comensal incluyendo propina habitual según el tamaño del grupo.",
+      "fr": "Montant par convive avec pourboire courant selon la taille du groupe.",
+      "ar": "الحصة التقديرية للفرد شاملة الإكرامية حسب عدد الأشخاص وإجمالي الفاتورة.",
+      "ru": "Итоговая доля на одного гостя с учётом стандартных чаевых для разных компаний."
+    },
+    "directAnswer": {
+      "en": "Per-person share equals [Subtotal × (1 + Tip%)] ÷ Diners; splitting a $200 bill with 15% tip among 4 diners equals $57.50 each.",
+      "he": "התשלום לסועד הוא [סכום החשבון × (1 + אחוז טיפ)] ÷ מספר הסועדים; חשבון של 400 ₪ עם 12% טיפ ל־4 סועדים יוצא 112 ₪ לאדם.",
+      "es": "La parte por persona es [Subtotal × (1 + Propina%)] ÷ Personas; $200 con 15% entre 4 son $57.50 cada uno.",
+      "fr": "La part individuelle est [Sous-total × (1 + Pourboire%)] ÷ Convives ; 200 € avec 15 % à 4 font 57,50 € chacun.",
+      "ar": "حصة الفرد تساوي [المجموع × (1 + نسبة الإكرامية)] ÷ عدد الأفراد؛ فاتورة 200 بإكرامية 15% لأربعة أشخاص تساوي 57.50 للفرد.",
+      "ru": "Доля на гостя равна [Счёт × (1 + Чаевые%)] ÷ Число гостей; счёт 200 с 15% чаевыми на четверых — 57,50 с человека."
+    },
+    "headers": {
+      "en": ["Bill + Tip", "Diners", "Tip Total", "Per Person"],
+      "he": ["סכום + טיפ", "סועדים", "סך הטיפ", "תשלום לסועד"],
+      "es": ["Cuenta + Propina", "Comensales", "Propina Total", "Por Persona"],
+      "fr": ["Addition + Pourboire", "Convives", "Total Pourboire", "Par Personne"],
+      "ar": ["الفاتورة + الإكرامية", "الأفراد", "إجمالي الإكرامية", "للفرد"],
+      "ru": ["Счёт + Чаевые", "Гостей", "Сумма чаевых", "На человека"]
+    },
+    "rows": [
+      { "label": "$120 / ₪400 + 12% Tip", "col1": "2 diners", "col2": "$14.40 / ₪48", "col3": "$67.20 / ₪224" },
+      { "label": "$200 / ₪700 + 15% Tip", "col1": "4 diners", "col2": "$30.00 / ₪105", "col3": "$57.50 / ₪201.25" },
+      { "label": "$360 / ₪1,200 + 18% Tip", "col1": "6 diners", "col2": "$64.80 / ₪216", "col3": "$70.80 / ₪236" },
+      { "label": "$600 / ₪2,000 + 20% Tip", "col1": "8 diners", "col2": "$120.00 / ₪400", "col3": "$90.00 / ₪300" }
+    ],
+    "expertTip": {
+      "en": "Check whether the restaurant already added a service charge for groups of 6 or more before tipping a second time.",
+      "he": "בדקו בקבלה אם כבר נגבו דמי שירות לקבוצה גדולה לפני הוספת טיפ נוסף.",
+      "es": "Verifica si el ticket ya incluye cargo por servicio en grupos grandes antes de añadir propina extra.",
+      "fr": "Vérifiez sur l'addition si le service est déjà inclus avant d'ajouter un pourboire supplémentaire.",
+      "ar": "تحقق من الفاتورة للتأكد مما إذا كانت رسوم الخدمة مضافة تلقائياً للمجموعات الكبيرة.",
+      "ru": "Проверяйте в чеке, не включён ли сервисный сбор за обслуживание большой компании заранее."
+    }
+  },
+  "currency-converter": {
+    "category": "finance",
+    "title": {
+      "en": "Major Currency Pair Reference & FX Spread Benchmarks",
+      "he": "טבלת השוואת שערי חליפין ומרווחי המרה במטבעות מובילים",
+      "es": "Referencia de Divisas Principales y Diferencial Cambiario",
+      "fr": "Repères des Devises Majeures et Marges de Change",
+      "ar": "مرجع أسعار صرف العملات الرئيسية وفارق التحويل",
+      "ru": "Справочник основных валютных пар и комиссий обмена"
+    },
+    "description": {
+      "en": "Understand how bank/card FX markups affect real conversion cost across common travel and transfer amounts.",
+      "he": "השוואת השפעת מרווח ההמרה של בנקים וכרטיסי אשראי על הסכום המתקבל בפועל בהמרות נפוצות.",
+      "es": "Impacto de las comisiones bancarias o de tarjeta en el monto neto recibido al cambiar divisas.",
+      "fr": "Impact des frais de change bancaires sur le montant net perçu lors de conversions courantes.",
+      "ar": "تأثير هوامش التحويل البنكية وبطاقات الائتمان على الصافي المستلم عند تحويل العملات.",
+      "ru": "Как банковский спред и комиссия карты влияют на итоговую сумму при обмене валюты."
+    },
+    "directAnswer": {
+      "en": "Online converters display the mid-market spot rate, whereas retail banks and airport kiosks typically charge a 2%–5% spread—always compare total fees before converting large sums.",
+      "he": "ממירי מט״ח מציגים את השער היציג הבין־בנקאי (Mid-Market), בעוד שבנקים וכרטיסי אשראי גובים לרוב מרווח המרה של 1%–3.5%.",
+      "es": "El tipo medio de mercado refleja la cotización interbancaria; bancos y tarjetas suelen aplicar un margen del 2%–4%.",
+      "fr": "Le taux moyen du marché sert de référence interbancaire, tandis que les banques ajoutent souvent une marge de 1 % à 3,5 %.",
+      "ar": "تعرض المحولات سعر الصرف الوسطي بين البنوك، بينما تفرض المصارف والبطاقات هامشاً يتراوح عادةً بين 1% و3.5%.",
+      "ru": "Калькуляторы показывают межбанковский курс (Mid-Market), тогда как розничные банки и карты обычно добавляют спред 1–4%."
+    },
+    "headers": {
+      "en": ["Conversion Amount", "Mid-Market (0% Fee)", "Low-Fee Fintech (~0.5%)", "Traditional Bank (~3%)"],
+      "he": ["סכום להמרה", "שער אמצע (0%)", "פינטק זול (~0.5%)", "בנק / אשראי (~3%)"],
+      "es": ["Monto a Cambiar", "Tipo Medio (0%)", "Fintech (~0.5%)", "Banco Tradicional (~3%)"],
+      "fr": ["Montant Converti", "Taux Moyen (0%)", "Fintech (~0,5%)", "Banque (~3%)"],
+      "ar": ["المبلغ المحول", "سعر السوق (0%)", "تطبيقات مالية (~0.5%)", "بنك تقليدي (~3%)"],
+      "ru": ["Сумма обмена", "Биржевой курс (0%)", "Финтех (~0,5%)", "Обычный банк (~3%)"]
+    },
+    "rows": [
+      { "label": "$500 Travel Cash", "col1": "Fee: $0.00", "col2": "Fee: ~$2.50", "col3": "Fee: ~$15.00" },
+      { "label": "$2,000 Monthly Invoice", "col1": "Fee: $0.00", "col2": "Fee: ~$10.00", "col3": "Fee: ~$60.00" },
+      { "label": "$10,000 Wire Transfer", "col1": "Fee: $0.00", "col2": "Fee: ~$50.00", "col3": "Fee: ~$300.00" },
+      { "label": "$50,000 Property Deposit", "col1": "Fee: $0.00", "col2": "Fee: ~$250.00", "col3": "Fee: ~$1,500.00" }
+    ],
+    "expertTip": {
+      "en": "When paying abroad by card, always decline Dynamic Currency Conversion (DCC) and choose to be billed in the local currency.",
+      "he": "בתשלום בכרטיס אשראי בחו״ל, בחרו תמיד בחיוב במטבע המקומי של המדינה ולא בהמרה אוטומטית במסוף (DCC).",
+      "es": "Al pagar con tarjeta en el extranjero, elige siempre cobrar en la moneda local para evitar recargos ocultos.",
+      "fr": "À l'étranger par carte, payez toujours en devise locale et refusez la conversion dynamique proposée par le terminal.",
+      "ar": "عند الدفع بالبطاقة في الخارج، اختر دائماً الخصم بالعملة المحلية لتجنب رسوم التحويل المضاعفة.",
+      "ru": "При оплате картой за рубежом всегда выбирайте списание в местной валюте, отказываясь от конвертации терминалом (DCC)."
+    }
+  },
+  "cooking-timer": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Oven Meat Roasting Time & Safe Internal Temperature Guide",
+      "he": "טבלת זמני צלייה בתנור וטמפרטורת ליבה בטוחה לבשר",
+      "es": "Guía de Tiempos de Horno y Temperatura Interna de Carnes",
+      "fr": "Guide des Temps de Cuisson au Four et Températures à Cœur",
+      "ar": "دليل أوقات الشواء بالفرن ودرجة الحرارة الداخلية الآمنة",
+      "ru": "Таблица времени запекания мяса и безопасной температуры внутри"
+    },
+    "description": {
+      "en": "Standard oven roasting durations per kilogram/pound, target thermometer temperatures, and resting times.",
+      "he": "זמני צלייה מומלצים בתנור לפי משקל הנתח, חום תנור, מד חום פנימי ומנוחה לפני פריסה.",
+      "es": "Duración estimada por peso, temperatura objetivo con termómetro y tiempo de reposo recomendado.",
+      "fr": "Temps de cuisson indicatifs selon le poids, température à cœur cible et durée de repos avant découpe.",
+      "ar": "مدة الطهي المقدرة لكل وزن ودرجة حرارة القلب الآمنة وفترة الراحة الموصى بها.",
+      "ru": "Ориентировочное время запекания по весу, целевая температура внутри куска и время отдыха."
+    },
+    "directAnswer": {
+      "en": "Roast beef medium-rare takes ~45–50 minutes per kg (20 min/lb) at 175°C (350°F) to reach 57°C (135°F), while whole chicken requires ~45 min per kg to reach 74°C (165°F) safely.",
+      "he": "צלי בקר במידת מדיום־רייר דורש כ־45–50 דקות לק״ג בחום 175°C עד ליבה של 57°C, ועוף שלם דורש כ־45–50 דקות לק״ג עד 74°C לבטיחות מלאה.",
+      "es": "El rosbif término medio toma ~45 min/kg a 175°C hasta 57°C internos; el pollo entero requiere ~45 min/kg hasta 74°C.",
+      "fr": "Un rôti de bœuf saignant demande ~45 min/kg à 175°C (57°C à cœur) et un poulet entier ~45 min/kg jusqu'à 74°C.",
+      "ar": "يتطلب لحم البقر متوسط النضج ~45 دقيقة/كجم عند 175°م ليصل إلى 57°م، بينما يحتاج الدجاج الكامل للوصول إلى 74°م.",
+      "ru": "Говядина medium-rare запекается ~45 мин на 1 кг при 175°C до 57°C внутри, а целая курица — до безопасных 74°C."
+    },
+    "headers": {
+      "en": ["Meat Cut / Type", "Oven Temp", "Minutes per Kg", "Target Core Temp"],
+      "he": ["סוג הנתח", "טמפ׳ תנור", "דקות לק״ג", "טמפ׳ ליבה יעד"],
+      "es": ["Corte / Tipo", "Temp. Horno", "Minutos por Kg", "Temp. Interna"],
+      "fr": ["Viande / Morceau", "Temp. Four", "Minutes / Kg", "Temp. à Cœur"],
+      "ar": ["نوع اللحم", "حرارة الفرن", "دقائق / كجم", "حرارة القلب"],
+      "ru": ["Вид мяса", "Темп. духовки", "Минут на 1 кг", "Темп. внутри"]
+    },
+    "rows": [
+      { "label": "Beef Roast (Medium-Rare)", "col1": "175°C / 350°F", "col2": "45 – 50 min/kg", "col3": "57°C / 135°F" },
+      { "label": "Whole Chicken", "col1": "190°C / 375°F", "col2": "45 – 50 min/kg", "col3": "74°C / 165°F" },
+      { "label": "Leg of Lamb (Medium)", "col1": "180°C / 355°F", "col2": "50 – 55 min/kg", "col3": "63°C / 145°F" },
+      { "label": "Slow Pulled Shoulder", "col1": "150°C / 300°F", "col2": "110 – 120 min/kg", "col3": "93°C / 200°F" }
+    ],
+    "expertTip": {
+      "en": "Always rest roasted meats loosely tented under foil for 10–15 minutes—internal temperature rises 3–5°C while juices redistribute evenly.",
+      "he": "הניחו לנתח לנוח 10–15 דקות לאחר היציאה מהתנור לפני הפריסה; הטמפרטורה ממשיכה לעלות ב־3–5 מעלות והמיצים נספגים בבשר.",
+      "es": "Deja reposar la carne 10–15 minutos fuera del horno antes de cortar para que los jugos se redistribuyan.",
+      "fr": "Laissez toujours reposer la viande 10 à 15 minutes sous papier alu avant de trancher pour conserver le jus.",
+      "ar": "اترك اللحم يرتاح 10–15 دقيقة بعد الشواء قبل التقطيع للحفاظ على العصارة وتوزيع الحرارة.",
+      "ru": "Дайте мясу «отдохнуть» 10–15 минут под фольгой после духовки — сок равномерно распределится, а температура подрастёт ещё на 3–5°C."
+    }
+  },
+  "unit": {
+    "category": "math",
+    "title": {
+      "en": "Metric ↔ Imperial Core Unit Conversion Benchmarks",
+      "he": "טבלת המרת יחידות אורך, משקל וטמפרטורה (מטרי מול אימפריאלי)",
+      "es": "Tabla de Conversión Métrico ↔ Imperial",
+      "fr": "Table de Conversion Métrique ↔ Impérial",
+      "ar": "مرجع التحويل السريع بين الوحدات المترية والإمبراطورية",
+      "ru": "Справочник перевода метрических и имперских единиц"
+    },
+    "description": {
+      "en": "Exact international conversion factors across everyday length, mass, and Celsius-to-Fahrenheit scales.",
+      "he": "מקדמי המרה מדויקים לשימוש יומיומי בין מטרים, רגליים, קילוגרמים, פאונדים וצלזיוס/פרנהייט.",
+      "es": "Factores exactos internacionales para longitud, peso y escala de temperatura.",
+      "fr": "Coefficients internationaux exacts pour longueurs, masses et températures usuelles.",
+      "ar": "معاملات التحويل الدولية الدقيقة للطول والوزن ودرجات الحرارة اليومية.",
+      "ru": "Точные международные коэффициенты перевода длины, массы и температуры."
+    },
+    "directAnswer": {
+      "en": "1 meter = 3.28084 feet, 1 kilometer = 0.62137 miles, 1 kilogram = 2.20462 pounds, and °F = (°C × 9/5) + 32.",
+      "he": "מטר אחד שווה ל־3.28084 רגל, קילומטר אחד שווה ל־0.62137 מייל, קילוגרם אחד שווה ל־2.20462 פאונד, ו־°F = (°C × 1.8) + 32.",
+      "es": "1 metro = 3.28084 pies, 1 kilómetro = 0.62137 millas, 1 kilogramo = 2.20462 libras y °F = (°C × 1.8) + 32.",
+      "fr": "1 mètre = 3,28084 pieds, 1 kilomètre = 0,62137 mille, 1 kilogramme = 2,20462 livres et °F = (°C × 1,8) + 32.",
+      "ar": "1 متر = 3.28084 قدم، 1 كيلومتر = 0.62137 ميل، 1 كيلوجرام = 2.20462 رطل، والفهرنهايت = (المئوية × 1.8) + 32.",
+      "ru": "1 метр = 3,28084 фута, 1 км = 0,62137 мили, 1 кг = 2,20462 фунта, а °F = (°C × 1,8) + 32."
+    },
+    "headers": {
+      "en": ["Conversion Pair", "Exact Factor", "Quick Example 1", "Quick Example 2"],
+      "he": ["זוג יחידות", "מקדם מדויק", "דוגמה א׳", "דוגמה ב׳"],
+      "es": ["Conversión", "Factor Exacto", "Ejemplo 1", "Ejemplo 2"],
+      "fr": ["Conversion", "Facteur Exact", "Exemple 1", "Exemple 2"],
+      "ar": ["التحويل", "المعامل الدقيق", "مثال 1", "مثال 2"],
+      "ru": ["Пара единиц", "Точный коэффициент", "Пример 1", "Пример 2"]
+    },
+    "rows": [
+      { "label": "Meters ↔ Feet", "col1": "× 3.28084", "col2": "10 m = 32.81 ft", "col3": "100 ft = 30.48 m" },
+      { "label": "Kilometers ↔ Miles", "col1": "× 0.62137", "col2": "10 km = 6.21 mi", "col3": "60 mi = 96.56 km" },
+      { "label": "Kilograms ↔ Pounds", "col1": "× 2.20462", "col2": "70 kg = 154.32 lbs", "col3": "180 lbs = 81.65 kg" },
+      { "label": "Celsius ↔ Fahrenheit", "col1": "(°C × 1.8) + 32", "col2": "20°C = 68°F", "col3": "37°C = 98.6°F" }
+    ],
+    "expertTip": {
+      "en": "For scientific, engineering, pressure, torque, or viscosity conversions beyond everyday units, use our Scientific Unit Engine.",
+      "he": "להמרות מדעיות והנדסיות מתקדמות כגון לחץ, אנרגיה, מומנט, צמיגות וקצב זרימה, השתמשו במנוע היחידות המדעי.",
+      "es": "Para presión, energía, par o viscosidad, utiliza nuestro Motor de Unidades Científicas.",
+      "fr": "Pour la pression, le couple, l'énergie ou la viscosité, utilisez notre Moteur d'Unités Scientifiques.",
+      "ar": "للوحدات الهندسية مثل الضغط والطاقة والعزم واللزوجة، استخدم محرك الوحدات العلمية.",
+      "ru": "Для инженерных величин (давление, энергия, крутящий момент, вязкость) откройте научный конвертер величин."
+    }
+  },
+  "tip": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Restaurant Tipping & Etiquette Benchmarks (10% to 22%)",
+      "he": "טבלת תשר (טיפ) מקובלת במסעדות לפי סכום החשבון",
+      "es": "Tabla Rápida de Propinas en Restaurantes (10% a 22%)",
+      "fr": "Barème Rapide de Pourboires (10% à 22%)",
+      "ar": "جدول الإكرامية السريع في المطاعم (10% إلى 22%)",
+      "ru": "Таблица расчёта чаевых в ресторане (10%–22%)"
+    },
+    "description": {
+      "en": "Quick reference for gratuity amounts and final totals across common dining check sizes.",
+      "he": "התמצאות מהירה בסכום הטיפ ובחשבון הסופי לפי אחוזי תשר נפוצים בישראל ובעולם.",
+      "es": "Referencia rápida de propina y total final para cuentas habituales.",
+      "fr": "Calcul instantané du pourboire et du total pour les montants d'addition fréquents.",
+      "ar": "مرجع سريع لقيمة الإكرامية والإجمالي النهائي لفواتير الطعام الشائعة.",
+      "ru": "Быстрая шпаргалка по сумме чаевых и итоговому счёту."
+    },
+    "directAnswer": {
+      "en": "Standard full-service dining tips range from 10%–12% in much of Europe and Israel up to 15%–20% in North America; Tip = Bill × (Tip% ÷ 100).",
+      "he": "אחוז הטיפ המקובל בשירות מלא עומד לרוב על 10%–12% בישראל ואירופה, ו־15%–20% בצפון אמריקה; חישוב הטיפ הוא סכום החשבון × (אחוז הטיפ ÷ 100).",
+      "es": "La propina estándar suele ser del 10%–15% en España y Latinoamérica y del 15%–20% en EE. UU.",
+      "fr": "Le pourboire habituel varie de 10 % en Europe (service souvent compris) à 15 %–20 % en Amérique du Nord.",
+      "ar": "تتراوح الإكرامية القياسية عادةً بين 10%–15% في معظم الدول وتصل إلى 15%–20% في أمريكا الشمالية.",
+      "ru": "Обычные чаевые при хорошем обслуживании составляют 10–12% в Европе и Израиле и 15–20% в Северной Америке."
+    },
+    "headers": {
+      "en": ["Bill Subtotal", "10% Tip / Total", "15% Tip / Total", "20% Tip / Total"],
+      "he": ["סכום החשבון", "טיפ 10% / סה״כ", "טיפ 15% / סה״כ", "טיפ 20% / סה״כ"],
+      "es": ["Subtotal", "10% / Total", "15% / Total", "20% / Total"],
+      "fr": ["Sous-total", "10% / Total", "15% / Total", "20% / Total"],
+      "ar": ["قيمة الفاتورة", "10% / الإجمالي", "15% / الإجمالي", "20% / الإجمالي"],
+      "ru": ["Сумма счёта", "10% / Итого", "15% / Итого", "20% / Итого"]
+    },
+    "rows": [
+      { "label": "$50 / ₪150", "col1": "$5 / $55 · ₪15 / ₪165", "col2": "$7.50 / $57.50 · ₪22.5 / ₪172.5", "col3": "$10 / $60 · ₪30 / ₪180" },
+      { "label": "$100 / ₪300", "col1": "$10 / $110 · ₪30 / ₪330", "col2": "$15 / $115 · ₪45 / ₪345", "col3": "$20 / $120 · ₪60 / ₪360" },
+      { "label": "$180 / ₪500", "col1": "$18 / $198 · ₪50 / ₪550", "col2": "$27 / $207 · ₪75 / ₪575", "col3": "$36 / $216 · ₪100 / ₪600" },
+      { "label": "$250 / ₪800", "col1": "$25 / $275 · ₪80 / ₪880", "col2": "$37.5 / $287.5 · ₪120 / ₪920", "col3": "$50 / $300 · ₪160 / ₪960" }
+    ],
+    "expertTip": {
+      "en": "Calculate gratuity percentages on the pre-tax subtotal to keep tipping fair and consistent.",
+      "he": "כדי לשמור על דיוק והגינות במדינות עם מס מכירה נוסף, נהוג לחשב את הטיפ על סכום המנות לפני תוספת מס מקומי.",
+      "es": "Calcula la propina sobre el importe antes de impuestos para mayor precisión.",
+      "fr": "Dans les pays où la taxe est ajoutée à la fin, calculez le pourboire sur le montant hors taxes.",
+      "ar": "في الدول التي تُضاف فيها الضريبة لاحقاً، يُفضّل احتساب الإكرامية على المبلغ الأساسي قبل الضريبة.",
+      "ru": "В странах, где налог начисляется поверх меню, чаевые принято считать от суммы до налогов."
+    }
+  },
+  "age": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Chronological Age Milestones in Days, Weeks & Hours",
+      "he": "טבלת ציוני דרך של גיל מדויק בימים, שבועות ושעות",
+      "es": "Hitos de Edad Cronológica en Días, Semanas y Horas",
+      "fr": "Repères d'Âge Exact en Jours, Semaines et Heures",
+      "ar": "محطات العمر الدقيقة بالأيام والأسابيع والساعات",
+      "ru": "Возрастные рубежи в днях, неделях и часах"
+    },
+    "description": {
+      "en": "Approximate cumulative days, weeks, and hours lived at major chronological age milestones (including leap years).",
+      "he": "מספר הימים, השבועות והשעות המצטבר בגילי ציון דרך נפוצים (כולל שנים מעוברות).",
+      "es": "Días, semanas y horas aproximadas acumuladas en edades clave incluyendo años bisiestos.",
+      "fr": "Nombre approximatif de jours, semaines et heures vécus aux grands âges clés (années bissextiles incluses).",
+      "ar": "الأيام والأسابيع والساعات التقريبية المتراكمة عند محطات العمر الرئيسية.",
+      "ru": "Ориентировочное число прожитых дней, недель и часов на ключевых возрастных отметках."
+    },
+    "directAnswer": {
+      "en": "Exact chronological age counts completed calendar years, months, and remaining days accounting for 30/31-day months and leap years (~365.2425 days/year).",
+      "he": "חישוב גיל מדויק מונה שנים שלמות, חודשים קלנדריים וימים משלימים תוך התחשבות באורך החודשים המשתנה ובשנים מעוברות (~365.2425 ימים בשנה).",
+      "es": "La edad exacta calcula años completos, meses reales de 28–31 días y días restantes incluyendo años bisiestos.",
+      "fr": "L'âge exact comptabilise les années révolues, mois réels et jours restants en incluant les années bissextiles.",
+      "ar": "يحسب العمر الدقيق السنوات الكاملة والشهور والأيام المتبقية مع احتساب السنوات الكبيسة بدقة.",
+      "ru": "Точный возраст учитывает полные годы, фактическую длину каждого месяца и високосные годы (~365,2425 дня/год)."
+    },
+    "headers": {
+      "en": ["Milestone Age", "Approx. Days Lived", "Approx. Weeks", "Approx. Hours"],
+      "he": ["גיל ציון דרך", "ימים מצטברים", "שבועות", "שעות מצטברות"],
+      "es": ["Edad", "Días Aprox.", "Semanas", "Horas Aprox."],
+      "fr": ["Âge Clé", "Jours Vécus Env.", "Semaines", "Heures Env."],
+      "ar": ["العمر", "الأيام التقريبية", "الأسابيع", "الساعات التقريبية"],
+      "ru": ["Возраст", "Дней (прибл.)", "Недель", "Часов (прибл.)"]
+    },
+    "rows": [
+      { "label": "18 Years (Adulthood)", "col1": "~6,574 days", "col2": "~939 weeks", "col3": "~157,788 hrs" },
+      { "label": "30 Years", "col1": "~10,957 days", "col2": "~1,565 weeks", "col3": "~262,974 hrs" },
+      { "label": "40 Years", "col1": "~14,610 days", "col2": "~2,087 weeks", "col3": "~350,632 hrs" },
+      { "label": "65 Years (Retirement Benchmark)", "col1": "~23,741 days", "col2": "~3,391 weeks", "col3": "~569,780 hrs" }
+    ],
+    "expertTip": {
+      "en": "Did you know your 10,000th day alive falls roughly 4.5 months after your 27th birthday?",
+      "he": "טיפ מעניין: יום ה־10,000 לחיים נחגג בערך בגיל 27 שנים ו־4.5 חודשים — בדקו את התאריך המדויק שלכם למעלה!",
+      "es": "Dato curioso: tu día número 10,000 de vida ocurre aproximadamente a los 27 años y 4 meses.",
+      "fr": "Le saviez-vous ? Votre 10 000e jour de vie arrive environ 4,5 mois après vos 27 ans.",
+      "ar": "هل تعلم أن يومك الـ 10,000 من الحياة يوافق عمر 27 عاماً و4.5 أشهر تقريباً؟",
+      "ru": "Интересный факт: 10 000-й день жизни наступает примерно через 4,5 месяца после вашего 27-летия."
+    }
+  },
+  "roi": {
+    "category": "finance",
+    "title": {
+      "en": "Total ROI vs Annualized CAGR Benchmarks ($10,000 Invested)",
+      "he": "טבלת השוואת ROI מצטבר מול תשואה שנתית משוקללת (CAGR)",
+      "es": "Comparativa ROI Total vs Retorno Anualizado (CAGR)",
+      "fr": "Comparatif ROI Global vs Rendement Annualisé (TCAC)",
+      "ar": "مقارنة العائد الإجمالي (ROI) مقابل العائد السنوي المركب (CAGR)",
+      "ru": "Сравнение общего ROI и среднегодовой доходности (CAGR)"
+    },
+    "description": {
+      "en": "Why evaluating Return on Investment alongside holding duration (CAGR) reveals true investment performance.",
+      "he": "מדוע אותו אחוז תשואה כולל משקף ביצועים שונים לגמרי כשמשווים בין שנה, 3 שנים ו־10 שנים.",
+      "es": "Cómo cambia la rentabilidad anualizada real para un mismo ROI total según los años de inversión.",
+      "fr": "Pourquoi un même ROI global représente un rendement annuel très différent selon la durée de détention.",
+      "ar": "كيف يختلف العائد السنوي الفعلي لنفس نسبة العائد الإجمالي حسب مدة الاحتفاظ بالاستثمار.",
+      "ru": "Почему одинаковый общий ROI даёт совершенно разную среднегодовую доходность на сроке 1, 3 и 10 лет."
+    },
+    "directAnswer": {
+      "en": "Total ROI = [(Final Value − Initial Cost) ÷ Initial Cost] × 100%, while Annualized ROI (CAGR) = (Final ÷ Initial)^(1/Years) − 1, enabling fair comparisons across unequal time horizons.",
+      "he": "תשואה כוללת (ROI) מחושבת כרווח חלקי עלות, אך תשואה שנתית משוקללת (CAGR) מתקננת את התקופה ומאפשרת השוואה הוגנת בין עסקאות בעלות טווחי זמן שונים.",
+      "es": "El ROI total mide ganancia global; la tasa anualizada CAGR = (Final ÷ Inicial)^(1/Años) − 1 normaliza plazos distintos.",
+      "fr": "Le ROI mesure le gain global ; le taux annualisé TCAC = (Final ÷ Initial)^(1/Années) − 1 compare équitablement les durées.",
+      "ar": "يقيس العائد الإجمالي الربح الكلي، بينما يوازن CAGR العائد على أساس سنوي لمقارنة الاستثمارات مختلفة المدة.",
+      "ru": "Общий ROI показывает суммарный прирост, а CAGR = (Итог ÷ Старт)^(1/Лет) − 1 позволяет честно сравнивать сделки с разным сроком."
+    },
+    "headers": {
+      "en": ["Outcome on $10,000", "Total ROI", "Holding Term", "Annualized CAGR"],
+      "he": ["שווי סופי על 10,000", "תשואה כוללת (ROI)", "תקופת החזקה", "תשואה שנתית (CAGR)"],
+      "es": ["Resultado sobre $10k", "ROI Total", "Plazo", "CAGR Anualizado"],
+      "fr": ["Valeur Finale (10k)", "ROI Global", "Durée", "TCAC Annualisé"],
+      "ar": ["النتيجة على 10,000", "ROI الإجمالي", "المدة", "CAGR السنوي"],
+      "ru": ["Итог при старте 10k", "Общий ROI", "Срок", "CAGR в год"]
+    },
+    "rows": [
+      { "label": "Ending $12,000 (+$2k)", "col1": "+20.0%", "col2": "1 Year", "col3": "20.00% / yr" },
+      { "label": "Ending $15,000 (+$5k)", "col1": "+50.0%", "col2": "3 Years", "col3": "14.47% / yr" },
+      { "label": "Ending $20,000 (2× Double)", "col1": "+100.0%", "col2": "5 Years", "col3": "14.87% / yr" },
+      { "label": "Ending $20,000 (2× Double)", "col1": "+100.0%", "col2": "10 Years", "col3": "7.18% / yr" }
+    ],
+    "expertTip": {
+      "en": "Never rank a 5-year 100% total return above a 2-year 50% return without checking CAGR (7.18% vs 22.47% annualized!).",
+      "he": "אל תסתנוורו מאחוז ROI כולל ללא בדיקת CAGR — הכפלת כסף ב־10 שנים (7.18% לשנה) נמוכה משמעותית מתשואה של 50% בשנתיים (22.47% לשנה).",
+      "es": "Compara siempre inversiones de distinta duración mediante su tasa anualizada CAGR y no solo el ROI total.",
+      "fr": "Utilisez systématiquement le TCAC annualisé plutôt que le seul ROI brut pour comparer deux placements de durées différentes.",
+      "ar": "قارن دائماً الاستثمارات متفاوتة المدة عبر العائد السنوي المركب CAGR وليس العائد الإجمالي فقط.",
+      "ru": "Всегда сравнивайте вложения разной длительности через годовой CAGR, а не только по суммарному ROI."
+    }
+  },
+  "margin": {
+    "category": "finance",
+    "title": {
+      "en": "Gross Profit Margin vs Markup Conversion Benchmarks",
+      "he": "טבלת המרה בין מרווח רווח גולמי (Margin) להעמסת תמחור (Markup)",
+      "es": "Tabla de Conversión entre Margen Bruto y Recargo (Markup)",
+      "fr": "Table de Correspondance Marge Brute et Coefficient (Markup)",
+      "ar": "جدول التحويل بين هامش الربح ونسبة الزيادة (Markup)",
+      "ru": "Таблица соотношения валовой маржи и торговой наценки"
+    },
+    "description": {
+      "en": "Why a 50% markup on cost only produces a 33.3% gross profit margin on the selling price.",
+      "he": "הקשר המתמטי בין אחוז התוספת על העלות (Markup) לבין שיעור הרווח הגולמי מתוך מחיר המכירה (Margin).",
+      "es": "Relación matemática entre recargo sobre costo y margen bruto real sobre precio de venta.",
+      "fr": "Correspondance exacte entre taux de marge sur coût d'achat (markup) et taux de marque sur prix de vente.",
+      "ar": "العلاقة الرياضية الدقيقة بين نسبة الزيادة على التكلفة وهامش الربح الإجمالي من سعر البيع.",
+      "ru": "Почему торговая наценка 50% на себестоимость даёт лишь 33,3% маржи от цены продажи."
+    },
+    "directAnswer": {
+      "en": "Gross Margin % = (Price − Cost) ÷ Price, whereas Markup % = (Price − Cost) ÷ Cost. A 50% markup on a $100 cost yields a $150 selling price and a 33.33% gross margin.",
+      "he": "מרווח הרווח (Margin) נמדד מתוך מחיר המכירה הסופי, בעוד ש־Markup נמדד מתוך עלות הרכש. על מוצר שעולה 100 ₪ ונמכר ב־150 ₪, ה־Markup הוא 50% אך המרווח הגולמי הוא 33.3%.",
+      "es": "Margen % = (Precio − Costo) ÷ Precio, mientras que Recargo % = (Precio − Costo) ÷ Costo; un recargo del 50% equivale a un margen del 33.3%.",
+      "fr": "Taux de marque = (Prix − Coût) ÷ Prix, tandis que Markup = (Prix − Coût) ÷ Coût ; 50 % de markup donne 33,33 % de marge sur vente.",
+      "ar": "هامش الربح = (السعر − التكلفة) ÷ السعر، بينما نسبة الزيادة = (السعر − التكلفة) ÷ التكلفة.",
+      "ru": "Маржа = (Цена − Себестоимость) ÷ Цена, а Наценка = (Цена − Себестоимость) ÷ Себестоимость; наценка 50% равна марже 33,33%."
+    },
+    "headers": {
+      "en": ["Markup on Cost", "Gross Margin %", "Multiplier (Price/Cost)", "Profit on $100 Cost"],
+      "he": ["העמסה (Markup)", "מרווח גולמי (Margin)", "מכפיל מחיר", "רווח על עלות 100"],
+      "es": ["Recargo (Markup)", "Margen Bruto", "Multiplicador", "Ganancia en $100"],
+      "fr": ["Markup sur Coût", "Marge sur Vente", "Coefficient", "Gain sur Coût 100 €"],
+      "ar": ["نسبة الزيادة", "هامش الربح", "معامل السعر", "الربح على تكلفة 100"],
+      "ru": ["Наценка (Markup)", "Маржа (Margin)", "Множитель цены", "Прибыль со 100"]
+    },
+    "rows": [
+      { "label": "Low Retail Margin", "col1": "25.0%", "col2": "20.0%", "col3": "1.25× ($125 / +$25)" },
+      { "label": "Standard Wholesale", "col1": "33.3%", "col2": "25.0%", "col3": "1.33× ($133 / +$33)" },
+      { "label": "Balanced Commerce", "col1": "50.0%", "col2": "33.3%", "col3": "1.50× ($150 / +$50)" },
+      { "label": "Keystone Retail (Double)", "col1": "100.0%", "col2": "50.0%", "col3": "2.00× ($200 / +$100)" }
+    ],
+    "expertTip": {
+      "en": "To hit a target Gross Margin %, compute Selling Price = Cost ÷ (1 − Margin%)—never multiply Cost × (1 + Margin%) or you will underprice.",
+      "he": "כדי לתמחר לפי יעד Margin (ולא Markup), חלקו את העלות ב־(1 פחות אחוז המרווח) — הכפלה ב־(1 + Margin) תיתן מחיר נמוך מהרצוי.",
+      "es": "Para lograr un margen objetivo exacto, calcula Precio = Costo ÷ (1 − Margen).",
+      "fr": "Pour atteindre un taux de marque précis, divisez le coût par (1 − Marge cible) au lieu de multiplier.",
+      "ar": "للوصول إلى هامش ربح مستهدف بدقة، احسب السعر = التكلفة ÷ (1 − نسبة الهامش).",
+      "ru": "Чтобы получить нужную маржу, делите себестоимость на (1 − Целевая маржа), а не умножайте на (1 + маржа)."
+    }
+  },
+  "freelance-net-income": {
+    "category": "finance",
+    "title": {
+      "en": "Freelancer Gross Revenue to Estimated Take-Home Net Benchmarks",
+      "he": "טבלת הערכת נטו לעצמאים (פדיון מול הוצאות מוכרות, מיסים והפרשות)",
+      "es": "Estimación de Ingreso Neto para Freelancers según Facturación",
+      "fr": "Estimation du Revenu Net Freelance selon Chiffre d'Affaires",
+      "ar": "تقدير صافي دخل العمل الحر مقابل الإيرادات والمصروفات",
+      "ru": "Ориентировочный чистый доход фрилансера после расходов и налогов"
+    },
+    "description": {
+      "en": "Illustrative monthly retention breakdown after deductible business expenses, social security, pension, and income tax.",
+      "he": "המחשת שיעור ההכנסה הפנויה נטו ממחזור חודשי לאחר ניכוי הוצאות עסקיות, מס הכנסה, ביטוח לאומי והפרשת פנסיה.",
+      "es": "Desglose orientativo de ingreso neto disponible tras gastos deducibles, seguridad social e impuestos.",
+      "fr": "Répartition indicative du revenu net après frais professionnels, cotisations sociales et impôt.",
+      "ar": "تقدير الدخل الصافي المتبقي بعد خصم نفقات العمل والتأمينات الاجتماعية والضرائب.",
+      "ru": "Примерная доля чистого дохода «на руки» после вычета деловых расходов, страховых взносов и налогов."
+    },
+    "directAnswer": {
+      "en": "Independent freelancers typically retain 55%–72% of gross billing as net take-home cash after deductible expenses, self-employment social taxes, pension, and income tax.",
+      "he": "עצמאי או פרילנסר שומר ביד לרוב כ־55%–72% מהמחזור (לפני מע״מ) כנטו פנוי, תלוי בהוצאות המוכרות ובמדרגות המס והביטוח הלאומי.",
+      "es": "Los freelancers suelen retener entre el 55% y el 72% de su facturación bruta tras gastos, aportes e impuestos.",
+      "fr": "Les indépendants conservent généralement entre 55 % et 72 % de leur chiffre d'affaires brut en net disponible.",
+      "ar": "يحتفظ المستقلون عادةً بنحو 55% إلى 72% من إجمالي الفوترة كدخل صافي بعد النفقات والضرائب والتأمينات.",
+      "ru": "Фрилансер и самозанятый обычно оставляет себе около 55–72% от валовой выручки после всех взносов и налогов."
+    },
+    "headers": {
+      "en": ["Monthly Billing", "Deductible Expenses (15%)", "Est. Taxes & Social", "Est. Net Take-Home"],
+      "he": ["מחזור חודשי (לפני מע״מ)", "הוצאות מוכרות (15%)", "מיסים, ב״ל ופנסיה", "נטו משוער ביד"],
+      "es": ["Facturación Mensual", "Gastos Deducibles (15%)", "Impuestos y Aportes", "Neto Estimado"],
+      "fr": ["CA Mensuel HT", "Frais Pro (15%)", "Charges & Impôts", "Net Estimé"],
+      "ar": ["الإيراد الشهري", "نفقات العمل (15%)", "الضرائب والتأمينات", "الصافي التقديري"],
+      "ru": ["Выручка в месяц", "Расходы (15%)", "Налоги и взносы", "На руки (примерно)"]
+    },
+    "rows": [
+      { "label": "Starter Freelancer ($4,000 / ₪15,000)", "col1": "$600 / ₪2,250", "col2": "~$850 / ₪3,100", "col3": "~$2,550 / ₪9,650 (64%)" },
+      { "label": "Mid-Level ($8,000 / ₪28,000)", "col1": "$1,200 / ₪4,200", "col2": "~$2,100 / ₪7,300", "col3": "~$4,700 / ₪16,500 (59%)" },
+      { "label": "Senior Consultant ($14,000 / ₪45,000)", "col1": "$2,100 / ₪6,750", "col2": "~$4,300 / ₪13,800", "col3": "~$7,600 / ₪24,450 (54%)" }
+    ],
+    "expertTip": {
+      "en": "Set aside 30%–35% of every client payment immediately into a separate tax & pension sub-account so quarterly filings never strain cash flow.",
+      "he": "הפרישו 30%–35% מכל חשבונית שמתקבלת לחשבון משנה ייעודי למקדמות מס, מע״מ ופנסיה כדי להימנע מהפתעות בסוף שנה.",
+      "es": "Reserva el 30% de cada cobro en una cuenta aparte para pagos trimestrales de impuestos y aportes.",
+      "fr": "Provisionnez 30 à 35 % de chaque facture encaissée sur un compte dédié aux cotisations sociales et fiscales.",
+      "ar": "خصص 30%–35% من كل دفعة مستلمة في حساب منفصل لتغطية التزامات الضرائب والتقاعد بسلاسة.",
+      "ru": "Сразу откладывайте 30–35% с каждого поступления от клиента на отдельный счёт под налоги и взносы."
+    }
+  },
+  "debt-snowball": {
+    "category": "finance",
+    "title": {
+      "en": "Debt Snowball vs Minimum-Only Repayment ($22,000 Combined Debt)",
+      "he": "השוואת סילוק חובות בשיטת כדור השלג מול תשלום מינימום",
+      "es": "Bola de Nieve vs Pago Mínimo ($22,000 de Deuda Total)",
+      "fr": "Méthode Boule de Neige vs Paiement Minimum (22 000 € de Dettes)",
+      "ar": "طريقة كرة الثلج مقابل السداد الأدنى (إجمالي دين 22,000)",
+      "ru": "Метод снежного кома против минимальных платежей (долг 22 000)"
+    },
+    "description": {
+      "en": "How rolling each paid-off installment into the next smallest balance slashes payoff years and total interest.",
+      "he": "החיסכון בזמן ובריבית כאשר מעבירים כל החזר חודשי שהתפנה אל החוב הקטן הבא.",
+      "es": "Ahorro en plazo e intereses al reinvertir cada cuota liberada en la siguiente deuda más pequeña.",
+      "fr": "Économie de durée et d'intérêts en reportant chaque mensualité libérée sur la dette suivante.",
+      "ar": "كيف يؤدي تدوير كل قسط منتهٍ إلى الدين التالي الأصغر إلى تقليص السنوات والفوائد.",
+      "ru": "Сколько лет и процентов экономит перенос освободившегося платежа на следующий долг."
+    },
+    "directAnswer": {
+      "en": "The Debt Snowball method pays minimums on all balances while directing every extra dollar—plus freed payments from closed loans—into the smallest balance first, accelerating freedom by years.",
+      "he": "שיטת כדור השלג משלמת תשלומי בסיס על כל ההלוואות ומפנה את מלוא העודף החודשי לסגירת ההלוואה הקטנה ביותר — ולאחר סגירתה מגלגלת את כל הסכום להלוואה הבאה.",
+      "es": "La bola de nieve ataca primero la deuda más pequeña con todo el extra mensual y luego suma sus cuotas a la siguiente.",
+      "fr": "La méthode boule de neige rembourse d'abord le plus petit solde puis cumule les mensualités libérées sur les dettes suivantes.",
+      "ar": "تستهدف طريقة كرة الثلج أصغر رصيد أولاً بكل المبلغ الإضافي ثم تدور دفعته للدين التالي لتسريع التحرر المالي.",
+      "ru": "Метод снежного кома направляет все доплаты в самый маленький долг, а после его закрытия переносит весь платёж на следующий."
+    },
+    "headers": {
+      "en": ["Extra Monthly Boost", "Payoff Timeline", "Total Interest Paid", "Interest Saved vs Base"],
+      "he": ["תוספת חודשית מעבר למינימום", "זמן עד סגירת כל החובות", "סך ריבית משולמת", "חיסכון בריבית"],
+      "es": ["Abono Extra Mensual", "Plazo Total", "Intereses Pagados", "Ahorro Logrado"],
+      "fr": ["Effort Mensuel Extra", "Durée Totale", "Intérêts Payés", "Intérêts Économisés"],
+      "ar": ["الدفعة الإضافية", "المدة الإجمالية", "الفوائد المدفوعة", "التوفير في الفوائد"],
+      "ru": ["Доплата в месяц", "Срок закрытия", "Всего процентов", "Экономия процентов"]
+    },
+    "rows": [
+      { "label": "$0 Extra (Minimum Roll-Over Only)", "col1": "44 months (3.7 yrs)", "col2": "$4,420", "col3": "Baseline ($0)" },
+      { "label": "+$150/mo Snowball Boost", "col1": "30 months (2.5 yrs)", "col2": "$2,890", "col3": "$1,530 saved" },
+      { "label": "+$350/mo Aggressive Boost", "col1": "21 months (1.8 yrs)", "col2": "$1,960", "col3": "$2,460 saved" }
+    ],
+    "expertTip": {
+      "en": "Closing a small debt inside the first 60–90 days creates momentum; if APR differences exceed 10%, compare Snowball against paying the highest APR (Avalanche) first.",
+      "he": "סגירת חוב קטן כבר בחודשים הראשונים מעניקה מומנטום פסיכולוגי חזק; אם הפער בריביות עצום, בדקו גם סדר מהריבית הגבוהה לנמוכה.",
+      "es": "Liquidar una deuda pequeña pronto da impulso psicológico; si las tasas varían mucho, compara también con el método Avalancha.",
+      "fr": "Solder rapidement une petite dette renforce la motivation ; si les taux diffèrent fortement, comparez avec l'ordre par taux le plus élevé.",
+      "ar": "إغلاق دين صغير مبكراً يمنح زخماً نفسياً قوياً، ومع فروق الفائدة الكبيرة قارن بالترتيب حسب أعلى فائدة.",
+      "ru": "Быстрое закрытие первого мелкого долга даёт сильную мотивацию, но при большом разбросе ставок сравните результат с методом «Лавина»."
+    }
+  },
+  "fuel-split": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Road Trip Fuel Cost & Passenger Split Benchmarks",
+      "he": "טבלת עלות דלק לנסיעה וחלוקה בין נוסעים (קארפול וטיולים)",
+      "es": "Referencia de Costo de Combustible y Reparto por Pasajero",
+      "fr": "Repères de Coût Carburant et Partage par Passager",
+      "ar": "مرجع تكلفة وقود الرحلات وتقاسمها بين الركاب",
+      "ru": "Справочник стоимости бензина на поездку и доли на пассажира"
+    },
+    "description": {
+      "en": "Estimated total fuel expense and per-person split across typical highway distances and fuel efficiency.",
+      "he": "עלות דלק משוערת לנסיעות בינעירוניות לפי מרחק, צריכת דלק ממוצעת וחלוקה בין 2–4 נוסעים.",
+      "es": "Gasto total estimado y costo por pasajero según distancia y consumo medio.",
+      "fr": "Coût carburant estimé et part individuelle selon kilométrage, consommation et passagers.",
+      "ar": "التكلفة التقديرية للوقود ونصيب كل راكب حسب المسافة واستهلاك السيارة.",
+      "ru": "Расчёт затрат на топливо и доли каждого пассажира для популярных расстояний."
+    },
+    "directAnswer": {
+      "en": "Total Fuel Cost = (Trip Distance ÷ Economy km/L) × Fuel Price per Liter (or (Distance ÷ MPG) × Price/Gallon), divided equally among riders.",
+      "he": "עלות הדלק = (מרחק בק״מ ÷ ק״מ לליטר) × מחיר לליטר, ומתחלקת שווה בשווה בין הנוסעים ברכב.",
+      "es": "Costo Total = (Distancia × Consumo/100km) × Precio por Litro, dividido entre los ocupantes.",
+      "fr": "Coût Total = (Distance × L/100km ÷ 100) × Prix/Litre, réparti entre les occupants.",
+      "ar": "التكلفة = (المسافة ÷ استهلاك الوقود) × سعر اللتر، مقسمة بالتساوي على الركاب.",
+      "ru": "Стоимость поездки = (Расстояние × Расход л/100км ÷ 100) × Цена литра, делённая на число участников."
+    },
+    "headers": {
+      "en": ["Trip Distance", "Liters Needed (7.5L/100km)", "Est. Total Fuel Cost", "Split 4 Riders"],
+      "he": ["מרחק נסיעה", "ליטרים (7.5 ל׳/100 ק״מ)", "עלות דלק כוללת", "חלוקה ל־4 נוסעים"],
+      "es": ["Distancia", "Litros (7.5L/100km)", "Costo Total", "Entre 4 Personas"],
+      "fr": ["Distance", "Litres (7,5L/100km)", "Coût Carburant", "Pour 4 Passagers"],
+      "ar": ["المسافة", "اللترات (7.5 لتر/100كم)", "التكلفة الإجمالية", "حصة 4 ركاب"],
+      "ru": ["Дистанция", "Литров (7,5 л/100км)", "Цена топлива", "На 4 человек"]
+    },
+    "rows": [
+      { "label": "100 km City Hop (~62 mi)", "col1": "7.5 L", "col2": "$11.25 / ₪54", "col3": "$2.81 / ₪13.50" },
+      { "label": "250 km Regional (~155 mi)", "col1": "18.8 L", "col2": "$28.13 / ₪135", "col3": "$7.03 / ₪33.75" },
+      { "label": "500 km Weekend Road Trip", "col1": "37.5 L", "col2": "$56.25 / ₪270", "col3": "$14.06 / ₪67.50" },
+      { "label": "1,000 km Cross-Country", "col1": "75.0 L", "col2": "$112.50 / ₪540", "col3": "$28.13 / ₪135.00" }
+    ],
+    "expertTip": {
+      "en": "Remember to factor in highway tolls, parking, and ~15% extra consumption for mountain climbs, roof racks, or heavy AC use.",
+      "he": "אל תשכחו להוסיף לחישוב הנסיעה המשותפת כבישי אגרה וחניונים, ולשקלל כ־10%–15% תוספת צריכה בעליות תלולות.",
+      "es": "Incluye peajes, aparcamiento y un +10% en trayectos de montaña o carga pesada.",
+      "fr": "Pensez à ajouter les péages, le stationnement et +10 % en conduite montagne ou coffre de toit.",
+      "ar": "لا تنسَ إضافة رسوم الطرق السريعة والمواقف وهامش 10% إضافي للطرق الجبلية.",
+      "ru": "Учитывайте также платные трассы, парковку и до 10–15% перерасхода на горных серпантинах или с кондиционером."
+    }
+  },
+  "goal-savings": {
+    "category": "finance",
+    "title": {
+      "en": "Required Monthly Deposit to Reach Financial Goals (6% Annual Return)",
+      "he": "טבלת הפקדה חודשית נדרשת להשגת יעד חיסכון (תשואה שנתית 6%)",
+      "es": "Ahorro Mensual Requerido por Meta Financiera (6% Anual)",
+      "fr": "Épargne Mensuelle Requise selon Objectif (6% Annuel)",
+      "ar": "الإيداع الشهري المطلوب لتحقيق الأهداف المالية (عائد 6%)",
+      "ru": "Ежемесячный взнос для достижения финансовой цели (6% годовых)"
+    },
+    "description": {
+      "en": "Monthly savings amounts needed across 3, 5, and 10-year timelines assuming $0 initial balance and 6% APY.",
+      "he": "כמה צריך להפקיד מדי חודש כדי להגיע לסכום היעד תוך 3, 5 או 10 שנים (בתשואה של 6%).",
+      "es": "Cuota mensual necesaria para alcanzar metas financieras en 3, 5 o 10 años al 6% anual.",
+      "fr": "Effort d'épargne mensuel pour constituer votre capital cible en 3, 5 ou 10 ans à 6 %.",
+      "ar": "المبلغ الشهري المطلوب للوصول إلى هدف الادخار خلال 3 أو 5 أو 10 سنوات بعائد 6%.",
+      "ru": "Сколько нужно откладывать ежемесячно для достижения цели за 3, 5 или 10 лет под 6%."
+    },
+    "directAnswer": {
+      "en": "Saving $50,000 in 5 years at 6% annual return requires ~$716/month (~$43,000 deposited + ~$7,000 earned in compound growth); stretching to 10 years halves the monthly effort to ~$305/month.",
+      "he": "כדי להגיע ליעד של 200,000 ₪ תוך 5 שנים ב־6% תשואה נדרשת הפקדה של כ־2,866 ₪ בחודש; פריסה ל־10 שנים מקטינה את המאמץ החודשי לכ־1,220 ₪ בלבד.",
+      "es": "Alcanzar $50,000 en 5 años al 6% requiere ~$716/mes; en 10 años baja a ~$305/mes.",
+      "fr": "Atteindre 50 000 € en 5 ans à 6 % demande ~716 €/mois ; sur 10 ans, l'effort tombe à ~305 €/mois.",
+      "ar": "لجمع 50,000 في 5 سنوات بعائد 6% يلزم إيداع ~716 شهرياً، وخلال 10 سنوات ينخفض إلى ~305 شهرياً.",
+      "ru": "Чтобы накопить 50 000 за 5 лет под 6%, нужно откладывать ~716/мес, а на сроке 10 лет — всего ~305/мес."
+    },
+    "headers": {
+      "en": ["Savings Target", "3-Year Monthly Plan", "5-Year Monthly Plan", "10-Year Monthly Plan"],
+      "he": ["סכום יעד", "תכנית ל־3 שנים", "תכנית ל־5 שנים", "תכנית ל־10 שנים"],
+      "es": ["Meta de Ahorro", "Plan 3 Años", "Plan 5 Años", "Plan 10 Años"],
+      "fr": ["Objectif Final", "Plan 3 Ans", "Plan 5 Ans", "Plan 10 Ans"],
+      "ar": ["هدف الادخار", "خطة 3 سنوات", "خطة 5 سنوات", "خطة 10 سنوات"],
+      "ru": ["Целевая сумма", "План на 3 года", "План на 5 лет", "План на 10 лет"]
+    },
+    "rows": [
+      { "label": "$15,000 Emergency Fund", "col1": "$381 / mo", "col2": "$215 / mo", "col3": "$92 / mo" },
+      { "label": "$50,000 / ₪200,000 Goal", "col1": "$1,271 / ₪5,084", "col2": "$717 / ₪2,866", "col3": "$305 / ₪1,220" },
+      { "label": "$100,000 / ₪400,000 Down Payment", "col1": "$2,542 / ₪10,168", "col2": "$1,433 / ₪5,733", "col3": "$610 / ₪2,441" }
+    ],
+    "expertTip": {
+      "en": "Automate your monthly goal transfer on payday so compounding begins immediately before discretionary spending.",
+      "he": "הגדירו הוראת קבע אוטומטית ליום קבלת המשכורת כדי שהכסף ייצבר לפני ההוצאות השוטפות.",
+      "es": "Programa una transferencia automática el día de cobro para asegurar constancia.",
+      "fr": "Mettez en place un virement automatique dès réception du salaire pour garantir votre objectif.",
+      "ar": "فعّل تحويلاً تلقائياً يوم استلام الراتب لضمان الاستمرارية وتراكم العوائد.",
+      "ru": "Настройте автопополнение счёта в день зарплаты, чтобы цель выполнялась стабильно без срывов."
+    }
+  },
+  "download-time": {
+    "category": "tech",
+    "title": {
+      "en": "File Download & Transfer Duration Benchmarks (Bits vs Bytes)",
+      "he": "טבלת זמני הורדה לפי גודל קובץ ומהירות אינטרנט (Mbps מול MB/s)",
+      "es": "Tiempos de Descarga según Velocidad de Red (Mbps vs MB/s)",
+      "fr": "Temps de Téléchargement selon Débit Réseau (Mbps vs Mo/s)",
+      "ar": "جدول أوقات تنزيل الملفات حسب سرعة الإنترنت",
+      "ru": "Таблица времени скачивания файлов по скорости интернета"
+    },
+    "description": {
+      "en": "Remember that internet speeds use Megabits per second (Mbps), while file sizes use Megabytes/Gigabytes (1 Byte = 8 Bits).",
+      "he": "השוואת זמני העברת קבצים בנפחים נפוצים תוך המרה בין מהירות ביטים (Mbps) לנפח בבייטים (GB).",
+      "es": "Referencia práctica recordando que 1 Byte equivale a 8 bits de ancho de banda.",
+      "fr": "Durées théoriques en rappelant que 1 octet équivaut à 8 bits de bande passante.",
+      "ar": "مقارنة أوقات النقل مع تذكّر أن كل 1 بايت يساوي 8 بت من سرعة الشبكة.",
+      "ru": "Расчётное время передачи данных с учётом того, что 1 байт равен 8 битам (делим Мбит/с на 8)."
+    },
+    "directAnswer": {
+      "en": "Because 1 Byte = 8 bits, a 100 Mbps connection transfers at a theoretical maximum of 12.5 MB/s—downloading a 10 GB file in ~13.3 minutes.",
+      "he": "מכיוון ש־1 בייט שווה ל־8 ביטים, חיבור 100 Mbps מעביר בפועל עד 12.5 MB לשנייה, ולכן הורדת קובץ של 10 GB אורכת כ־13.3 דקות (ובסיב 1 Gbps כ־80 שניות).",
+      "es": "Como 1 Byte = 8 bits, 100 Mbps equivalen a 12.5 MB/s y descargan 10 GB en ~13.3 minutos.",
+      "fr": "Comme 1 octet = 8 bits, une ligne 100 Mbps transfère au maximum 12,5 Mo/s (~13,3 min pour 10 Go).",
+      "ar": "بما أن 1 بايت = 8 بت، فسرعة 100 ميجابت تعادل 12.5 ميجابايت/ث وتنزّل 10 جيجابايت في نحو 13.3 دقيقة.",
+      "ru": "Так как 1 байт = 8 бит, канал 100 Мбит/с даёт максимум 12,5 МБ/с — файл 10 ГБ скачается примерно за 13,3 минуты."
+    },
+    "headers": {
+      "en": ["Connection Speed (Real Max MB/s)", "1 GB Document / Update", "10 GB App / Movie", "100 GB Backup / Game"],
+      "he": ["מהירות אינטרנט (קצב MB/s)", "קובץ 1 GB", "קובץ 10 GB", "גיבוי / משחק 100 GB"],
+      "es": ["Velocidad Red (MB/s)", "Archivo 1 GB", "Archivo 10 GB", "Archivo 100 GB"],
+      "fr": ["Débit Réseau (Mo/s)", "Fichier 1 Go", "Fichier 10 Go", "Fichier 100 Go"],
+      "ar": ["السرعة (ميجابايت/ث)", "ملف 1 جيجا", "ملف 10 جيجا", "ملف 100 جيجا"],
+      "ru": ["Скорость сети (МБ/с)", "Файл 1 ГБ", "Файл 10 ГБ", "Файл 100 ГБ"]
+    },
+    "rows": [
+      { "label": "50 Mbps (~6.25 MB/s)", "col1": "2 min 40 sec", "col2": "26 min 40 sec", "col3": "4 hr 27 min" },
+      { "label": "100 Mbps (~12.5 MB/s)", "col1": "1 min 20 sec", "col2": "13 min 20 sec", "col3": "2 hr 13 min" },
+      { "label": "500 Mbps Fiber (~62.5 MB/s)", "col1": "16 sec", "col2": "2 min 40 sec", "col3": "26 min 40 sec" },
+      { "label": "1 Gbps Fiber (~125 MB/s)", "col1": "8 sec", "col2": "1 min 20 sec", "col3": "13 min 20 sec" }
+    ],
+    "expertTip": {
+      "en": "TCP/Wi-Fi overhead typically trims real-world throughput by 8%–15% compared to raw line speed, so plan slightly extra transfer buffer.",
+      "he": "תקורת פרוטוקול והפרעות Wi-Fi מקטינות לרוב את הקצב בפועל ב־10%–15% לעומת המהירות התיאורטית.",
+      "es": "El protocolo TCP y las pérdidas Wi-Fi reducen la velocidad real entre un 10% y 15%.",
+      "fr": "Les surcoûts réseau et le Wi-Fi réduisent souvent le débit réel de 10 à 15 % par rapport au maximum théorique.",
+      "ar": "يستهلك التشفير وبروتوكول الشبكة والواي فاي قرابة 10%–15% من السرعة النظرية للاتصال.",
+      "ru": "Служебный трафик TCP и Wi-Fi обычно снижают реальную скорость на 10–15% относительно теоретической."
+    }
+  },
+  "peltier-cooling": {
+    "category": "tech",
+    "title": {
+      "en": "Thermoelectric Cooler (TEC1-12706) Operating Point Benchmarks",
+      "he": "טבלת ביצועי פלטייר (TEC1-12706): הפרש טמפרטורה מול נצילות COP",
+      "es": "Puntos de Operación Peltier (TEC1-12706): ΔT vs COP",
+      "fr": "Points de Fonctionnement Module Peltier (TEC1-12706)",
+      "ar": "نقاط تشغيل المبرد الكهروحراري بلتيير (TEC1-12706)",
+      "ru": "Рабочие точки модуля Пельтье (TEC1-12706): ΔT и КПД (COP)"
+    },
+    "description": {
+      "en": "How increasing temperature differential (ΔT) lowers cooling capacity (Qc) and increases heat rejection demands.",
+      "he": "כיצד גידול בהפרש הטמפרטורות (ΔT) בין הצד החם לקר מצמצם את תפוקת הקירור ומכביד על גוף הקירור.",
+      "es": "Impacto del diferencial térmico ΔT sobre la capacidad frigorífica Qc y el coeficiente COP.",
+      "fr": "Impact de l'écart thermique ΔT sur la puissance frigorifique Qc et le COP réel.",
+      "ar": "كيف يؤدي زيادة فرق الحرارة (ΔT) إلى انخفاض سعة التبريد ورفع الحرارة المبددة.",
+      "ru": "Как рост перепада температур (ΔT) снижает холодопроизводительность Qc и меняет COP."
+    },
+    "directAnswer": {
+      "en": "Peltier COP = Qc ÷ Electrical Power (V×I). Lowering drive current to 50%–70% of Imax and minimizing hot-side ΔT boosts thermal COP well above running at 100% max voltage.",
+      "he": "מקדם היעילות (COP) של רכיב פלטייר עולה משמעותית כשמפעילים אותו ב־50%–70% מהזרם המרבי ושומרים על צד חם מקורר היטב (ΔT נמוך).",
+      "es": "El rendimiento COP = Qc ÷ Potencia Eléctrica mejora notablemente operando entre 50% y 70% de Imax.",
+      "fr": "Le COP = Qc ÷ Puissance Électrique augmente fortement en alimentant le module à 50–70 % de Imax.",
+      "ar": "يرتفع معامل الأداء COP بشكل ملحوظ عند تشغيل وحدة بلتيير عند 50%–70% من التيار الأقصى مع تبريد جيد للجهة الساخنة.",
+      "ru": "Холодильный коэффициент COP = Qc ÷ (V×I) значительно выше при токе 50–70% от Imax и эффективном отводе тепла с горячей стороны."
+    },
+    "headers": {
+      "en": ["Temp Delta (ΔT)", "Est. Cooling Qc (12V/4A)", "Electrical Power In", "Hot-Side Heat Rejection"],
+      "he": ["הפרש טמפ׳ (ΔT)", "תפוקת קירור Qc", "הספק חשמלי נכנס", "חום לפינוי בצד החם"],
+      "es": ["Delta Térmico (ΔT)", "Capacidad Qc", "Potencia Eléctrica", "Calor Disipado"],
+      "fr": ["Écart ΔT", "Puissance Frigo Qc", "Puissance Électrique", "Chaleur à Dissiper"],
+      "ar": ["فرق الحرارة ΔT", "سعة التبريد Qc", "الطاقة الكهربائية", "الحرارة المبددة"],
+      "ru": ["Перепад ΔT", "Охлаждение Qc", "Потребление V×I", "Сброс тепла (горяч.)"]
+    },
+    "rows": [
+      { "label": "ΔT = 0°C (Matched Temps)", "col1": "~38 W", "col2": "48 W", "col3": "86 W total" },
+      { "label": "ΔT = 15°C (Active Chilling)", "col1": "~26 W", "col2": "48 W", "col3": "74 W total" },
+      { "label": "ΔT = 30°C (Heavy Differential)", "col1": "~14 W", "col2": "48 W", "col3": "62 W total" },
+      { "label": "ΔT = 45°C (Near ΔTmax)", "col1": "~3 W", "col2": "48 W", "col3": "51 W total" }
+    ],
+    "expertTip": {
+      "en": "Always size your heatsink + fan for Qh = Qc + Electrical Watts—insufficient hot-side cooling immediately destroys cold-side performance.",
+      "he": "תכננו את גוף הקירור והמאוורר בצד החם לפינוי סך ההספק (חום נשאב + הספק חשמלי), אחרת הצד הקר יתחמם במקום לקרר.",
+      "es": "Dimensiona el disipador caliente para Qc más la potencia eléctrica consumida.",
+      "fr": "Dimensionnez toujours le radiateur côté chaud pour évacuer Qc + la puissance électrique consommée.",
+      "ar": "صمّم المشتت الحراري للجهة الساخنة ليستوعب مجموع سعة التبريد زائد الواط الكهربائي المستهلك.",
+      "ru": "Подбирайте радиатор горячей стороны под сумму Qh = Qc + электрическая мощность, иначе модуль перегреется."
+    }
+  },
+  "z-score": {
+    "category": "math",
+    "title": {
+      "en": "Standard Normal Distribution Z-Score & Percentile Benchmarks",
+      "he": "טבלת התפלגות נורמלית תקנית: ציון תקן (Z-Score) מול אחוזון",
+      "es": "Tabla de Puntuación Z (Distribución Normal) y Percentiles",
+      "fr": "Table de Cote Z (Loi Normale) et Centiles Cumulés",
+      "ar": "جدول الدرجة المعيارية (Z-Score) والنسبة المئوية",
+      "ru": "Таблица Z-оценки (стандартное нормальное распределение) и перцентилей"
+    },
+    "description": {
+      "en": "Cumulative left-tail probability and empirical 68-95-99.7 rule percentages across key standard deviations.",
+      "he": "הקשר בין סטיית התקן מהממוצע (Z) לבין האחוזון המצטבר וההסתברות הדו־זנבית בהתפלגות פעמון.",
+      "es": "Probabilidad acumulada y porcentajes de la regla empírica 68-95-99.7.",
+      "fr": "Probabilité cumulée et règle empirique des écarts-types (68-95-99,7 %).",
+      "ar": "الاحتمال التراكمي والنسب وفق القاعدة التجريبية للتوزيع الطبيعي.",
+      "ru": "Накопленная вероятность и правило трёх сигм (68–95–99,7%) для ключевых значений Z."
+    },
+    "directAnswer": {
+      "en": "Z = (X − μ) ÷ σ measures how many standard deviations X sits from the mean μ; Z = 0 is the 50th percentile, while ±1.96 covers 95% of a normal distribution.",
+      "he": "ציון תקן Z = (X − μ) ÷ σ מודד כמה סטיות תקן הערך X מרוחק מהממוצע; Z=0 הוא האחוזון ה־50 ו־Z=±1.96 מכיל 95% מהאוכלוסייה.",
+      "es": "Z = (X − μ) ÷ σ indica cuántas desviaciones estándar dista un dato de la media; Z = 1.96 marca el percentil 97.5.",
+      "fr": "Z = (X − μ) ÷ σ mesure le nombre d'écarts-types par rapport à la moyenne ; ±1,96 englobe 95 % de la distribution.",
+      "ar": "يقيس Z = (X − μ) ÷ σ عدد الانحرافات المعيارية عن المتوسط؛ وقيمة ±1.96 تغطي 95% من التوزيع الطبيعي.",
+      "ru": "Z = (X − μ) ÷ σ показывает отклонение от среднего в единицах σ; интервал ±1,96 охватывает 95% нормальной выборки."
+    },
+    "headers": {
+      "en": ["Z-Score", "Cumulative Percentile", "Right-Tail P(X > x)", "Central ±|Z| Coverage"],
+      "he": ["ציון תקן (Z)", "אחוזון מצטבר", "זנב ימני P(X > x)", "כיסוי מרכזי ±|Z|"],
+      "es": ["Valor Z", "Percentil Acumulado", "Cola Derecha", "Cobertura ±|Z|"],
+      "fr": ["Cote Z", "Centile Cumulé", "Queue Droite", "Plage Centrale ±|Z|"],
+      "ar": ["قيمة Z", "المئين التراكمي", "الذيل الأيمن", "النطاق المركزي"],
+      "ru": ["Z-оценка", "Перцентиль (до Z)", "Правый хвост", "Центральные ±|Z|"]
+    },
+    "rows": [
+      { "label": "Z = 0.00 (Mean)", "col1": "50.00%", "col2": "50.00%", "col3": "0% (Median)" },
+      { "label": "Z = 1.00 (1σ)", "col1": "84.13%", "col2": "15.87%", "col3": "68.27%" },
+      { "label": "Z = 1.645 (90% CI)", "col1": "95.00%", "col2": "5.00%", "col3": "90.00%" },
+      { "label": "Z = 1.96 (95% CI)", "col1": "97.50%", "col2": "2.50%", "col3": "95.00%" },
+      { "label": "Z = 2.576 (99% CI)", "col1": "99.50%", "col2": "0.50%", "col3": "99.00%" }
+    ],
+    "expertTip": {
+      "en": "Any observation with |Z| > 2.0 sits in the extreme 4.5% tails, and |Z| > 3.0 marks a rare 0.27% statistical outlier.",
+      "he": "תצפית עם |Z| גדול מ־2 חורגת מהטווח הנפוץ (פחות מ־5% סיכוי משני הצדדים), ומעל |Z| > 3 נחשבת חריג סטטיסטי מובהק.",
+      "es": "Un valor con |Z| > 3 suele considerarse un valor atípico estadístico (0.27%).",
+      "fr": "Toute valeur avec |Z| > 3 appartient aux 0,27 % extrêmes et indique une anomalie statistique probable.",
+      "ar": "أي قيمة يتجاوز فيها |Z| المقدار 3 تُعد شاذة إحصائياً بنسبة نادرة تبلغ 0.27%.",
+      "ru": "Значения с |Z| > 3 попадают в крайние 0,27% выборки и обычно считаются статистическими выбросами."
+    }
+  },
+  "linear-regression": {
+    "category": "math",
+    "title": {
+      "en": "OLS Linear Regression & R² Goodness-of-Fit Benchmarks",
+      "he": "טבלת פירוש מקדם הדטרמינציה R² ומתאם פירסון r ברגרסיה לינארית",
+      "es": "Interpretación de R² y Correlación de Pearson en Regresión Lineal",
+      "fr": "Interprétation du Coefficient R² et Corrélation r en Régression",
+      "ar": "دليل تفسير معامل التحديد R² والارتباط r في الانحدار الخطي",
+      "ru": "Шкала оценки R² и коэффициента корреляции Пирсона r"
+    },
+    "description": {
+      "en": "How to interpret Coefficient of Determination (R²) values across engineering, finance, and social datasets.",
+      "he": "כיצד להעריך איכות התאמה של קו רגרסיה (y = mx + b) בהתאם לתחום המחקר או הניסוי.",
+      "es": "Cómo evaluar la calidad del ajuste de recta y = mx + b según el tipo de datos.",
+      "fr": "Évaluer la qualité d'ajustement d'une droite y = mx + b selon la discipline.",
+      "ar": "كيف تقيّم جودة ملاءمة خط الانحدار الخطي y = mx + b حسب طبيعة البيانات.",
+      "ru": "Как оценивать точность линейной модели y = mx + b в физике, экономике и статистике."
+    },
+    "directAnswer": {
+      "en": "Ordinary Least Squares fits y = mx + b by minimizing squared vertical residuals; R² indicates the share of variance in y explained by x (0 = none, 1 = exact fit).",
+      "he": "שיטת הריבועים הפחותים מוצאת את השיפוע m והחיתוך b הממזערים את סכום השגיאות בריבוע; ערך R² הקרוב ל־1 מעיד על קשר לינארי חזק מאוד.",
+      "es": "Mínimos cuadrados halla y = mx + b minimizando errores cuadráticos; R² mide la varianza explicada de 0 a 1.",
+      "fr": "Les moindres carrés ajustent y = mx + b ; R² indique la proportion de variance expliquée (entre 0 et 1).",
+      "ar": "تحدد طريقة المربعات الصغرى معادلة الخط المستقيم y = mx + b وتقيس R² نسبة التباين المفسّر من 0 إلى 1.",
+      "ru": "Метод наименьших квадратов находит линию y = mx + b с минимальной суммой квадратов отклонений; R² показывает долю объяснённой дисперсии (от 0 до 1)."
+    },
+    "headers": {
+      "en": ["R² Range", "|r| Pearson Range", "Fit Strength", "Typical Domain Context"],
+      "he": ["טווח R²", "מתאם |r|", "חוזק התאמה", "הקשר אופייני"],
+      "es": ["Rango R²", "Correlación |r|", "Fuerza del Ajuste", "Ámbito Típico"],
+      "fr": ["Plage R²", "Corrélation |r|", "Qualité d'Ajustement", "Domaine Typique"],
+      "ar": ["نطاق R²", "معامل الارتباط |r|", "قوة التطابق", "المجال الشائع"],
+      "ru": ["Диапазон R²", "Корреляция |r|", "Качество модели", "Типичная область"]
+    },
+    "rows": [
+      { "label": "0.90 – 1.00", "col1": "0.95 – 1.00", "col2": "Very Strong Linear Fit", "col3": "Physics calibration & deterministic sensors" },
+      { "label": "0.70 – 0.89", "col1": "0.84 – 0.94", "col2": "Strong Trend Fit", "col3": "Engineering benchmarks & SaaS pricing" },
+      { "label": "0.40 – 0.69", "col1": "0.63 – 0.83", "col2": "Moderate Correlation", "col3": "Market demand & economic indicators" },
+      { "label": "< 0.30", "col1": "< 0.55", "col2": "Weak / Noisy Linear Fit", "col3": "Multi-factor behavior or non-linear curve" }
+    ],
+    "expertTip": {
+      "en": "Always inspect a scatter plot alongside R²—a curved quadratic pattern or one extreme outlier can distort linear slope drastically.",
+      "he": "בדקו תמיד את גרף הפיזור ולא רק את ערך R² — נקודה חריגה קיצונית או עקומה פרבולית יכולות לעוות את קו המגמה.",
+      "es": "Revisa siempre los residuos gráficos junto con R² para descartar relaciones no lineales.",
+      "fr": "Observez toujours le nuage de points : une valeur aberrante ou une courbe peut fausser R².",
+      "ar": "افحص مخطط الانتشار بصرياً مع قيمة R² للتأكد من عدم وجود قيم شاذة أو علاقة غير خطية.",
+      "ru": "Всегда проверяйте график рассеяния: один выброс или нелинейная парабола могут исказить R² и наклон прямой."
+    }
+  },
+  "quadratic-equation": {
+    "category": "math",
+    "title": {
+      "en": "Quadratic Discriminant Δ = b² − 4ac Classification Benchmarks",
+      "he": "טבלת סיווג שורשים לפי הדיסקרימיננטה (Δ = b² − 4ac) במשוואה ריבועית",
+      "es": "Clasificación de Raíces según Discriminante Δ = b² − 4ac",
+      "fr": "Classification des Racines par le Discriminant Δ = b² − 4ac",
+      "ar": "تصنيف جذور المعادلة التربيعية حسب المميز Δ = b² − 4ac",
+      "ru": "Классификация корней квадратного уравнения по дискриминанту Δ"
+    },
+    "description": {
+      "en": "How the discriminant sign predicts two real roots, one tangent root, or complex conjugate roots.",
+      "he": "כיצד סימן הדיסקרימיננטה קובע מראש כמה פתרונות ממשיים או מרוכבים קיימים לפרבולה.",
+      "es": "Cómo determina el discriminante las intersecciones con el eje X o raíces complejas.",
+      "fr": "Comment le signe du discriminant détermine le nombre de solutions réelles ou complexes.",
+      "ar": "كيف يحدد المميز عدد الحلول الحقيقية أو التخيّلية وتقاطعات القطع المكافئ.",
+      "ru": "Как знак дискриминанта определяет наличие двух действительных, одного кратного или комплексных корней."
+    },
+    "directAnswer": {
+      "en": "For ax² + bx + c = 0, Δ > 0 gives 2 real roots, Δ = 0 gives 1 repeated vertex root (−b/2a), and Δ < 0 gives 2 complex conjugate roots (−b ± i√|Δ|) / 2a.",
+      "he": "במשוואה ax² + bx + c = 0: כאשר Δ > 0 יש שני שורשים ממשיים, Δ = 0 נותן שורש יחיד בקודקוד, ו־Δ < 0 מחזיר זוג פתרונות מרוכבים צמודים.",
+      "es": "En ax² + bx + c = 0: Δ > 0 da 2 raíces reales, Δ = 0 da 1 raíz doble y Δ < 0 da raíces complejas conjugadas.",
+      "fr": "Pour ax² + bx + c = 0 : Δ > 0 donne 2 racines réelles, Δ = 0 une racine double et Δ < 0 deux racines complexes conjuguées.",
+      "ar": "في ax² + bx + c = 0: Δ > 0 تعطي جذرين حقيقيين، Δ = 0 جذراً مكرراً واحداً، وΔ < 0 جذرين مركبين مترافقين.",
+      "ru": "Для ax² + bx + c = 0: при Δ > 0 два действительных корня, при Δ = 0 один корень в вершине (−b/2a), при Δ < 0 пара комплексно-сопряжённых корней."
+    },
+    "headers": {
+      "en": ["Example Equation", "Discriminant Δ", "Root Nature", "Exact Solutions"],
+      "he": ["משוואה לדוגמה", "דיסקרימיננטה Δ", "סוג הפתרונות", "פתרונות מדויקים"],
+      "es": ["Ecuación Ejemplo", "Discriminante Δ", "Tipo de Raíces", "Soluciones"],
+      "fr": ["Équation Exemple", "Discriminant Δ", "Nature des Racines", "Solutions"],
+      "ar": ["مثال المعادلة", "المميز Δ", "طبيعة الجذور", "الحلول"],
+      "ru": ["Пример уравнения", "Дискриминант Δ", "Тип корней", "Корни"]
+    },
+    "rows": [
+      { "label": "x² − 5x + 6 = 0", "col1": "Δ = 1 (> 0)", "col2": "2 Distinct Real Roots", "col3": "x = 2, x = 3" },
+      { "label": "x² − 6x + 9 = 0", "col1": "Δ = 0", "col2": "1 Double Real Root (Vertex)", "col3": "x = 3" },
+      { "label": "x² + 2x + 5 = 0", "col1": "Δ = −16 (< 0)", "col2": "2 Complex Conjugate Roots", "col3": "x = −1 ± 2i" }
+    ],
+    "expertTip": {
+      "en": "The parabola vertex always sits at x = −b / (2a), halfway between any two real or complex roots.",
+      "he": "שיעור ה־X של קודקוד הפרבולה הוא תמיד −b/(2a), בדיוק באמצע בין שני השורשים (הממשיים או המרוכבים).",
+      "es": "El vértice de toda parábola se ubica siempre en x = −b / (2a).",
+      "fr": "Le sommet de la parabole est toujours situé à l'abscisse x = −b / (2a).",
+      "ar": "يقع رأس القطع المكافئ دائماً عند الإحداثي x = −b / (2a).",
+      "ru": "Абсцисса вершины параболы всегда находится в точке x = −b / (2a) ровно посередине между корнями."
+    }
+  },
+  "linear-system": {
+    "category": "math",
+    "title": {
+      "en": "2×2 & 3×3 Linear System Determinant & Solution Classification",
+      "he": "סיווג מערכת משוואות לינארית לפי הדטרמיננטה (פתרון יחיד, אינסוף או אין פתרון)",
+      "es": "Clasificación de Sistemas Lineales 2×2 y 3×3 por Determinante",
+      "fr": "Classification des Systèmes Linéaires 2×2 et 3×3",
+      "ar": "تصنيف أنظمة المعادلات الخطية حسب المحدد (Determinant)",
+      "ru": "Классификация систем линейных уравнений 2×2 и 3×3 по определителю"
+    },
+    "description": {
+      "en": "Cramer's Rule determinant conditions separating unique intersections from parallel inconsistent or coincident equations.",
+      "he": "זיהוי מהיר לפי שיטת קרמר ומטריצות מתי יש חיתוך יחיד, קווים מקבילים או אינסוף פתרונות.",
+      "es": "Condiciones de determinante para solución única, sistema incompatible o indeterminado.",
+      "fr": "Critères sur le déterminant distinguant solution unique, droites parallèles et infinité de solutions.",
+      "ar": "شروط المحدد لتمييز الحل الوحيد عن الخطوط المتوازية أو اللانهائية.",
+      "ru": "Как определитель матрицы по правилу Крамера отличает единственное решение от вырожденных случаев."
+    },
+    "directAnswer": {
+      "en": "When the coefficient determinant det(A) ≠ 0, a linear system has exactly one unique solution; when det(A) = 0, equations are either parallel (no solution) or linearly dependent (infinite solutions).",
+      "he": "כאשר דטרמיננטת המקדמים שונה מאפס, למערכת קיים פתרון יחיד מדויק; כאשר הדטרמיננטה מתאפסת יש לבדוק תלות לינארית (אין פתרון או אינסוף פתרונות).",
+      "es": "Si det(A) ≠ 0 existe una única solución; si det(A) = 0 el sistema es incompatible o indeterminado.",
+      "fr": "Si det(A) ≠ 0 le système possède une solution unique ; si det(A) = 0 il n'a aucune solution ou une infinité.",
+      "ar": "إذا كان المحدد لا يساوي صفراً فللنظام حل وحيد؛ وإذا كان صفراً فإما لا يوجد حل أو توجد حلول لا نهائية.",
+      "ru": "При det(A) ≠ 0 система имеет единственное решение; при det(A) = 0 решений либо нет (параллельные), либо бесконечно много."
+    },
+    "headers": {
+      "en": ["Condition", "Geometric Meaning (2D)", "Algebraic Rank", "Solution Outcome"],
+      "he": ["תנאי דטרמיננטה", "משמעות גיאומטרית", "סוג מערכת", "תוצאה"],
+      "es": ["Condición", "Significado Geométrico", "Rango", "Resultado"],
+      "fr": ["Condition", "Sens Géométrique", "Rang", "Résultat"],
+      "ar": ["الشرط", "المعنى الهندسي", "الرتبة", "النتيجة"],
+      "ru": ["Условие", "Геометрия (2D)", "Ранг", "Решение"]
+    },
+    "rows": [
+      { "label": "det(A) ≠ 0", "col1": "Lines intersect at 1 point", "col2": "Full rank (Independent)", "col3": "Unique exact (x, y, z)" },
+      { "label": "det(A) = 0, Dx or Dy ≠ 0", "col1": "Distinct parallel lines", "col2": "Inconsistent", "col3": "No solution (∅)" },
+      { "label": "det(A) = Dx = Dy = 0", "col1": "Same overlapping line", "col2": "Dependent", "col3": "Infinite solutions (∞)" }
+    ],
+    "expertTip": {
+      "en": "Keep fractional or decimal precision via Gaussian elimination to avoid rounding drift in ill-conditioned systems.",
+      "he": "במערכות בעלות מקדמים קרובים מאוד (דטרמיננטה קרובה ל־0), שימוש באלגוריתם מדויק מונע שגיאות עיגול משמעותיות.",
+      "es": "En sistemas casi singulares utiliza precisión decimal alta para evitar errores de redondeo.",
+      "fr": "Pour les systèmes mal conditionnés (det proche de 0), conservez une haute précision numérique.",
+      "ar": "في الأنظمة قريبة التوازي، تضمن الدقة العالية عدم انحراف النتائج بسبب التقريب.",
+      "ru": "При малом определителе (плохо обусловленные системы) избегайте промежуточного округления."
+    }
+  },
+  "base-converter": {
+    "category": "tech",
+    "title": {
+      "en": "Binary, Octal, Decimal & Hexadecimal Conversion Reference Table",
+      "he": "טבלת המרת בסיסי ספירה (בינארי Base-2, אוקטלי Base-8, עשרוני והקסדצימלי)",
+      "es": "Tabla de Referencia Binario, Octal, Decimal y Hexadecimal",
+      "fr": "Table de Conversion Binaire, Octal, Décimal et Hexadécimal",
+      "ar": "جدول التحويل المرجعي: ثنائي، ثماني، عشري، وسداسي عشري",
+      "ru": "Таблица соответствия систем счисления (BIN, OCT, DEC, HEX)"
+    },
+    "description": {
+      "en": "Quick alignment across common powers of two, nibble/byte boundaries, and Linux chmod / hex color masks.",
+      "he": "ערכי מפתח בסיסיים בתכנות, כתובות זיכרון, קודי צבעים ו־Bitmasks.",
+      "es": "Valores clave en programación, bytes, colores HEX y máscaras de bits.",
+      "fr": "Valeurs de référence en informatique, octets, couleurs HEX et masques binaires.",
+      "ar": "القيم القياسية الشائعة في البرمجة وعناوين الذاكرة وأكواد الألوان.",
+      "ru": "Ключевые значения для программирования, работы с байтами, правами доступа и цветами HEX."
+    },
+    "directAnswer": {
+      "en": "Every single Hexadecimal digit represents exactly 4 Binary bits (one nibble), so 2 Hex digits span 00–FF (0–255 decimal, or one 8-bit Byte).",
+      "he": "כל ספרה הקסדצימלית מייצגת בדיוק 4 ביטים בינאריים (Nibble), כך שצמד תווים 00–FF מייצג בייט שלם בן 8 ביטים (0 עד 255 עשרוני).",
+      "es": "Cada dígito hexadecimal equivale exactamente a 4 bits binarios; 2 dígitos (00–FF) representan un byte (0–255).",
+      "fr": "Chaque chiffre hexadécimal correspond exactement à 4 bits binaires ; 2 chiffres (00–FF) couvrent un octet complet (0–255).",
+      "ar": "يمثل كل رقم سداسي عشري 4 بت ثنائية بدقة، وبالتالي يغطي رقمان (00–FF) بايتاً كاملاً (0–255).",
+      "ru": "Одна шестнадцатеричная цифра кодирует ровно 4 бита; пара 00–FF описывает полный 8-битный байт (0–255)."
+    },
+    "headers": {
+      "en": ["Decimal (Base 10)", "Binary (Base 2)", "Octal (Base 8)", "Hexadecimal (Base 16)"],
+      "he": ["עשרוני (10)", "בינארי (2)", "אוקטלי (8)", "הקסדצימלי (16)"],
+      "es": ["Decimal (10)", "Binario (2)", "Octal (8)", "Hexadecimal (16)"],
+      "fr": ["Décimal (10)", "Binaire (2)", "Octal (8)", "Hexadécimal (16)"],
+      "ar": ["عشري (10)", "ثنائي (2)", "ثماني (8)", "سداسي عشري (16)"],
+      "ru": ["Десятичная (10)", "Двоичная (2)", "Восьмеричная (8)", "Шестнадцатеричная (16)"]
+    },
+    "rows": [
+      { "label": "10", "col1": "1010", "col2": "12", "col3": "A" },
+      { "label": "15 (Max 4-bit Nibble)", "col1": "1111", "col2": "17", "col3": "F" },
+      { "label": "64 (2⁶)", "col1": "0100 0000", "col2": "100", "col3": "40" },
+      { "label": "255 (Max 8-bit Byte)", "col1": "1111 1111", "col2": "377", "col3": "FF" },
+      { "label": "1024 (1 KiB = 2¹⁰)", "col1": "0100 0000 0000", "col2": "2000", "col3": "400" }
+    ],
+    "expertTip": {
+      "en": "To read binary faster, group digits in blocks of 4 from right to left and map each 4-bit block directly to one Hex digit.",
+      "he": "לקריאה מהירה של מספר בינארי ארוך, חלקו אותו מימין לשמאל לרביעיות ביטים — כל רביעייה מתרגמת ישירות לתו HEX אחד.",
+      "es": "Agrupa los bits de derecha a izquierda en bloques de 4 para convertir mentalmente a Hexadecimal al instante.",
+      "fr": "Regroupez les bits par paquets de 4 de droite à gauche pour lire immédiatement l'équivalent hexadécimal.",
+      "ar": "قسّم البتات من اليمين إلى اليسار إلى مجموعات من 4 بت للتحويل الذهني الفوري إلى النظام السداسي عشري.",
+      "ru": "Разбивайте двоичные разряды справа налево по 4 бита — каждый блок сразу соответствует одной цифре HEX."
+    }
+  },
+  "bitwise-calculator": {
+    "category": "tech",
+    "title": {
+      "en": "Bitwise Logic Operators (AND, OR, XOR, Shift) Truth & Mask Benchmarks",
+      "he": "טבלת פעולות ביטים (AND, OR, XOR, הזזת סיביות) ושימושי מסיכות (Bitmask)",
+      "es": "Tabla de Operadores Bit a Bit (AND, OR, XOR, Shift)",
+      "fr": "Table des Opérateurs Bit à Bit (AND, OR, XOR, Décalage)",
+      "ar": "مرجع العمليات المنطقية على البتات (AND, OR, XOR, Shift)",
+      "ru": "Шпаргалка по побитовым операциям (AND, OR, XOR, сдвиги)"
+    },
+    "description": {
+      "en": "Truth outputs and systems-programming idioms using binary 0b1100 (12) and 0b1010 (10).",
+      "he": "התנהגות כל שער לוגי ברמת הביט ויישומים מעשיים בהרשאות, רשתות (Subnet) ו־Flags.",
+      "es": "Resultados bit a bit y casos habituales de máscaras, permisos y redes.",
+      "fr": "Résultats logiques et usages courants pour masques réseau, drapeaux et bas niveau.",
+      "ar": "نتائج البوابات المنطقية على البتات وتطبيقاتها في الشبكات والأذونات.",
+      "ru": "Примеры поразрядных операций на паре 12 (1100₂) и 10 (1010₂) и типовые задачи с битовыми масками."
+    },
+    "directAnswer": {
+      "en": "AND (&) tests or clears bits, OR (|) sets flags ON, XOR (^) toggles bits cleanly, while Left/Right shifts multiply or divide integers by powers of 2.",
+      "he": "פעולת AND בודקת או מאפסת ביטים, OR מדליקה דגלים, XOR הופכת ביטים (Toggle), והזזות סיביות מכפילות או מחלקות בחזקות של 2.",
+      "es": "AND filtra o borra bits, OR activa banderas, XOR invierte bits y los desplazamientos multiplican/dividen por potencias de 2.",
+      "fr": "AND teste/masque des bits, OR active des drapeaux, XOR inverse, et les décalages multiplient/divisent par des puissances de 2.",
+      "ar": "AND تختبر أو تصفر البتات، OR تفعّلها، XOR تعكسها، والإزاحة تضرب أو تقسم على قوى العدد 2.",
+      "ru": "AND (&) проверяет и сбрасывает биты, OR (|) включает флаги, XOR (^) инвертирует, а сдвиги << / >> умножают и делят на степени 2."
+    },
+    "headers": {
+      "en": ["Operation (A=12 / 1100, B=10 / 1010)", "Binary Result", "Decimal Result", "Common Engineering Idiom"],
+      "he": ["פעולה (A=12, B=10)", "תוצאה בינארית", "עשרוני", "שימוש נפוץ"],
+      "es": ["Operación (A=12, B=10)", "Binario", "Decimal", "Uso Común"],
+      "fr": ["Opération (A=12, B=10)", "Binaire", "Décimal", "Usage Courant"],
+      "ar": ["العملية (A=12, B=10)", "الثنائي", "العشري", "الاستخدام الشائع"],
+      "ru": ["Операция (A=12, B=10)", "Двоичный код", "Десятичное", "Применение в коде"]
+    },
+    "rows": [
+      { "label": "A & B (Bitwise AND)", "col1": "1000", "col2": "8", "col3": "Check/apply subnet & flag mask" },
+      { "label": "A | B (Bitwise OR)", "col1": "1110", "col2": "14", "col3": "Combine permission bit flags" },
+      { "label": "A ^ B (Bitwise XOR)", "col1": "0110", "col2": "6", "col3": "Toggle flags & parity checks" },
+      { "label": "A << 2 (Left Shift 2)", "col1": "110000", "col2": "48", "col3": "Fast multiply by 4 (2²)" }
+    ],
+    "expertTip": {
+      "en": "Quickly check whether an integer n is a power of 2 using (n & (n − 1)) === 0 for n > 0.",
+      "he": "טריק מהיר לזיהוי חזקה של 2 בתכנות: הביטוי (n & (n - 1)) === 0 מתקיים רק כאשר המספר הוא חזקה מדויקת של 2.",
+      "es": "Comprueba si un entero positivo es potencia de 2 verificando (n & (n − 1)) === 0.",
+      "fr": "Vérifiez si un entier n > 0 est une puissance de 2 via l'astuce (n & (n − 1)) === 0.",
+      "ar": "تحقق سريعاً من كون العدد من قوى 2 عبر الاختبار (n & (n − 1)) === 0.",
+      "ru": "Быстрая проверка степени двойки: выражение (n & (n − 1)) === 0 истинно для любого n = 2ᵏ > 0."
+    }
+  },
+  "triangle-solver": {
+    "category": "math",
+    "title": {
+      "en": "Classic Right & Oblique Triangle Solver Benchmarks",
+      "he": "טבלת שלשות פיתגוראיות ומשולשים נפוצים (צלעות, זוויות ושטח)",
+      "es": "Triángulos Clásicos: Lados, Ángulos y Área de Referencia",
+      "fr": "Triangles Classiques : Côtés, Angles et Aires de Référence",
+      "ar": "مرجع المثلثات الكلاسيكية: الأضلاع والزوايا والمساحة",
+      "ru": "Справочник классических треугольников: стороны, углы и площадь"
+    },
+    "description": {
+      "en": "Standard geometric checks for SSS, SAS, and right-angle triangles via Laws of Sines, Cosines, and Heron's Formula.",
+      "he": "בדיקת ערכים מוכרים במשולש לפי משפט הקוסינוסים, משפט הסינוסים ונוסחת הרון.",
+      "es": "Ejemplos clave verificados mediante teorema del coseno, seno y fórmula de Herón.",
+      "fr": "Exemples vérifiés par la loi des cosinus, des sinus et la formule de Héron.",
+      "ar": "قيم قياسية محسوبة بقوانين الجيب وجيب التمام ومعادلة هيرون.",
+      "ru": "Проверочные треугольники, решаемые по теоремам синусов, косинусов и формуле Герона."
+    },
+    "directAnswer": {
+      "en": "Any valid triangle obeys a + b > c and A + B + C = 180°; Heron's formula finds area from 3 sides via √[s(s−a)(s−b)(s−c)] where s = (a+b+c)/2.",
+      "he": "בכל משולש תקין סכום כל שתי צלעות גדול מהצלע השלישית וסכום הזוויות הוא 180°; נוסחת הרון מחשבת שטח מתוך שלוש צלעות בלבד.",
+      "es": "Todo triángulo válido cumple a + b > c y A + B + C = 180°; la fórmula de Herón halla el área desde sus 3 lados.",
+      "fr": "Tout triangle valide vérifie a + b > c et A + B + C = 180° ; Héron donne l'aire à partir des 3 côtés.",
+      "ar": "يحقق أي مثلث صحيح الشرط a + b > c ومجموع الزوايا 180°، وتحسب صيغة هيرون مساحته من أطوال أضلاعه فقط.",
+      "ru": "В любом треугольнике a + b > c и сумма углов 180°; по трём сторонам площадь даёт формула Герона √[p(p−a)(p−b)(p−c)]."
+    },
+    "headers": {
+      "en": ["Triangle Profile", "Sides (a, b, c)", "Angles (A, B, C)", "Perimeter / Area"],
+      "he": ["סוג משולש", "צלעות (a, b, c)", "זוויות (A, B, C)", "היקף / שטח"],
+      "es": ["Triángulo", "Lados (a, b, c)", "Ángulos", "Perímetro / Área"],
+      "fr": ["Profil Triangle", "Côtés (a, b, c)", "Angles", "Périmètre / Aire"],
+      "ar": ["نوع المثلث", "الأضلاع", "الزوايا", "المحيط / المساحة"],
+      "ru": ["Тип треугольника", "Стороны (a, b, c)", "Углы", "Периметр / Площадь"]
+    },
+    "rows": [
+      { "label": "3-4-5 Right Triangle", "col1": "3, 4, 5", "col2": "36.87°, 53.13°, 90°", "col3": "P = 12 / A = 6" },
+      { "label": "Equilateral (Side 10)", "col1": "10, 10, 10", "col2": "60°, 60°, 60°", "col3": "P = 30 / A = 43.30" },
+      { "label": "30-60-90 Triangle (a=5)", "col1": "5, 8.66, 10", "col2": "30°, 60°, 90°", "col3": "P = 23.66 / A = 21.65" },
+      { "label": "5-12-13 Right Triangle", "col1": "5, 12, 13", "col2": "22.62°, 67.38°, 90°", "col3": "P = 30 / A = 30" }
+    ],
+    "expertTip": {
+      "en": "Remember that knowing two sides and an angle opposite one of them (SSA) can sometimes yield two valid triangles (the ambiguous case).",
+      "he": "בעת הזנת שתי צלעות וזווית שאינה כלואה ביניהן (SSA), ייתכנו לעיתים שני משולשים שונים ותקינים.",
+      "es": "El caso lado-lado-ángulo (LLA) puede tener dos soluciones geométricas posibles.",
+      "fr": "Le cas SSA (deux côtés et un angle non inclus) peut parfois admettre deux triangles distincts.",
+      "ar": "عند إدخال ضلعين وزاوية غير محصورة بينهما، قد توجد أحياناً حالتان مثلثيتان صحيحتان.",
+      "ru": "При задании двух сторон и не заключённого между ними угла (SSA) геометрически возможны два разных треугольника."
+    }
+  },
+  "circle-sector": {
+    "category": "math",
+    "title": {
+      "en": "Circle, Arc Length & Sector Area Benchmarks (Radius r = 10)",
+      "he": "טבלת השוואת שטח גזרה, אורך קשת ומיתר (רדיוס r = 10)",
+      "es": "Referencia de Arco, Área de Sector y Cuerda (Radio r = 10)",
+      "fr": "Repères d'Arc, Aire de Secteur et Corde (Rayon r = 10)",
+      "ar": "مرجع طول القوس ومساحة القطاع والوتر الدائري (نصف القطر 10)",
+      "ru": "Справочник сектора круга: длина дуги, площадь и хорда (r = 10)"
+    },
+    "description": {
+      "en": "Exact geometry metrics from quarter-circle slices to full circular disks across key central angles.",
+      "he": "ערכי גזרה מרכזיים לפי זווית במעלות וברדיאנים: אורך קשת, שטח גזרה ואורך מיתר.",
+      "es": "Valores geométricos clave para ángulos centrales desde 30° hasta 360°.",
+      "fr": "Valeurs exactes pour angles au centre usuels de 30° à 360°.",
+      "ar": "قيم هندسية دقيقة لزوايا مركزية شائعة من 30° إلى 360°.",
+      "ru": "Геометрические показатели сектора для основных центральных углов от 30° до 360°."
+    },
+    "directAnswer": {
+      "en": "Arc Length s = r·θ (radians), Sector Area A = ½·r²·θ, and Chord Length c = 2·r·sin(θ/2); a 90° quarter-circle with radius 10 has arc ~15.71 and area ~78.54.",
+      "he": "אורך קשת הוא r×θ (ברדיאנים) ושטח הגזרה הוא ½×r²×θ; רבע מעגל (90°) ברדיוס 10 נותן קשת באורך 15.71 ושטח 78.54.",
+      "es": "Longitud de arco s = r·θ (radianes) y área de sector A = ½·r²·θ.",
+      "fr": "Longueur d'arc s = r·θ (en radians) et aire du secteur A = ½·r²·θ.",
+      "ar": "طول القوس = r·θ بالراديان، ومساحة القطاع = ½·r²·θ، وطول الوتر = 2·r·sin(θ/2).",
+      "ru": "Длина дуги s = r·θ (в радианах), площадь сектора A = ½·r²·θ, хорда c = 2·r·sin(θ/2)."
+    },
+    "headers": {
+      "en": ["Central Angle", "Radians", "Arc Length (r=10)", "Sector Area (r=10)"],
+      "he": ["זווית מרכזית", "רדיאנים", "אורך קשת (r=10)", "שטח גזרה (r=10)"],
+      "es": ["Ángulo Central", "Radianes", "Longitud Arco", "Área Sector"],
+      "fr": ["Angle au Centre", "Radians", "Longueur d'Arc", "Aire Secteur"],
+      "ar": ["الزاوية المركزية", "راديان", "طول القوس", "مساحة القطاع"],
+      "ru": ["Угол сектора", "Радианы", "Длина дуги", "Площадь сектора"]
+    },
+    "rows": [
+      { "label": "45° (1/8 Circle)", "col1": "π/4 (0.785 rad)", "col2": "7.85 units", "col3": "39.27 sq units" },
+      { "label": "90° (Quarter Circle)", "col1": "π/2 (1.571 rad)", "col2": "15.71 units", "col3": "78.54 sq units" },
+      { "label": "180° (Semicircle)", "col1": "π (3.142 rad)", "col2": "31.42 units", "col3": "157.08 sq units" },
+      { "label": "360° (Full Circle)", "col1": "2π (6.283 rad)", "col2": "62.83 units", "col3": "314.16 sq units" }
+    ],
+    "expertTip": {
+      "en": "Subtract the triangle area ½·r²·sin(θ) from sector area to get the exact circular segment area under the chord.",
+      "he": "כדי לקבל את שטח המקטע (Segment) הכלוא בין הקשת למיתר, החסירו משטח הגזרה את שטח המשולש ½·r²·sin(θ).",
+      "es": "Resta el triángulo ½·r²·sin(θ) al sector para hallar el área del segmento circular.",
+      "fr": "Soustrayez l'aire du triangle ½·r²·sin(θ) à celle du secteur pour obtenir l'aire du segment circulaire.",
+      "ar": "اطرح مساحة المثلث ½·r²·sin(θ) من مساحة القطاع للحصول على مساحة القطعة الدائرية.",
+      "ru": "Вычтите площадь треугольника ½·r²·sin(θ) из площади сектора, чтобы получить площадь сегмента над хордой."
+    }
+  },
+  "matrix-calculator": {
+    "category": "math",
+    "title": {
+      "en": "2×2 & 3×3 Matrix Operations, Determinant & Inverse Benchmarks",
+      "he": "טבלת פעולות במטריצות: דטרמיננטה, שחלוף (Transpose) ומטריצה הופכית",
+      "es": "Referencia de Operaciones Matriciales: Determinante e Inversa",
+      "fr": "Repères Calcul Matriciel : Déterminant, Transposée et Inverse",
+      "ar": "مرجع عمليات المصفوفات: المحدد والمنقول والمعكوس",
+      "ru": "Справочник операций над матрицами: определитель и обратная матрица"
+    },
+    "description": {
+      "en": "Essential linear algebra rules determining matrix multiplication validity, invertibility, and eigenvalues/rank.",
+      "he": "כללי המפתח של תנאי הכפל, קיום מטריצה הופכית ותכונות המטריצה ההפוכה והמשוחלפת.",
+      "es": "Reglas clave de multiplicación matricial, invertibilidad y determinantes.",
+      "fr": "Règles fondamentales de produit matriciel, d'inversibilité et de déterminant.",
+      "ar": "القواعد الأساسية لضرب المصفوفات وقابلية العكس والمحددات.",
+      "ru": "Условия совместимости размеров при умножении, обратимости и свойства определителей."
+    },
+    "directAnswer": {
+      "en": "A square matrix A⁻¹ exists if and only if det(A) ≠ 0, satisfying A · A⁻¹ = I; matrix multiplication A×B requires columns(A) = rows(B) and is non-commutative.",
+      "he": "מטריצה ריבועית הפיכה רק אם הדטרמיננטה שלה שונה מאפס (det ≠ 0); כפל מטריצות דורש שמספר העמודות בשמאלית יהיה שווה למספר השורות בימנית ואינו חילופי.",
+      "es": "Una matriz cuadrada tiene inversa solo si det(A) ≠ 0; el producto A×B exige columnas(A) = filas(B).",
+      "fr": "Une matrice carrée est inversible si et seulement si det(A) ≠ 0 ; A×B requiert colonnes(A) = lignes(B).",
+      "ar": "يوجد معكوس للمصفوفة المربعة فقط إذا كان محددها لا يساوي صفراً، ويتطلب ضرب A×B تساوي أعمدة A مع صفوف B.",
+      "ru": "Обратная матрица A⁻¹ существует тогда и только тогда, когда det(A) ≠ 0; для произведения A×B число столбцов A должно равняться числу строк B."
+    },
+    "headers": {
+      "en": ["Matrix Operation", "Dimension / Precondition", "Algebraic Property", "Typical Application"],
+      "he": ["פעולה במטריצה", "תנאי ממדים", "תכונה מרכזית", "שימוש נפוץ"],
+      "es": ["Operación", "Requisito", "Propiedad", "Aplicación"],
+      "fr": ["Opération", "Condition", "Propriété", "Usage"],
+      "ar": ["العملية", "الشرط", "الخاصية", "التطبيق"],
+      "ru": ["Операция", "Условие", "Свойство", "Применение"]
+    },
+    "rows": [
+      { "label": "Matrix Product (A · B)", "col1": "A(m×k) · B(k×n) → (m×n)", "col2": "A·B ≠ B·A in general", "col3": "3D transforms & neural layers" },
+      { "label": "Determinant det(A)", "col1": "Square n×n only", "col2": "det(A·B) = det(A)·det(B)", "col3": "Area/volume scaling factor" },
+      { "label": "Inverse (A⁻¹)", "col1": "Square n×n, det(A) ≠ 0", "col2": "(A·B)⁻¹ = B⁻¹·A⁻¹", "col3": "Solving Ax = b systems" },
+      { "label": "Transpose (Aᵀ)", "col1": "m×n → n×m", "col2": "(Aᵀ)ᵀ = A; (A·B)ᵀ = Bᵀ·Aᵀ", "col3": "Covariance & OLS regression" }
+    ],
+    "expertTip": {
+      "en": "Remember the reversal rule for transposes and inverses: (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹.",
+      "he": "זכרו את כלל היפוך הסדר: השחלוף וההופכית של מכפלה הופכים את סדר המטריצות (AB)⁻¹ = B⁻¹A⁻¹.",
+      "es": "Recuerda invertir el orden en productos: (AB)ᵀ = BᵀAᵀ y (AB)⁻¹ = B⁻¹A⁻¹.",
+      "fr": "N'oubliez jamais l'inversion d'ordre sur les produits : (AB)ᵀ = BᵀAᵀ et (AB)⁻¹ = B⁻¹A⁻¹.",
+      "ar": "تذكّر عكس الترتيب عند ضرب المصفوفات في المنقول والمعكوس: (AB)⁻¹ = B⁻¹A⁻¹.",
+      "ru": "Помните правило смены порядка для произведения: (AB)ᵀ = BᵀAᵀ и (AB)⁻¹ = B⁻¹A⁻¹."
+    }
+  },
+  "complex-numbers": {
+    "category": "math",
+    "title": {
+      "en": "Complex Numbers: Rectangular (a+bi) ↔ Polar (r∠θ) Benchmarks",
+      "he": "טבלת המרת מספרים מרוכבים: צורה אלגברית (a+bi) מול פולרית (r∠θ)",
+      "es": "Números Complejos: Forma Binómica (a+bi) ↔ Polar (r∠θ)",
+      "fr": "Nombres Complexes : Forme Algébrique (a+bi) ↔ Polaire (r∠θ)",
+      "ar": "الأعداد المركبة: الصيغة الجبرية (a+bi) مقابل القطبية (r∠θ)",
+      "ru": "Комплексные числа: алгебраическая (a+bi) и полярная (r∠θ) формы"
+    },
+    "description": {
+      "en": "Standard complex phasors, impedance magnitudes, and Euler identity rotations in electrical engineering and math.",
+      "he": "ייצוג פאזורי וקרטזי נפוץ במעגלי זרם חילופין (AC), עכבה חשמלית ואנליזה מרוכבת.",
+      "es": "Fasores clásicos usados en circuitos AC, impedancia e ingeniería.",
+      "fr": "Phaseurs standards utilisés en électrotechnique, impédance et physique.",
+      "ar": "التمثيل الطوري والمستطيل الشائع في دوائر التيار المتردد والهندسة.",
+      "ru": "Основные комплексные числа и фазоры для расчёта цепей переменного тока и математики."
+    },
+    "directAnswer": {
+      "en": "Convert rectangular z = a + bi to polar magnitude r = √(a² + b²) and angle θ = atan2(b, a); Euler's formula gives r·e^(iθ) = r(cosθ + i·sinθ).",
+      "he": "המרה מצורה קרטזית a + bi לקוטבית נעשית עם המודול r = √(a²+b²) והזווית θ = atan2(b,a); נוסחת אוילר מחברת בין r·e^(iθ) ל־cosθ + i·sinθ.",
+      "es": "De a + bi a forma polar: r = √(a² + b²) y θ = atan2(b, a); r·e^(iθ) = r(cosθ + i·sinθ).",
+      "fr": "Passage en polaire : r = √(a² + b²) et θ = atan2(b, a) ; identité d'Euler : r·e^(iθ) = r(cosθ + i·sinθ).",
+      "ar": "للتحويل من الصيغة الجبرية إلى القطبية: المقدار r = √(a²+b²) والزاوية θ = atan2(b, a).",
+      "ru": "Модуль комплексного числа r = √(a² + b²), аргумент θ = atan2(b, a); по формуле Эйлера z = r(cosθ + i·sinθ)."
+    },
+    "headers": {
+      "en": ["Rectangular (a + bi)", "Magnitude |z| = r", "Argument θ (Deg / Rad)", "Conjugate & Norm"],
+      "he": ["אלגברית (a + bi)", "מודול |z| = r", "זווית θ", "צמוד ונורמה"],
+      "es": ["Binómica (a + bi)", "Módulo |z|", "Argumento θ", "Conjugado"],
+      "fr": ["Algébrique (a + bi)", "Module |z|", "Argument θ", "Conjugué"],
+      "ar": ["الصيغة الجبرية", "المقدار |z|", "الزاوية θ", "المرافق"],
+      "ru": ["Алгебраическая (a+bi)", "Модуль |z|", "Аргумент θ", "Сопряжённое"]
+    },
+    "rows": [
+      { "label": "0 + 1i (Unit Imaginary)", "col1": "1", "col2": "90° (π/2)", "col3": "z̄ = −i" },
+      { "label": "1 + 1i (45° Phasor)", "col1": "√2 ≈ 1.414", "col2": "45° (π/4)", "col3": "z̄ = 1 − i" },
+      { "label": "3 + 4i (3-4-5 Vector)", "col1": "5", "col2": "53.13° (0.927 rad)", "col3": "z̄ = 3 − 4i" },
+      { "label": "−1 + √3 i", "col1": "2", "col2": "120° (2π/3)", "col3": "z̄ = −1 − √3 i" }
+    ],
+    "expertTip": {
+      "en": "Add and subtract complex numbers in rectangular (a + bi) form, then switch to polar (r∠θ) to multiply, divide, or take roots cleanly.",
+      "he": "לחיבור וחיסור עבדו בהצגה אלגברית (a+bi), ולכפל, חילוק וחזקות העבירו להצגה פולרית (מכפילים/מחלקים מודולים ומחברים/מחסרים זוויות).",
+      "es": "Suma y resta en forma binómica (a + bi); multiplica, divide o eleva a potencias en forma polar.",
+      "fr": "Additionnez en forme algébrique (a + bi) et passez en forme polaire pour multiplier, diviser ou extraire des racines.",
+      "ar": "اجمع واطرح بالصيغة الجبرية، واضرب واقسم واحسب الجذور بالصيغة القطبية لسهولة تامة.",
+      "ru": "Складывайте и вычитайте числа в алгебраической форме (a+bi), а умножайте, делите и возводите в степень — в полярной."
+    }
+  },
+  "scientific-unit-engine": {
+    "category": "tech",
+    "title": {
+      "en": "Engineering & SI Scientific Unit Conversion Benchmarks",
+      "he": "טבלת המרות הנדסיות ומדעיות (לחץ, אנרגיה, הספק, מומנט ורוחב פס)",
+      "es": "Tabla de Unidades Científicas (Presión, Energía, Potencia y Par)",
+      "fr": "Table d'Unités Scientifiques (Pression, Énergie, Puissance, Couple)",
+      "ar": "مرجع الوحدات العلمية والهندسية (الضغط والطاقة والقدرة والعزم)",
+      "ru": "Справочник научных и инженерных единиц (давление, энергия, мощность, момент)"
+    },
+    "description": {
+      "en": "Reference SI multipliers across pressure, thermodynamic energy, mechanical power, and rotational torque.",
+      "he": "מקדמי מעבר מדויקים בין פסקל/בר/PSI, ג׳אול/קלוריות/kWh, וואט/כוח סוס וניוטון־מטר.",
+      "es": "Factores de referencia entre bar/PSI/Pa, julios/kWh, vatios/HP y Nm/lb-ft.",
+      "fr": "Facteurs de référence entre bar/PSI/Pa, joules/kWh, watts/ch et Nm/lb-ft.",
+      "ar": "معاملات التحويل القياسية للضغط والطاقة والقدرة والعزم واللزوجة.",
+      "ru": "Точные переводные коэффициенты между Bar/PSI/Па, Джоулями/кВт·ч, Вт/л.с. и Н·м."
+    },
+    "directAnswer": {
+      "en": "1 bar = 100 kPa ≈ 14.5038 PSI; 1 kWh = 3.6 MJ; 1 mechanical HP ≈ 745.7 W; and 1 N·m ≈ 0.73756 lb·ft.",
+      "he": "1 בר = 100 קילו־פסקל ≈ 14.5038 PSI; 1 קוט״ש = 3.6 מגה־ג׳אול; 1 כוח־סוס מכני ≈ 745.7 וואט; ו־1 ניוטון־מטר ≈ 0.73756 lb·ft.",
+      "es": "1 bar = 100 kPa ≈ 14.5038 PSI; 1 kWh = 3.6 MJ; 1 HP ≈ 745.7 W; 1 N·m ≈ 0.73756 lb·ft.",
+      "fr": "1 bar = 100 kPa ≈ 14,5038 PSI ; 1 kWh = 3,6 MJ ; 1 ch mécanique ≈ 745,7 W ; 1 N·m ≈ 0,73756 lb·ft.",
+      "ar": "1 بار = 100 كيلوباسكال ≈ 14.5038 PSI؛ و1 كيلوواط ساعة = 3.6 ميجاجول؛ و1 حصان ≈ 745.7 واط.",
+      "ru": "1 бар = 100 кПа ≈ 14,5038 PSI; 1 кВт·ч = 3,6 МДж; 1 мех. л.с. ≈ 745,7 Вт; 1 Н·м ≈ 0,73756 lb·ft."
+    },
+    "headers": {
+      "en": ["Physical Quantity", "Base Reference", "Equivalent A", "Equivalent B"],
+      "he": ["גודל פיזיקלי", "ערך ייחוס", "מקביל א׳", "מקביל ב׳"],
+      "es": ["Magnitud Física", "Referencia", "Equivalencia A", "Equivalencia B"],
+      "fr": ["Grandeur Physique", "Référence", "Équivalence A", "Équivalence B"],
+      "ar": ["الكمية الفيزيائية", "المرجع", "المكافئ أ", "المكافئ ب"],
+      "ru": ["Физическая величина", "Эталон", "Эквивалент А", "Эквивалент Б"]
+    },
+    "rows": [
+      { "label": "Pressure", "col1": "1 bar (100,000 Pa)", "col2": "14.5038 PSI", "col3": "0.9869 atm" },
+      { "label": "Energy", "col1": "1 kWh", "col2": "3,600,000 Joules (3.6 MJ)", "col3": "3,412.14 BTU" },
+      { "label": "Power", "col1": "1,000 Watts (1 kW)", "col2": "1.341 Mechanical HP", "col3": "1,000 J/s" },
+      { "label": "Torque", "col1": "100 N·m", "col2": "73.756 lb·ft", "col3": "10.197 kgf·m" }
+    ],
+    "expertTip": {
+      "en": "Distinguish metric horsepower (PS ≈ 735.5 W) from imperial mechanical horsepower (HP ≈ 745.7 W) when comparing vehicle spec sheets.",
+      "he": "שימו לב להבדל בין כוח סוס מטרי (PS ≈ 735.5W) לכוח סוס אימפריאלי (HP ≈ 745.7W) בהשוואת מפרטי רכב ומנועים.",
+      "es": "Distingue entre caballo de vapor métrico (735.5 W) y mecánico imperial (745.7 W) en fichas técnicas.",
+      "fr": "Distinguez le cheval-vapeur métrique (735,5 W) du horsepower impérial (745,7 W) sur les fiches moteurs.",
+      "ar": "ميّز بين الحصان المتري (735.5 واط) والحصان الميكانيكي (745.7 واط) عند مقارنة مواصفات المحركات.",
+      "ru": "Учитывайте разницу между метрической лошадиной силой (735,5 Вт) и механической (745,7 Вт) в характеристиках двигателей."
+    }
+  },
+  "purchasing-power": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Global Purchasing Power Parity (PPP) & Relocation Equivalent Salary",
+      "he": "טבלת השוואת כוח קנייה עולמי (PPP) ושכר מקביל לרילוקיישן",
+      "es": "Paridad de Poder Adquisitivo (PPA) y Salario Equivalente Global",
+      "fr": "Parité de Pouvoir d'Achat (PPA) et Salaire Équivalent Expatriation",
+      "ar": "تعادل القوة الشرائية (PPP) والراتب المكافئ عالمياً",
+      "ru": "Паритет покупательной способности (ППС) и эквивалентная зарплата в разных странах"
+    },
+    "description": {
+      "en": "Illustrative cost-of-living index scaling showing why nominal exchange rates overstate or understate real local standard of living.",
+      "he": "המחשה מדוע המרת שכר פשוטה לפי שער מט״ח אינה משקפת יוקר מחיה, שכירות ומיסוי בערים גלובליות.",
+      "es": "Cómo ajustar el salario nominal según costo de vida y renta local al mudarse de ciudad.",
+      "fr": "Pourquoi ajuster le salaire nominal selon le coût local du logement et de la vie courante.",
+      "ar": "لماذا لا يعكس سعر الصرف وحده مستوى المعيشة الحقيقي مقارنة بتكاليف السكن والخدمات المحلية.",
+      "ru": "Почему номинальный курс валют не отражает реальный уровень жизни с учётом аренды, цен и налогов."
+    },
+    "directAnswer": {
+      "en": "PPP Equivalent Salary = Source Salary × (Destination Cost Index ÷ Source Cost Index) converted at spot FX; a $100,000 lifestyle in a mid-cost city often requires $145,000+ in Zurich or Manhattan.",
+      "he": "השכר השווה בערכי כוח קנייה משקלל את יחס מדד יוקר המחיה והדיור המקומי; שכר שנותן רמת חיים נוחה במדד 100 דורש כ־45%–55% יותר בערים יקרות במיוחד.",
+      "es": "El salario equivalente PPA multiplica tu ingreso por la relación de índices de costo de vida entre origen y destino.",
+      "fr": "Le salaire équivalent PPA ajuste votre revenu selon le rapport des indices de coût de la vie entre deux villes.",
+      "ar": "يُحسب الراتب المكافئ عبر ضرب الدخل في نسبة مؤشر تكلفة المعيشة بين مدينة المغادرة والوجهة.",
+      "ru": "Эквивалентная зарплата по ППС = Исходный доход × (Индекс стоимости жизни цели ÷ Индекс исходного города)."
+    },
+    "headers": {
+      "en": ["Destination Cost Profile", "Cost Index (NYC=100)", "Equiv. to $100k Baseline", "Housing Cost Driver"],
+      "he": ["פרופיל יוקר מחיה ביעד", "מדד יוקר מחיה", "מקביל ל־100,000", "השפעת שכירות ודיור"],
+      "es": ["Perfil de Destino", "Índice Costo", "Equivalente a $100k", "Peso de Vivienda"],
+      "fr": ["Profil de Destination", "Indice Coût", "Équivalent à 100k", "Impact Logement"],
+      "ar": ["مستوى تكلفة الوجهة", "مؤشر التكلفة", "المكافئ لـ 100 ألف", "عامل السكن"],
+      "ru": ["Профиль города", "Индекс цен", "Эквивалент 100k", "Доля аренды жилья"]
+    },
+    "rows": [
+      { "label": "High-Cost Hub (NYC / Zurich / SF)", "col1": "~100 – 110", "col2": "$100,000 – $110,000", "col3": "Very high rent & childcare" },
+      { "label": "Major EU / Tech Hub (Tel Aviv / London)", "col1": "~80 – 90", "col2": "$80,000 – $90,000", "col3": "High urban housing" },
+      { "label": "Balanced Metro (Madrid / Berlin / Austin)", "col1": "~58 – 68", "col2": "$58,000 – $68,000", "col3": "Moderate rent & transit" },
+      { "label": "Value Remote Hub (Lisbon / Warsaw / Bangkok)", "col1": "~40 – 50", "col2": "$40,000 – $50,000", "col3": "Lower local services cost" }
+    ],
+    "expertTip": {
+      "en": "Compare net after-tax income AND local rent separately rather than relying on a single headline cost index.",
+      "he": "השוו בנפרד הכנסה נטו לאחר מס ומחירי שכירות ריאליים לדירה דומה במקום להסתמך רק על מדד סל קניות ממוצע.",
+      "es": "Compara por separado salario neto después de impuestos y alquiler real de vivienda similar.",
+      "fr": "Comparez séparément le revenu net après impôt et le loyer réel d'un logement comparable.",
+      "ar": "قارن صافي الدخل بعد الضريبة وإيجار السكن الفعلي بشكل منفصل عن متوسط السلة الاستهلاكية.",
+      "ru": "Сравнивайте отдельно чистую зарплату после налогов и реальную аренду аналогичной квартиры."
+    }
   }
 }

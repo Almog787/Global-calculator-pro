@@ -203,7 +203,7 @@ const SEO: React.FC<SEOProps> = ({
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
     name: siteName,
-    description: 'Multi-lingual financial, mathematical, and health online calculators',
+    description: 'Multi-lingual financial, real estate, health, mathematical, and client-side algorithmic online calculators across 6 languages',
     publisher: {
       '@id': `${baseUrl}/#organization`
     },

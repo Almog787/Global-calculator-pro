@@ -1,6 +1,8 @@
 import FAQ from '../../components/FAQ';
 import { useEffect, useMemo, useState } from 'react';
 import { useUrlState } from '../../hooks/useUrlState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import SEO from '../../components/SEO';
 import { useI18n } from '../../contexts/i18n';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -14,6 +16,7 @@ import DisclaimerNotice from '../../components/DisclaimerNotice';
 
 export default function BmiCalculator() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['bmi'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
   const { system, setSystem } = useMeasurementSystem();
   
@@ -74,6 +77,44 @@ export default function BmiCalculator() {
     if (val < 25) return lang === 'he' ? 'משקל תקין ומומלץ' : lang === 'es' ? 'Peso normal' : lang === 'fr' ? 'Poids normal' : lang === 'ar' ? 'وزن طبيعي' : lang === 'ru' ? 'Нормальный вес' : 'Normal weight';
     if (val < 30) return lang === 'he' ? 'עודף משקל' : lang === 'es' ? 'Sobrepeso' : lang === 'fr' ? 'Surpoids' : lang === 'ar' ? 'زيادة وزن' : lang === 'ru' ? 'Избыточный вес' : 'Overweight';
     return lang === 'he' ? 'השמנת יתר' : lang === 'es' ? 'Obesidad' : lang === 'fr' ? 'Obésité' : lang === 'ar' ? 'سمنة' : lang === 'ru' ? 'Ожирение' : 'Obese';
+  };
+
+  const historyEntry = bmi > 0
+    ? {
+        calculatorId: 'bmi',
+        title: {
+          en: 'BMI Calculator',
+          he: 'מחשבון BMI',
+          es: 'Calculadora de IMC',
+          fr: 'Calculateur d\'IMC',
+          ar: 'حاسبة مؤشر كتلة الجسم',
+          ru: 'Калькулятор ИМТ',
+        },
+        summary: {
+          en: `${Math.round(height)} cm / ${Math.round(weight)} kg`,
+          he: `${Math.round(height)} ס"מ / ${Math.round(weight)} ק"ג`,
+          es: `${Math.round(height)} cm / ${Math.round(weight)} kg`,
+          fr: `${Math.round(height)} cm / ${Math.round(weight)} kg`,
+          ar: `${Math.round(height)} سم / ${Math.round(weight)} كجم`,
+          ru: `${Math.round(height)} см / ${Math.round(weight)} кг`,
+        },
+        result: {
+          en: `BMI ${bmi.toFixed(1)}`,
+          he: `BMI ${bmi.toFixed(1)}`,
+          es: `IMC ${bmi.toFixed(1)}`,
+          fr: `IMC ${bmi.toFixed(1)}`,
+          ar: `المؤشر ${bmi.toFixed(1)}`,
+          ru: `ИМТ ${bmi.toFixed(1)}`,
+        },
+        path: `/${lang}/bmi-calculator?height=${Math.round(height)}&weight=${Math.round(weight)}`,
+        badge: `${bmi.toFixed(1)} BMI`,
+      }
+    : null;
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    if (historyEntry) recordCalculation(historyEntry);
   };
 
   const presets = [
@@ -240,7 +281,11 @@ export default function BmiCalculator() {
         </div>
 
         <div className="pt-4 border-t border-white/10">
-          <ShareActions calculatorTitle={t.bmiTitle} calculatorPath="/bmi-calculator" />
+          <ShareActions
+            calculatorTitle={t.bmiTitle}
+            calculatorPath="/bmi-calculator"
+            onSaveHistory={handleSaveHistory}
+          />
         </div>
       </div>
     </div>

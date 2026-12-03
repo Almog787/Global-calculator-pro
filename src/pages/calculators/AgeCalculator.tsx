@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useUrlState } from '../../hooks/useUrlState';
+import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { useHistory } from '../../contexts/HistoryContext';
 import SEO from '../../components/SEO';
 import { useI18n } from '../../contexts/i18n';
 import Breadcrumbs from '../../components/Breadcrumbs';
@@ -9,15 +12,18 @@ import DisclaimerNotice from '../../components/DisclaimerNotice';
 import CalculatorCapabilities from '../../components/CalculatorCapabilities';
 import ExpertReviewBox from '../../components/ExpertReviewBox';
 import CalculatorComparison from '../../components/CalculatorComparison';
+import CalculatorBenchmarkCard from '../../components/CalculatorBenchmarkCard';
 
 export default function AgeCalculator() {
   const { t, lang, guides } = useI18n();
+  const { recordCalculation } = useHistory();
   const guide = guides['age'] || { guideTitle: 'Guide & Formulas', guideDesc: 'Comprehensive calculation breakdown and FAQs.', faq: [] };
-  const [dob, setDob] = useState(() => {
+  const defaultDob = (() => {
     const d = new Date();
     d.setFullYear(d.getFullYear() - 30);
     return d.toISOString().split('T')[0];
-  });
+  })();
+  const [dob, setDob] = useUrlState<string>('dob', defaultDob);
   
   const [age, setAge] = useState({ years: 0, months: 0, days: 0 });
 
@@ -64,6 +70,44 @@ export default function AgeCalculator() {
     }, 2000);
     return () => clearTimeout(handler);
   }, [dob]);
+
+  const historyEntry = dob
+    ? {
+        calculatorId: 'age',
+        title: {
+          en: 'Age Calculator',
+          he: 'מחשבון גיל',
+          es: 'Calculadora de Edad',
+          fr: 'Calculateur d\'Âge',
+          ar: 'حاسبة العمر',
+          ru: 'Калькулятор возраста',
+        },
+        summary: {
+          en: `Date of birth: ${dob}`,
+          he: `תאריך לידה: ${dob}`,
+          es: `Fecha de nacimiento: ${dob}`,
+          fr: `Date de naissance : ${dob}`,
+          ar: `تاريخ الميلاد: ${dob}`,
+          ru: `Дата рождения: ${dob}`,
+        },
+        result: {
+          en: `${age.years}y ${age.months}m ${age.days}d`,
+          he: `${age.years} שנים, ${age.months} חודשים, ${age.days} ימים`,
+          es: `${age.years} años, ${age.months} meses, ${age.days} días`,
+          fr: `${age.years} ans, ${age.months} mois, ${age.days} jours`,
+          ar: `${age.years} سنة، ${age.months} شهر، ${age.days} يوم`,
+          ru: `${age.years} г., ${age.months} мес., ${age.days} дн.`,
+        },
+        path: `/${lang}/age-calculator?dob=${encodeURIComponent(dob)}`,
+        badge: `${age.years}Y`,
+      }
+    : null;
+
+  useRecordCalculation(historyEntry);
+
+  const handleSaveHistory = () => {
+    if (historyEntry) recordCalculation(historyEntry);
+  };
 
   return (
     <div className="w-full">
@@ -119,7 +163,11 @@ export default function AgeCalculator() {
             </div>
 
             <div className="pt-4 mt-6 border-t border-white/10">
-              <ShareActions calculatorTitle={t.ageTitle} calculatorPath="/age-calculator" />
+              <ShareActions
+                calculatorTitle={t.ageTitle}
+                calculatorPath="/age-calculator"
+                onSaveHistory={handleSaveHistory}
+              />
             </div>
           </div>
         
@@ -151,6 +199,8 @@ export default function AgeCalculator() {
           </div>
         )}
       </section>
+
+      <CalculatorBenchmarkCard guideKey="age" calcId="age" />
 
       <CalculatorCapabilities calcId="age" />
 

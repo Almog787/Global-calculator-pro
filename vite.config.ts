@@ -14,7 +14,7 @@ export default defineConfig({
         id: '/',
         name: 'Global Calculator Pro',
         short_name: 'GlobalCalc',
-        description: 'Multi-lingual financial, mortgage, compound interest, health, and math calculators with offline support.',
+        description: '66 multi-lingual financial, real estate, health, math, and client-side algorithmic calculators across 6 languages with offline PWA support.',
         theme_color: '#2563eb',
         background_color: '#fafaf9',
         display: 'standalone',
