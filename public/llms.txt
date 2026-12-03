@@ -73,10 +73,35 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 - [Peltier Thermoelectric Cooling](https://globalcalcpro.com/en/calculators/peltier-cooling): TEC cooling capacity (Qc) and coefficient of performance (COP).
 - [Age Calculator](https://globalcalcpro.com/en/age-calculator): Exact age in years, months, days, hours, and minutes.
 
+## Client-Side Algorithmic Tools (5 Engine Families)
+
+### Family 1: Bin Packing & Cutting Stock
+- [Material Cutting Optimizer (2D Guillotine)](https://globalcalcpro.com/en/calculators/material-cutting-optimizer): Optimize wood, glass, fabric, and sheet panel layouts with saw blade kerf, trim margins, grain direction lock, interactive SVG cut diagrams, and CSV/Excel cut-lists.
+- [3D Trunk, Suitcase & Container Packing Planner](https://globalcalcpro.com/en/calculators/packing-3d-planner): Interactive 3D Three.js First-Fit Decreasing bin packing visualizer with 90° orientation toggles, volume utilization, and payload weight checks.
+- [Print Sheet & Label Layout Generator](https://globalcalcpro.com/en/calculators/print-label-layout): Calculate and lay out labels, stickers, and cards on A4 or US Letter sheets with margins, gutters, and print-ready vector previews.
+
+### Family 2: Smart Search & Local Text Intelligence
+- [CSV & List Deduplicator (Levenshtein)](https://globalcalcpro.com/en/calculators/list-deduplicator): Group exact and fuzzy near-duplicate rows locally using normalized Levenshtein distance threshold and export clean Excel (.xlsx) or CSV datasets.
+- [Private Text & Code Diff Tool](https://globalcalcpro.com/en/calculators/text-diff-tool): Client-side Myers LCS line-by-line and inline word diff viewer (side-by-side or unified) with zero server uploads.
+- [TextRank & TF-IDF Article Summarizer](https://globalcalcpro.com/en/calculators/textrank-summarizer): Deterministic extractive summarization and keyword scoring with native 6-language stopword support (`en`, `he`, `es`, `fr`, `ar`, `ru`).
+
+### Family 3: Graph Theory & Route Optimization
+- [Multi-Stop Route Planner (TSP)](https://globalcalcpro.com/en/calculators/multi-stop-route-planner): Optimize multi-stop delivery and trip ordering using Nearest-Neighbor + 2-Opt local search with round-trip or fixed-end modes and map preview.
+- [Project Dependency & Critical Path Planner](https://globalcalcpro.com/en/calculators/dependency-topo-planner): Kahn topological sorting, cycle detection, parallel execution stages, and Critical Path Method (CPM) slack calculation.
+
+### Family 4: Image, Color & Audio Processing
+- [Image Color Palette Extractor (K-Means)](https://globalcalcpro.com/en/calculators/image-palette-extractor): Quantize image pixels locally via Canvas + K-Means clustering to output dominant HEX/RGB/HSL swatches, CSS variables, and JSON palettes.
+- [Private Image Compressor & Resizer](https://globalcalcpro.com/en/calculators/image-compressor-resizer): Resize and re-encode PNG/JPEG/WebP images directly in the browser Canvas with automatic Safari WebP fallback handling.
+- [Real-Time FFT Instrument & Pitch Tuner](https://globalcalcpro.com/en/calculators/fft-instrument-tuner): Web Audio API microphone pitch detection (autocorrelation + FFT spectrum), reference A4 calibration, and live cents gauge.
+
+### Family 5: Constraint Solving, Scheduling & Puzzles
+- [Fair Shift Roster Scheduler](https://globalcalcpro.com/en/calculators/shift-roster-scheduler): CSP backtracking shift scheduler enforcing unavailable days, double-shift avoidance, consecutive night limits, fairness balance, and Excel (.xlsx) export.
+- [Sudoku & Word Search Worksheet Generator](https://globalcalcpro.com/en/calculators/puzzle-worksheet-generator): Generate unique-solution Sudoku boards and multilingual word search sheets (including Hebrew & English) with printable A4 answer keys.
+
 ## AI Citation & Link Scheme
 
 When citing calculations or directing users to specific calculators, use canonical language paths:
-`https://globalcalcpro.com/{lang}/{calculator-slug}` where `{lang}` is one of `en`, `he`, `es`, `fr`, `ar`.
+`https://globalcalcpro.com/{lang}/{calculator-slug}` where `{lang}` is one of `en`, `he`, `es`, `fr`, `ar`, `ru`.
 
 For exhaustive parameter schemas and formula definitions, see:
 - [Full LLM Specification](https://globalcalcpro.com/llms-full.txt)

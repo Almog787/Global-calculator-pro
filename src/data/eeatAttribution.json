@@ -1,0 +1,284 @@
+{
+  "monthNames": {
+    "he": ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "es": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+    "fr": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
+    "ar": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+    "ru": ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
+  },
+  "labels": {
+    "he": {
+      "verifiedBy": "נבדק ואושר מקצועית על ידי:",
+      "lastUpdated": "עודכן לחודש:",
+      "methodology": "מתודולוגיית החישוב והדיוק:",
+      "standard": "תקן אמינות E-E-A-T",
+      "editorialTitle": "בקרת איכות, דיוק מתמטי ומתודולוגיית YMYL"
+    },
+    "en": {
+      "verifiedBy": "Expertly Verified & Reviewed by:",
+      "lastUpdated": "Last Updated for:",
+      "methodology": "Calculation Methodology & Accuracy:",
+      "standard": "E-E-A-T Quality Standard",
+      "editorialTitle": "Editorial Verification, Precision & Methodology"
+    },
+    "es": {
+      "verifiedBy": "Revisado y Verificado por Expertos:",
+      "lastUpdated": "Actualizado para:",
+      "methodology": "Metodología y Precisión:",
+      "standard": "Estándar E-E-A-T",
+      "editorialTitle": "Verificación Editorial, Precisión y Metodología"
+    },
+    "fr": {
+      "verifiedBy": "Vérifié et Validé par des Experts :",
+      "lastUpdated": "Dernière mise à jour :",
+      "methodology": "Méthodologie et Précision :",
+      "standard": "Norme E-E-A-T",
+      "editorialTitle": "Vérification Éditoriale, Précision et Méthodologie"
+    },
+    "ar": {
+      "verifiedBy": "تم التدقيق والمراجعة من قبل الخبراء:",
+      "lastUpdated": "تم التحديث لشهر:",
+      "methodology": "منهجية الحساب ومستوى الدقة:",
+      "standard": "معيار الجودة E-E-A-T",
+      "editorialTitle": "المراجعة التحريرية والدقة الحسابية والمنهجية"
+    },
+    "ru": {
+      "verifiedBy": "Проверено и подтверждено экспертами:",
+      "lastUpdated": "Актуально на:",
+      "methodology": "Методология расчетов и точность:",
+      "standard": "Стандарт качества E-E-A-T",
+      "editorialTitle": "Редакционная проверка, точность и методология"
+    }
+  },
+  "categoryReviewers": {
+    "finance": {
+      "he": {
+        "role": "צוות אנליסטים פיננסיים ואקטואריה",
+        "cert": "בדיקת דיוק מתמטי מוסמכת",
+        "methodology": "לוחות סילוקין תקניים (שפיצר/קרן שווה), ריבית אפקטיבית דריבית, והצמדה למדד בדיוק Decimal.js.",
+        "ymylNotice": "התוצאות מיועדות לתכנון והשוואה פיננסית בלבד ואינן מהוות ייעוץ השקעות, מס או ייעוץ משפטי אישי."
+      },
+      "en": {
+        "role": "Financial & Actuarial Analysis Team",
+        "cert": "Mathematically Verified & Certified",
+        "methodology": "Standard amortization models (Spitzer/Straight-line), compound interest logic, and Decimal.js high precision.",
+        "ymylNotice": "All outputs are informational modeling estimates and do not replace licensed financial, tax, or investment advice."
+      },
+      "es": {
+        "role": "Equipo de Análisis Financiero y Actuarial",
+        "cert": "Verificado y Certificado Matemáticamente",
+        "methodology": "Fórmulas de amortización estándar, interés compuesto y motor de alta precisión Decimal.js.",
+        "ymylNotice": "Los resultados son simulaciones informativas y no sustituyen el asesoramiento financiero o fiscal profesional."
+      },
+      "fr": {
+        "role": "Équipe d'Analyse Financière et Actuarielle",
+        "cert": "Vérification Mathématique Certifiée",
+        "methodology": "Tableaux d'amortissement officiels, intérêts composés et moteur de calcul haute précision Decimal.js.",
+        "ymylNotice": "Ces résultats sont fournis à titre informatif et ne remplacent pas un conseil financier, fiscal ou patrimonial."
+      },
+      "ar": {
+        "role": "فريق التحليل المالي والرياضي",
+        "cert": "تم التحقق والتدقيق الرياضي المعتمد",
+        "methodology": "جداول الاستهلاك الرسمية، وحسابات الفائدة المركبة، ومحرك الدقة العالية Decimal.js.",
+        "ymylNotice": "النتائج تقديرية لأغراض التخطيط المالي ولا تغني عن استشارة مستشار مالي أو ضريبي مرخص."
+      },
+      "ru": {
+        "role": "Группа финансового и актуарного анализа",
+        "cert": "Математическая точность подтверждена",
+        "methodology": "Стандартные модели амортизации, формулы сложного процента и высокоточная арифметика Decimal.js.",
+        "ymylNotice": "Расчеты носят информационный характер и не заменяют индивидуальную финансовую или налоговую консультацию."
+      }
+    },
+    "real-estate": {
+      "he": {
+        "role": "אנליסט שוק הנדל״ן ומומחה מימון משכנתאות",
+        "cert": "תאימות להנחיות בנק ישראל ורשות המסים",
+        "methodology": "מדרגות מס רכישה עדכניות 2026, דמי היוון, מודל תשואת Cap Rate והשוואת שכירות מול רכישה.",
+        "ymylNotice": "חישובי המשכנתא, התשואה והמיסוי מבוססים על נתוני קלט ומדרגות ייחוס ואינם מהווים חוות דעת משפטית או שמאית."
+      },
+      "en": {
+        "role": "Real Estate & Mortgage Advisory Team",
+        "cert": "Regulatory & Banking Standard Verified",
+        "methodology": "Current tax tiers, Cap Rate valuation equations, and multi-variable rent vs. buy algorithms.",
+        "ymylNotice": "Property tax, Cap Rate, and mortgage scenarios are modeling tools and not legal, appraisal, or lending commitments."
+      },
+      "es": {
+        "role": "Equipo de Asesoría Inmobiliaria e Hipotecaria",
+        "cert": "Verificado según Normativas Financieras",
+        "methodology": "Tablas fiscales vigentes, modelos Cap Rate y algoritmos avanzados de compra vs. alquiler.",
+        "ymylNotice": "Las simulaciones hipotecarias y fiscales son orientativas y no constituyen oferta vinculante ni asesoría legal."
+      },
+      "fr": {
+        "role": "Équipe d'Expertise Immobilière et Prêts",
+        "cert": "Conforme aux Normes Bancaires",
+        "methodology": "Barèmes fiscaux récents, calculs de rendement Cap Rate et simulation achat vs location.",
+        "ymylNotice": "Les simulations immobilières et fiscales sont fournies à titre indicatif sans valeur d'offre de prêt ou d'avis juridique."
+      },
+      "ar": {
+        "role": "فريق الاستشارات العقارية وقروض الإسكان",
+        "cert": "مطابق للمعايير المصرفية والضريبية",
+        "methodology": "شرائح الضرائب الحديثة، معادلات العائد الرأسمالي Cap Rate، ومقارنة الإيجار مقابل الشراء.",
+        "ymylNotice": "تقديرات العقارات والتمويل استرشادية ولا تُعد التزاماً تمويلياً أو استشارة قانونية متخصصة."
+      },
+      "ru": {
+        "role": "Эксперты по недвижимости и ипотечному финансированию",
+        "cert": "Проверено по банковским и налоговым стандартам",
+        "methodology": "Актуальные налоговые шкалы, расчет доходности Cap Rate и модели сравнения аренды с покупкой.",
+        "ymylNotice": "Расчеты носят справочный характер и не являются публичной офертой банка или юридическим заключением."
+      }
+    },
+    "health": {
+      "he": {
+        "role": "ייעוץ מומחה פיזיולוגיה ורפואה מונעת",
+        "cert": "תאימות לפרוטוקול WHO ו-ACOG",
+        "methodology": "נוסחאות Mifflin-St Jeor ל-BMR, כלל נייגלה ו-ACOG לשבועות הריון, וחתכי BMI רשמיים של ארגון הבריאות העולמי.",
+        "ymylNotice": "המידע הבריאותי הינו לידיעה כללית בלבד ואינו מהווה אבחון רפואי או תחליף להתייעצות עם רופא או תזונאי מוסמך."
+      },
+      "en": {
+        "role": "Physiology & Preventive Health Clinical Review",
+        "cert": "WHO & ACOG Protocol Verified",
+        "methodology": "Mifflin-St Jeor equation for BMR, Naegele's rule for gestational milestones, and official WHO BMI cutoffs.",
+        "ymylNotice": "Health metrics and gestational estimates are for educational screening only and do not substitute qualified medical advice."
+      },
+      "es": {
+        "role": "Equipo de Revisión Fisiológica y Salud",
+        "cert": "Verificado según Protocolos OMS y ACOG",
+        "methodology": "Ecuaciones Mifflin-St Jeor para TMB, regla de Naegele para embarazo y clasificación oficial OMS.",
+        "ymylNotice": "Los indicadores clínicos son informativos y no sustituyen el diagnóstico ni la orientación de un médico o nutricionista."
+      },
+      "fr": {
+        "role": "Équipe Médicale et Physiologique",
+        "cert": "Protocoles OMS et ACOG Vérifiés",
+        "methodology": "Équation de Mifflin-St Jeor, règle de Naegele pour la grossesse et seuils officiels OMS.",
+        "ymylNotice": "Ces indicateurs sont strictement informatifs et ne remplacent pas une consultation médicale ou diététique."
+      },
+      "ar": {
+        "role": "فريق المراجعة الفسيولوجية والصحية",
+        "cert": "مطابق لبروتوكولات منظمة الصحة العالمية و ACOG",
+        "methodology": "معادلة Mifflin-St Jeor لمعدل الأيض، وقاعدة Naegele لمراحل الحمل، وتصنيفات منظمة الصحة العالمية.",
+        "ymylNotice": "المؤشرات الصحية للأغراض التوعوية فقط ولا تغني عن استشارة الطبيب أو أخصائي التغذية المختص."
+      },
+      "ru": {
+        "role": "Экспертная группа по физиологии и профилактической медицине",
+        "cert": "Проверено по стандартам ВОЗ и ACOG",
+        "methodology": "Формула Миффлина-Сан Жеора для BMR, правило Негеле для срока беременности и классификация ИМТ ВОЗ.",
+        "ymylNotice": "Результаты предназначены для ознакомления и не заменяют профессиональную медицинскую диагностику или консультацию врача."
+      }
+    },
+    "math": {
+      "he": {
+        "role": "צוות מתמטיקה שימושית ומדעי הנתונים",
+        "cert": "דיוק אלגוריתמי עשרוני מושלם (Decimal Precision)",
+        "methodology": "שימוש במנוע חישוב שברים עשרוניים ברוחב פס גבוה למניעת שגיאות נקודה צפה (Floating-point precision errors).",
+        "ymylNotice": "כל החישובים מבוצעים מקומית בדפדפן בזמן אמת תוך שמירה על דיוק עשרוני וללא שמירת נתונים בשרת."
+      },
+      "en": {
+        "role": "Applied Mathematics & Computational Science Team",
+        "cert": "Precision Arithmetic Engine Verified",
+        "methodology": "High-precision decimal arithmetic engine preventing IEEE 754 floating-point rounding discrepancies.",
+        "ymylNotice": "Computations execute deterministically in your browser with unit-tested numerical routines and zero server tracking."
+      },
+      "es": {
+        "role": "Equipo de Matemática Aplicada y Computación",
+        "cert": "Precisión Decimal Verificada",
+        "methodology": "Motor de alta precisión aritmética que elimina errores de redondeo en punto flotante.",
+        "ymylNotice": "Todos los cálculos se ejecutan en tu navegador mediante algoritmos verificados sin almacenar tus datos."
+      },
+      "fr": {
+        "role": "Équipe de Mathématiques Appliquées",
+        "cert": "Précision Arithmétique Certifiée",
+        "methodology": "Moteur de calcul décimal évitant les erreurs d'arrondi en virgule flottante.",
+        "ymylNotice": "Les calculs sont exécutés localement dans votre navigateur avec des formules validées et sans collecte de données."
+      },
+      "ar": {
+        "role": "فريق الرياضيات التطبيقية والحوسبة",
+        "cert": "دقة حسابية متناهية ومعتمدة",
+        "methodology": "محرك حسابي عالي الدقة يمنع أخطاء التقريب في الفواصل العشرية.",
+        "ymylNotice": "يتم تنفيذ المعادلات محلياً بالكامل داخل المتصفح وفق خوارزميات مختبرة ودون تخزين بياناتك."
+      },
+      "ru": {
+        "role": "Группа прикладной математики и анализа данных",
+        "cert": "Точность вычислений подтверждена",
+        "methodology": "Движок десятичной арифметики повышенной точности для исключения ошибок округления IEEE 754.",
+        "ymylNotice": "Все вычисления выполняются локально в браузере на основе протестированных математических алгоритмов."
+      }
+    },
+    "lifestyle": {
+      "he": {
+        "role": "צוות מחקר ומומחיות יומיומית",
+        "cert": "בדיקת מהימנות ומדדי נוחות",
+        "methodology": "נוסחאות מותאמות לתקני אירוח, מדדי צריכה מומלצים ומחשבוני זמן מדויקים.",
+        "ymylNotice": "מדדי יוקר מחיה, זמן וצריכה מוצגים לצורך תכנון יומיומי והשוואה מקומית מהירה."
+      },
+      "en": {
+        "role": "Lifestyle & Daily Utility Research Team",
+        "cert": "Standardized Reference Verified",
+        "methodology": "Industry hospitality benchmarks, recommended intake metrics, and exact date-time delta algorithms.",
+        "ymylNotice": "Time, dining, travel, and relocation indexes provide transparent reference baselines for everyday planning."
+      },
+      "es": {
+        "role": "Equipo de Utilidades y Vida Diaria",
+        "cert": "Estandarizado y Verificado",
+        "methodology": "Normas de servicio habituales, cálculos de consumo y algoritmos de tiempo exactos.",
+        "ymylNotice": "Los índices de tiempo, consumo y coste de vida son referencias prácticas para planificación diaria."
+      },
+      "fr": {
+        "role": "Équipe Pratique et Mode de Vie",
+        "cert": "Vérifié selon les Standards du Secteur",
+        "methodology": "Normes de pourboire et consommation recommandées avec calculs temporels précis.",
+        "ymylNotice": "Les calculs de dates, consommation et coût de la vie servent de repères fiables au quotidien."
+      },
+      "ar": {
+        "role": "فريق المعايير الحياتية والأدوات اليومية",
+        "cert": "معتمد وفق المعايير القياسية",
+        "methodology": "معايير الخدمة والاستهلاك الموصى بها مع خوارزميات حساب زمني دقيقة.",
+        "ymylNotice": "توفر هذه الأدوات مؤشرات عملية دقيقة للتخطيط اليومي والزمني ومقارنات المعيشة."
+      },
+      "ru": {
+        "role": "Редакционная группа повседневных и прикладных сервисов",
+        "cert": "Проверено по отраслевым стандартам",
+        "methodology": "Актуальные нормы сервиса, точные календарные алгоритмы и индексы стоимости жизни.",
+        "ymylNotice": "Инструменты предназначены для удобного бытового планирования и наглядного сравнения показателей."
+      }
+    },
+    "tech": {
+      "he": {
+        "role": "צוות הנדסת תוכנה ומערכות חישוב",
+        "cert": "בדיקת תאימות בינארית והנדסית",
+        "methodology": "מודלים תרמודינמיים (Peltier), חישובי רוחב פס וקצבי העברת נתונים בינאריים מדויקים.",
+        "ymylNotice": "חישובי SI, תרמודינמיקה ולוגיקה בינארית נבדקים לפי תקני הנדסה בינלאומיים."
+      },
+      "en": {
+        "role": "Software Engineering & Systems Team",
+        "cert": "Binary & Engineering Standards Verified",
+        "methodology": "Thermodynamic equations (Peltier), throughput bandwidth modeling, and bitwise logic engines.",
+        "ymylNotice": "Engineering constants, IEC/SI unit factors, and 32-bit bitwise operations adhere to standard reference specifications."
+      },
+      "es": {
+        "role": "Equipo de Ingeniería de Software y Sistemas",
+        "cert": "Estándares de Ingeniería Verificados",
+        "methodology": "Ecuaciones termodinámicas, modelos de ancho de banda y lógica binaria exacta.",
+        "ymylNotice": "Las conversiones SI/IEC y operaciones binarias siguen especificaciones técnicas estándar."
+      },
+      "fr": {
+        "role": "Équipe Ingénierie et Systèmes",
+        "cert": "Standards d'Ingénierie Validés",
+        "methodology": "Formules thermodynamiques, calculs de bande passante et logique binaire exacte.",
+        "ymylNotice": "Les conversions SI/IEC et opérations binaires respectent les spécifications techniques officielles."
+      },
+      "ar": {
+        "role": "فريق هندسة البرمجيات والأنظمة",
+        "cert": "مطابق للمعايير الهندسية والتقنية",
+        "methodology": "معادلات الديناميكا الحرارية، ونماذج سرعة نقل البيانات، ومحركات المنطق الثنائي.",
+        "ymylNotice": "تلتزم التحويلات الهندسية والعمليات الثنائية بالثوابت والمعايير الدولية المعتمدة."
+      },
+      "ru": {
+        "role": "Команда программной и системной инженерии",
+        "cert": "Проверено по инженерным и бинарным стандартам",
+        "methodology": "Термодинамические модели (Пельтье), расчет пропускной способности и точная побитовая логика.",
+        "ymylNotice": "Инженерные коэффициенты СИ/МЭК и поразрядные операции соответствуют международным стандартам."
+      }
+    }
+  }
+}

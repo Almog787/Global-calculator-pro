@@ -49,6 +49,33 @@ export default function PopularScenarios({
     ru: 'Применить сценарий',
   }[lang] || 'Apply Scenario';
 
+  const badgeTag = {
+    he: 'זנב ארוך ותרחישי שוק',
+    en: 'Long-tail Benchmarks',
+    es: 'Escenarios de Referencia',
+    fr: 'Scénarios de Référence',
+    ar: 'سيناريوهات مرجعية',
+    ru: 'Популярные сценарии',
+  }[lang] || 'Long-tail Benchmarks';
+
+  const activeText = {
+    he: 'פעיל כעת',
+    en: 'Currently Active',
+    es: 'Activo ahora',
+    fr: 'Actif',
+    ar: 'نشط حالياً',
+    ru: 'Активен',
+  }[lang] || 'Currently Active';
+
+  const quickQaTitle = {
+    he: 'הצג תשובה מהירה',
+    en: 'Quick Q&A',
+    es: 'Pregunta rápida',
+    fr: 'Question rapide',
+    ar: 'سؤال وجواب سريع',
+    ru: 'Быстрый ответ',
+  }[lang] || 'Quick Q&A';
+
   const isRtl = lang === 'he' || lang === 'ar';
 
   return (
@@ -57,7 +84,7 @@ export default function PopularScenarios({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-wider mb-2">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>{lang === 'he' ? 'זנב ארוך ותרחישי שוק' : 'Long-tail Benchmarks'}</span>
+            <span>{badgeTag}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
             {title || defaultTitle}
@@ -75,7 +102,8 @@ export default function PopularScenarios({
           const scenarioDesc = scenario.description[lang as keyof typeof scenario.description] || scenario.description.en;
           const keyMetric = scenario.computedResult.keyMetric[lang as keyof typeof scenario.computedResult.keyMetric] || scenario.computedResult.keyMetric.en;
           const secondaryMetric = scenario.computedResult.secondaryMetric[lang as keyof typeof scenario.computedResult.secondaryMetric] || scenario.computedResult.secondaryMetric.en;
-          const isActive = currentPrincipal !== undefined && currentPrincipal === scenario.params.principal;
+          const comparableTarget = scenario.params.principal ?? scenario.params.amount;
+          const isActive = currentPrincipal !== undefined && comparableTarget !== undefined && currentPrincipal === comparableTarget;
 
           return (
             <SpotlightCard
@@ -95,7 +123,7 @@ export default function PopularScenarios({
                   {isActive && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{lang === 'he' ? 'פעיל כעת' : 'Currently Active'}</span>
+                      <span>{activeText}</span>
                     </span>
                   )}
                 </div>
@@ -143,7 +171,7 @@ export default function PopularScenarios({
                     type="button"
                     onClick={() => setExpandedFaq(expandedFaq === scenario.id ? null : scenario.id)}
                     className="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer"
-                    title={lang === 'he' ? 'הצג תשובה מהירה' : 'Quick Q&A'}
+                    title={quickQaTitle}
                     aria-label="Toggle FAQ preview"
                   >
                     {expandedFaq === scenario.id ? (

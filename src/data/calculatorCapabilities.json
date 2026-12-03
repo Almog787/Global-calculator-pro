@@ -2542,5 +2542,629 @@
         "Строит наглядную диаграмму расходов для быстрой оптимизации бюджета"
       ]
     }
+  },
+  "material-cutting-optimizer": {
+    "bestFor": {
+      "en": "Best for carpenters, glaziers, metalworkers, and tailors minimizing plywood, glass, fabric, or bar stock waste with exact saw kerf losses.",
+      "he": "מתאים לנגרים, זגגים, אנשי אלומיניום ותופרות לחישוב תוכנית חיתוך אופטימלית ללוחות ומוטות במינימום פחת.",
+      "es": "Ideal para carpinteros, cristaleros y talleres metálicos que buscan minimizar el desperdicio con control exacto de sierra.",
+      "fr": "Idéal pour menuisiers, vitriers et métalliers souhaitant réduire leurs chutes avec gestion du trait de scie et sens du fil.",
+      "ar": "مثالي للنجارين وورش الألمنيوم والزجاج لتقليل هدر الألواح والقضبان مع احتساب سمك المنشار.",
+      "ru": "Подходит столярам, стекольщикам и производствам для экономного раскроя листов и профилей с учётом реза."
+    },
+    "features": {
+      "en": [
+        "Supports both 1D linear bars/pipes and 2D rectangular sheets (wood, glass, fabric)",
+        "Accounts precisely for saw blade thickness (kerf) and outer trim margins",
+        "Enforces grain/pattern direction locks (canRotate toggle) and calculates edge-banding meters",
+        "Renders an interactive scaled SVG cut diagram with one-click Excel (.xlsx) export"
+      ],
+      "he": [
+        "תומך הן בחיתוך קווי 1D (פרופילים/צנרת) והן בחיתוך לוחות 2D (עץ, זכוכית, בד)",
+        "משקלל בדיוק את עובי להב המסור (Kerf) ויישור שוליים (Trim) מכל צד",
+        "שומר על כיוון סיבים וטקסטורה ומחשב אוטומטית מטרים לקנטים (Edge Banding)",
+        "מציג שרטוט SVG אינטראקטיבי בקנה מידה ומייצא טבלת חיתוך לאקסל (.xlsx)"
+      ],
+      "es": [
+        "Soporta corte lineal 1D (perfiles/tubos) y tableros 2D (madera, vidrio, tela)",
+        "Incluye grosor exacto de sierra (kerf) y márgenes de recorte perimetral",
+        "Respeta el bloqueo de veta (rotación 90°) y calcula metros de tapacantos",
+        "Genera plano vectorial SVG interactivo y hoja de corte exportable a Excel (.xlsx)"
+      ],
+      "fr": [
+        "Prend en charge découpe linéaire 1D (profilés) et surfacique 2D (panneaux/verre)",
+        "Intègre l'épaisseur du trait de scie (kerf) et l'équarrissage des bords",
+        "Verrouille le sens du fil du bois et calcule le métrage de placage de chants",
+        "Affiche le calepinage SVG interactif et exporte la fiche de débit vers Excel (.xlsx)"
+      ],
+      "ar": [
+        "يدعم القص الخطي 1D للأنابيب والقص المسطح 2D للألواح الخشبية والزجاج",
+        "يحسب بدقة سمك شفرة المنشار (Kerf) وهوامش التسوية الجانبية",
+        "يحافظ على اتجاه الألياف ويحسب إجمالي طول شريط الحافة",
+        "يرسم مخطط SVG تفاعلي قابل للتصدير إلى ملف Excel (.xlsx)"
+      ],
+      "ru": [
+        "Поддерживает 1D раскрой (трубы, профили) и 2D листовой раскрой (фанера, стекло)",
+        "Точно учитывает толщину пропила (kerf) и обрезку кромок заготовки",
+        "Сохраняет направление волокон текстуры и считает длину кромки",
+        "Строит векторную карту раскроя SVG с выгрузкой спецификации в Excel (.xlsx)"
+      ]
+    }
+  },
+  "packing-3d-planner": {
+    "bestFor": {
+      "en": "Best for travelers, movers, and warehouse teams loading suitcases, car trunks, or shipping containers with weight and upright orientation rules.",
+      "he": "מתאים למטיילים, מובילים ומחסנאים לתכנון טעינת מזוודה, תא מטען או מכולה עם שמירת חפצים שבירים ומגבלת משקל.",
+      "es": "Ideal para viajeros y equipos logísticos que optimizan maletas, maleteros o contenedores respetando peso y piezas frágiles.",
+      "fr": "Idéal pour optimiser le remplissage 3D de valises, coffres ou palettes avec gestion du poids et des colis fragiles.",
+      "ar": "مناسب للمسافرين وشركات النقل لتنظيم الحقائب وصندوق السيارة والحاويات ثلاثياً مع قيود الوزن.",
+      "ru": "Подходит для укладки чемодана, багажника авто или контейнера с учётом хрупкого груза и предельного веса."
+    },
+    "features": {
+      "en": [
+        "Packs boxes bottom-up across X/Y/Z axes using an Extreme-Points 3D heuristic",
+        "Supports fragile upright-only constraints vs full 6-axis spatial rotation",
+        "Enforces container weight caps and flags unplaced oversized or overweight items",
+        "Displays a painter-sorted 3D isometric SVG preview with Excel packing manifest export"
+      ],
+      "he": [
+        "מסדר ארגזים ותיקים בצורה מרובדת (X/Y/Z) באמצעות אלגוריתם Extreme-Points 3D",
+        "תומך באילוץ עמידה אנכית לפריטים שבירים לעומת סיבוב חופשי בכל 6 הכיוונים",
+        "אוכף מגבלת משקל מרבית ומתריע על פריטים שלא נכנסו למכל",
+        "מציג הדמיה איזומטרית תלת-ממדית (SVG) ומניפסט טעינה לאקסל (.xlsx)"
+      ],
+      "es": [
+        "Organiza bultos en tres ejes X/Y/Z con algoritmo Extreme-Points 3D de abajo hacia arriba",
+        "Permite fijar orientación vertical para objetos frágiles frente a rotación completa",
+        "Controla peso máximo permitido y señala bultos excluidos por volumen o carga",
+        "Incluye vista isométrica 3D en SVG y manifiesto descargable en Excel (.xlsx)"
+      ],
+      "fr": [
+        "Place les colis selon les axes X/Y/Z via une heuristique 3D Extreme-Points",
+        "Gère la contrainte « haut vers le haut » pour le fragile ou la rotation 6 axes",
+        "Respecte la charge maximale autorisée et signale tout colis hors gabarit",
+        "Affiche un rendu isométrique 3D SVG et exporte le manifeste de chargement (.xlsx)"
+      ],
+      "ar": [
+        "يرتب الصناديق عبر المحاور الثلاثة من الأسفل للأعلى بخوارزمية Extreme-Points",
+        "يدعم قيد الوضع العمودي للأغراض القابلة للكسر أو التدوير الكامل",
+        "يلتزم بالوزن الأقصى للحمولة وينبه للعناصر التي لم تتسع",
+        "يعرض رسماً ثلاثي الأبعاد SVG مع تصدير بيان الشحنة إلى Excel (.xlsx)"
+      ],
+      "ru": [
+        "Укладывает коробки по осям X/Y/Z методом 3D Extreme-Points снизу вверх",
+        "Различает хрупкий груз (только вертикально) и коробки со свободным вращением",
+        "Контролирует предельную грузоподъёмность и выделяет невлезшие предметы",
+        "Рисует 3D-изометрическую схему SVG и выгружает упаковочный лист в Excel (.xlsx)"
+      ]
+    }
+  },
+  "print-label-layout": {
+    "bestFor": {
+      "en": "Best for e-commerce sellers, event organizers, and offices nesting product stickers, shipping tags, and cards onto A4, A3, or Letter sheets.",
+      "he": "מתאים לחנויות, משרדים ומארגני אירועים לסידור מדבקות מוצר, תגיות משלוח וכרטיסים על דפי A4 או A3 לחיסכון בנייר.",
+      "es": "Ideal para tiendas online y oficinas que imprimen etiquetas, adhesivos y tarjetas en hojas A4, A3 o Carta sin desperdicio.",
+      "fr": "Idéal pour boutiques et bureaux souhaitant imprimer stickers, étiquettes et badges sur feuilles A4, A3 ou Letter.",
+      "ar": "مثالي للمتاجر والمكاتب لترتيب ملصقات الشحن والمنتجات على ورق A4 و A3 وتوفير الورق.",
+      "ru": "Подходит интернет-магазинам и офисам для компактной печати стикеров, штрихкодов и бейджей на листах А4 и А3."
+    },
+    "features": {
+      "en": [
+        "Supports standard A4 (210×297 mm), A3, and US Letter dimensions with exact millimeter scale",
+        "Configures outer printer margins and inter-label cut gaps cleanly across multi-page output",
+        "Tests optional 90-degree label rotation to pack extra rows onto every sheet",
+        "Provides crisp SVG sheet previews ready for browser Print-to-PDF export"
+      ],
+      "he": [
+        "מותאם לתקני A4 (210×297 מ״מ), A3 ו-US Letter בקנה מידה מילימטרי מדויק",
+        "מגדיר שולי מדפסת חיצוניים ומרווחי גזירה/חיתוך בין מדבקה למדבקה",
+        "בוחן סיבוב אוטומטי של תוויות ב-90° לדחיסת מדבקות נוספות בכל דף",
+        "פריסת SVG נקייה מוכנה להדפסה ישירה ושמירה כקובץ PDF מהדפדפן"
+      ],
+      "es": [
+        "Incluye formatos estándar A4, A3 y US Letter con escala milimétrica real",
+        "Configura márgenes de impresora y separación entre etiquetas con paginación automática",
+        "Evalúa giros de 90° para aprovechar al máximo cada hoja de papel",
+        "Vista vectorial SVG limpia preparada para imprimir directamente a PDF"
+      ],
+      "fr": [
+        "Supporte formats A4, A3 et US Letter à l'échelle millimétrique exacte",
+        "Gère les marges d'impression et l'espacement entre découpes sur plusieurs pages",
+        "Optimise la rotation à 90° pour maximiser le nombre d'étiquettes par feuille",
+        "Planche SVG prête pour l'impression directe ou l'export PDF depuis le navigateur"
+      ],
+      "ar": [
+        "يدعم مقاسات الورق القياسية A4 و A3 و US Letter بدقة المليمتر",
+        "يضبط هوامش الطابعة والفواصل بين الملصقات مع تقسيم تلقائي للصفحات",
+        "يجرب تدوير الملصق 90 درجة لزيادة العدد المستوعب في كل ورقة",
+        "معاينة SVG دقيقة جاهزة للطباعة أو الحفظ بصيغة PDF فوراً"
+      ],
+      "ru": [
+        "Поддерживает форматы А4, А3 и US Letter в точном миллиметровом масштабе",
+        "Настраивает поля принтера и зазоры под резку с авторазбивкой на страницы",
+        "Пробует поворот ярлыков на 90° для экономии бумаги на каждом листе",
+        "Генерирует чёткие макеты SVG, готовые к печати на принтер или в PDF"
+      ]
+    }
+  },
+  "list-deduplicator": {
+    "bestFor": {
+      "en": "Best for CRM managers, marketers, and analysts cleaning messy CSV lists to catch typo duplicates without uploading customer data.",
+      "he": "מתאים למנהלי לקוחות, משווקים ואנליסטים לניקוי קבצי CSV ורשימות תפוצה משגיאות כתיב וכפילויות בפרטיות מלאה.",
+      "es": "Ideal para equipos de CRM y analistas que limpian listas CSV detectando duplicados con errores tipográficos sin subir datos.",
+      "fr": "Idéal pour responsables CRM et analystes nettoyant des listes CSV avec détection locale des fautes de frappe.",
+      "ar": "مثالي لإدارة العملاء والمحللين لتنظيف قوائم CSV واكتشاف الأسماء المكررة بأخطاء إملائية محلياً.",
+      "ru": "Подходит маркетологам и аналитикам для приватной очистки баз CSV и объединения опечаток по Левенштейну."
+    },
+    "features": {
+      "en": [
+        "Computes normalized Levenshtein similarity thresholds from 55% to 98% interactively",
+        "Automatically strips Hebrew niqqud, Arabic diacritics, accents, and extra whitespace",
+        "Accepts local .CSV / .TXT uploads with zero network transmission or server logging",
+        "Clusters flagged fuzzy duplicates side-by-side and exports clean records to Excel (.xlsx)"
+      ],
+      "he": [
+        "מחשב דמיון לוינשטיין מנורמל עם סליידר סף גמיש בין 55% ל-98%",
+        "מסיר אוטומטית ניקוד עברי, סימני דיאקריטיקה בערבית ורווחים כפולים",
+        "טוען קבצי CSV ו-TXT מקומית בדפדפן בלי לשלוח אף שם לשרת חיצוני",
+        "מקבץ כפילויות חשודות לבדיקה ומייצא רשימה נקייה ללוח או לאקסל (.xlsx)"
+      ],
+      "es": [
+        "Calcula similitud Levenshtein normalizada con umbral ajustable del 55% al 98%",
+        "Elimina diacríticos, acentos y espacios redundantes en múltiples alfabetos",
+        "Importa archivos CSV o TXT locales con privacidad total sin conexión",
+        "Agrupa duplicados detectados y exporta la lista limpia a Excel (.xlsx)"
+      ],
+      "fr": [
+        "Calcule la similarité de Levenshtein normalisée avec seuil réglable de 55 % à 98 %",
+        "Supprime automatiquement accents, signes diacritiques hébreux/arabes et doubles espaces",
+        "Charge des fichiers CSV ou TXT localement sans aucun transfert vers le cloud",
+        "Regroupe les doublons détectés et exporte la liste nettoyée en Excel (.xlsx)"
+      ],
+      "ar": [
+        "يحسب نسبة التشابه بمسافة ليفينشتاين ضمن عتبة مرنة من 55% إلى 98%",
+        "يزيل التشكيل العربي والعبري وعلامات الترقيم والمسافات الزائدة تلقائياً",
+        "يدعم استيراد ملفات CSV و TXT محلياً دون إرسال بيانات لأي خادم",
+        "يجمع التكرارات المتشابهة للمراجعة ويصدّر القائمة النظيفة إلى Excel (.xlsx)"
+      ],
+      "ru": [
+        "Рассчитывает нормализованное сходство Левенштейна с порогом от 55% до 98%",
+        "Убирает диакритику, огласовки и лишние пробелы в разных алфавитах",
+        "Открывает локальные файлы CSV/TXT прямо в памяти браузера без отправки в сеть",
+        "Группирует похожие дубликаты и выгружает очищенный список в Excel (.xlsx)"
+      ]
+    }
+  },
+  "text-diff-tool": {
+    "bestFor": {
+      "en": "Best for lawyers, developers, and editors comparing sensitive contracts, JSON configs, or code revisions offline without cloud paste bins.",
+      "he": "מתאים לעורכי דין, מפתחים ועורכים להשוואת חוזים רגישים, קבצי קונפיגורציה וקוד מקור בדפדפן ללא העלאה לענן.",
+      "es": "Ideal para abogados, desarrolladores y editores que comparan contratos sensibles o código en privado en su dispositivo.",
+      "fr": "Idéal pour juristes, développeurs et éditeurs comparant contrats confidentiels ou code source sans serveur tiers.",
+      "ar": "مثالي للمحامين والمطورين والمحررين لمقارنة العقود الحساسة أو الأكواد البرمجية بخصوصية على الجهاز.",
+      "ru": "Подходит юристам, разработчикам и редакторам для конфиденциального сравнения договоров и кода локально."
+    },
+    "features": {
+      "en": [
+        "Exact Longest Common Subsequence (LCS) dynamic programming line-by-line diff",
+        "Toggles for ignoring whitespace formatting changes and letter casing differences",
+        "One-click Document Swap (A ↔ B) plus dual line numbering in unified diff view",
+        "Runs strictly client-side in sandbox memory for sensitive legal or proprietary snippets"
+      ],
+      "he": [
+        "אלגוריתם תכנון דינמי LCS המאתר בדיוק הוספות, מחיקות ושורות זהות",
+        "מתגים להתעלמות משינויי רווחים/הזחה והבדלי אותיות גדולות וקטנות",
+        "היפוך מסמכים בלחיצה עם מספור שורות כפול בתצוגת השוואה מאוחדת",
+        "עיבוד פרטי לחלוטין המתאים להשוואת חוזים סודיים וקוד קנייני"
+      ],
+      "es": [
+        "Diferenciación línea por línea exacta mediante subsecuencia común más larga (LCS)",
+        "Opciones para ignorar diferencias de espacios en blanco y mayúsculas/minúsculas",
+        "Intercambio rápido A ↔ B y numeración dual en vista unificada clara",
+        "Procesamiento estrictamente local ideal para cláusulas legales confidenciales"
+      ],
+      "fr": [
+        "Algorithme LCS dynamique détectant précisément ajouts, suppressions et lignes identiques",
+        "Options pour ignorer les espaces superflus et les variations de casse",
+        "Inversion instantanée A ↔ B et double numérotation dans la vue unifiée",
+        "Exécution purement locale pour comparer contrats sensibles et fichiers privés"
+      ],
+      "ar": [
+        "مقارنة دقيقة سطراً بسطر باستخدام خوارزمية LCS للمشترك الأطول",
+        "خيارات لتجاهل اختلافات المسافات الفارغة وحالة الأحرف الكبيرة والصغيرة",
+        "تبديل سريع بين المستندين مع ترقيم مزدوج للأسطر المضافة والمحذوفة",
+        "خصوصية مطلقة داخل المتصفح لحماية العقود السرية والأكواد الخاصة"
+      ],
+      "ru": [
+        "Точный построчный поиск отличий на базе динамического программирования LCS",
+        "Переключатели игнорирования пробелов/отступов и регистра букв",
+        "Мгновенный обмен версий A ↔ B и двойная нумерация строк в единой ленте",
+        "Полная приватность в браузере без передачи конфиденциальных текстов в сеть"
+      ]
+    }
+  },
+  "textrank-summarizer": {
+    "bestFor": {
+      "en": "Best for students, researchers, and journalists extracting core sentences and top weighted keywords deterministically with zero AI hallucinations.",
+      "he": "מתאים לסטודנטים, חוקרים וכותבים המחלצים משפטי מפתח ונושאים מרכזיים ממאמרים ארוכים בצורה דטרמיניסטית ללא AI חיצוני.",
+      "es": "Ideal para estudiantes e investigadores que extraen frases clave y palabras principales sin depender de APIs externas.",
+      "fr": "Idéal pour étudiants, chercheurs et rédacteurs extrayant phrases clés et mots-clés de façon déterministe hors ligne.",
+      "ar": "مثالي للطلاب والباحثين والصحفيين لاستخلاص أهم جمل المقال والكلمات المفتاحية رياضياً دون أخطاء.",
+      "ru": "Подходит студентам, исследователям и редакторам для точного извлечения тезисов и терминов без внешних нейросетей."
+    },
+    "features": {
+      "en": [
+        "Builds sentence cosine-similarity matrices weighted by TF-IDF inverse document frequency",
+        "Applies TextRank power iteration to score central thesis sentences in original order",
+        "Ships built-in multilingual stop-words for English, Hebrew, Arabic, Spanish, French, and Russian",
+        "Ranks top weighted document keywords and displays exact compression percentage"
+      ],
+      "he": [
+        "בונה מטריצת דמיון קוסינוס בין משפטים לפי שקלול TF-IDF מתמטי",
+        "מריץ דירוג גרף TextRank לבחירת המשפטים המייצגים בסדרם המקורי",
+        "כולל מאגר מילות עצירה (Stop-Words) מובנה לעברית, אנגלית, ערבית ושפות נוספות",
+        "מציג את מילות המפתח המדורגות המובילות ואת אחוז צמצום הטקסט"
+      ],
+      "es": [
+        "Construye vectores TF-IDF por oración y calcula su matriz de similitud coseno",
+        "Ejecuta iteraciones TextRank para extraer las frases centrales sin alterar los hechos",
+        "Incluye listas de palabras vacías en inglés, hebreo, árabe, español, francés y ruso",
+        "Lista palabras clave ponderadas y porcentaje de compresión alcanzado"
+      ],
+      "fr": [
+        "Vectorise chaque phrase en TF-IDF et mesure les similarités cosinus inter-phrases",
+        "Classe les phrases centrales via l'algorithme itératif TextRank sans hallucination",
+        "Intègre des listes de mots vides en français, anglais, hébreu, arabe, espagnol et russe",
+        "Extrait les mots-clés pondérés majeurs et le taux de réduction du document"
+      ],
+      "ar": [
+        "يبني مصفوفة تشابه الجيب تمام بين الجمل اعتماداً على أوزان TF-IDF",
+        "يطبّق خوارزمية TextRank لاستخراج الجمل المحورية دون أي إضافات مختلقة",
+        "يدعم كلمات التوقف لست لغات تشمل العربية والعبرية والإنجليزية",
+        "يعرض أهم الكلمات المفتاحية الموزونة ونسبة اختصار النص"
+      ],
+      "ru": [
+        "Строит матрицу косинусного сходства предложений на базе весов TF-IDF",
+        "Выполняет итерации графа TextRank для отбора ключевых тезисов без галлюцинаций",
+        "Включает встроенные стоп-слова для русского, английского, иврита, арабского, испанского и французского",
+        "Ранжирует главные ключевые слова и рассчитывает процент сжатия статьи"
+      ]
+    }
+  },
+  "multi-stop-route-planner": {
+    "bestFor": {
+      "en": "Best for delivery couriers, field service technicians, and travelers sequencing multi-stop trips to cut backtracking mileage.",
+      "he": "מתאים לשליחים, טכנאי שירות ונהגים לתכנון סדר תחנות חכם החוסך קילומטרים, זמן נסיעה ודלק.",
+      "es": "Ideal para repartidores, técnicos de campo y viajeros que ordenan múltiples paradas para ahorrar kilómetros.",
+      "fr": "Idéal pour livreurs, techniciens itinérants et voyageurs souhaitant optimiser l'ordre de leurs étapes.",
+      "ar": "مثالي لمندوبي التوصيل وفنيي الصيانة والمسافرين لترتيب المحطات بأقصر مسافة وتوفير الوقود.",
+      "ru": "Подходит курьерам, сервисным инженерам и автопутешественникам для сокращения лишнего пробега между точками."
+    },
+    "features": {
+      "en": [
+        "Solves multi-stop Traveling Salesperson routing via Nearest-Neighbor + 2-Opt swaps",
+        "Measures exact geodesic Haversine kilometers between every coordinate leg",
+        "Supports open-ended one-way trips or round-trip depot loops with savings % readout",
+        "Includes offline city presets, optional throttled Nominatim lookup, SVG route plot, and Excel export"
+      ],
+      "he": [
+        "פותר את בעיית הסוכן הנוסע (TSP) באמצעות אלגוריתם השכן הקרוב ושיפור 2-Opt",
+        "מחשב מרחק אווירי גיאודזי מדויק (Haversine) בין כל זוג תחנות במסלול",
+        "תומך במסלול חד-כיווני או מסלול מעגלי חוזר לנקודת המוצא עם חישוב אחוז חיסכון",
+        "כולל תבניות ערים אופליין, שרטוט מסלול וקטורי SVG, חיפוש Nominatim וייצוא אקסל"
+      ],
+      "es": [
+        "Resuelve el orden multi-parada combinando Vecino más Cercano y mejoras locales 2-Opt",
+        "Calcula distancias geodésicas Haversine exactas entre cada tramo de parada",
+        "Permite elegir ruta abierta o regreso circular al depósito mostrando ahorro en km y %",
+        "Incluye rutas preestablecidas, gráfico SVG del recorrido y exportación a Excel (.xlsx)"
+      ],
+      "fr": [
+        "Optimise l'ordre des arrêts par algorithme du Plus Proche Voisin suivi de passes 2-Opt",
+        "Calcule les distances géodésiques Haversine entre chaque paire de coordonnées",
+        "Gère trajets aller simple ou boucles retour au dépôt avec pourcentage de distance gagnée",
+        "Intègre tracé vectoriel SVG, géocodage Nominatim bridé et export Excel (.xlsx)"
+      ],
+      "ar": [
+        "يحسّن ترتيب التوقفات بدمج خوارزمية الجار الأقرب مع التحسين الموضعي 2-Opt",
+        "يحسب المسافات الجيوديسية الدقيقة بين المحطات بصيغة هافرسين",
+        "يدعم الرحلات ذات الاتجاه الواحد أو الحلقات المغلقة مع نسبة التوفير المحققة",
+        "يعرض خريطة مسار متجهية SVG ويتيح التصدير مباشرة إلى Excel (.xlsx)"
+      ],
+      "ru": [
+        "Находит оптимальный порядок точек методом ближайшего соседа с улучшением 2-Opt",
+        "Вычисляет точное геодезическое расстояние Гаверсина для каждого участка пути",
+        "Поддерживает маршруты в одну сторону или с возвратом на базу и считает экономию в %",
+        "Включает векторную схему пути SVG, поиск Nominatim и экспорт маршрута в Excel (.xlsx)"
+      ]
+    }
+  },
+  "dependency-topo-planner": {
+    "bestFor": {
+      "en": "Best for project managers, engineers, and university students ordering prerequisite tasks or courses while pinpointing critical bottlenecks.",
+      "he": "מתאים למנהלי פרויקטים, מפתחים וסטודנטים לתכנון סדר ביצוע של משימות וקורסים, איתור הנתיב הקריטי וזיהוי תלויות מעגליות.",
+      "es": "Ideal para gestores de proyectos y estudiantes universitarios que ordenan tareas o asignaturas con requisitos previos y ruta crítica.",
+      "fr": "Idéal pour chefs de projet et étudiants ordonnançant tâches ou cours à prérequis tout en identifiant le chemin critique.",
+      "ar": "مثالي لمديري المشاريع والطلاب لترتيب المهام والمساقات ذات المتطلبات المسبقة واكتشاف المسار الحرج.",
+      "ru": "Подходит проект-менеджерам, инженерам и студентам для планирования этапов с учётом зависимостей и критического пути."
+    },
+    "features": {
+      "en": [
+        "Groups tasks into parallel execution waves using Kahn's Topological Sort algorithm",
+        "Runs forward and backward Critical Path Method (CPM) passes to expose zero-slack bottlenecks",
+        "Immediately detects impossible circular dependency cycles and isolates conflicting nodes",
+        "Ships software launch and CS curriculum presets with Excel schedule export (.xlsx)"
+      ],
+      "he": [
+        "מסווג משימות לגלי ביצוע מקביליים באמצעות אלגוריתם המיון הטופולוגי של קאן",
+        "מריץ מעבר קדימה ואחורה (CPM) לחשיפת הנתיב הקריטי ומשימות בעלות מרווח אפס",
+        "מאתר מיידית תלויות מעגליות (Cycles) המונעות את התקדמות הפרויקט",
+        "כולל תבניות לפרויקט תוכנה ותכנית קורסים אקדמית עם ייצוא לאקסל (.xlsx)"
+      ],
+      "es": [
+        "Agrupa tareas en fases paralelas mediante el ordenamiento topológico de Kahn",
+        "Aplica el método del camino crítico (CPM) mostrando holguras y cuellos de botella",
+        "Detecta automáticamente dependencias circulares imposibles señalando nodos en conflicto",
+        "Incluye plantillas de lanzamiento software o plan académico con exportación Excel"
+      ],
+      "fr": [
+        "Regroupe les tâches en vagues parallélisables selon le tri topologique de Kahn",
+        "Calcule chemin critique (CPM), dates au plus tôt et marges libres de chaque tâche",
+        "Détecte instantanément les boucles circulaires bloquantes entre dépendances",
+        "Inclut des modèles projet logiciel ou cursus étudiant avec export Excel (.xlsx)"
+      ],
+      "ar": [
+        "يقسّم المهام إلى موجات متوازية باستخدام الفرز الطوبولوجي لكان (Kahn)",
+        "يطبق أسلوب المسار الحرج (CPM) لكشف نقاط الاختناق التي لا تقبل التأخير",
+        "يكتشف تلقائياً الدورات المغلقة المستحيلة ويحدد المهام المتعارضة",
+        "يتضمن نماذج لمشاريع البرمجيات والخطط الدراسية مع تصدير Excel (.xlsx)"
+      ],
+      "ru": [
+        "Разбивает задачи на параллельные волны выполнения методом топологической сортировки Кана",
+        "Вычисляет критический путь (CPM), ранние сроки и резерв времени (Slack)",
+        "Мгновенно выявляет циклические зависимости и указывает заблокированные узлы",
+        "Содержит шаблоны IT-релизов и учебных планов с выгрузкой расписания в Excel (.xlsx)"
+      ]
+    }
+  },
+  "image-palette-extractor": {
+    "bestFor": {
+      "en": "Best for UI/UX designers, brand creators, and frontend developers extracting WCAG-checked color themes straight from photos.",
+      "he": "מתאים למעצבים גרפיים, ממתגים ומפתחי פרונטאנד לחילוץ פלטת צבעים מתמונות עם בדיקת ניגודיות נגישות WCAG.",
+      "es": "Ideal para diseñadores UI/UX y desarrolladores frontend que extraen esquemas de color con contraste WCAG de cualquier fotografía.",
+      "fr": "Idéal pour designers UI/UX et développeurs web extrayant des palettes harmonieuses et contrastes WCAG d'une image.",
+      "ar": "مثالي لمصممي الواجهات والمطورين لاستخراج لوحات ألوان متناسقة مع قياس تباين الوصول WCAG.",
+      "ru": "Подходит UI/UX-дизайнерам и фронтенд-разработчикам для подбора цветовой палитры с проверкой контраста WCAG."
+    },
+    "features": {
+      "en": [
+        "Clusters sampled HTML5 Canvas pixels via farthest-first K-Means++ into 3 to 8 dominant tones",
+        "Outputs exact HEX, RGB, HSL coordinates, pixel coverage percentages, and ranked order",
+        "Calculates real-time WCAG contrast ratios of every extracted swatch against white and black text",
+        "Copies ready-to-paste CSS :root custom property palettes in one click without server uploads"
+      ],
+      "he": [
+        "מקבץ פיקסלים מתוך Canvas באמצעות K-Means++ ל-3 עד 8 גוונים מובילים",
+        "מציג ערכי HEX, RGB, HSL, אחוז כיסוי ויזואלי וסדר דומיננטיות מדויק",
+        "מחשב במקום יחסי ניגודיות נגישות (WCAG) של כל גוון מול טקסט לבן ושחור",
+        "מעתיק משתני CSS (:root) בלחיצה אחת בלי להעלות את התמונה לשום שרת"
+      ],
+      "es": [
+        "Agrupa píxeles muestreados en Canvas mediante K-Means++ en 3 a 8 colores clave",
+        "Entrega códigos HEX, RGB, HSL y porcentaje exacto de dominancia visual",
+        "Evalúa relaciones de contraste WCAG sobre texto blanco y negro para cada tono",
+        "Copia variables CSS listas para producción en un clic sin subir imágenes"
+      ],
+      "fr": [
+        "Regroupe les pixels sur Canvas par K-Means++ en 3 à 8 couleurs dominantes",
+        "Affiche codes HEX, RGB, HSL et proportion d'apparition dans l'image",
+        "Calcule le ratio de contraste d'accessibilité WCAG sur blanc et noir pour chaque couleur",
+        "Copie directement les variables CSS (:root) sans aucun envoi sur serveur"
+      ],
+      "ar": [
+        "يجمع البكسلات عبر خوارزمية K-Means++ داخل Canvas لاستخراج 3 إلى 8 ألوان رئيسية",
+        "يعرض أكواد HEX و RGB و HSL ونسبة حضور كل لون في الصورة",
+        "يحسب نسبة تباين القراءة WCAG لكل لون أمام الخط الأبيض والأسود",
+        "ينسخ متغيرات CSS الجاهزة بنقرة واحدة دون رفع أي صور للخادم"
+      ],
+      "ru": [
+        "Кластеризует пиксели через Canvas методом K-Means++ в 3–8 главных оттенков",
+        "Выдаёт точные значения HEX, RGB, HSL и долю присутствия на картинке",
+        "Рассчитывает коэффициенты контраста доступности WCAG на белом и чёрном фоне",
+        "Копирует готовые CSS-переменные (:root) в один клик без загрузки файлов"
+      ]
+    }
+  },
+  "image-compressor-resizer": {
+    "bestFor": {
+      "en": "Best for bloggers, store owners, and privacy-conscious users shrinking photos to WebP/JPEG right inside the browser before publishing.",
+      "he": "מתאים לבעלי אתרים, בלוגרים ומשתמשים שרוצים להקטין משקל תמונות ל-WebP או JPEG במהירות ובפרטיות מלאה במכשיר.",
+      "es": "Ideal para creadores web y tiendas online que reducen imágenes a WebP/JPEG localmente sin subir archivos privados.",
+      "fr": "Idéal pour éditeurs web et e-commerçants souhaitant alléger leurs photos en WebP/JPEG localement en toute confidentialité.",
+      "ar": "مثالي لأصحاب المواقع والمتاجر لضغط الصور إلى WebP و JPEG داخل المتصفح بسرعة وخصوصية.",
+      "ru": "Подходит вебмастерам и владельцам сайтов для быстрого сжатия фото в WebP/JPEG локально в браузере."
+    },
+    "features": {
+      "en": [
+        "Downscales oversized images proportionally to target max pixel widths inside Canvas",
+        "Exports modern WebP, universal JPEG, or lossless PNG with fine 20%–98% quality control",
+        "Detects Safari Canvas WebP silent PNG fallback automatically and switches cleanly to JPEG",
+        "Displays exact original vs compressed kilobytes and file size reduction percentage"
+      ],
+      "he": [
+        "מקטין תמונות גדולות פרופורציונלית לרוחב מקסימלי רצוי בפיקסלים",
+        "מייצא לפורמט WebP חסכוני, JPEG אוניברסלי או PNG בשליטת איכות מדויקת",
+        "כולל מנגנון הגנה חכם לבאג ה-WebP בספארי ועובר אוטומטית לדחיסת JPEG יעילה",
+        "מציג השוואה מיידית בין גודל המקור למשקל המכווץ בקילובייטים ואחוז החיסכון"
+      ],
+      "es": [
+        "Redimensiona fotografías proporcionalmente hasta el ancho máximo indicado en píxeles",
+        "Exporta en WebP ligero, JPEG universal o PNG sin pérdida con control fino de calidad",
+        "Detecta el fallo silencioso de WebP en Safari Canvas y aplica JPEG automáticamente",
+        "Muestra comparación exacta en kilobytes y porcentaje de reducción antes de descargar"
+      ],
+      "fr": [
+        "Redimensionne proportionnellement vos visuels selon la largeur maximale souhaitée",
+        "Exporte en WebP moderne, JPEG universel ou PNG avec réglage de qualité de 20 à 98 %",
+        "Détecte le repli silencieux PNG de Safari lors de l'export WebP et bascule vers JPEG",
+        "Affiche le gain exact en kilo-octets avant téléchargement direct"
+      ],
+      "ar": [
+        "يصغّر أبعاد الصور الكبيرة بتناسب تلقائي وفق العرض الأقصى بالبكسل",
+        "يصدّر بصيغ WebP الحديثة أو JPEG الشاملة أو PNG مع شريط تحكم بالجودة",
+        "يكتشف تلقائياً مشكلة Safari مع WebP ويحول الضغط إلى JPEG لتقليل الحجم",
+        "يوضح الفرق الدقيق بالكيلوبايت ونسبة التوفير قبل تنزيل الصورة"
+      ],
+      "ru": [
+        "Пропорционально уменьшает разрешение фото под заданную максимальную ширину в пикселях",
+        "Сжимает в современный WebP, универсальный JPEG или PNG с точным ползунком качества",
+        "Автоматически выявляет сбой WebP в Canvas на Safari и безопасно переключается на JPEG",
+        "Показывает исходный и итоговый вес в килобайтах и процент экономии"
+      ]
+    }
+  },
+  "fft-instrument-tuner": {
+    "bestFor": {
+      "en": "Best for guitarists, violinists, and vocalists needing a quick chromatic tuner and reference pitch tone generator right in the browser.",
+      "he": "מתאים לנגני גיטרה, כינור, בס וזמרים הזקוקים לטיונר כרומטי מדויק ומחולל תדרי ייחוס (A4 / גיטרה) ישירות בדפדפן.",
+      "es": "Ideal para guitarristas, violinistas y cantantes que necesitan afinación cromática en tiempo real y tonos de referencia.",
+      "fr": "Idéal pour guitaristes, violonistes et chanteurs recherchant un accordeur chromatique précis avec diapason de référence.",
+      "ar": "مثالي لعازفي الغيتار والكمان والمغنين لموالفة دقيقة للنغمات مع نغمات مرجعية داخل المتصفح.",
+      "ru": "Подходит гитаристам, скрипачам и вокалистам как точный хроматический тюнер и генератор камертона онлайн."
+    },
+    "features": {
+      "en": [
+        "Tracks musical pitch from live microphone audio using autocorrelation + Web Audio AnalyserNode",
+        "Displays detected note letter, octave, Hz frequency, and ±50 cents needle deviation meter",
+        "Renders a live FFT frequency spectrum bar chart with customizable A4 calibration (415–466 Hz)",
+        "Generates pure sine reference tones (Guitar EADGBE + Concert A440) without needing a mic"
+      ],
+      "he": [
+        "מזהה תדר ותו מוזיקלי מהמיקרופון בזמן אמת באמצעות Web Audio ואוטוקורלציה",
+        "מציג שם תו, אוקטבה, תדר ב-Hz ומחט סטייה מדויקת בסנטים (±50¢)",
+        "מצייר גרף ספקטרום FFT חי ומאפשר כיול תדר הייחוס A4 (415–466 Hz)",
+        "משמיע צלילי כיוון נקיים לגיטרה (EADGBE) ו-A440 גם ללא מיקרופון פעיל"
+      ],
+      "es": [
+        "Detecta altura musical desde el micrófono por autocorrelación con Web Audio API",
+        "Muestra nota, octava, frecuencia en Hz y medidor visual de desviación en cents (±50¢)",
+        "Gráfica espectral FFT en directo y ajuste de referencia A4 entre 415 Hz y 466 Hz",
+        "Sintetiza tonos puros de guitarra (EADGBE) y La 440 Hz incluso sin micrófono"
+      ],
+      "fr": [
+        "Suit la hauteur vocale ou instrumentale en direct via autocorrélation Web Audio",
+        "Affiche note, octave, fréquence en Hz et aiguille d'écart en cents (±50¢)",
+        "Trace le spectre FFT en temps réel avec diapason A4 réglable (415–466 Hz)",
+        "Synthétise des sons de référence purs (Guitare EADGBE et La 440) sans micro requis"
+      ],
+      "ar": [
+        "يلتقط تردد الآلات والصوت عبر الميكروفون باستخدام الارتباط الذاتي و Web Audio",
+        "يعرض اسم النغمة والأوكتاف والتردد بالهرتز ومؤشر الانحراف بالسنت (±50¢)",
+        "يرسم طيف ترددات FFT حياً مع معايرة مرجعية مرنة لنغمة A4 (415–466 Hz)",
+        "يولّد نغمات معايرة نقية لأوتار الغيتار (EADGBE) و A440 دون الحاجة لميكروفون"
+      ],
+      "ru": [
+        "Определяет высоту тона с микрофона в реальном времени методом автокорреляции Web Audio",
+        "Показывает ноту, октаву, частоту в Гц и стрелочный индикатор отклонения в центах (±50¢)",
+        "Рисует живой спектр частот FFT и позволяет калибровать опорный ля (415–466 Гц)",
+        "Синтезирует чистые эталонные ноты строя гитары (EADGBE) и камертона Ля-440 без микрофона"
+      ]
+    }
+  },
+  "shift-roster-scheduler": {
+    "bestFor": {
+      "en": "Best for clinic coordinators, retail leads, and support teams building fair conflict-free duty schedules under staff availability blocks.",
+      "he": "מתאים למנהלי צוותים, מרפאות, תמיכה וחנויות לבניית סידור משמרות הוגן ללא התנגשויות ותוך כיבוד בקשות חופש.",
+      "es": "Ideal para coordinadores de clínicas, tiendas y soporte que crean turnos justos respetando bloqueos e indisponibilidades.",
+      "fr": "Idéal pour responsables d'équipes, commerces ou cliniques générant des plannings équitables sans conflits.",
+      "ar": "مثالي لمنسقي الفرق والعيادات والمتاجر لإعداد جداول مناوبات عادلة خالية من التعارضات.",
+      "ru": "Подходит руководителям смен, клиник и поддержки для составления справедливого графика с учётом пожеланий команды."
+    },
+    "features": {
+      "en": [
+        "Assigns shifts using Backtracking Constraint Satisfaction with Minimum Remaining Values ordering",
+        "Enforces employee max shift caps, blocked slot toggles, and strictly one shift per day",
+        "Balances total shift counts automatically and reports exact Fairness Spread (Max − Min)",
+        "Detects conflicting impossible constraints immediately and exports final rosters to Excel (.xlsx)"
+      ],
+      "he": [
+        "משבץ משמרות בעזרת אלגוריתם Backtracking חכם (MRV) לבחינת השעות הצפופות תחילה",
+        "אוכף תקרת משמרות לעובד, חסימות משמרות בלחיצה ואיסור כפילות באותו היום",
+        "מאזן את חלוקת הנטל בצוות ומציג את מדד ההוגנות (הפרש מקסימלי בין עובדים)",
+        "מתריע במקרה של סתירת אילוצים ומייצא את הסידור המוכן לאקסל (.xlsx)"
+      ],
+      "es": [
+        "Asigna cuadrantes mediante satisfacción de restricciones Backtracking con heurística MRV",
+        "Respeta topes máximos de turnos, bloqueos individuales y regla de un turno por día",
+        "Equilibra la carga total mostrando la brecha exacta de equidad (Máx − Mín)",
+        "Advierte cuando las restricciones entran en conflicto y exporta a Excel (.xlsx)"
+      ],
+      "fr": [
+        "Planifie via un solveur Backtracking par contraintes avec heuristique MRV",
+        "Applique plafonds individuels, créneaux bloqués et règle d'un poste max par jour",
+        "Équilibre les rotations et affiche l'écart exact d'équité (Max − Min)",
+        "Signale les blocages insolubles et exporte le planning validé vers Excel (.xlsx)"
+      ],
+      "ar": [
+        "يوزع المناوبات بخوارزمية Backtracking مع أولوية الفترات الأضيق (MRV)",
+        "يلتزم بسقف المناوبات والفترات المحظورة ويمنع تكرار المناوبة في نفس اليوم",
+        "يوازن العبء بين الموظفين ويحسب فارق العدالة بدقة (الأعلى − الأقل)",
+        "ينبه عند تعارض الشروط ويصدّر الجدول المعتمد إلى ملف Excel (.xlsx)"
+      ],
+      "ru": [
+        "Распределяет смены алгоритмом Backtracking CSP с эвристикой MRV",
+        "Соблюдает лимиты смен, личные блокировки и запрет двух смен в один день",
+        "Выравнивает нагрузку по команде и рассчитывает разброс справедливости (Max − Min)",
+        "Уведомляет при конфликте ограничений и экспортирует график в Excel (.xlsx)"
+      ]
+    }
+  },
+  "puzzle-worksheet-generator": {
+    "bestFor": {
+      "en": "Best for teachers, parents, and puzzle fans creating printable Sudoku sheets and multilingual Hebrew/Arabic/English word searches with answer keys.",
+      "he": "מתאים למורים, הורים וחובבי חידות ליצירת דפי סודוקו ותפזורות מילים בעברית, ערבית ואנגלית להדפסה עם דף פתרונות.",
+      "es": "Ideal para docentes, padres y aficionados que crean sudokus y sopas de letras multilingües imprimibles con soluciones.",
+      "fr": "Idéal pour enseignants, parents et passionnés créant grilles de Sudoku et mots mêlés multilingues avec corrigés.",
+      "ar": "مثالي للمعلمين وأولياء الأمور لإنشاء أوراق عمل سودوكو وشبكات كلمات بالعربية والإنجليزية جاهزة للطباعة.",
+      "ru": "Подходит преподавателям, родителям и любителям головоломок для печати Судоку и мультиязычных филвордов с ответами."
+    },
+    "features": {
+      "en": [
+        "Generates seeded solvable 9×9 Sudoku grids across Easy, Medium, and Hard clue densities",
+        "Creates custom Word Search grids automatically detecting Hebrew, Arabic, Cyrillic, or Latin fillers",
+        "Toggles the Answer Key highlight overlay cleanly before printing or saving PDF",
+        "Formats clean print stylesheets hiding controls automatically when exporting worksheets"
+      ],
+      "he": [
+        "מחולל לוחות סודוקו פתירים 9×9 בדרגות קושי קל, בינוני וקשה מבוססי Seed",
+        "מייצר תפזורות מילים עם השלמת אותיות מילוי אוטומטית בעברית, ערבית, רוסית או אנגלית",
+        "כפתור הצגה/הסתרה של מפתח התשובות המודגש לפני הדפסה לכיתה או לבית",
+        "תצוגת הדפסה נקייה המסתירה את תפריטי העריכה בשליחה למדפסת או ל-PDF"
+      ],
+      "es": [
+        "Genera sudokus 9×9 verificados en niveles Fácil, Medio y Difícil",
+        "Crea sopas de letras detectando automáticamente alfabeto latino, hebreo, árabe o cirílico",
+        "Alterna en un clic la hoja de soluciones resaltadas antes de imprimir",
+        "Diseño preparado para imprimir limpiamente en papel o PDF ocultando controles"
+      ],
+      "fr": [
+        "Génère des grilles Sudoku 9×9 solubles en modes Facile, Moyen et Difficile",
+        "Crée des mots mêlés avec lettres de remplissage en hébreu, arabe, cyrillique ou latin",
+        "Affiche ou masque le corrigé visuel en un clic avant impression",
+        "Mise en page d'impression épurée prête pour PDF ou distribution papier"
+      ],
+      "ar": [
+        "يولّد شبكات سودوكو 9×9 قابلة للحل بثلاث مستويات: سهل ومتوسط وصعب",
+        "ينشئ ألغاز البحث عن الكلمات ويكتشف تلقائياً الأبجدية العربية والعبرية واللاتينية",
+        "زر تبديل لعرض أو إخفاء مفتاح الحل المظلل قبل الطباعة",
+        "تنسيق طباعة نظيف يخفي أزرار التحرير عند حفظ ورقة العمل كـ PDF"
+      ],
+      "ru": [
+        "Генерирует решаемые поля Судоку 9×9 на трёх уровнях сложности (лёгкий, средний, сложный)",
+        "Создаёт сетки филвордов с автоподбором букв на кириллице, латинице, иврите или арабском",
+        "Мгновенно переключает подсветку правильных ответов на сетке",
+        "Чистая печатная вёрстка скрывает интерфейс управления при печати в PDF"
+      ]
+    }
   }
 }

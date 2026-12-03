@@ -11,6 +11,20 @@ import Squares from "../components/Squares";
 import { useI18n } from "../contexts/i18n";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { categoryHubsData } from "../data/categoryHubs";
+import {
+  ALGORITHMIC_FAMILIES,
+  FEATURED_SUITE_COPY,
+  type AlgorithmicFamilyId,
+} from "../data/algorithmicFamilies";
+import {
+  AudioWaveform,
+  ArrowLeft,
+  ArrowRight,
+  Box,
+  CalendarCheck2,
+  FileSearch,
+  Route as RouteIcon,
+} from "lucide-react";
 
 export default function AllCalculators() {
   const { t, lang } = useI18n();
@@ -21,6 +35,7 @@ export default function AllCalculators() {
     if (categoryId) return categoryId;
     return new URLSearchParams(location.search).get("category") || "all";
   });
+  const [activeFamilyFilter, setActiveFamilyFilter] = useState<AlgorithmicFamilyId | "all">("all");
 
   // Interactive Mortgage Mini-Card State in Bento Grid (local state avoids polluting canonical URLs)
   const [mortgageAmount, setMortgageAmount] = useState<number>(1200000);
@@ -526,7 +541,7 @@ export default function AllCalculators() {
             <div className="flex flex-wrap items-center justify-center ltr:lg:justify-start rtl:lg:justify-start gap-4 sm:gap-6 text-xs text-on-surface-variant font-medium">
               <span className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-emerald-500 text-sm">verified</span>
-                {isRtl ? '60+ מחשבונים מקצועיים' : '60+ Professional Calculators'}
+                {isRtl ? `${calculators.length}+ מחשבונים וכלים מקצועיים` : `${calculators.length}+ Professional Calculators & Tools`}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-teal-500 text-sm">bolt</span>
@@ -592,7 +607,138 @@ export default function AllCalculators() {
         </section>
       )}
 
-      {/* Interactive Bento Grid Showcase */}
+      {/* Layer 1: Featured Algorithmic Suite (5 Engine Families, 13 Client-Side Tools) */}
+      {activeCategory === "all" && (() => {
+        const suiteCopy = FEATURED_SUITE_COPY[lang] || FEATURED_SUITE_COPY.en;
+        const visibleFamilies =
+          activeFamilyFilter === "all"
+            ? ALGORITHMIC_FAMILIES
+            : ALGORITHMIC_FAMILIES.filter((f) => f.id === activeFamilyFilter);
+
+        const renderFamilyIcon = (name: string) => {
+          const cls = "w-5 h-5";
+          switch (name) {
+            case "box":
+              return <Box className={cls} />;
+            case "file-search":
+              return <FileSearch className={cls} />;
+            case "route":
+              return <RouteIcon className={cls} />;
+            case "audio-waveform":
+              return <AudioWaveform className={cls} />;
+            case "calendar-check":
+            default:
+              return <CalendarCheck2 className={cls} />;
+          }
+        };
+
+        return (
+          <section
+            aria-labelledby="featured-algorithmic-suite-heading"
+            className="mb-12 sm:mb-16 rounded-3xl bg-surface-container-lowest border border-border-subtle/80 p-6 sm:p-8 lg:p-10 shadow-sm"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-border-subtle/70">
+              <div className="space-y-2 max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-wider text-secondary">
+                  {suiteCopy.eyebrow}
+                </p>
+                <h2
+                  id="featured-algorithmic-suite-heading"
+                  className="font-display-xl text-2xl sm:text-3xl font-extrabold text-primary-container tracking-tight"
+                >
+                  {suiteCopy.heading}
+                </h2>
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                  {suiteCopy.subheading}
+                </p>
+                <p className="text-xs font-medium text-text-muted pt-1">
+                  {suiteCopy.specsLine}
+                </p>
+              </div>
+
+              {/* Interactive Family Filter Buttons */}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveFamilyFilter("all")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                    activeFamilyFilter === "all"
+                      ? "bg-secondary text-on-secondary border-secondary"
+                      : "bg-surface border-border-subtle text-on-surface-variant hover:text-on-surface"
+                  }`}
+                >
+                  {suiteCopy.allFamiliesLabel}
+                </button>
+                {ALGORITHMIC_FAMILIES.map((fam) => (
+                  <button
+                    key={fam.id}
+                    type="button"
+                    onClick={() => setActiveFamilyFilter(fam.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                      activeFamilyFilter === fam.id
+                        ? "bg-secondary text-on-secondary border-secondary"
+                        : "bg-surface border-border-subtle text-on-surface-variant hover:text-on-surface"
+                    }`}
+                  >
+                    {fam.title[lang] || fam.title.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-6">
+              {visibleFamilies.map((fam) => (
+                <article
+                  key={fam.id}
+                  className={`rounded-2xl bg-surface border border-border-subtle/80 ${fam.borderHoverClass} p-5 flex flex-col justify-between transition-all`}
+                >
+                  <div>
+                    <div className="flex items-start gap-3 mb-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${fam.accentClass} ${fam.badgeTextClass}`}
+                      >
+                        {renderFamilyIcon(fam.iconName)}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-headline-md text-base sm:text-lg font-extrabold text-primary-container leading-snug">
+                          {fam.title[lang] || fam.title.en}
+                        </h3>
+                        <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                          {fam.subtitle[lang] || fam.subtitle.en}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 mt-4 pt-3 border-t border-border-subtle/60">
+                    {fam.tools.map((tool) => (
+                      <Link
+                        key={tool.id}
+                        to={`/${lang}${tool.path}`}
+                        className="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border border-border-subtle/60 hover:border-secondary/50 transition-all"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-on-surface group-hover:text-secondary transition-colors truncate">
+                            {tool.title[lang] || tool.title.en}
+                          </div>
+                          <div className="text-[11px] font-medium text-text-muted tabular-nums">
+                            {tool.metricBadge[lang] || tool.metricBadge.en}
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-text-muted group-hover:text-secondary transition-colors" aria-label={suiteCopy.openTool}>
+                          {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Layer 2: Interactive Bento Grid Showcase */}
       {activeCategory === "all" && (
         <section className="grid grid-cols-1 md:grid-cols-12 gap-bento-gap mb-12 sm:mb-16">
           {/* Finance & Mortgages (Large Card - 8 Cols) */}

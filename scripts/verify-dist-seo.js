@@ -160,6 +160,34 @@ for (const m of locMatches) {
         if (/Is the .+ accurate and private\?/i.test(html) || /האם החישוב ב-.+ מדויק ושומר על פרטיות/.test(html)) {
           errors.push(`Calculator route still contains generic fallback FAQ on ${relPath}`);
         }
+        if (!html.includes('data-section="eeat-seal"')) {
+          errors.push(`Calculator route missing static E-E-A-T attribution seal on ${relPath}`);
+        }
+        if (!html.includes('data-section="comparison"')) {
+          errors.push(`Calculator route missing cross-calculator comparison matrix on ${relPath}`);
+        }
+        const benchmarkRoutes = [
+          "mortgage-calculator",
+          "compound-interest",
+          "salary-calculator",
+          "bmi-calculator",
+          "percentage-finder",
+          "calculators/retirement-planner",
+          "calculators/vat",
+          "calculators/auto-loan",
+          "calculators/credit-card-payoff",
+        ];
+        if (benchmarkRoutes.some((r) => relPath.endsWith(`/${r}`)) && (!html.includes('data-section="benchmark-table"') || !html.includes("<table"))) {
+          errors.push(`Benchmark-enabled route missing static benchmark <table> on ${relPath}`);
+        }
+        if (
+          (relPath.endsWith("/mortgage-calculator") ||
+            relPath.endsWith("/compound-interest") ||
+            relPath.endsWith("/salary-calculator")) &&
+          !html.includes('data-section="programmatic-scenarios"')
+        ) {
+          errors.push(`Scenario-enabled route missing static programmatic scenarios on ${relPath}`);
+        }
       }
     } catch (e) {
       errors.push(`Invalid JSON-LD on ${relPath}: ${e.message}`);

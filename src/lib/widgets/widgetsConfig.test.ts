@@ -14,7 +14,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
   const languages = ['en', 'he', 'es', 'fr', 'ar', 'ru'] as const;
 
   it('should provide a complete catalog of supported widgets', () => {
-    expect(AVAILABLE_WIDGETS.length).toBe(24);
+    expect(AVAILABLE_WIDGETS.length).toBe(37);
 
     const expectedIds = [
       'mortgage',
@@ -40,7 +40,20 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
       'car-finance-lease',
       'scientific-units',
       'purchasing-power',
-      'household-budget'
+      'household-budget',
+      'material-cutting-optimizer',
+      'packing-3d-planner',
+      'print-label-layout',
+      'list-deduplicator',
+      'text-diff-tool',
+      'textrank-summarizer',
+      'multi-stop-route-planner',
+      'dependency-topo-planner',
+      'image-palette-extractor',
+      'image-compressor-resizer',
+      'fft-instrument-tuner',
+      'shift-roster-scheduler',
+      'puzzle-worksheet-generator'
     ];
     const actualIds = AVAILABLE_WIDGETS.map(w => w.id);
     expect(actualIds).toEqual(expectedIds);

@@ -24,6 +24,8 @@ import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
 import { calculateGrossFromNet } from '../../lib/math/finance';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
+import PopularScenarios from '../../components/PopularScenarios';
+import { POPULAR_SALARY_SCENARIOS } from '../../lib/seo/programmaticScenarios';
 
 ChartJS.register(
   CategoryScale,
@@ -399,6 +401,18 @@ export default function SalaryCalculator() {
         </div>
       </div>
     </div>
+
+      <PopularScenarios
+        scenarios={POPULAR_SALARY_SCENARIOS}
+        currentPrincipal={amount}
+        onSelectScenario={(params) => {
+          setMode('gross-to-net');
+          updateState({
+            ...(params.amount !== undefined ? { amount: Number(params.amount) } : {}),
+            ...(params.frequency !== undefined ? { frequency: String(params.frequency) } : {}),
+          });
+        }}
+      />
 
       {/* Financial & Tax Disclaimer */}
       <DisclaimerNotice type="financial" className="mt-8 mb-6" />

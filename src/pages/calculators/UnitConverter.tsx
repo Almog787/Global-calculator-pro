@@ -9,6 +9,8 @@ import CopyButton from '../../components/CopyButton';
 import ShareActions from '../../components/ShareActions';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import CalculatorCapabilities from '../../components/CalculatorCapabilities';
+import ExpertReviewBox from '../../components/ExpertReviewBox';
+import CalculatorComparison from '../../components/CalculatorComparison';
 
 const conversions: Record<string, Record<string, (v: number) => number>> = {
   length: {
@@ -173,6 +175,10 @@ export default function UnitConverter() {
       </section>
 
       <CalculatorCapabilities calcId="unit" />
+
+      <ExpertReviewBox category="math" className="mt-8" />
+
+      <CalculatorComparison calcId="unit" />
 
       {/* General Disclaimer */}
       <DisclaimerNotice type="general" className="mt-8 mb-6" />

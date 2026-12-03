@@ -1,0 +1,1772 @@
+{
+  "mortgage": {
+    "category": "finance",
+    "title": {
+      "en": "Mortgage Payment Benchmarks (30-Year Fixed at 6.5%)",
+      "he": "טבלת השוואת החזר משכנתא לדוגמה (30 שנה בריבית 6.5%)",
+      "es": "Tabla de Pagos de Hipoteca (30 años al 6.5%)",
+      "fr": "Exemples de Mensualités Hypothécaires (30 ans à 6,5%)",
+      "ar": "جدول مقارنة دفعات الرهن العقاري (30 عاماً بفائدة 6.5%)",
+      "ru": "Сравнительная таблица ипотечных платежей (30 лет под 6,5%)"
+    },
+    "description": {
+      "en": "Estimated monthly principal and interest payments and total lifetime interest across common loan amounts.",
+      "he": "החזר חודשי משוער וסך ריבית מצטברת לאורך חיי ההלוואה בסכומי משכנתא נפוצים.",
+      "es": "Pagos mensuales estimados e interés total para montos de préstamos comunes.",
+      "fr": "Estimation des mensualités et du coût total des intérêts selon le montant du prêt.",
+      "ar": "تقدير الدفعات الشهرية وإجمالي الفائدة لمبالغ القروض الشائعة.",
+      "ru": "Ориентировочный ежемесячный платеж и общая переплата по процентам для популярных сумм кредита."
+    },
+    "directAnswer": {
+      "en": "On a standard 30-year fixed mortgage at 6.5% interest rate, the monthly payment is approximately $6.32 per $1,000 borrowed (or ₪6,321/month per ₪1,000,000 borrowed). Total interest over 30 years typically exceeds 127% of the original principal amount.",
+      "he": "במשכנתא סטנדרטית בריבית שנתית של 6.5% ל-30 שנה, ההחזר החודשי עומד על כ-6,321 ₪ לכל 1,000,000 ₪ הלוואה. סך הריבית המצטברת לאורך 30 שנה עומד על כ-1,275,445 ₪ (יותר מ-127% מסכום הקרן המקורי).",
+      "es": "En una hipoteca fija a 30 años al 6.5% de interés, la cuota mensual es de unos $6.32 por cada $1,000 prestados. El interés total acumulado supera el 127% del capital original.",
+      "fr": "Pour un prêt immobilier sur 30 ans à un taux de 6,5 %, la mensualité est d'environ 6,32 € par tranche de 1 000 € empruntés. Le coût total des intérêts dépasse 127 % du capital initial.",
+      "ar": "في رهن عقاري قياسي مدته 30 عاماً بفائدة 6.5%، تبلغ الدفعة الشهرية حوالي 6.32 دولار لكل 1000 دولار مقترض. ويتجاوز إجمالي الفائدة المدفوعة 127% من أصل القرض.",
+      "ru": "При стандартной ипотеке на 30 лет под 6,5% годовых ежемесячный платеж составляет около 6,32 на каждую 1 000 кредита. Переплата по процентам за весь срок превышает 127% от суммы займа."
+    },
+    "headers": {
+      "en": ["Loan Amount", "Monthly Payment", "Total Interest", "Total Cost"],
+      "he": ["סכום ההלוואה", "החזר חודשי", "סך ריבית לתשלום", "עלות כוללת"],
+      "es": ["Monto del Préstamo", "Pago Mensual", "Total de Intereses", "Costo Total"],
+      "fr": ["Montant du Prêt", "Mensualité", "Total des Intérêts", "Coût Total"],
+      "ar": ["مبلغ القرض", "الدفعة الشهرية", "إجمالي الفائدة", "التكلفة الإجمالية"],
+      "ru": ["Сумма кредита", "Платеж в месяц", "Всего процентов", "Общая стоимость"]
+    },
+    "rows": [
+      { "label": "$250,000 / ₪1,000,000", "col1": "$1,580 / ₪6,321", "col2": "$318,861 / ₪1,275,444", "col3": "$568,861 / ₪2,275,444", "preset": { "principal": 250000, "rate": 6.5, "years": 30 } },
+      { "label": "$400,000 / ₪1,500,000", "col1": "$2,528 / ₪9,481", "col2": "$510,178 / ₪1,913,166", "col3": "$910,178 / ₪3,413,166", "preset": { "principal": 400000, "rate": 6.5, "years": 30 } },
+      { "label": "$600,000 / ₪2,000,000", "col1": "$3,792 / ₪12,641", "col2": "$765,267 / ₪2,550,888", "col3": "$1,365,267 / ₪4,550,888", "preset": { "principal": 600000, "rate": 6.5, "years": 30 } },
+      { "label": "$800,000 / ₪2,500,000", "col1": "$5,057 / ₪15,802", "col2": "$1,020,356 / ₪3,188,610", "col3": "$1,820,356 / ₪5,688,610", "preset": { "principal": 800000, "rate": 6.5, "years": 30 } },
+      { "label": "$1,000,000 / ₪3,000,000", "col1": "$6,321 / ₪18,962", "col2": "$1,275,445 / ₪3,826,332", "col3": "$2,275,445 / ₪6,826,332", "preset": { "principal": 1000000, "rate": 6.5, "years": 30 } }
+    ],
+    "expertTip": {
+      "en": "Pro Tip: Adding just one extra monthly payment per year can shorten a 30-year mortgage by 4 to 6 years and save tens of thousands in total interest.",
+      "he": "טיפ מומחה: פירעון מוקדם של תשלום חודשי אחד נוסף בשנה יכול לקצר משכנתא של 30 שנה ב-4 עד 6 שנים ולחסוך עשרות אלפי שקלים בריביות.",
+      "es": "Consejo: Hacer un pago adicional al año puede reducir una hipoteca de 30 años entre 4 y 6 años y ahorrar miles en intereses.",
+      "fr": "Conseil Pro : Effectuer un remboursement anticipé équivalent à une mensualité par an permet de raccourcir votre prêt de 4 à 6 ans.",
+      "ar": "نصيحة الخبراء: سداد دفعة شهرية إضافية واحدة سنوياً يمكن أن يقلل مدة القرض بمقدار 4 إلى 6 سنوات ويوفر آلاف الدولارات من الفوائد.",
+      "ru": "Совет эксперта: всего один дополнительный платеж в год сокращает 30-летнюю ипотеку на 4–6 лет и экономит десятки тысяч на процентах."
+    },
+    "caseStudy": {
+      "title": {
+        "en": "Realistic Case Study: 25-Year vs 30-Year Loan Comparison",
+        "he": "תרחיש לדוגמה מהחיים: נטילת משכנתא של 1,200,000 ₪ – 25 שנה מול 30 שנה",
+        "es": "Caso Práctico: Hipoteca de $300,000 – 25 vs 30 años",
+        "fr": "Étude de Cas Réelle : Prêt de 300 000 € sur 25 ans vs 30 ans",
+        "ar": "دراسة حالة واقعية: قرض عقاري بقيمة 1,200,000 – مقارنة 25 سنة مقابل 30 سنة",
+        "ru": "Практический кейс: сравнение ипотеки на 25 и 30 лет"
+      },
+      "scenario": {
+        "en": "Borrowing $300,000 (₪1,200,000) at a 4.5% fixed interest rate. Should the borrower choose a 25-year or a 30-year amortization schedule?",
+        "he": "משפחה נוטלת משכנתא בסך 1,200,000 ₪ בריבית קבועה של 4.5%. מה ההבדל האמיתי בין פריסה ל-25 שנה לבין פריסה ל-30 שנה?",
+        "es": "Préstamo de $300,000 al 4.5% de interés. Comparativa directa entre 25 y 30 años de amortización.",
+        "fr": "Emprunt de 300 000 € à 4,5 % d'intérêt. Comparaison entre 25 et 30 ans d'amortissement.",
+        "ar": "اقتراض مبلغ 1,200,000 بفائدة سنوية 4.5%. ما الفارق المالي بين السداد على 25 سنة مقابل 30 سنة؟",
+        "ru": "Заем 300 000 по фиксированной ставке 4,5%. Что выгоднее для бюджета: график на 25 или 30 лет?"
+      },
+      "calculations": {
+        "he": [
+          "מסלול ל-25 שנה (300 חודשים): החזר חודשי של 6,670 ₪ | סך ריבית לתשלום: 801,000 ₪ | עלות כוללת: 2,001,000 ₪.",
+          "מסלול ל-30 שנה (360 חודשים): החזר חודשי של 6,080 ₪ | סך ריבית לתשלום: 988,800 ₪ | עלות כוללת: 2,188,800 ₪.",
+          "פער ההחזר החודשי: תוספת של 590 ₪ בלבד לחודש במסלול ה-25 שנה.",
+          "חיסכון מצטבר כולל: 187,800 ₪ חיסכון נקי בריביות + סיום מוקדם ב-5 שנים מלאות!"
+        ],
+        "en": [
+          "25-Year Schedule (300 mos): Monthly payment $1,668 | Total Interest: $200,260 | Total Cost: $500,260.",
+          "30-Year Schedule (360 mos): Monthly payment $1,520 | Total Interest: $247,220 | Total Cost: $547,220.",
+          "Monthly difference: Only $148 extra per month for the 25-year term.",
+          "Total Net Savings: $46,960 in pure interest saved + debt-free 5 years sooner!"
+        ],
+        "es": [
+          "Plazo a 25 años: Cuota mensual $1,668 | Interés total: $200,260 | Coste total: $500,260.",
+          "Plazo a 30 años: Cuota mensual $1,520 | Interés total: $247,220 | Coste total: $547,220.",
+          "Ahorro total neto: $46,960 en intereses y libertad financiera 5 años antes."
+        ],
+        "fr": [
+          "Prêt sur 25 ans : Mensualité 1 668 € | Intérêts totaux : 200 260 € | Coût total : 500 260 €.",
+          "Prêt sur 30 ans : Mensualité 1 520 € | Intérêts totaux : 247 220 € | Coût total : 547 220 €.",
+          "Économie totale : 46 960 € d'intérêts économisés et 5 ans d'endettement en moins."
+        ],
+        "ar": [
+          "خطة 25 سنة: القسط الشهري 6,670 | إجمالي الفائدة: 801,000 | التكلفة الإجمالية: 2,001,000.",
+          "خطة 30 سنة: القسط الشهري 6,080 | إجمالي الفائدة: 988,800 | التكلفة الإجمالية: 2,188,800.",
+          "التوفير الصافي: توفير 187,800 من الفوائد والتخلص من القرض قبل 5 سنوات كاملة."
+        ],
+        "ru": [
+          "Срок 25 лет (300 мес.): платеж 1 668 | проценты: 200 260 | итого: 500 260.",
+          "Срок 30 лет (360 мес.): платеж 1 520 | проценты: 247 220 | итого: 547 220.",
+          "Чистая экономия: 46 960 на процентах и досрочное закрытие долга на 5 лет раньше."
+        ]
+      },
+      "takeaway": {
+        "en": "Key Insight: Opting for a 25-year term increases the monthly obligation by less than 10%, but slashes almost 20% off total lifetime interest charges.",
+        "he": "מסקנה פרקטית: העלאת ההחזר החודשי בכ-9.7% בלבד חוסכת כמעט 190,000 ₪ ומקצרת 60 תשלומי משכנתא שלמים.",
+        "es": "Conclusión: Pagar un 10% más al mes reduce los intereses globales en un 20% y elimina 5 años de deuda.",
+        "fr": "Conclusion : Augmenter la mensualité de seulement 10% permet de réduire les intérêts de 20% et de gagner 5 ans.",
+        "ar": "الخلاصة: زيادة القسط الشهري بنسبة 10% فقط توفر قرابة 20% من الفائدة الإجمالية وتختصر 5 سنوات كاملة من الديون.",
+        "ru": "Практический вывод: увеличение ежемесячного платежа менее чем на 10% сокращает переплату по процентам почти на 20%."
+      },
+      "preset": { "principal": 1200000, "rate": 4.5, "years": 25 }
+    },
+    "formulaBreakdown": {
+      "name": {
+        "en": "Standard Amortization Formula (Spitzer Schedule)",
+        "he": "נוסחת שפיצר לחישוב החזר חודשי ולוח סילוקין",
+        "es": "Fórmula de Amortización Francesa (Spitzer)",
+        "fr": "Formule d'Amortissement Constant (Tableau Spitzer)",
+        "ar": "معادلة شبيتزر لحساب القسط الشهري وجدول الاستهلاك",
+        "ru": "Стандартная формула аннуитетного платежа"
+      },
+      "formula": "M = P · [ r(1 + r)^n ] / [ (1 + r)^n - 1 ]",
+      "variables": {
+        "he": [
+          "M = סכום ההחזר החודשי הקבוע (Monthly Payment)",
+          "P = סכום קרן ההלוואה המקורית (Principal Loan Amount)",
+          "r = שיעור הריבית החודשית (שיעור ריבית שנתי באחוזים ÷ 100 ÷ 12)",
+          "n = מספר התשלומים הכולל לאורך תקופת ההלוואה (שנים × 12 חודשים)"
+        ],
+        "en": [
+          "M = Fixed monthly mortgage payment",
+          "P = Principal loan amount borrowed",
+          "r = Monthly interest rate (Annual rate ÷ 100 ÷ 12)",
+          "n = Total number of monthly payments (Loan term in years × 12)"
+        ],
+        "es": [
+          "M = Cuota mensual fija",
+          "P = Monto del capital prestado",
+          "r = Tasa de interés mensual (Tasa anual ÷ 100 ÷ 12)",
+          "n = Número total de cuotas (Años × 12)"
+        ],
+        "fr": [
+          "M = Mensualité constante",
+          "P = Montant du capital emprunté",
+          "r = Taux d'intérêt mensuel (Taux annuel ÷ 100 ÷ 12)",
+          "n = Nombre total de mensualités (Années × 12)"
+        ],
+        "ar": [
+          "M = القسط الشهري الثابت",
+          "P = أصل مبلغ القرض",
+          "r = معدل الفائدة الشهري (الفائدة السنوية ÷ 100 ÷ 12)",
+          "n = إجمالي عدد الدفعات الشهرية (السنوات × 12)"
+        ],
+        "ru": [
+          "M = Фиксированный ежемесячный платеж",
+          "P = Первоначальная сумма кредита",
+          "r = Месячная процентная ставка (Годовая ÷ 100 ÷ 12)",
+          "n = Общее число платежей (Срок в годах × 12)"
+        ]
+      },
+      "stepExample": {
+        "he": [
+          "שלב 1: המרת הריבית לחודשית: r = 4.5% ÷ 12 = 0.00375",
+          "שלב 2: חישוב מספר חודשים: n = 25 × 12 = 300 חודשים",
+          "שלב 3: חישוב מקדם הריבית: (1 + 0.00375)^300 = 3.0694",
+          "שלב 4: הכפלת הקרן במקדם וחילוק: 1,200,000 × (0.00375 × 3.0694) ÷ (3.0694 - 1) = 6,670 ₪ בחודש"
+        ],
+        "en": [
+          "Step 1: Convert annual rate to monthly: r = 4.5% ÷ 12 = 0.00375",
+          "Step 2: Calculate total payment periods: n = 25 × 12 = 300 months",
+          "Step 3: Compute compound multiplier: (1 + 0.00375)^300 = 3.0694",
+          "Step 4: Solve for M: $300,000 × (0.00375 × 3.0694) ÷ (3.0694 - 1) = $1,668/month"
+        ],
+        "ru": [
+          "Шаг 1: Месячная ставка: r = 4,5% ÷ 12 = 0,00375",
+          "Шаг 2: Число месяцев: n = 25 × 12 = 300",
+          "Шаг 3: Множитель капитализации: (1 + 0,00375)^300 = 3,0694",
+          "Шаг 4: Итог M: 300 000 × (0,00375 × 3,0694) ÷ (3,0694 - 1) = 1 668/мес"
+        ]
+      }
+    }
+  },
+  "compound": {
+    "category": "finance",
+    "title": {
+      "en": "Compound Interest Growth Benchmarks (8% Annual Return)",
+      "he": "טבלת צמיחת ריבית דריבית לדוגמה (תשואה שנתית 8%)",
+      "es": "Proyección de Interés Compuesto (8% Retorno Anual)",
+      "fr": "Croissance des Intérêts Composés (8% de Rendement Annuel)",
+      "ar": "مقارنة نمو الفائدة المركبة (عائد سنوي 8%)",
+      "ru": "Таблица роста капитала со сложным процентом (8% годовых)"
+    },
+    "description": {
+      "en": "See how regular monthly contributions accumulate and multiply over 10, 20, and 30 years.",
+      "he": "כיצד הפקדה חודשית קבועה צומחת ומכפילה את עצמה לאורך 10, 20 ו-30 שנה בזכות כוח הריבית דריבית.",
+      "es": "Mira cómo crecen las contribuciones mensuales a lo largo de 10, 20 y 30 años.",
+      "fr": "Découvrez la croissance de versements mensuels réguliers sur 10, 20 et 30 ans.",
+      "ar": "شاهد كيف تتضاعف الإيداعات الشهرية المنتظمة على مدار 10 و20 و30 عاماً.",
+      "ru": "Как регулярные ежемесячные пополнения накапливаются и приумножаются за 10, 20 и 30 лет."
+    },
+    "directAnswer": {
+      "en": "With an average annual return of 8%, investing $500 (₪2,000) per month grows to $91,473 (₪365,900) after 10 years, $294,510 (₪1,178,040) after 20 years, and reaches $745,180 (₪2,980,720) in 30 years.",
+      "he": "בתשואה שנתית ממוצעת של 8%, הפקדה קבועה של 2,000 ₪ בחודש מגיעה לכ-365,900 ₪ לאחר 10 שנים, לכ-1,178,040 ₪ לאחר 20 שנה, ולכ-2,980,720 ₪ לאחר 30 שנה (מתוכם מעל 2.2 מיליון ₪ רווחי ריבית נקיים).",
+      "es": "Con un rendimiento anual del 8%, invertir $500 al mes acumula $91,473 en 10 años, $294,510 en 20 años y alcanza $745,180 en 30 años.",
+      "fr": "Avec un rendement annuel moyen de 8 %, épargner 500 € par mois permet d'accumuler 91 473 € au bout de 10 ans, 294 510 € après 20 ans et 745 180 € après 30 ans.",
+      "ar": "بعائد سنوي قدره 8%، فإن استثمار 500 دولار شهرياً ينمو إلى 91,473 دولار بعد 10 سنوات، و294,510 دولار بعد 20 سنة، ويصل إلى 745,180 دولار خلال 30 عاماً.",
+      "ru": "При доходности 8% годовых инвестирование по 500 в месяц вырастает до 91 473 через 10 лет, 294 510 через 20 лет и 745 180 через 30 лет."
+    },
+    "headers": {
+      "en": ["Monthly Deposit", "After 10 Years", "After 20 Years", "After 30 Years"],
+      "he": ["הפקדה חודשית", "לאחר 10 שנים", "לאחר 20 שנה", "לאחר 30 שנה"],
+      "es": ["Depósito Mensual", "A los 10 años", "A los 20 años", "A los 30 años"],
+      "fr": ["Versement Mensuel", "Après 10 ans", "Après 20 ans", "Après 30 ans"],
+      "ar": ["الإيداع الشهري", "بعد 10 سنوات", "بعد 20 سنة", "بعد 30 سنة"],
+      "ru": ["Взнос в месяц", "Через 10 лет", "Через 20 лет", "Через 30 лет"]
+    },
+    "rows": [
+      { "label": "$100 / ₪400 /mo", "col1": "$18,295 / ₪73,180", "col2": "$58,902 / ₪235,608", "col3": "$149,036 / ₪596,144", "preset": { "principal": 0, "monthlyContribution": 100, "annualRate": 8, "years": 30 } },
+      { "label": "$250 / ₪1,000 /mo", "col1": "$45,737 / ₪182,950", "col2": "$147,255 / ₪589,020", "col3": "$372,590 / ₪1,490,360", "preset": { "principal": 0, "monthlyContribution": 250, "annualRate": 8, "years": 30 } },
+      { "label": "$500 / ₪2,000 /mo", "col1": "$91,473 / ₪365,900", "col2": "$294,510 / ₪1,178,040", "col3": "$745,180 / ₪2,980,720", "preset": { "principal": 0, "monthlyContribution": 500, "annualRate": 8, "years": 30 } },
+      { "label": "$1,000 / ₪4,000 /mo", "col1": "$182,946 / ₪731,800", "col2": "$589,020 / ₪2,356,080", "col3": "$1,490,359 / ₪5,961,440", "preset": { "principal": 0, "monthlyContribution": 1000, "annualRate": 8, "years": 30 } }
+    ],
+    "expertTip": {
+      "en": "The Rule of 72: Divide 72 by your expected annual return rate to estimate how many years it will take for your money to double (e.g., 72 ÷ 8% = ~9 years).",
+      "he": "כלל ה-72: חלקו 72 באחוז התשואה השנתית כדי לחשב תוך כמה שנים הכסף שלכם יוכפל (למשל: 72 חלקי 8% תשואה = הכפלת ההון תוך כ-9 שנים).",
+      "es": "Regla del 72: Divide 72 entre tu tasa de interés para estimar en cuántos años se duplicará tu dinero (ej. 72 ÷ 8% = ~9 años).",
+      "fr": "Règle des 72 : Divisez 72 par le taux de rendement annuel pour estimer le nombre d'années nécessaires pour doubler votre capital.",
+      "ar": "قاعدة 72: اقسم 72 على نسبة العائد السنوي لتقدير عدد السنوات اللازمة لمضاعفة أموالك (مثال: 72 ÷ 8% = ~9 سنوات).",
+      "ru": "Правило 72: разделите 72 на ожидаемую годовую доходность, чтобы оценить срок удвоения капитала (например, 72 ÷ 8% ≈ 9 лет)."
+    },
+    "caseStudy": {
+      "title": {
+        "en": "Realistic Case Study: The Exponential Power of 20-Year Consistent Investing",
+        "he": "תרחיש לדוגמה מהחיים: חיסכון חודשי של 1,500 ₪ בריבית 8% לאורך 20 שנה",
+        "es": "Caso Práctico: Ahorro mensual de $400 al 8% durante 20 años",
+        "fr": "Étude de Cas : Épargne mensuelle de 400 € à 8 % sur 20 ans",
+        "ar": "دراسة حالة واقعية: ادخار شهري بمبلغ 1,500 بفائدة 8% على مدى 20 عاماً",
+        "ru": "Практический кейс: регулярное инвестирование под 8% на горизонте 20 лет"
+      },
+      "scenario": {
+        "en": "An investor deposits $400 (₪1,500) per month starting with $10,000 (₪40,000) initial capital into an index fund averaging 8% annual return over 20 years.",
+        "he": "משקיע מתחיל עם הון ראשוני של 40,000 ₪ ומפקיד 1,500 ₪ מדי חודש בקרן מחקה מדד עם תשואה שנתית ממוצעת של 8% למשך 20 שנה.",
+        "es": "Un inversor aporta $400 al mes con un capital inicial de $10,000 y un rendimiento anual del 8% a 20 años.",
+        "fr": "Un épargnant place 400 €/mois avec 10 000 € d'apport initial à un rendement de 8% sur 20 ans.",
+        "ar": "مستثمر يبدأ برأس مال 40,000 ويدخر 1,500 شهرياً في صندوق استثماري بعائد 8% لمدة 20 سنة.",
+        "ru": "Инвестор начинает с капитала 10 000 и пополняет счет на 400 ежемесячно под 8% годовых в течение 20 лет."
+      },
+      "calculations": {
+        "he": [
+          "הון עצמי שהופקד בפועל: 40,000 ₪ הון התחלתי + 360,000 ₪ (1,500 ₪ × 240 חודשים) = 400,000 ₪ סך הפקדות מהכיס.",
+          "סך השווי הסופי המצטבר (Future Value): כ-1,072,000 ₪.",
+          "סך רווחי ריבית דריבית נקיים: כ-672,000 ₪ (168% תשואה על סך כל ההפקדות!).",
+          "תרומת הזמן: בשנה ה-20 לבדה, תיק ההשקעות מייצר כ-80,000 ₪ בריבית שנתית – יותר מפי 4 מסך כל ההפקדות השנתיות."
+        ],
+        "en": [
+          "Total Money Deposited: $10,000 initial + $96,000 ($400 × 240 mos) = $106,000 total out-of-pocket.",
+          "Final Accumulated Portfolio Value: ~$286,000.",
+          "Compound Interest Profit Earned: ~$180,000 (Profits exceed contributions by 170%!).",
+          "The Velocity of Compounding: In year 20 alone, annual interest gains generate over $21,000—more than 4x annual deposits."
+        ],
+        "es": [
+          "Total aportado: $10,000 inicial + $96,000 mensuales = $106,000.",
+          "Valor final acumulado: ~$286,000.",
+          "Intereses netos ganados: ~$180,000."
+        ],
+        "fr": [
+          "Total versé : 10 000 € + 96 000 € = 106 000 €.",
+          "Valeur finale atteinte : ~286 000 €.",
+          "Gains d'intérêts nets : ~180 000 €."
+        ],
+        "ar": [
+          "إجمالي المبالغ المدفوعة: 40,000 + 360,000 = 400,000.",
+          "القيمة النهائية المتراكمة: 1,072,000.",
+          "أرباح الفائدة المركبة: 672,000."
+        ],
+        "ru": [
+          "Собственные вложения: 10 000 старт + 96 000 пополнений = 106 000.",
+          "Итоговый капитал через 20 лет: ~286 000.",
+          "Чистый доход от сложного процента: ~180 000."
+        ]
+      },
+      "takeaway": {
+        "en": "Key Insight: The compound interest curve is exponential. More than 62% of the entire final portfolio value is pure generated profit, not deposited capital.",
+        "he": "מסקנה פרקטית: כוח הריבית דריבית עובד בצורה מעריכית. יותר מ-62% מכלל ההון הסופי נוצר מרווחי ריבית ולא מכספי ההפקדה האישיים.",
+        "es": "Conclusión: Más del 62% del capital final son intereses generados, demostrando la importancia de empezar temprano.",
+        "fr": "Conclusion : Plus de 62 % de la somme finale provient des intérêts composés et non de vos versements.",
+        "ar": "الخلاصة: أكثر من 62% من رأس المال النهائي هو أرباح فوائد مركبة ناتجة عن عامل الزمن والاستمرارية.",
+        "ru": "Вывод: более 62% итогового капитала составляет чистый инвестиционный доход, а не личные взносы."
+      },
+      "preset": { "principal": 40000, "monthlyContribution": 1500, "annualRate": 8, "years": 20 }
+    },
+    "formulaBreakdown": {
+      "name": {
+        "en": "Future Value of Compound Interest with Regular Monthly Contributions",
+        "he": "נוסחת ריבית דריבית עם הפקדות חודשיות שוטפות",
+        "es": "Fórmula de Interés Compuesto con Aportaciones Mensuales",
+        "fr": "Formule des Intérêts Composés avec Versements Mensuels",
+        "ar": "معادلة الفائدة المركبة مع الإيداعات الشهرية المنتظمة",
+        "ru": "Формула сложного процента с регулярными пополнениями"
+      },
+      "formula": "FV = P(1 + r/n)^(n·t) + PMT · [ ((1 + r/n)^(n·t) - 1) / (r/n) ]",
+      "variables": {
+        "he": [
+          "FV = שווי עתידי מצטבר כולל (Future Value)",
+          "P = סכום השקעה ראשונית (Principal)",
+          "PMT = סכום הפקדה חודשית קבועה (Monthly Contribution)",
+          "r = שיעור תשואה שנתית באחוזים (Annual Interest Rate)",
+          "n = תדירות החישוב בשנה (לחישוב חודשי n = 12)",
+          "t = מספר השנים לצמיחת ההשקעה (Years)"
+        ],
+        "en": [
+          "FV = Total accumulated Future Value",
+          "P = Initial investment principal",
+          "PMT = Regular monthly payment / deposit",
+          "r = Annual nominal interest rate (as a decimal)",
+          "n = Compounding periods per year (n = 12 for monthly)",
+          "t = Number of investment years"
+        ],
+        "ru": [
+          "FV = Итоговая будущая стоимость капитала",
+          "P = Начальный капитал",
+          "PMT = Регулярное ежемесячное пополнение",
+          "r = Годовая процентная ставка (десятичной дробью)",
+          "n = Частота капитализации в год (12 для ежемесячной)",
+          "t = Горизонт инвестирования в годах"
+        ]
+      }
+    }
+  },
+  "bmi": {
+    "category": "health",
+    "title": {
+      "en": "WHO Official Body Mass Index (BMI) Classifications",
+      "he": "טבלת מדדי BMI לפי ארגון הבריאות העולמי (WHO)",
+      "es": "Clasificación Oficial de IMC según la OMS",
+      "fr": "Classification Officielle de l'IMC selon l'OMS",
+      "ar": "تصنيفات مؤشر كتلة الجسم (BMI) الرسمية من منظمة الصحة العالمية",
+      "ru": "Официальная классификация ИМТ Всемирной организации здравоохранения (ВОЗ)"
+    },
+    "description": {
+      "en": "Standard adult weight category cutoffs and associated health risk profiles.",
+      "he": "טווחי המשקל התקניים למבוגרים ופרופיל הסיכון הבריאותי הנלווה לכל קטגוריה.",
+      "es": "Rangos de peso estándar para adultos y riesgos para la salud asociados.",
+      "fr": "Intervalles de poids standards pour adultes et niveau de risque pour la santé.",
+      "ar": "الفئات القياسية للبالغين ومستوى المخاطر الصحية المرتبطة بها.",
+      "ru": "Стандартные границы индекса массы тела для взрослых и оценка метаболических рисков."
+    },
+    "directAnswer": {
+      "en": "A healthy, normal BMI for adults is between 18.5 and 24.9 kg/m². A score under 18.5 is considered underweight, 25.0–29.9 is overweight, and 30.0 or higher is classified as obesity.",
+      "he": "טווח ה-BMI התקין והבריא לאדם בוגר לפי ארגון הבריאות העולמי (WHO) נע בין 18.5 ל-24.9 ק\"ג/מ\"ר. מדד מתחת ל-18.5 מוגדר כתת-משקל, בין 25.0 ל-29.9 כעודף משקל, ומעל 30.0 כהשמנה.",
+      "es": "Un IMC saludable para adultos oscila entre 18.5 y 24.9 kg/m². Menos de 18.5 indica bajo peso, de 25.0 a 29.9 sobrepeso y 30.0 o más obesidad.",
+      "fr": "Un IMC sain pour un adulte se situe entre 18,5 et 24,9 kg/m². En dessous de 18,5 il s'agit d'une insuffisance pondérale, entre 25,0 et 29,9 d'un surpoids et à partir de 30 d'obésité.",
+      "ar": "يتراوح مؤشر كتلة الجسم (BMI) الصحي والطبيعي للبالغين بين 18.5 و 24.9 كغ/م². يُعتبر أقل من 18.5 نقصاً في الوزن، ومن 25 إلى 29.9 زيادة في الوزن، و30 فما فوق سمنة.",
+      "ru": "Нормальный индекс массы тела (ИМТ) для взрослых находится в пределах от 18,5 до 24,9 кг/м². Значение ниже 18,5 указывает на дефицит веса, 25,0–29,9 — избыточный вес, а 30,0 и выше — ожирение."
+    },
+    "headers": {
+      "en": ["Category", "BMI Range (kg/m²)", "Health Risk Level", "Recommended Action"],
+      "he": ["קטגוריה", "טווח BMI (ק\"ג/מ\"ר)", "רמת סיכון בריאותי", "המלצה"],
+      "es": ["Categoría", "Rango de IMC", "Nivel de Riesgo", "Acción Recomendada"],
+      "fr": ["Catégorie", "Indice IMC", "Niveau de Risque", "Recommandation"],
+      "ar": ["الفئة", "نطاق BMI", "مستوى الخطر الصحي", "الإجراء الموصى به"],
+      "ru": ["Категория", "Диапазон ИМТ (кг/м²)", "Уровень риска", "Рекомендация"]
+    },
+    "rows": [
+      {
+        "label": "Underweight",
+        "localizedLabel": { "en": "Underweight", "he": "תת-משקל", "es": "Bajo peso", "fr": "Insuffisance pondérale", "ar": "نقص الوزن", "ru": "Дефицит веса" },
+        "col1": "< 18.5",
+        "col2": "Elevated",
+        "col3": "Nutritional assessment"
+      },
+      {
+        "label": "Normal Weight",
+        "localizedLabel": { "en": "Normal Weight", "he": "משקל תקין", "es": "Peso normal", "fr": "Corpulence normale", "ar": "وزن طبيعي", "ru": "Нормальный вес" },
+        "col1": "18.5 – 24.9",
+        "col2": "Lowest",
+        "col3": "Maintain balanced routine"
+      },
+      {
+        "label": "Overweight",
+        "localizedLabel": { "en": "Overweight", "he": "עודף משקל", "es": "Sobrepeso", "fr": "Surpoids", "ar": "زيادة الوزن", "ru": "Избыточный вес" },
+        "col1": "25.0 – 29.9",
+        "col2": "Increased",
+        "col3": "Moderate activity & balanced diet"
+      },
+      {
+        "label": "Obesity Class I",
+        "localizedLabel": { "en": "Obesity Class I", "he": "השמנה דרגה 1", "es": "Obesidad Grado I", "fr": "Obésité modérée", "ar": "سمنة درجة أولى", "ru": "Ожирение I степени" },
+        "col1": "30.0 – 34.9",
+        "col2": "High",
+        "col3": "Lifestyle & medical plan"
+      },
+      {
+        "label": "Obesity Class II+",
+        "localizedLabel": { "en": "Obesity Class II+", "he": "השמנה חמורה (דרגה 2+)", "es": "Obesidad Grado II+", "fr": "Obésité sévère", "ar": "سمنة مفرطة", "ru": "Ожирение II+ степени" },
+        "col1": "≥ 35.0",
+        "col2": "Very High",
+        "col3": "Medical guidance recommended"
+      }
+    ],
+    "expertTip": {
+      "en": "Note: BMI is a screening indicator and does not differentiate between muscle mass and fat tissue. Athletes and bodybuilders may have a high BMI while maintaining healthy body fat.",
+      "he": "שימו לב: BMI הוא מדד סטטיסטי שאינו מבדיל בין מסת שריר למסת שומן. ספורטאים בעלי מסת שריר מפותחת עשויים לקבל BMI גבוה על אף אחוז שומן נמוך.",
+      "es": "Nota: El IMC no distingue entre masa muscular y grasa. Atletas con alta musculatura pueden tener un IMC elevado siendo saludables.",
+      "fr": "Remarque : L'IMC ne fait pas la différence entre masse musculaire et masse grasse. Les athlètes peuvent avoir un IMC élevé tout en étant en parfaite santé.",
+      "ar": "ملاحظة: مؤشر كتلة الجسم لا يميز بين الكتلة العضلية والدهون، لذلك قد يحصل الرياضيون على مؤشر مرتفع مع تمتعهم بصحة ممتازة.",
+      "ru": "Важно: ИМТ является скрининговым показателем и не различает мышечную и жировую массу. У спортсменов ИМТ может быть повышен за счет мышц."
+    },
+    "caseStudy": {
+      "title": {
+        "en": "Realistic Case Study: Adult BMI & Ideal Weight Target Calculation",
+        "he": "תרחיש לדוגמה מהחיים: חישוב BMI ויעד משקל בריא לגבר בגובה 178 ס״מ",
+        "es": "Caso Práctico: Cálculo de IMC y peso ideal para altura de 178 cm",
+        "fr": "Étude de Cas : Calcul de l'IMC et du poids idéal pour 178 cm",
+        "ar": "دراسة حالة واقعية: حساب مؤشر كتلة الجسم والوزن المثالي لطول 178 سم",
+        "ru": "Практический кейс: расчет ИМТ и целевого веса при росте 178 см"
+      },
+      "scenario": {
+        "en": "A 32-year-old individual with a height of 178 cm (5'10\") weighs 88 kg (194 lbs). What is their current BMI, and how much weight should they lose to enter the normal range?",
+        "he": "גבר בן 32 בגובה 178 ס״מ שוקל כיום 88 ק״ג. מהו מדד ה-BMI שלו, וכמה קילוגרמים עליו להפחית כדי להגיע לטווח משקל תקין ובריא?",
+        "es": "Una persona de 178 cm y 88 kg busca conocer su IMC y cuántos kilos necesita reducir para llegar a su peso óptimo.",
+        "fr": "Une personne mesurant 178 cm et pesant 88 kg souhaite connaître son IMC et le poids à perdre pour atteindre la zone normale.",
+        "ar": "شخص طوله 178 سم ووزنه الحالي 88 كغ. ما هو مؤشر كتلته وكم كيلوغراماً يحتاج لإنقاصه للوصول للوزن الطبيعي؟",
+        "ru": "Человек ростом 178 см весит 88 кг. Каков его текущий ИМТ и сколько килограммов нужно снизить для входа в норму?"
+      },
+      "calculations": {
+        "he": [
+          "חישוב גובה בריבוע: 1.78 מטר × 1.78 מטר = 3.1684 מ\"ר.",
+          "חישוב מדד BMI נוכחי: 88 ק\"ג ÷ 3.1684 = 27.77 ק\"ג/מ\"ר (מוגדר כ-עודף משקל / Overweight).",
+          "משקל תקין עליון (BMI 24.9): 24.9 × 3.1684 = 78.89 ק\"ג.",
+          "טווח משקל יעד תקין (BMI 18.5 עד 24.9): 58.6 ק\"ג עד 78.9 ק\"ג.",
+          "הפחתת משקל נדרשת להגעה לטווח הבריא: כ-9.1 ק\"ג."
+        ],
+        "en": [
+          "Height squared: 1.78 m × 1.78 m = 3.1684 m².",
+          "Current BMI: 88 kg ÷ 3.1684 = 27.77 kg/m² (Overweight Category).",
+          "Upper Normal Weight Cutoff (BMI 24.9): 24.9 × 3.1684 = 78.89 kg.",
+          "Target Weight Reduction: 88 kg - 78.9 kg = ~9.1 kg (20 lbs) to reach normal category."
+        ],
+        "ru": [
+          "Квадрат роста: 1,78 м × 1,78 м = 3,1684 м².",
+          "Текущий ИМТ: 88 кг ÷ 3,1684 = 27,77 кг/м² (избыточный вес).",
+          "Верхняя граница нормы (ИМТ 24,9): 24,9 × 3,1684 = 78,89 кг.",
+          "Целевое снижение веса: 88 - 78,9 ≈ 9,1 кг."
+        ]
+      },
+      "takeaway": {
+        "en": "Clinical Insight: A gradual weight reduction of 0.5 to 1 kg per week over 3–4 months is the safest and most sustainable approach to reaching the normal BMI range.",
+        "he": "מסקנה קלינית: ירידה הדרגתית ומבוקרת של 0.5 עד 1 ק\"ג בשבוע על פני 3-4 חודשים היא הדרך הבריאה והיציבה ביותר להשגת טווח ה-BMI התקין.",
+        "es": "Conclusión: Una pérdida gradual de 0.5 a 1 kg por semana es la vía recomendada para alcanzar el peso saludable.",
+        "fr": "Conclusion : Une perte de poids progressive de 0,5 à 1 kg par semaine permet d'atteindre durablement la zone normale.",
+        "ar": "الخلاصة: فقدان الوزن التدريجي بمعدل 0.5 إلى 1 كغ أسبوعياً هو المسار الأكثر أماناً واستدامة للوصول إلى النطاق الصحي.",
+        "ru": "Клинический вывод: плавное снижение веса на 0,5–1 кг в неделю — самый безопасный способ вернуться в нормальный диапазон ИМТ."
+      },
+      "preset": { "height": 178, "weight": 88 }
+    },
+    "formulaBreakdown": {
+      "name": {
+        "en": "Official WHO Metric BMI Formula",
+        "he": "נוסחת ה-BMI המטרית של ארגון הבריאות העולמי",
+        "es": "Fórmula Métrica Oficial del IMC (OMS)",
+        "fr": "Formule Officielle de l'IMC (Métrique OMS)",
+        "ar": "المعادلة المترية الرسمية لمؤشر كتلة الجسم (منظمة الصحة العالمية)",
+        "ru": "Официальная метрическая формула ИМТ (ВОЗ)"
+      },
+      "formula": "BMI = Weight (kg) / [ Height (m) ]²",
+      "variables": {
+        "he": [
+          "Weight (משקל) = משקל הגוף הנמדד בקילוגרמים (kg)",
+          "Height (גובה) = גובה האדם במטרים (לדוגמה: 178 ס\"מ = 1.78 מטר)"
+        ],
+        "en": [
+          "Weight = Total body mass in kilograms (kg)",
+          "Height = Body stature measured in meters (e.g., 178 cm = 1.78 m)"
+        ],
+        "ru": [
+          "Weight = масса тела в килограммах (кг)",
+          "Height = рост в метрах (например, 178 см = 1,78 м)"
+        ]
+      }
+    }
+  },
+  "pregnancy": {
+    "category": "health",
+    "title": {
+      "en": "Pregnancy Trimester, Baby Size & Milestone Benchmarks",
+      "he": "טבלת אבני דרך, טרימסטרים וגודל העובר לפי שבועות הריון",
+      "es": "Hitos del Embarazo, Trimestres y Tamaño del Feto",
+      "fr": "Tableau de Suivi de Grossesse, Trimestres et Taille du Fœtus",
+      "ar": "جدول مراحل الحمل، الأثلاث ونمو الجنين حسب الأسابيع",
+      "ru": "Календарь беременности: триместры, рост плода и обследования"
+    },
+    "description": {
+      "en": "Clinical overview of gestational age, fetal length, average weight, and key prenatal screenings.",
+      "he": "סקירה קלינית של שבועות ההריון, אורך העובר, משקל ממוצע ובדיקות מעקב מרכזיות בכל שלב.",
+      "es": "Resumen clínico de semanas de gestación, longitud y peso fetal medio y pruebas prenatales clave.",
+      "fr": "Aperçu clinique des semaines de grossesse, taille et poids moyens du fœtus et examens recommandés.",
+      "ar": "نظرة سريرية شاملة على أسابيع الحمل، طول الجنين ووزنه التقريبي وأبرز الفحوصات الطبية الدورية.",
+      "ru": "Клинический обзор недель беременности, среднего роста и веса плода и ключевых пренатальных скринингов."
+    },
+    "directAnswer": {
+      "en": "A full-term human pregnancy lasts 40 weeks (280 days) from the first day of the last menstrual period (LMP). It is divided into 3 trimesters: 1st (weeks 1–13), 2nd (weeks 14–27), and 3rd (weeks 28–40+). Full term is officially reached at week 37.",
+      "he": "הריון מלא נמשך בממוצע 40 שבועות (280 ימים) מהיום הראשון של הווסת האחרונה (LMP). ההריון מתחלק ל-3 טרימסטרים: שליש ראשון (שבועות 1–13), שליש שני (שבועות 14–27), ושליש שלישי (שבועות 28–40+). הריון נחשב במועד מלא (Full Term) החל משבוע 37.",
+      "es": "Un embarazo a término completo dura 40 semanas (280 días) desde la última menstruación. Consta de 3 trimestres: 1º (sem 1-13), 2º (sem 14-27) y 3º (sem 28-40+). Se considera a término a partir de la semana 37.",
+      "fr": "Une grossesse à terme dure 40 semaines d'aménorrhée (280 jours). Elle comprend 3 trimestres : 1er (sem 1 à 13), 2e (sem 14 à 27) et 3e (sem 28 à 40+). Le terme est atteint dès la 37e semaine.",
+      "ar": "يستمر الحمل المكتمل 40 أسبوعاً (280 يوماً) بدءاً من أول يوم لآخر دورة شهرية. ينقسم إلى 3 أثلاث: الأول (1-13 أسبوع)، الثاني (14-27 أسبوع)، والثالث (28-40+ أسبوع). يعتبر الحمل مكتملاً رسمياً عند الأسبوع 37.",
+      "ru": "Доношенная беременность длится в среднем 40 недель (280 дней) от первого дня последней менструации (ПДМ) и делится на 3 триместра (1–13, 14–27, 28–40+ недель)."
+    },
+    "headers": {
+      "en": ["Pregnancy Stage", "Gestational Weeks", "Average Fetal Size & Weight", "Key Prenatal Checkup"],
+      "he": ["שלב בהריון", "שבועות הריון", "אורך ומשקל ממוצע של העובר", "בדיקת מעקב עיקרית"],
+      "es": ["Etapa del Embarazo", "Semanas de Gestación", "Tamaño y Peso Medio Fetal", "Prueba Prenatal Clave"],
+      "fr": ["Étape de la Grossesse", "Semaines d'Aménorrhée", "Taille et Poids Moyen", "Examen Médical Clé"],
+      "ar": ["مرحلة الحمل", "أسابيع الحمل", "حجم ووزن الجنين التقديري", "الفحص الطبي الرئيسي"],
+      "ru": ["Этап беременности", "Акушерские недели", "Средний рост и вес плода", "Основное обследование"]
+    },
+    "rows": [
+      {
+        "label": "Trimester 1",
+        "localizedLabel": { "en": "Trimester 1", "he": "שליש ראשון", "es": "1er Trimestre", "fr": "1er Trimestre", "ar": "الثلث الأول", "ru": "1-й триместр" },
+        "col1": "1 – 13",
+        "col2": "5.4 cm / 14 g",
+        "col3": "Heartbeat ultrasound & NT screening"
+      },
+      {
+        "label": "Trimester 2",
+        "localizedLabel": { "en": "Trimester 2", "he": "שליש שני", "es": "2º Trimestre", "fr": "2e Trimestre", "ar": "الثلث الثاني", "ru": "2-й триместр" },
+        "col1": "14 – 27",
+        "col2": "35.6 cm / 760 g",
+        "col3": "Anatomy scan & glucose test"
+      },
+      {
+        "label": "Trimester 3",
+        "localizedLabel": { "en": "Trimester 3", "he": "שליש שלישי", "es": "3er Trimestre", "fr": "3e Trimestre", "ar": "الثلث الثالث", "ru": "3-й триместр" },
+        "col1": "28 – 36",
+        "col2": "47.4 cm / 2,600 g",
+        "col3": "Growth scan, Tdap & GBS screening"
+      },
+      {
+        "label": "Full Term",
+        "localizedLabel": { "en": "Full Term", "he": "מועד מלא", "es": "A término", "fr": "À terme", "ar": "مكتمل النمو", "ru": "Доношенный срок" },
+        "col1": "37 – 40+",
+        "col2": "50–52 cm / 3,200–3,600 g",
+        "col3": "Weekly monitoring & delivery readiness"
+      }
+    ],
+    "expertTip": {
+      "en": "Only about 4% to 5% of babies are born precisely on their estimated due date (EDD). Delivering anytime between 37 weeks and 41 weeks is completely normal and considered full term.",
+      "he": "רק כ-4% עד 5% מהתינוקות נולדים בדיוק בתאריך הלידה המשוער. לידה בכל שלב בין שבוע 37 לשבוע 41 נחשבת לידה תקינה ובמועד (Full Term).",
+      "es": "Solo el 4-5% de los bebés nacen exactamente en su fecha prevista de parto. Dar a luz entre las semanas 37 y 41 es totalmente normal.",
+      "fr": "Seulement 4 à 5 % des bébés naissent le jour exact du terme prévu. Un accouchement entre la 37e et 41e semaine est considéré comme à terme.",
+      "ar": "حوالي 4% إلى 5% فقط من المواليد يولدون في يوم موعد الولادة المتوقع بالضبط. الولادة بين الأسبوع 37 والأسبوع 41 تعتبر ولادة طبيعية مكتملة المدة.",
+      "ru": "Лишь 4–5% детей рождаются точно в расчетную дату родов (ПДР). Роды в интервале от 37 до 41 недели являются физиологической нормой."
+    },
+    "caseStudy": {
+      "title": {
+        "en": "Realistic Case Study: Due Date Calculation from LMP (Last Menstrual Period)",
+        "he": "תרחיש לדוגמה מהחיים: חישוב תאריך לידה ואבני דרך לווסת אחרונה ב-1 בינואר",
+        "es": "Caso Práctico: Cálculo de FPP con última regla el 1 de enero",
+        "fr": "Étude de Cas : Calcul du terme pour une DDR au 1er janvier",
+        "ar": "دراسة حالة واقعية: حساب موعد الولادة لآخر دورة شهرية في 1 يناير",
+        "ru": "Практический кейс: расчет ПДР по правилу Негеле"
+      },
+      "scenario": {
+        "en": "A mother's last menstrual period (LMP) began on January 1st with a standard 28-day menstrual cycle. When is the estimated due date (EDD) and when are key screenings scheduled?",
+        "he": "היום הראשון של הווסת האחרונה היה ב-1 בינואר. מחזור סדיר בן 28 יום. מהו תאריך הלידה המשוער (EDD) ומתי נערכות הבדיקות הקריטיות?",
+        "es": "Último periodo menstrual: 1 de enero con ciclo de 28 días. ¿Cuál es la fecha estimada de parto (FPP)?",
+        "fr": "Date des dernières règles : 1er janvier (cycle régulier de 28 jours). Quelle est la date prévue d'accouchement ?",
+        "ar": "أول يوم لآخر دورة شهرية كان في 1 يناير مع دورة منتظمة 28 يوماً. ما هو موعد الولادة المتوقع والجدول الطبي؟",
+        "ru": "Первый день последней менструации — 1 января при 28-дневном цикле. Когда ожидается ПДР и ключевые скрининги?"
+      },
+      "calculations": {
+        "he": [
+          "הפעלת כלל נייגלה (Naegele's Rule): הוספת שנה אחת (+1), החסרת 3 חודשים (-3), והוספת 7 ימים (+7).",
+          "תאריך לידה משוער (EDD): 8 באוקטובר של אותה שנה (סך הכל 280 ימים / 40 שבועות).",
+          "שקיפות עורפית (שבועות 11-13): בין 19 במרץ ל-9 באפריל.",
+          "סקירת מערכות מוקדמת (שבועות 14-16): בין 9 באפריל ל-23 באפריל.",
+          "כניסה למועד מלא (Full Term - שבוע 37): החל מ-17 בספטמבר."
+        ],
+        "en": [
+          "Applying Naegele's Rule: Add 1 year, subtract 3 months, add 7 days.",
+          "Estimated Due Date (EDD): October 8th (280 days total).",
+          "Nuchal Translucency Scan (Weeks 11–13): March 19th – April 9th.",
+          "Full Term Horizon (Week 37): From September 17th onwards."
+        ],
+        "ru": [
+          "Правило Негеле: +1 год, -3 месяца, +7 дней.",
+          "Предполагаемая дата родов (ПДР): 8 октября (280 дней).",
+          "Первый скрининг (11–13 недель): 19 марта – 9 апреля.",
+          "Доношенный срок (37 недель): с 17 сентября."
+        ]
+      },
+      "takeaway": {
+        "en": "Clinical Insight: Ultrasound dating in the first trimester (CRL measurement) remains the gold standard for refining gestational age if ovulation was irregular.",
+        "he": "מסקנה קלינית: בדיקת אולטרסאונד בשליש הראשון (מדידת CRL) היא המדד המדויק ביותר לקביעת גיל ההריון הסופי במקרים של ביוץ לא סדיר.",
+        "es": "Conclusión: La ecografía del primer trimestre es la referencia médica más precisa para confirmar la edad gestacional.",
+        "fr": "Conclusion : L'échographie de datation au 1er trimestre reste la méthode la plus précise.",
+        "ar": "الخلاصة: فحص السونار في الثلث الأول هو المعيار الطبي الأدق لتأكيد عمر الحمل وتاريخ الولادة.",
+        "ru": "Клинический вывод: УЗИ в первом триместре (измерение КТР) — наиболее точный метод уточнения срока при нерегулярном цикле."
+      }
+    },
+    "formulaBreakdown": {
+      "name": {
+        "en": "Naegele's Rule for Estimated Due Date (EDD)",
+        "he": "כלל נייגלה (Naegele's Rule) לחישוב תאריך לידה משוער",
+        "es": "Regla de Naegele para Fecha Prevista de Parto (FPP)",
+        "fr": "Règle de Naegele pour la Date Prévue d'Accouchement (DPA)",
+        "ar": "قاعدة نيغيل (Naegele) لحساب موعد الولادة المتوقع",
+        "ru": "Формула Негеле для определения даты родов (ПДР)"
+      },
+      "formula": "EDD = First Day of LMP + 1 Year - 3 Months + 7 Days (for 28-day cycle)",
+      "variables": {
+        "he": [
+          "LMP = תאריך היום הראשון של הווסת האחרונה (Last Menstrual Period)",
+          "תיקון אורך מחזור = במידה והמחזור ארוך מ-28 ימים מוסיפים ימים, במידה וקצר מחסירים ימים"
+        ],
+        "en": [
+          "LMP = First day of the Last Menstrual Period",
+          "Cycle Adjustment = Add (Cycle Length - 28) days for irregular cycles"
+        ],
+        "ru": [
+          "LMP = первый день последней менструации",
+          "Поправка на цикл = прибавьте (Длина цикла - 28) дней"
+        ]
+      }
+    }
+  },
+  "household-budget": {
+    "category": "finance",
+    "title": {
+      "en": "Sample Monthly Household Budget Benchmarks (50/30/20 Model)",
+      "he": "טבלת השוואה לתקציב משק בית חודשי לדוגמה (מודל 50/30/20)",
+      "es": "Ejemplos de Presupuesto Familiar Mensual (Regla 50/30/20)",
+      "fr": "Exemples de Budgets Familiaux Mensuels (Modèle 50/30/20)",
+      "ar": "أمثلة قياسية لميزانية الأسرة الشهرية (نموذج 50/30/20)",
+      "ru": "Примеры структуры ежемесячного семейного бюджета (правило 50/30/20)"
+    },
+    "description": {
+      "en": "Compare typical monthly allocations across housing, groceries, utilities, transportation, savings, and remaining cash.",
+      "he": "השוואת חלוקה חודשית טיפוסית של הכנסה, דיור, מצרכים, שירותים, תחבורה, חיסכון ויתרה פנויה.",
+      "es": "Compara asignaciones mensuales entre vivienda, alimentación, servicios, transporte, ahorro y saldo restante.",
+      "fr": "Comparez la répartition mensuelle entre logement, courses, charges, transport, épargne et reste à vivre.",
+      "ar": "قارن التوزيع الشهري المعتاد بين السكن والطعام والمرافق والمواصلات والادخار والفائض المتبقي.",
+      "ru": "Сравнение типового распределения доходов на жилье, продукты, ЖКУ, транспорт, сбережения и свободный остаток."
+    },
+    "directAnswer": {
+      "en": "Under the standard 50/30/20 budget guideline, essential living expenses (housing, groceries, utilities, and transportation) should stay within 50% of net monthly income, savings should account for at least 20%, leaving ~30% as flexible remaining balance.",
+      "he": "לפי כלל 50/30/20 לניהול תקציב משק בית, מומלץ שהוצאות המחיה הבסיסיות (דיור, מצרכים, שירותים ותחבורה) לא יעלו על 50% מההכנסה נטו, לפחות 20% יופנו לחיסכון, וכ-30% יישארו כיתרה פנויה גמישה.",
+      "es": "Según la regla 50/30/20, los gastos esenciales no deben superar el 50% del ingreso neto, el ahorro debe alcanzar al menos el 20% y el 30% restante queda como margen flexible.",
+      "fr": "Selon la règle 50/30/20, les dépenses essentielles ne doivent pas dépasser 50 % du revenu net, l'épargne au moins 20 %, laissant 30 % de reste à vivre.",
+      "ar": "وفق قاعدة 50/30/20، يُفضل ألا تتجاوز المصروفات الأساسية 50% من صافي الدخل، مع تخصيص 20% للادخار وبقاء 30% كفائض مرن.",
+      "ru": "По правилу бюджета 50/30/20 базовые расходы (жилье, питание, транспорт, счета) не должны превышать 50% чистого дохода, 20% направляются в сбережения, а ~30% остаются гибким резервом."
+    },
+    "headers": {
+      "en": ["Profile", "Monthly Income", "Living + Savings", "Remaining Cash"],
+      "he": ["פרופיל משק בית", "הכנסה חודשית", "הוצאות + חיסכון", "יתרה שנותרה"],
+      "es": ["Perfil", "Ingreso Mensual", "Gastos + Ahorro", "Saldo Restante"],
+      "fr": ["Profil", "Revenu Mensuel", "Dépenses + Épargne", "Reste à Vivre"],
+      "ar": ["الفئة", "الدخل الشهري", "المصروفات + الادخار", "المبلغ المتبقي"],
+      "ru": ["Профиль семьи", "Месячный доход", "Расходы + Накопления", "Свободный остаток"]
+    },
+    "rows": [
+      {
+        "label": "Single / Young Couple",
+        "localizedLabel": { "en": "Single / Young Couple", "he": "יחיד / זוג צעיר", "es": "Soltero / Pareja Joven", "fr": "Célibataire / Jeune Couple", "ar": "فرد / زوجان", "ru": "Один человек / Молодая пара" },
+        "col1": "$4,200 / ₪12,600",
+        "col2": "$3,200 / ₪9,600",
+        "col3": "$1,000 / ₪3,000",
+        "preset": { "monthlyIncome": 4200, "housing": 1450, "groceries": 500, "utilities": 240, "transportation": 260, "savings": 750 }
+      },
+      {
+        "label": "Standard 50/30/20 Household",
+        "localizedLabel": { "en": "Standard 50/30/20 Household", "he": "משק בית מאוזן (50/30/20)", "es": "Hogar Estándar 50/30/20", "fr": "Foyer Standard 50/30/20", "ar": "أسرة قياسية 50/30/20", "ru": "Стандартный бюджет 50/30/20" },
+        "col1": "$6,000 / ₪18,000",
+        "col2": "$4,200 / ₪12,600",
+        "col3": "$1,800 / ₪5,400",
+        "preset": { "monthlyIncome": 6000, "housing": 1800, "groceries": 600, "utilities": 300, "transportation": 300, "savings": 1200 }
+      },
+      {
+        "label": "Growing Family Household",
+        "localizedLabel": { "en": "Growing Family Household", "he": "משפחה עם ילדים", "es": "Familia con Hijos", "fr": "Famille avec Enfants", "ar": "عائلة مع أطفال", "ru": "Семья с детьми" },
+        "col1": "$7,500 / ₪22,500",
+        "col2": "$5,900 / ₪17,700",
+        "col3": "$1,600 / ₪4,800",
+        "preset": { "monthlyIncome": 7500, "housing": 2400, "groceries": 1100, "utilities": 450, "transportation": 650, "savings": 1300 }
+      }
+    ],
+    "expertTip": {
+      "en": "Keep housing costs (rent or mortgage plus property fees) under 30%–35% of monthly take-home pay so groceries, utilities, and savings never squeeze your cash flow.",
+      "he": "מומלץ לשמור על סעיף הדיור (שכירות או משכנתא) מתחת ל-30%–35% מההכנסה החודשית נטו כדי להשאיר מרווח נשימה בריא לחיסכון ולהוצאות שוטפות.",
+      "es": "Mantén el gasto de vivienda por debajo del 30%–35% de tu ingreso neto para proteger tu tasa de ahorro.",
+      "fr": "Gardez votre poste logement sous 30 % à 35 % du revenu net pour préserver votre capacité d'épargne.",
+      "ar": "حافظ على تكاليف السكن دون 30%–35% من صافي الدخل الشهري لتجنب الضغط على المدخرات والسيولة.",
+      "ru": "Удерживайте расходы на жилье (аренду или ипотеку) ниже 30–35% от чистого дохода, чтобы не урезать норму сбережений."
+    },
+    "formulaBreakdown": {
+      "name": {
+        "en": "Household Remaining Balance & Allocation Equations",
+        "he": "נוסחאות חישוב תקציב משק בית ויתרה פנויה",
+        "es": "Fórmulas de Saldo Restante y Asignación Mensual",
+        "fr": "Formules du Reste à Vivre et Taux d'Épargne",
+        "ar": "معادلات حساب الميزانية والمبلغ المتبقي",
+        "ru": "Формулы распределения семейного бюджета"
+      },
+      "formula": "Remaining Balance = Monthly Income − (Housing + Groceries + Utilities + Transportation + Savings)",
+      "variables": {
+        "he": [
+          "סה״כ הוצאות מחיה = דיור + מצרכים + שירותים + תחבורה",
+          "סה״כ התחייבויות והקצאה = סה״כ הוצאות מחיה + חסכונות",
+          "יתרה שנותרה = הכנסה חודשית נטו − סה״כ הקצאה חודשית"
+        ],
+        "en": [
+          "Total Living Expenses = Housing + Groceries + Utilities + Transportation",
+          "Total Allocated Outflows = Total Living Expenses + Savings",
+          "Remaining Balance = Monthly Income − Total Allocated Outflows"
+        ],
+        "ru": [
+          "Базовые расходы = Жилье + Продукты + Коммунальные услуги + Транспорт",
+          "Общее распределение = Базовые расходы + Сбережения",
+          "Свободный остаток = Месячный доход − Общее распределение"
+        ]
+      }
+    }
+  },
+  "salary": {
+    "category": "finance",
+    "title": {
+      "en": "Annual vs Monthly vs Hourly Salary Benchmarks (2,080 hrs/year)",
+      "he": "טבלת השוואת שכר שנתי, חודשי ושעתי (לפי 2,080 שעות בשנה)",
+      "es": "Tabla Comparativa de Salario Anual, Mensual y por Hora",
+      "fr": "Grille d'Équivalence Salaire Annuel, Mensuel et Horaire",
+      "ar": "جدول مقارنة الراتب السنوي والشهري والأجر بالساعة",
+      "ru": "Сравнительная таблица годовой, месячной и почасовой зарплаты"
+    },
+    "description": {
+      "en": "Quick conversion reference across common compensation tiers assuming a standard 40-hour workweek.",
+      "he": "המרה מהירה בין מדרגות שכר נפוצות לפי משרה מלאה תקנית של 40 שעות שבועיות.",
+      "es": "Conversión rápida entre niveles salariales estándar considerando jornadas de 40 horas semanales.",
+      "fr": "Conversion directe des niveaux de rémunération sur la base de 40 heures hebdomadaires.",
+      "ar": "تحويل فوري لمستويات الرواتب الشائعة على أساس 40 ساعة عمل أسبوعية.",
+      "ru": "Быстрый перевод ставок для стандартной 40-часовой рабочей недели (2 080 часов в год)."
+    },
+    "directAnswer": {
+      "en": "On a full-time 40-hour schedule (2,080 hours/year), divide an annual salary by 12 for monthly gross pay or by 2,080 for the hourly rate (e.g., $60,000/yr = $5,000/mo gross = $28.85/hr).",
+      "he": "במשרה מלאה של 40 שעות בשבוע (2,080 שעות שנתיות), מחלקים את השכר השנתי ב-12 לחישוב חודשי או ב-2,080 לקבלת שכר שעתי. משכורת חודשית של 15,000 ₪ שווה ל-180,000 ₪ בשנה.",
+      "es": "Con una jornada de 40 horas semanales (2,080 horas/año), divide el salario anual entre 12 para el mensual bruto o entre 2,080 para el pago por hora.",
+      "fr": "Sur la base de 2 080 heures annuelles, divisez le salaire annuel par 12 pour obtenir le brut mensuel, ou par 2 080 pour le taux horaire.",
+      "ar": "في الدوام الكامل (2,080 ساعة سنوياً)، قسّم الراتب السنوي على 12 للراتب الشهري أو على 2,080 لاستخراج أجر الساعة.",
+      "ru": "При графике 40 часов в неделю (2 080 часов/год) разделите годовой оклад на 12 для месячного Gross или на 2 080 для почасовой ставки."
+    },
+    "headers": {
+      "en": ["Annual Gross", "Monthly Gross", "Hourly Rate (40h/w)", "Est. Net (~25–30% ded.)"],
+      "he": ["שכר שנתי ברוטו", "חודשי ברוטו", "שכר שעתי", "נטו משוער (~25–30% ניכוי)"],
+      "es": ["Bruto Anual", "Bruto Mensual", "Por Hora", "Neto Est. (~25–30% ded.)"],
+      "fr": ["Brut Annuel", "Brut Mensuel", "Taux Horaire", "Net Est. (~25–30% déd.)"],
+      "ar": ["الإجمالي السنوي", "الإجمالي الشهري", "أجر الساعة", "الصافي التقديري (~25–30%)"],
+      "ru": ["Годовой Gross", "Месячный Gross", "Ставка в час", "Оценка Net (~25–30%)"]
+    },
+    "rows": [
+      { "label": "40,000 / yr", "col1": "3,333 / mo", "col2": "19.23 / hr", "col3": "~2,400–2,500 / mo", "preset": { "amount": 40000, "frequency": "yearly" } },
+      { "label": "60,000 / yr", "col1": "5,000 / mo", "col2": "28.85 / hr", "col3": "~3,500–3,750 / mo", "preset": { "amount": 60000, "frequency": "yearly" } },
+      { "label": "90,000 / yr", "col1": "7,500 / mo", "col2": "43.27 / hr", "col3": "~5,250–5,625 / mo", "preset": { "amount": 90000, "frequency": "yearly" } },
+      { "label": "120,000 / yr", "col1": "10,000 / mo", "col2": "57.69 / hr", "col3": "~7,000–7,400 / mo", "preset": { "amount": 120000, "frequency": "yearly" } }
+    ],
+    "expertTip": {
+      "en": "When comparing an hourly contract offer with a salaried job, factor in paid holidays, sick days, and employer pension contributions, which add ~18%–28% to salaried total compensation.",
+      "he": "בעת השוואת הצעת עבודה כשכיר מול תמחור שעתי של פרילנסר, יש להוסיף כ-20%–28% לשווי השכר של השכיר בגין פנסיה, השתלמות, ימי חופשה והבראה.",
+      "es": "Al comparar un contrato por horas frente a uno asalariado, ten en cuenta las vacaciones pagadas y cotizaciones patronales.",
+      "fr": "Pour comparer un tarif horaire indépendant avec un salaire fixe, ajoutez environ 20 à 28 % pour les congés payés et avantages sociaux.",
+      "ar": "عند مقارنة عرض بالساعة مع وظيفة براتب ثابت، أضف نحو 20%–28% مقابل الإجازات المدفوعة ومساهمات التقاعد.",
+      "ru": "При сравнении почасового контракта с окладом учитывайте оплачиваемый отпуск, больничные и взносы работодателя (+20–28%)."
+    }
+  },
+  "vat": {
+    "category": "finance",
+    "title": {
+      "en": "VAT / Sales Tax Forward & Reverse Benchmarks (per 1,000 Base)",
+      "he": "טבלת חישוב והפקת מע״מ קדימה ואחורה (לכל 1,000 ₪)",
+      "es": "Tabla de Cálculo y Desglose de IVA por cada 1,000",
+      "fr": "Barème Calcul et Extraction de TVA (base 1 000)",
+      "ar": "جدول حساب واستخراج ضريبة القيمة المضافة لكل 1,000",
+      "ru": "Таблица начисления и выделения НДС (на базу 1 000)"
+    },
+    "description": {
+      "en": "Compare forward VAT addition (Net → Gross) and reverse VAT extraction (Gross → Net) across global tax rates.",
+      "he": "השוואה בין הוספת מע״מ למחיר נטו לבין חילוץ מע״מ מתוך מחיר כולל (ברוטו) בשיעורי מס נפוצים.",
+      "es": "Compara el añadido de IVA sobre base imponible frente al desglose inverso desde el precio final.",
+      "fr": "Comparez le passage HT vers TTC et l'extraction de TVA depuis un prix TTC selon les taux courants.",
+      "ar": "مقارنة إضافة الضريبة على السعر الصافي مقابل استخراج الضريبة من السعر الإجمالي.",
+      "ru": "Начисление НДС сверх суммы и обратное выделение налога из итоговой цены по мировым ставкам."
+    },
+    "directAnswer": {
+      "en": "To add 18% VAT to a net price, multiply by 1.18 (1,000 → 1,180). To extract included 18% VAT from a gross price, divide by 1.18—not multiply by 0.82 (1,000 gross = 847.46 net + 152.54 VAT).",
+      "he": "כדי להוסיף 18% מע״מ למחיר לפני מס מכפילים ב-1.18 (1,000 ← 1,180 ₪). כדי לחלץ מע״מ ממחיר כולל מחלקים ב-1.18 (1,000 ₪ כולל מע״מ = 847.46 ₪ נטו + 152.54 ₪ מע״מ).",
+      "es": "Para añadir 21% de IVA multiplica por 1.21; para extraer el IVA incluido en un precio final divide entre 1.21 (no restes 21% directamente).",
+      "fr": "Pour passer d'un prix HT à TTC à 20%, multipliez par 1,20. Pour retrouver le HT depuis un TTC, divisez par 1,20 (1 000 € TTC = 833,33 € HT).",
+      "ar": "لإضافة 18% ضريبة اضرب في 1.18، ولاستخراج الضريبة من السعر الشامل اقسم على 1.18 (1,000 شامل الضريبة = 847.46 صافي).",
+      "ru": "Чтобы начислить НДС 20%, умножьте базу на 1,20; чтобы выделить НДС из цены с налогом — разделите на 1,20 (1 000 с НДС = 833,33 без НДС + 166,67 налог)."
+    },
+    "headers": {
+      "en": ["VAT Rate", "Add VAT to 1,000", "Net from 1,000 Gross", "Extracted VAT Share"],
+      "he": ["שיעור מע״מ", "הוספה ל-1,000 (כולל)", "בסיס מתוך 1,000 כולל", "רכיב המע״מ המחולץ"],
+      "es": ["Tipo de IVA", "1,000 + IVA", "Base desde 1,000", "IVA extraído"],
+      "fr": ["Taux de TVA", "1 000 HT → TTC", "HT pour 1 000 TTC", "Montant TVA inclus"],
+      "ar": ["نسبة الضريبة", "1,000 + الضريبة", "الصافي من 1,000", "الضريبة المستخرجة"],
+      "ru": ["Ставка НДС", "1 000 + НДС", "База из 1 000 с НДС", "Выделенный НДС"]
+    },
+    "rows": [
+      { "label": "17%", "col1": "1,170.00", "col2": "854.70", "col3": "145.30" },
+      { "label": "18%", "col1": "1,180.00", "col2": "847.46", "col3": "152.54" },
+      { "label": "20%", "col1": "1,200.00", "col2": "833.33", "col3": "166.67" },
+      { "label": "21%", "col1": "1,210.00", "col2": "826.45", "col3": "173.55" }
+    ],
+    "expertTip": {
+      "en": "Never subtract 20% from a tax-inclusive price to estimate the pre-tax base—doing so understates the true net revenue by 3.33 percentage points (800 vs. 833.33).",
+      "he": "לעולם אל תפחיתו 18% או 17% ישירות ממחיר כולל מע״מ (כפל ב-0.82 או 0.83) — תמיד יש לחלק ב-(1 + שיעור המע״מ) כדי לקבל את המחיר המדויק לפני מס.",
+      "es": "Nunca restes el porcentaje directamente del total con IVA; divide siempre por (1 + tipo/100) para evitar errores contables.",
+      "fr": "Ne soustrayez jamais directement 20 % d'un prix TTC pour obtenir le HT : divisez toujours par 1,20.",
+      "ar": "لا تخصم نسبة الضريبة مباشرة من السعر الإجمالي؛ اقسم دائماً على (1 + نسبة الضريبة) لاستخراج الصافي الدقيق.",
+      "ru": "Никогда не вычитайте ставку НДС напрямую из суммы с налогом — всегда делите на (1 + ставка/100), иначе база будет занижена."
+    }
+  },
+  "severance-pay": {
+    "category": "finance",
+    "title": {
+      "en": "Statutory Severance Compensation Benchmarks by Tenure",
+      "he": "טבלת אומדן פיצויי פיטורים לפי ותק ושכר קובע",
+      "es": "Referencias de Indemnización por Despido según Antigüedad",
+      "fr": "Barème Indicatif d'Indemnité de Licenciement par Ancienneté",
+      "ar": "جدول تقدير مكافأة نهاية الخدمة حسب سنوات العمل",
+      "ru": "Таблица расчета выходного пособия по стажу работы"
+    },
+    "description": {
+      "en": "Statutory severance pay scales linearly: 1 full month of qualifying salary per completed year of employment.",
+      "he": "הנוסחה הסטטוטורית היא משכורת קובעת אחת בגין כל שנת עבודה מלאה (ותק × שכר קובע).",
+      "es": "Referencia progresiva proporcional al salario mensual base y años trabajados.",
+      "fr": "Simulation basée sur un mois de salaire de référence par année d'ancienneté.",
+      "ar": "حساب استرشادي يعتمد على راتب شهر كامل عن كل سنة خدمة مكتملة.",
+      "ru": "Ориентировочный расчет компенсации из расчета одного месячного оклада за каждый год стажа."
+    },
+    "directAnswer": {
+      "en": "Under the standard one-month-per-year rule, an employee earning 15,000/mo with 5 years of continuous tenure accrues 75,000 in gross severance entitlement (plus prorated partial years).",
+      "he": "לפי הכלל הסטנדרטי של משכורת חודשית לכל שנת עבודה, עובד עם שכר קובע של 15,000 ₪ וותק של 5 שנים צובר פיצויים של 75,000 ₪ (לפני בדיקת יתרות בקופה והפרשות סעיף 14).",
+      "es": "Bajo el estándar de 1 mes de salario por año, 5 años de antigüedad con un salario de 3,000 equivalen a 15,000 brutos de indemnización.",
+      "fr": "Avec un barème d'un mois par année d'ancienneté et un salaire de 3 000 €, 5 ans d'ancienneté représentent 15 000 € d'indemnité.",
+      "ar": "بافتراض استحقاق شهر عن كل سنة، يحقق الموظف براتب 15,000 وخبرة 5 سنوات مكافأة قدرها 75,000.",
+      "ru": "При расчете 1 оклад за каждый год стажа 5 лет непрерывной работы при зарплате 15 000 дают 75 000 компенсации."
+    },
+    "headers": {
+      "en": ["Tenure", "Multiplier", "At 10,000 / mo Salary", "At 15,000 / mo Salary"],
+      "he": ["ותק בעבודה", "מכפיל שכר", "בשכר 10,000 ₪", "בשכר 15,000 ₪"],
+      "es": ["Antigüedad", "Multiplicador", "Con Salario 10,000", "Con Salario 15,000"],
+      "fr": ["Ancienneté", "Multiplicateur", "Salaire 10 000", "Salaire 15 000"],
+      "ar": ["سنوات الخدمة", "المضاعف", "براتب 10,000", "براتب 15,000"],
+      "ru": ["Стаж работы", "Множитель", "При окладе 10 000", "При окладе 15 000"]
+    },
+    "rows": [
+      { "label": "1 Year", "col1": "1.0 × month", "col2": "10,000", "col3": "15,000" },
+      { "label": "3 Years", "col1": "3.0 × months", "col2": "30,000", "col3": "45,000" },
+      { "label": "5 Years", "col1": "5.0 × months", "col2": "50,000", "col3": "75,000" },
+      { "label": "10 Years", "col1": "10.0 × months", "col2": "100,000", "col3": "150,000" }
+    ],
+    "expertTip": {
+      "en": "Check whether employer Section 14 contributions fully cover your statutory severance, or if your employer must top up any gap from your final salary.",
+      "he": "בדקו האם אתם חתומים על סעיף 14 מלא (8.33% בחודש) — במקרה כזה זכאות הפיצויים מורכבת מהיתרה הצבורה בקופה, כולל רווחים והפסדים.",
+      "es": "Verifica si existen fondos pre-aportados o complementos por preaviso y vacaciones no disfrutadas en tu finiquito.",
+      "fr": "Vérifiez également l'indemnité compensatrice de congés payés et de préavis qui s'ajoutent à l'indemnité légale.",
+      "ar": "تأكد أيضاً من احتساب رصيد الإجازات غير المستخدمة وفترة الإشعار ضمن التسوية النهائية.",
+      "ru": "Обязательно прибавьте к выходному пособию компенсацию за неиспользованные дни отпуска и выплаты за период уведомления."
+    }
+  },
+  "retirement-planner": {
+    "category": "finance",
+    "title": {
+      "en": "Pension Nest Egg & Annuity Projections ($800/mo Deposit, 6.5% Net Return)",
+      "he": "תחזית צבירה פנסיונית וקצבה חודשית (הפקדה 800$, תשואה נטו 6.5%)",
+      "es": "Proyección de Fondo de Jubilación y Pensión Mensual (6.5% Neto)",
+      "fr": "Projection de Capital Retraite et Rente Mensuelle (6,5% Net)",
+      "ar": "توقعات صندوق التقاعد والراتب الشهري التقاعدي (عائد صافي 6.5%)",
+      "ru": "Прогноз пенсионных накоплений и ежемесячной ренты (6,5% нетто)"
+    },
+    "description": {
+      "en": "How compounding horizon transforms monthly pension savings and estimated gross retirement income (annuity factor 200).",
+      "he": "השפעת משך החיסכון על גובה הצבירה בפרישה והקצבה החודשית ברוטו (לפי מקדם קצבה 200).",
+      "es": "Cómo los años de aportación multiplican tu fondo final y la renta mensual estimada.",
+      "fr": "Impact de l'horizon d'épargne sur le capital final et la rente mensuelle brute (facteur 200).",
+      "ar": "تأثير مدة الادخار على حجم رأس المال التقاعدي والمعاش الشهري المتوقع.",
+      "ru": "Влияние срока накоплений на итоговый пенсионный капитал и пожизненную выплату (коэффициент 200)."
+    },
+    "directAnswer": {
+      "en": "Contributing $800/month at a net 6.5% return accumulates ~$392,280 after 20 years (~$1,961/mo annuity) and ~$884,940 after 30 years (~$4,425/mo annuity using a 200 conversion factor).",
+      "he": "הפקדה פנסיונית קבועה של 800 יחידות בחודש בתשואה נטו של 6.5% תצבור כ-392,280 לאחר 20 שנה (קצבה ~1,961) וכ-884,940 לאחר 30 שנה (קצבה ~4,425 לפי מקדם 200).",
+      "es": "Aportando $800/mes al 6.5% neto se acumulan ~$392,280 en 20 años y ~$884,940 en 30 años.",
+      "fr": "En épargnant 800 €/mois à 6,5 % net, le capital atteint ~392 280 € en 20 ans (~1 961 €/mois) et ~884 940 € en 30 ans.",
+      "ar": "ادخار 800 شهرياً بعائد صافي 6.5% يجمع ~392,280 خلال 20 سنة و ~884,940 خلال 30 سنة.",
+      "ru": "Взносы по 800 в месяц при доходности 6,5% дают ~392 280 за 20 лет и ~884 940 за 30 лет (рента ~4 425/мес при факторе 200)."
+    },
+    "headers": {
+      "en": ["Saving Horizon", "Total Contributed", "Projected Nest Egg", "Est. Monthly Annuity (÷200)"],
+      "he": ["שנות חיסכון", "סך הפקדות", "צבירה משוערת", "קצבה חודשית משוערת (÷200)"],
+      "es": ["Horizonte", "Total Aportado", "Fondo Acumulado", "Pensión Est. (÷200)"],
+      "fr": ["Durée d'Épargne", "Total Versé", "Capital Final", "Rente Mensuelle (÷200)"],
+      "ar": ["مدة الادخار", "إجمالي المساهمات", "الرصيد التراكمي", "المعاش الشهري (÷200)"],
+      "ru": ["Срок накопления", "Всего внесено", "Итоговый капитал", "Оценка пенсии (÷200)"]
+    },
+    "rows": [
+      { "label": "15 Years", "col1": "$144,000", "col2": "$242,730", "col3": "$1,214 / mo" },
+      { "label": "20 Years", "col1": "$192,000", "col2": "$392,280", "col3": "$1,961 / mo" },
+      { "label": "30 Years", "col1": "$288,000", "col2": "$884,940", "col3": "$4,425 / mo" },
+      { "label": "35 Years", "col1": "$336,000", "col2": "$1,280,120", "col3": "$6,401 / mo" }
+    ],
+    "expertTip": {
+      "en": "Even a 0.5% annual management fee reduction on a 30-year pension portfolio can preserve 10%–14% more retirement income over your lifetime.",
+      "he": "הוזלת דמי הניהול מהצבירה ב-0.5% בלבד לאורך 30 שנה יכולה להגדיל את קצבת הפרישה הסופית ב-10% עד 14%.",
+      "es": "Reducir las comisiones de gestión en apenas un 0.5% anual durante 30 años conserva entre un 10% y un 14% más de pensión.",
+      "fr": "Réduire les frais de gestion annuels de seulement 0,5 % sur 30 ans préserve 10 à 14 % de capital supplémentaire à la retraite.",
+      "ar": "خفض رسوم الإدارة السنوية بنسبة 0.5% فقط على مدى 30 عاماً يزيد رصيد تقاعدك النهائي بنسبة 10% إلى 14%.",
+      "ru": "Снижение комиссии фонда всего на 0,5% в год на дистанции 30 лет сохраняет на 10–14% больше пенсионного капитала."
+    }
+  },
+  "capital-gains-tax": {
+    "category": "finance",
+    "title": {
+      "en": "Real vs Nominal Capital Gains Tax Impact (25% Rate on $100k → $150k)",
+      "he": "השפעת מדד האינפלציה וקיזוז הפסדים על מס רווחי הון (25%)",
+      "es": "Impacto de la Inflación y Pérdidas en Impuesto a Plusvalías (25%)",
+      "fr": "Fiscalité des Plus-Values Réelles vs Nominales (Taux 25%)",
+      "ar": "أثر التضخم وخسائر رأس المال على ضريبة الأرباح الرأسمالية (25%)",
+      "ru": "Влияние инфляционного вычета и сальдирования убытков на налог (25%)"
+    },
+    "description": {
+      "en": "Comparing tax liability and net proceeds when selling a $100,000 investment for $150,000 under inflation indexing.",
+      "he": "השוואת חבות המס והנטו בכיס במכירת השקעה מ-100,000 ל-150,000 בהתאם לשיעור האינפלציה וקיזוז הפסדים.",
+      "es": "Comparativa de impuesto y ganancia neta al vender una inversión de $100k en $150k según inflación acumulada.",
+      "fr": "Impact de l'indexation sur l'inflation et du report de pertes lors d'une cession de 100 000 € à 150 000 €.",
+      "ar": "مقارنة الضريبة المستحقة وصافي العائد عند بيع استثمار ارتفع من 100 ألف إلى 150 ألف.",
+      "ru": "Сравнение налоговой нагрузки при продаже актива со 100 000 до 150 000 с учетом индексации и убытков прошлых лет."
+    },
+    "directAnswer": {
+      "en": "Under real capital gains taxation (25%), inflation indexing protects the original cost basis: if cumulative inflation is 10% on a $100k investment sold for $150k, only the $40k real gain is taxed ($10,000 tax instead of $12,500).",
+      "he": "במיסוי רווח הון ריאלי (25%), עליית המדד מקטינה את הרווח החייב במס: במכירת השקעה מ-100,000 ל-150,000 עם 10% אינפלציה מצטברת, המס חל רק על 40,000 ₪ (10,000 ₪ מס במקום 12,500 ₪).",
+      "es": "Con tributación real al 25%, una inflación acumulada del 10% sobre $100k excluye $10k de la base imponible, ahorrando $2,500 en impuestos.",
+      "fr": "Sous un régime réel à 25 %, 10 % d'inflation ajustent le prix de revient à 110 000 €, réduisant l'impôt de 12 500 € à 10 000 €.",
+      "ar": "في الضريبة الحقيقية (25%)، يحمي التضخم أصل المال؛ فإذا بلغ التضخم 10%، تُفرض الضريبة على 40,000 فقط بدلاً من 50,000.",
+      "ru": "При налогообложении реального прироста (25%) инфляция 10% увеличивает базу покупки со 100k до 110k, снижая налог с 12 500 до 10 000."
+    },
+    "headers": {
+      "en": ["Tax Scenario", "Taxable Gain", "25% Tax Due", "Net Take-Home Proceeds"],
+      "he": ["תרחיש מיסוי", "רווח חייב במס", "מס לתשלום (25%)", "נטו ביד לאחר מס"],
+      "es": ["Escenario", "Ganancia Imponible", "Impuesto (25%)", "Neto Final"],
+      "fr": ["Scénario Fiscal", "Plus-Value Imposable", "Impôt (25%)", "Produit Net"],
+      "ar": ["السيناريو", "الربح الخاضع للضريبة", "الضريبة (25%)", "الصافي المتبقي"],
+      "ru": ["Сценарий", "Налоговая база", "Налог (25%)", "Чистый результат"]
+    },
+    "rows": [
+      {
+        "label": "0% Inflation (Nominal)",
+        "localizedLabel": { "en": "0% Inflation (Nominal)", "he": "0% אינפלציה (נומינלי)", "es": "0% Inflación", "fr": "0 % Inflation", "ar": "0% تضخم", "ru": "0% инфляции (номинал)" },
+        "col1": "$50,000",
+        "col2": "$12,500",
+        "col3": "$137,500"
+      },
+      {
+        "label": "10% Cumulative Inflation",
+        "localizedLabel": { "en": "10% Cumulative Inflation", "he": "10% אינפלציה מצטברת", "es": "10% Inflación Acum.", "fr": "10 % Inflation Cumul.", "ar": "10% تضخم تراكمي", "ru": "10% накопленной инфляции" },
+        "col1": "$40,000",
+        "col2": "$10,000",
+        "col3": "$140,000"
+      },
+      {
+        "label": "20% Cumulative Inflation",
+        "localizedLabel": { "en": "20% Cumulative Inflation", "he": "20% אינפלציה מצטברת", "es": "20% Inflación Acum.", "fr": "20 % Inflation Cumul.", "ar": "20% تضخم تراكمي", "ru": "20% накопленной инфляции" },
+        "col1": "$30,000",
+        "col2": "$7,500",
+        "col3": "$142,500"
+      },
+      {
+        "label": "10% Inf. + $10k Loss Offset",
+        "localizedLabel": { "en": "10% Inf. + $10k Loss Offset", "he": "10% מדד + קיזוז הפסד 10k", "es": "10% Inf. + $10k Pérdidas", "fr": "10 % Inf. + 10k Pertes", "ar": "10% تضخم + مقاصة 10k", "ru": "10% инфл. + зачет убытка 10k" },
+        "col1": "$30,000",
+        "col2": "$7,500",
+        "col3": "$142,500"
+      }
+    ],
+    "expertTip": {
+      "en": "Harvesting realized capital losses before year-end lets you offset taxable stock or crypto gains dollar-for-dollar and carry unused credits forward.",
+      "he": "קיזוז הפסדי הון ממומשים לפני סוף שנת המס מאפשר לקזז מס מול רווחי מניות או קריפטו באותה שנה ולשמור הפסדים עתידיים בדוח השנתי.",
+      "es": "Compensar pérdidas realizadas antes del cierre fiscal reduce directamente el impuesto sobre tus plusvalías bursátiles o cripto.",
+      "fr": "Réaliser des moins-values avant la clôture fiscale permet d'imputer ces pertes sur vos gains boursiers ou crypto.",
+      "ar": "مقاصة الخسائر المحققة قبل نهاية السنة الضريبية تخفض الضريبة المستحقة على أرباح الأسهم أو العملات الرقمية.",
+      "ru": "Сальдирование зафиксированных убытков до конца налогового года снижает налог с прибыли от акций и позволяет перенести остаток на будущее."
+    }
+  },
+  "mortgage-affordability": {
+    "category": "real-estate",
+    "title": {
+      "en": "Home Affordability Benchmarks by Household Income (28% Rule, 6% Rate)",
+      "he": "טבלת תקציב משכנתא ודירה מומלץ לפי הכנסה (כלל 28% בריבית 6%)",
+      "es": "Presupuesto de Vivienda Recomendado según Ingresos (Regla 28%)",
+      "fr": "Capacité d'Emprunt Immobilier selon le Revenu (Règle des 28%)",
+      "ar": "جدول القدرة الشرائية للمنزل حسب الدخل الشهري (قاعدة 28%)",
+      "ru": "Таблица доступности жилья по доходу семьи (правило 28%, ставка 6%)"
+    },
+    "description": {
+      "en": "Estimated max monthly mortgage payment, loan principal, and total property price with a 20% down payment over 30 years.",
+      "he": "תקרת החזר חודשי מומלצת, סכום משכנתא מרבי ומחיר דירה יעד עם 20% הון עצמי ל-30 שנה.",
+      "es": "Cuota máxima saludable, préstamo máximo y precio de vivienda con 20% de entrada a 30 años.",
+      "fr": "Mensualité maximale conseillée, montant empruntable et prix du bien avec 20 % d'apport sur 30 ans.",
+      "ar": "أقصى قسط شهري مريح ومبلغ القرض وسعر العقار المتاح مع دفعة أولى 20% لمدة 30 عاماً.",
+      "ru": "Максимальный комфортный платеж, сумма ипотеки и стоимость жилья при первом взносе 20% на 30 лет."
+    },
+    "directAnswer": {
+      "en": "Using the conservative 28% front-end ratio at a 6.0% 30-year rate with 20% down, a household earning $8,000/month gross can comfortably carry a $2,240 payment—supporting a ~$373,600 loan and ~$467,000 home price.",
+      "he": "לפי יחס החזר של 28%–33% מההכנסה ו-20% הון עצמי, משק בית עם הכנסה חודשית של 24,000 ₪ יוכל לשרת בנוחות החזר של כ-6,720–7,900 ₪ התומך בתקציב דירה של כ-1.4–1.65 מיליון ₪.",
+      "es": "Siguiendo la regla del 28% al 6% anual y con 20% de entrada, unos ingresos de $8,000/mes permiten una vivienda de ~$467,000.",
+      "fr": "Avec un taux d'endettement cible de 28 % à 6 % sur 30 ans et 20 % d'apport, 8 000 €/mois de revenus permettent un achat d'environ 467 000 €.",
+      "ar": "وفق نسبة استقطاع 28% من الدخل مع 20% دفعة أولى، يتيح دخل 8,000 شهرياً شراء عقار بقيمة نحو 467,000.",
+      "ru": "При доле платежа 28% от дохода (ставка 6% на 30 лет и взнос 20%) доход 8 000/мес позволяет купить жилье примерно за 467 000."
+    },
+    "headers": {
+      "en": ["Gross Monthly Income", "Max Payment (28%)", "Max Loan (30Y @ 6%)", "Target Home (20% Down)"],
+      "he": ["הכנסה חודשית", "החזר מרבי (28%)", "משכנתא מרבית", "מחיר דירה יעד (20% הון)"],
+      "es": ["Ingreso Mensual", "Cuota Máx. (28%)", "Préstamo Máx.", "Precio Casa (20% Ent.)"],
+      "fr": ["Revenu Mensuel", "Mensualité Max (28%)", "Emprunt Max", "Budget Bien (20% Apport)"],
+      "ar": ["الدخل الشهري", "القسط الأقصى (28%)", "أقصى تمويل", "سعر العقار (20% دفعة)"],
+      "ru": ["Доход в месяц", "Макс. платеж (28%)", "Макс. кредит", "Цена жилья (взнос 20%)"]
+    },
+    "rows": [
+      { "label": "$5,000 / mo", "col1": "$1,400 / mo", "col2": "~$233,500", "col3": "~$292,000" },
+      { "label": "$8,000 / mo", "col1": "$2,240 / mo", "col2": "~$373,600", "col3": "~$467,000" },
+      { "label": "$12,000 / mo", "col1": "$3,360 / mo", "col2": "~$560,400", "col3": "~$700,500" },
+      { "label": "$16,000 / mo", "col1": "$4,480 / mo", "col2": "~$747,200", "col3": "~$934,000" }
+    ],
+    "expertTip": {
+      "en": "Always include property taxes, home insurance, and HOA maintenance fees inside your total housing budget before locking in your maximum bid.",
+      "he": "מעבר להחזר המשכנתא, זכרו להוסיף ביטוח חיים ומבנה, ארנונה ודמי ועד בית (כ-8%–12% נוספים לתזרים הדיור החודשי).",
+      "es": "Incluye impuestos prediales, seguro de hogar y comunidad dentro de tu presupuesto antes de fijar el precio máximo de compra.",
+      "fr": "Intégrez la taxe foncière, l'assurance emprunteur et les charges de copropriété avant de valider votre capacité maximale.",
+      "ar": "أضف ضرائب العقار والتأمين ورسوم الصيانة إلى ميزانية السكن قبل تحديد الحد الأقصى لسعر الشراء.",
+      "ru": "Перед выбором цены объекта обязательно учитывайте страхование, налог на имущество и расходы на сделку."
+    }
+  },
+  "refinance": {
+    "category": "real-estate",
+    "title": {
+      "en": "Mortgage Refinance Break-Even Benchmarks ($400k Balance, 25Y Left, $4k Fees)",
+      "he": "טבלת כדאיות ונקודת איזון למיחזור משכנתא (יתרה 400k, עמלות 4k)",
+      "es": "Punto de Equilibrio al Refinanciar Hipoteca (Saldo $400k, Gastos $4k)",
+      "fr": "Seuil de Rentabilité d'un Rachat de Crédit (400k €, Frais 4k €)",
+      "ar": "نقطة التعادل في إعادة تمويل الرهن العقاري (رصيد 400 ألف)",
+      "ru": "Окупаемость рефинансирования ипотеки (остаток 400k, расходы 4k)"
+    },
+    "description": {
+      "en": "Comparing monthly cash-flow savings, break-even months, and net lifetime interest reduction from dropping a 7.0% rate.",
+      "he": "כמה חודשים לוקח לכסות את עלויות המיחזור ומהו החיסכון הכולל בריביות בירידה מריבית של 7.0%.",
+      "es": "Meses necesarios para amortizar los gastos de novación o subrogación al bajar desde un 7.0%.",
+      "fr": "Nombre de mois requis pour amortir les frais de rachat de prêt en partant d'un taux de 7,0 %.",
+      "ar": "عدد الأشهر اللازمة لاسترداد رسوم إعادة التمويل عند خفض الفائدة من 7.0%.",
+      "ru": "Срок окупаемости расходов на оформление и общая экономия при снижении ставки с 7,0% годовых."
+    },
+    "directAnswer": {
+      "en": "On a $400,000 mortgage (25 years left) at 7.0%, dropping the rate by 1.0% to 6.0% saves $250/month and recovers $4,000 in closing costs in just 16 months—yielding ~$71,000 in lifetime net savings.",
+      "he": "ביתרת הלוואה של 400,000 בריבית 7.0%, הוזלת הריבית ב-1.0% (ל-6.0%) חוסכת 250 לחודש ומחזירה עלויות מיחזור של 4,000 תוך 16 חודשים בלבד.",
+      "es": "En un préstamo de $400k al 7.0%, bajar al 6.0% ahorra $250/mes y amortiza $4,000 de gastos en 16 meses.",
+      "fr": "Sur 400 000 € restants à 7,0 %, passer à 6,0 % économise 250 €/mois et rentabilise 4 000 € de frais en seulement 16 mois.",
+      "ar": "على قرض بقيمة 400 ألف بفائدة 7.0%، يوفّر خفض الفائدة إلى 6.0% نحو 250 شهرياً ويسترد رسوم التمويل خلال 16 شهراً.",
+      "ru": "При остатке долга 400 000 под 7,0% снижение ставки до 6,0% экономит 250/мес и окупает 4 000 расходов уже за 16 месяцев."
+    },
+    "headers": {
+      "en": ["New Rate (from 7.0%)", "Monthly Savings", "Break-Even Period", "Net Lifetime Savings"],
+      "he": ["ריבית חדשה (מ-7.0%)", "חיסכון חודשי", "נקודת איזון", "חיסכון נקי כולל"],
+      "es": ["Nueva Tasa (desde 7%)", "Ahorro Mensual", "Punto de Equilibrio", "Ahorro Neto Total"],
+      "fr": ["Nouveau Taux (vs 7%)", "Gain Mensuel", "Point Mort", "Économie Nette"],
+      "ar": ["الفائدة الجديدة", "التوفير الشهري", "فترة الاسترداد", "صافي التوفير الإجمالي"],
+      "ru": ["Новая ставка (с 7%)", "Экономия/мес", "Окупаемость", "Чистая экономия"]
+    },
+    "rows": [
+      { "label": "6.5% (-0.5%)", "col1": "$126 / mo", "col2": "~32 months", "col3": "~$33,800" },
+      { "label": "6.0% (-1.0%)", "col1": "$250 / mo", "col2": "~16 months", "col3": "~$71,000" },
+      { "label": "5.5% (-1.5%)", "col1": "$371 / mo", "col2": "~11 months", "col3": "~$107,300" },
+      { "label": "5.0% (-2.0%)", "col1": "$489 / mo", "col2": "~8 months", "col3": "~$142,700" }
+    ],
+    "expertTip": {
+      "en": "Refinancing is worthwhile when your break-even period (Closing Costs ÷ Monthly Savings) is significantly shorter than the time you plan to keep the property.",
+      "he": "מיחזור משתלם כאשר תקופת ההחזר של הקנס והעמלות קצרה משמעותית מהתקופה שבה תמשיכו להחזיק בנכס או בהלוואה.",
+      "es": "Refinanciar compensa cuando el periodo de amortización de gastos es mucho menor que el tiempo previsto de permanencia en la vivienda.",
+      "fr": "Le rachat est rentable si la durée nécessaire pour amortir les pénalités reste inférieure à votre durée de détention prévue.",
+      "ar": "تكون إعادة التمويل مجدية عندما تكون فترة استرداد الرسوم أقصر بكثير من المدة المتوقعة لبقائك في العقار.",
+      "ru": "Рефинансирование выгодно, если срок окупаемости затрат заметно короче планируемого времени владения жильем."
+    }
+  },
+  "rent-vs-buy": {
+    "category": "real-estate",
+    "title": {
+      "en": "Rent vs Buy Horizon Benchmarks ($500k Home vs $2,200/mo Rent)",
+      "he": "טבלת איזון שכירות מול קניית דירה לפי אופק מגורים (נכס 500k מול שכירות 2,200)",
+      "es": "Alquilar vs Comprar según Horizonte Temporal (Casa $500k vs Alquiler $2,200)",
+      "fr": "Louer ou Acheter selon la Durée de Détention (Bien 500k vs Loyer 2 200)",
+      "ar": "نقطة التعادل بين الإيجار وشراء منزل حسب مدة الإقامة",
+      "ru": "Аренда или покупка жилья по сроку владения (объект 500k против аренды 2 200)"
+    },
+    "description": {
+      "en": "How transaction costs, amortization equity, and opportunity cost of the down payment evolve over time.",
+      "he": "השפעת עלויות העסקה, בניית ההון העצמי והתשואה האלטרנטיבית של ההשקעה לאורך השנים.",
+      "es": "Cómo evolucionan los gastos de compraventa, el capital amortizado y el coste de oportunidad de la entrada.",
+      "fr": "Évolution des frais de notaire, du capital remboursé et du coût d'opportunité de l'apport.",
+      "ar": "تطور تكاليف الشراء ونمو الملكية العقارية مقابل استثمار الدفعة الأولى عبر السنوات.",
+      "ru": "Как соотносятся расходы на сделку, погашение тела кредита и альтернативная доходность взноса во времени."
+    },
+    "directAnswer": {
+      "en": "Buying rarely beats renting inside the first 5 years due to purchase taxes, closing costs, and front-loaded mortgage interest. The financial break-even typically occurs around years 6–9, after which equity buildup accelerates dramatically.",
+      "he": "בטווח קצר של עד 5 שנים, שכירות והשקעת ההון העצמי עדיפה בדרך כלל בגלל מס רכישה והוצאות סגירה. נקודת האיזון הכלכלית עוברת לרוב סביב 7–10 שנות החזקה בנכס.",
+      "es": "Comprar rara vez supera a alquilar antes de 5 años por los gastos de escritura e impuestos; el punto de equilibrio suele llegar entre los 6 y 9 años.",
+      "fr": "L'achat est rarement plus rentable avant 5 ans à cause des frais de notaire; le point mort financier se situe généralement entre 6 et 9 ans.",
+      "ar": "نادراً ما يتفوق الشراء على الإيجار خلال أول 5 سنوات بسبب رسوم التسجيل، وتتحقق نقطة التعادل غالباً بين 6 و9 سنوات.",
+      "ru": "На горизонте до 5 лет аренда обычно выгоднее из-за налогов и расходов на сделку; точка безубыточности покупки наступает примерно через 6–9 лет."
+    },
+    "headers": {
+      "en": ["Holding Horizon", "Key Cost Driver", "Buy Equity vs Rent", "Typical Financial Winner"],
+      "he": ["אופק מגורים", "גורם השפעה מרכזי", "פער הון מוערך", "החלופה העדיפה לרוב"],
+      "es": ["Horizonte", "Factor Clave", "Diferencia Patrimonial", "Opción Favorita"],
+      "fr": ["Durée", "Facteur Clé", "Écart Patrimonial", "Option Gagnante"],
+      "ar": ["مدة البقاء", "العامل المؤثر", "فارق الثروة", "الخيار الأفضل"],
+      "ru": ["Срок проживания", "Ключевой фактор", "Разница капитала", "Что выгоднее"]
+    },
+    "rows": [
+      {
+        "label": "3 – 5 Years",
+        "col1": "Closing fees & taxes",
+        "col2": "-$15k to -$25k",
+        "col3": "Renting + Investing"
+      },
+      {
+        "label": "7 – 8 Years",
+        "col1": "Principal amortization catches up",
+        "col2": "±$10k (Break-even)",
+        "col3": "Near Tie"
+      },
+      {
+        "label": "15 Years",
+        "col1": "Rent inflation + compounding equity",
+        "col2": "+$95k to +$140k",
+        "col3": "Buying"
+      },
+      {
+        "label": "25+ Years",
+        "col1": "Debt-free home + lower living cost",
+        "col2": "+$260k+",
+        "col3": "Buying"
+      }
+    ],
+    "expertTip": {
+      "en": "Check the Price-to-Annual-Rent ratio: ratios under 15 strongly favor buying, 16–20 depend on holding period, and above 22 often favor renting and investing the surplus.",
+      "he": "כלל אצבע מהיר — יחס מחיר לשכירות שנתית (P/R): מתחת ל-20 נוטה לטובת רכישה, ומעל 28–30 נוטה כלכלית לטובת שכירות והשקעת ההון.",
+      "es": "Calcula la relación precio/alquiler anual: por debajo de 15 favorece comprar; por encima de 22 suele convenir alquilar e invertir la diferencia.",
+      "fr": "Vérifiez le ratio prix/loyer annuel : sous 15 l'achat s'impose souvent ; au-dessus de 22 la location investie devient très compétitive.",
+      "ar": "راقب نسبة سعر العقار إلى الإيجار السنوي: أقل من 15 يميل للشراء، وفوق 22 يميل غالباً للاستئجار واستثمار الفارق.",
+      "ru": "Оцените отношение цены жилья к годовой аренде: ниже 15 выгодна покупка, выше 22 — чаще аренда с инвестированием разницы."
+    }
+  },
+  "auto-loan": {
+    "category": "finance",
+    "title": {
+      "en": "Auto Loan Term Comparison ($35,000 Financed at 6.5% APR)",
+      "he": "השוואת מסלולי הלוואה לרכב (35,000 בריבית 6.5%)",
+      "es": "Comparativa de Plazos para Préstamo de Auto ($35,000 al 6.5%)",
+      "fr": "Comparatif de Durées pour Crédit Auto (35 000 € à 6,5%)",
+      "ar": "مقارنة مدد تمويل السيارات (35,000 بفائدة 6.5%)",
+      "ru": "Сравнение сроков автокредита (35 000 под 6,5% годовых)"
+    },
+    "description": {
+      "en": "Trade-off between lower monthly car payments and total interest paid across 36 to 72-month terms.",
+      "he": "האיזון שבין הקטנת ההחזר החודשי לבין גידול חד בעלות הריבית הכוללת בפריסה ל-36 עד 72 חודשים.",
+      "es": "Equilibrio entre una cuota mensual cómoda y el coste total de intereses entre 36 y 72 meses.",
+      "fr": "Arbitrage entre mensualité réduite et coût total du crédit automobile de 36 à 72 mois.",
+      "ar": "الموازنة بين القسط الشهري المريح وإجمالي الفائدة المدفوعة من 36 إلى 72 شهراً.",
+      "ru": "Баланс между снижением ежемесячного взноса и ростом переплаты на сроках от 36 до 72 месяцев."
+    },
+    "directAnswer": {
+      "en": "Stretching a $35,000 car loan at 6.5% from 36 months to 72 months drops the monthly payment from $1,073 to $588, but more than doubles total interest from $3,619 to $7,363.",
+      "he": "הארכת הלוואת רכב של 35,000 מ-36 ל-72 חודשים מורידה את התשלום החודשי מ-1,073 ל-588, אך מכפילה את עלות הריבית ליותר מפי 2.",
+      "es": "Ampliar un préstamo de auto de $35,000 de 36 a 72 meses baja la cuota de $1,073 a $588, pero duplica el interés de $3,619 a $7,363.",
+      "fr": "Allonger un crédit auto de 35 000 € de 36 à 72 mois fait passer la mensualité de 1 073 € à 588 €, mais double le coût des intérêts.",
+      "ar": "تمديد قرض سيارة بقيمة 35,000 من 36 إلى 72 شهراً يخفض القسط من 1,073 إلى 588 لكنه يضاعف الفائدة.",
+      "ru": "Увеличение срока автокредита 35 000 с 36 до 72 месяцев снижает платеж с 1 073 до 588, но более чем вдвое увеличивает переплату по процентам."
+    },
+    "headers": {
+      "en": ["Loan Term", "Monthly Payment", "Total Interest Paid", "Total Cost"],
+      "he": ["תקופת ההלוואה", "החזר חודשי", "סך ריבית", "עלות כוללת"],
+      "es": ["Plazo", "Cuota Mensual", "Interés Total", "Costo Total"],
+      "fr": ["Durée", "Mensualité", "Intérêts Totaux", "Coût Total"],
+      "ar": ["مدة القرض", "القسط الشهري", "إجمالي الفائدة", "التكلفة الكلية"],
+      "ru": ["Срок кредита", "Платеж/мес", "Переплата по %", "Итого выплат"]
+    },
+    "rows": [
+      { "label": "36 Months (3 yrs)", "col1": "$1,073 / mo", "col2": "$3,619", "col3": "$38,619" },
+      { "label": "48 Months (4 yrs)", "col1": "$830 / mo", "col2": "$4,845", "col3": "$39,845" },
+      { "label": "60 Months (5 yrs)", "col1": "$685 / mo", "col2": "$6,089", "col3": "$41,089" },
+      { "label": "72 Months (6 yrs)", "col1": "$588 / mo", "col2": "$7,363", "col3": "$42,363" }
+    ],
+    "expertTip": {
+      "en": "Follow the 20/4/10 car buying guideline: put at least 20% down, finance for no more than 4 years (48 months), and keep total car expenses under 10% of gross income.",
+      "he": "הימנעו ממסלולי 6–7 שנים על נכס מאבד ערך; מקדמה של 20% ופריסה ל-36–48 חודשים מונעת מצב של יתרת חוב גבוהה משווי הרכב.",
+      "es": "Sigue la regla 20/4/10: al menos 20% de entrada, máximo 4 años de financiación y menos del 10% de tus ingresos en gastos del coche.",
+      "fr": "Limitez si possible la durée à 48 mois avec un apport de 20 % pour éviter que le capital restant dû dépasse la valeur argus.",
+      "ar": "تجنب التمويل لأكثر من 48 شهراً مع دفعة أولى 20% حتى لا يتجاوز رصيد القرض قيمة السيارة السوقية.",
+      "ru": "Придерживайтесь правила 20/4/10: первый взнос от 20%, срок кредита до 4 лет и расходы на авто не выше 10% дохода."
+    }
+  },
+  "car-finance-lease": {
+    "category": "finance",
+    "title": {
+      "en": "3-Year Car Acquisition Benchmarks ($40,000 Vehicle, 58% Residual Value)",
+      "he": "השוואת רכישת רכב ל-3 שנים: מזומן מול מימון מול ליסינג (רכב 40,000)",
+      "es": "Comparativa a 3 Años: Contado vs Financiación vs Leasing (Auto $40,000)",
+      "fr": "Comparatif sur 3 Ans : Comptant vs Crédit vs LOA/Leasing (40 000 €)",
+      "ar": "مقارنة امتلاك سيارة لمدة 3 سنوات: نقداً مقابل القرض والتأجير",
+      "ru": "Сравнение способов покупки авто за 3 года: наличные, кредит и лизинг"
+    },
+    "description": {
+      "en": "Comparing monthly cash outflow, vehicle equity after 36 months, and true net 3-year ownership cost.",
+      "he": "השוואת התזרים החודשי, שווי הרכב שנותר בידיכם לאחר 36 חודשים והעלות הכלכלית האמיתית נטו.",
+      "es": "Desembolso mensual, valor residual retenido tras 36 meses y coste neto real de cada opción.",
+      "fr": "Flux de trésorerie mensuel, valeur résiduelle conservée et coût net réel au bout de 3 ans.",
+      "ar": "مقارنة التدفق الشهري وقيمة السيارة المتبقية بعد 36 شهراً والتكلفة الصافية الحقيقية.",
+      "ru": "Сравнение ежемесячных платежей, остаточной стоимости и реальных чистых затрат за 36 месяцев."
+    },
+    "directAnswer": {
+      "en": "Paying cash avoids interest (~$16,800 net 3-year depreciation cost), auto financing builds ~$5,800 equity above loan payoff (~$19,800 net cost), while closed-end leasing offers lower monthly payments ($540/mo) with $0 retained equity (~$19,440 net cost).",
+      "he": "קנייה במזומן חוסכת ריביות (~16,800 ירידת ערך נטו ל-3 שנים), מימון בנקאי משאיר הון עצמי ברכב בסוף התקופה, וליסינג מקל על התזרים החודשי אך מסתיים ללא בעלות על הנכס.",
+      "es": "El pago al contado evita intereses, el préstamo construye patrimonio residual y el leasing reduce la cuota mensual sin dejar valor de reventa.",
+      "fr": "L'achat comptant évite les frais financiers, le crédit conserve la valeur de revente et la LOA allège la mensualité sans capital final.",
+      "ar": "الدفع نقداً يلغي الفوائد البنكية، بينما يقلل التأجير القسط الشهري دون ترك ملكية متبقية بعد 3 سنوات.",
+      "ru": "Покупка за наличные исключает переплату по процентам, кредит оставляет ликвидный актив, а лизинг снижает платеж, но без перехода права собственности."
+    },
+    "headers": {
+      "en": ["Acquisition Method", "Monthly Outflow", "Equity After 36m", "True 3-Year Net Cost"],
+      "he": ["שיטת רכישה", "תשלום חודשי", "שווי נטו שנותר", "עלות אמת ל-3 שנים"],
+      "es": ["Método", "Cuota Mensual", "Valor Neto 36m", "Coste Neto 3 Años"],
+      "fr": ["Mode d'Acquisition", "Mensualité", "Valeur Nette 36m", "Coût Net 3 Ans"],
+      "ar": ["طريقة التمويل", "الدفعة الشهرية", "القيمة الصافية", "التكلفة الصافية لـ 3 سنوات"],
+      "ru": ["Вариант покупки", "Платеж/мес", "Остаточный капитал", "Чистые затраты за 3 года"]
+    },
+    "rows": [
+      {
+        "label": "Cash Purchase",
+        "localizedLabel": { "en": "Cash Purchase", "he": "רכישה במזומן", "es": "Pago al Contado", "fr": "Achat Comptant", "ar": "شراء نقداً", "ru": "Покупка за наличные" },
+        "col1": "$0 / mo",
+        "col2": "$23,200 asset",
+        "col3": "~$16,800 (+ opp. cost)"
+      },
+      {
+        "label": "Auto Loan (6% / 60m)",
+        "localizedLabel": { "en": "Auto Loan (6% / 60m)", "he": "מימון בנקאי (6%)", "es": "Préstamo (6% / 60m)", "fr": "Crédit Auto (6% / 60m)", "ar": "قرض بنكي (6%)", "ru": "Автокредит (6% / 60м)" },
+        "col1": "~$773 / mo",
+        "col2": "~$5,800 equity",
+        "col3": "~$19,800 net"
+      },
+      {
+        "label": "Closed-End Lease",
+        "localizedLabel": { "en": "Closed-End Lease", "he": "עסקת ליסינג תפעולי/פרטי", "es": "Leasing / Renting", "fr": "Leasing (LOA / LLD)", "ar": "تأجير تمويلي", "ru": "Лизинг (36 мес.)" },
+        "col1": "~$540 / mo",
+        "col2": "$0 asset equity",
+        "col3": "~$19,440 net"
+      }
+    ],
+    "expertTip": {
+      "en": "Compare the implied financing charge (money factor × 2400) inside any lease quote against a bank auto loan APR, plus watch out for excess mileage penalties.",
+      "he": "השוו תמיד את עלות המימון הגלומה בעסקת הליסינג מול הלוואה בנקאית וקחו בחשבון קנסות חריגת קילומטראז׳ או החזרת רכב עם שריטות.",
+      "es": "Compara la tasa implícita del leasing frente a la TAE de un préstamo bancario y revisa el límite anual de kilómetros.",
+      "fr": "Comparez le coût financier implicite du contrat de location au TAEG d'un crédit classique et vérifiez les pénalités kilométriques.",
+      "ar": "قارن التكلفة الضمنية للتأجير مع فائدة القرض البنكي وانتبه لحدود الكيلومترات السنوية.",
+      "ru": "Сравнивайте скрытую процентную ставку лизинга со ставкой банковского кредита и учитывайте лимиты пробега."
+    }
+  },
+  "credit-card-payoff": {
+    "category": "finance",
+    "title": {
+      "en": "Credit Card Payoff Speed Benchmarks ($10,000 Balance at 22% APR)",
+      "he": "טבלת האצת סילוק חוב אשראי (יתרה 10,000 בריבית 22%)",
+      "es": "Plazo de Liquidación de Tarjeta de Crédito ($10,000 al 22% TAE)",
+      "fr": "Calendrier de Remboursement Carte de Crédit (10 000 € à 22%)",
+      "ar": "جدول سداد ديون البطاقة الائتمانية (رصيد 10,000 بفائدة 22%)",
+      "ru": "Сравнение скорости погашения кредитной карты (долг 10 000 под 22%)"
+    },
+    "description": {
+      "en": "How increasing fixed monthly payments above the minimum drastically slashes payoff time and compounding interest.",
+      "he": "כיצד הגדלת התשלום החודשי הקבוע מעבר למינימום מקצרת שנים מהחוב וחוסכת אלפי שקלים בריבית.",
+      "es": "Impacto de aumentar la cuota fija mensual sobre el plazo total y los intereses acumulados.",
+      "fr": "Comment augmenter le versement mensuel réduit radicalement la durée et le coût des intérêts.",
+      "ar": "كيف يقلص رفع الدفعة الشهرية الثابتة سنوات السداد ويوفر آلاف الفوائد.",
+      "ru": "Как увеличение фиксированного платежа сверх минимального сокращает срок закрытия долга и переплату."
+    },
+    "directAnswer": {
+      "en": "On a $10,000 credit card balance at 22% APR, paying $220/month takes ~84 months (7 years) and costs ~$8,480 in interest; boosting the payment to $500/month clears the balance in ~25 months with only ~$2,260 in interest.",
+      "he": "על חוב אשראי של 10,000 בריבית 22%, החזר מינימלי של 220 לחודש נמשך כ-7 שנים ועולה כ-8,480 בריבית; הגדלת ההחזר ל-500 לחודש מחסלת את החוב תוך כ-25 חודשים בלבד.",
+      "es": "Con $10,000 al 22%, pagar $220/mes tarda 7 años ($8,480 en intereses), mientras que $500/mes lo liquidan en 25 meses ($2,260 en intereses).",
+      "fr": "Pour 10 000 € à 22 %, payer 220 €/mois dure 7 ans (8 480 € d'intérêts) contre seulement 25 mois avec 500 €/mois (2 260 € d'intérêts).",
+      "ar": "على رصيد 10,000 بفائدة 22%، يستغرق سداد 220 شهرياً 7 سنوات مقابل 25 شهراً فقط عند دفع 500 شهرياً.",
+      "ru": "При долге 10 000 под 22% годовых платеж 220/мес растягивается на 7 лет (8 480 процентов), а платеж 500/мес закрывает долг за 25 месяцев."
+    },
+    "headers": {
+      "en": ["Monthly Payment", "Payoff Time", "Total Interest Paid", "Total Repaid"],
+      "he": ["תשלום חודשי", "זמן לסילוק מלא", "סך ריבית", "סך החזר"],
+      "es": ["Pago Mensual", "Plazo Total", "Interés Pagado", "Total Devuelto"],
+      "fr": ["Mensualité", "Durée de Remboursement", "Intérêts Payés", "Total Remboursé"],
+      "ar": ["الدفعة الشهرية", "مدة السداد", "إجمالي الفائدة", "الإجمالي المدفوع"],
+      "ru": ["Платеж/мес", "Срок закрытия", "Переплата по %", "Общая сумма"]
+    },
+    "rows": [
+      { "label": "$220 / mo (Min)", "col1": "~84 mos (7.0 yrs)", "col2": "~$8,480", "col3": "~$18,480" },
+      { "label": "$350 / mo", "col1": "~39 mos (3.2 yrs)", "col2": "~$3,640", "col3": "~$13,640" },
+      { "label": "$500 / mo", "col1": "~25 mos (2.1 yrs)", "col2": "~$2,260", "col3": "~$12,260" },
+      { "label": "$750 / mo", "col1": "~16 mos (1.3 yrs)", "col2": "~$1,400", "col3": "~$11,400" }
+    ],
+    "expertTip": {
+      "en": "Lock in a fixed monthly dollar payment rather than a declining percentage minimum—and stop adding new charges to the card while paying it down.",
+      "he": "קבעו הוראת קבע חודשית קבועה (Fixed Payment) הגבוהה מריבית החודש והעבירו הוצאות שוטפות לכרטיס דביט עד סגירת היתרה.",
+      "es": "Fija una cuota mensual constante superior al mínimo porcentual para acelerar la reducción de capital cada mes.",
+      "fr": "Fixez une mensualité constante supérieure au minimum pour accélérer l'amortissement du capital chaque mois.",
+      "ar": "اعتمد دفعة شهرية ثابتة تتجاوز الحد الأدنى وأوقف المشتريات الجديدة على البطاقة حتى تصفية الرصيد.",
+      "ru": "Установите фиксированный ежемесячный платеж вместо снижающегося минимального и приостановите новые траты по карте."
+    }
+  },
+  "bmr": {
+    "category": "health",
+    "title": {
+      "en": "TDEE & Daily Calorie Targets by Activity Level (1,700 kcal BMR Baseline)",
+      "he": "טבלת שריפת קלוריות יומית (TDEE) לפי רמת פעילות (בסיס BMR 1,700)",
+      "es": "Gasto Calórico Diario (TDEE) por Nivel de Actividad (Base BMR 1,700)",
+      "fr": "Dépense Énergétique Quotidienne (TDEE) selon l'Activité (MB 1 700 kcal)",
+      "ar": "السعرات الحرارية اليومية (TDEE) حسب مستوى النشاط (أساس 1,700)",
+      "ru": "Суточная норма калорий (TDEE) по уровню активности (база BMR 1 700)"
+    },
+    "description": {
+      "en": "Mifflin-St Jeor activity multipliers showing maintenance calories, fat-loss deficit (-500 kcal), and lean muscle surplus (+300 kcal).",
+      "he": "מכפילי פעילות לפי נוסחת Mifflin-St Jeor לשמירה על משקל, חיטוב (-500 קלוריות) ועלייה במסה (+300 קלוריות).",
+      "es": "Multiplicadores de actividad Mifflin-St Jeor para mantenimiento, déficit de pérdida de grasa (-500) y volumen (+300).",
+      "fr": "Coefficients d'activité Mifflin-St Jeor pour le maintien, la sèche (-500 kcal) et la prise de masse (+300 kcal).",
+      "ar": "معاملات النشاط لمعادلة Mifflin-St Jeor لحساب سعرات التثبيت والتنشيف (-500) والتضخيم (+300).",
+      "ru": "Коэффициенты активности по Миффлину-Сан Жеору для удержания веса, дефицита (-500 ккал) и набора массы (+300 ккал)."
+    },
+    "directAnswer": {
+      "en": "To calculate Total Daily Energy Expenditure (TDEE), multiply your Basal Metabolic Rate (BMR) by your activity factor: 1.2 (sedentary), 1.375 (light), 1.55 (moderate), or 1.725 (very active). Subtract ~500 kcal/day for steady ~0.5 kg/week fat loss.",
+      "he": "כדי לחשב את ההוצאה הקלורית היומית (TDEE), מכפילים את קצב המטבוליזם הבסיסי (BMR) במקדם הפעילות (1.2 עד 1.725). לירידה מתונה ובריאה של כ-0.5 ק״ג בשבוע מומלץ גירעון של כ-500 קלוריות ביום.",
+      "es": "Multiplica tu TMB por el factor de actividad (1.2 a 1.725) para obtener tu TDEE, y resta ~500 kcal/día para perder unos 0.5 kg por semana.",
+      "fr": "Multipliez votre métabolisme de base par le facteur d'activité (1,2 à 1,725) pour obtenir votre TDEE, puis retirez ~500 kcal/jour pour perdre ~0,5 kg/semaine.",
+      "ar": "اضرب معدل الأيض الأساسي (BMR) في معامل النشاط (1.2 إلى 1.725)، واطرح نحو 500 سعرة يومياً لخسارة ~0.5 كغ أسبوعياً.",
+      "ru": "Умножьте базовый обмен BMR на коэффициент активности (1,2–1,725) для получения TDEE; дефицит ~500 ккал/день дает снижение веса около 0,5 кг в неделю."
+    },
+    "headers": {
+      "en": ["Activity Level (Factor)", "Maintenance TDEE", "Fat Loss (-500 kcal)", "Lean Gain (+300 kcal)"],
+      "he": ["רמת פעילות", "שמירה על משקל (TDEE)", "חיטוב (-500 קל׳)", "מסה (+300 קל׳)"],
+      "es": ["Nivel de Actividad", "Mantenimiento (TDEE)", "Déficit (-500 kcal)", "Superávit (+300 kcal)"],
+      "fr": ["Niveau d'Activité", "Maintien (TDEE)", "Perte (-500 kcal)", "Prise de masse (+300)"],
+      "ar": ["مستوى النشاط", "سعرات الثبات", "إنقاص الوزن (-500)", "زيادة الوزن (+300)"],
+      "ru": ["Уровень активности", "Поддержание (TDEE)", "Похудение (-500)", "Набор массы (+300)"]
+    },
+    "rows": [
+      {
+        "label": "Sedentary (1.2×)",
+        "localizedLabel": { "en": "Sedentary (1.2×)", "he": "יושבני (1.2×)", "es": "Sedentario (1.2×)", "fr": "Sédentaire (1,2×)", "ar": "خامل (1.2×)", "ru": "Сидячий (1.2×)" },
+        "col1": "2,040 kcal",
+        "col2": "1,540 kcal",
+        "col3": "2,340 kcal"
+      },
+      {
+        "label": "Lightly Active (1.375×)",
+        "localizedLabel": { "en": "Lightly Active (1.375×)", "he": "פעילות קלה (1.375×)", "es": "Ligera (1.375×)", "fr": "Légère (1,375×)", "ar": "نشاط خفيف (1.375×)", "ru": "Легкая (1.375×)" },
+        "col1": "2,338 kcal",
+        "col2": "1,838 kcal",
+        "col3": "2,638 kcal"
+      },
+      {
+        "label": "Moderately Active (1.55×)",
+        "localizedLabel": { "en": "Moderately Active (1.55×)", "he": "פעילות בינונית (1.55×)", "es": "Moderada (1.55×)", "fr": "Modérée (1,55×)", "ar": "نشاط متوسط (1.55×)", "ru": "Умеренная (1.55×)" },
+        "col1": "2,635 kcal",
+        "col2": "2,135 kcal",
+        "col3": "2,935 kcal"
+      },
+      {
+        "label": "Very Active (1.725×)",
+        "localizedLabel": { "en": "Very Active (1.725×)", "he": "פעילות גבוהה (1.725×)", "es": "Muy activo (1.725×)", "fr": "Très actif (1,725×)", "ar": "نشاط عالٍ (1.725×)", "ru": "Высокая (1.725×)" },
+        "col1": "2,933 kcal",
+        "col2": "2,433 kcal",
+        "col3": "3,233 kcal"
+      }
+    ],
+    "expertTip": {
+      "en": "Never drop sustained daily intake below your Resting BMR without medical supervision, and pair a 300–500 kcal deficit with 1.6–2.0 g/kg of daily protein.",
+      "he": "מומלץ שלא לרדת מתחת לצריכת ה-BMR הבסיסית לאורך זמן, ולשלב חלבון איכותי (כ-1.6–2 גרם לק״ג) כדי לשמור על מסת השריר בתהליך החיטוב.",
+      "es": "Evita bajar de forma prolongada por debajo de tu TMB basal y mantén una ingesta proteica adecuada para preservar masa muscular.",
+      "fr": "Évitez de descendre durablement sous votre métabolisme de base et maintenez un apport suffisant en protéines.",
+      "ar": "تجنب النزول لفترات طويلة دون معدل الأيض الأساسي مع الحفاظ على كمية كافية من البروتين لحماية العضلات.",
+      "ru": "Не опускайте калорийность ниже базового обмена BMR на длительный срок и поддерживайте достаточный уровень белка."
+    }
+  },
+  "water-intake": {
+    "category": "health",
+    "title": {
+      "en": "Daily Water Hydration Benchmarks by Body Weight (~33 ml/kg)",
+      "he": "טבלת המלצת שתיית מים יומית לפי משקל גוף (~33 מ״ל לק״ג)",
+      "es": "Consumo Diario Recomendado de Agua según Peso (~33 ml/kg)",
+      "fr": "Besoins Quotidiens en Eau selon le Poids (~33 ml/kg)",
+      "ar": "الاحتياج اليومي الموصى به من الماء حسب الوزن (~33 مل/كغ)",
+      "ru": "Суточная норма потребления воды по весу (~33 мл/кг)"
+    },
+    "description": {
+      "en": "Baseline daily fluid targets plus extra hydration allowance for 45 minutes of moderate exercise.",
+      "he": "כמות מים יומית מומלצת בליטרים ובכוסות (250 מ״ל) כולל תוספת לאימון גופני של 45 דקות.",
+      "es": "Cantidad base en litros y vasos al día más suplemento por 45 minutos de ejercicio.",
+      "fr": "Apports hydriques quotidiens de base et majoration pour 45 minutes d'exercice physique.",
+      "ar": "كمية السوائل اليومية الأساسية باللتر والأكواب مع زيادة 45 دقيقة من التمرين.",
+      "ru": "Базовая норма воды в литрах и стаканах плюс надбавка на 45 минут тренировки."
+    },
+    "directAnswer": {
+      "en": "A practical baseline hydration rule is 30–35 ml of water per kilogram of body weight (about 0.5 oz per pound), plus ~500 ml for every 45 minutes of exercise or hot weather exposure.",
+      "he": "נוסחת בסיס מומלצת היא כ-33 מ״ל מים לכל קילוגרם משקל גוף (לדוגמה, 2.3 ליטר לאדם במשקל 70 ק״ג), בתוספת כ-0.5 ליטר על כל 45 דקות פעילות גופנית או מזג אוויר חם.",
+      "es": "La pauta práctica es de 30–35 ml por kg de peso corporal (~2.3 L para 70 kg), añadiendo ~500 ml por 45 minutos de ejercicio.",
+      "fr": "La référence pratique est d'environ 33 ml par kg de poids corporel (~2,3 L pour 70 kg), plus ~500 ml par 45 min de sport.",
+      "ar": "المعدل العملي الموصى به هو 33 مل لكل كيلوغرام من الوزن (~2.3 لتر لوزن 70 كغ) مع إضافة ~500 مل عند التمرين أو الطقس الحار.",
+      "ru": "Базовый ориентир гидратации — 30–35 мл воды на 1 кг массы тела (~2,3 л при весе 70 кг) плюс 500 мл за 45 минут тренировки."
+    },
+    "headers": {
+      "en": ["Body Weight", "Baseline Daily Liters", "Standard 250ml Cups", "With 45m Workout"],
+      "he": ["משקל גוף", "בסיס יומי (ליטר)", "כוסות (250 מ״ל)", "כולל אימון 45 דק׳"],
+      "es": ["Peso Corporal", "Base Diaria (Litros)", "Vasos (250ml)", "Con 45m Ejercicio"],
+      "fr": ["Poids Corporel", "Base (Litres/jour)", "Verres (250ml)", "Avec 45m de Sport"],
+      "ar": ["وزن الجسم", "الأساس اليومي (لتر)", "عدد الأكواب (250مل)", "مع 45 دقيقة تمرين"],
+      "ru": ["Вес тела", "Базовая норма (л)", "Стаканы (250 мл)", "С тренировкой 45м"]
+    },
+    "rows": [
+      { "label": "55 kg (121 lbs)", "col1": "1.8 L / day", "col2": "~7.5 cups", "col3": "2.3 L / day" },
+      { "label": "70 kg (154 lbs)", "col1": "2.3 L / day", "col2": "~9.5 cups", "col3": "2.8 L / day" },
+      { "label": "85 kg (187 lbs)", "col1": "2.8 L / day", "col2": "~11.5 cups", "col3": "3.3 L / day" },
+      { "label": "100 kg (220 lbs)", "col1": "3.3 L / day", "col2": "~13.5 cups", "col3": "3.8 L / day" }
+    ],
+    "expertTip": {
+      "en": "Around 20% of daily fluid intake normally comes from water-rich foods like fruits, vegetables, and soups; pale straw-colored urine is the easiest hydration check.",
+      "he": "כ-20% מצריכת הנוזלים היומית מגיעה ממזון (פירות, ירקות ומרקים); שתן בהיר ושקוף יחסית הוא אינדיקציה מצוינת למאזן נוזלים תקין.",
+      "es": "Alrededor del 20% del agua diaria proviene de frutas y verduras; el tono amarillo claro indica una hidratación correcta.",
+      "fr": "Environ 20 % des apports hydriques proviennent des aliments; une urine claire reste le meilleur indicateur pratique.",
+      "ar": "نحو 20% من السوائل اليومية تأتي من الخضروات والفواكه؛ ولون البول الفاتح هو المؤشر الأسهل للترطيب الجيد.",
+      "ru": "Около 20% суточной жидкости поступает с пищей (овощи, фрукты, супы); светлый цвет мочи — надежный индикатор нормы."
+    }
+  },
+  "sleep-calculator": {
+    "category": "health",
+    "title": {
+      "en": "90-Minute Sleep Cycle Bedtime Benchmarks (for a 7:00 AM Wake-Up)",
+      "he": "טבלת שעות שינה מומלצות לפי מחזורים של 90 דקות (ליקיצה ב-07:00)",
+      "es": "Horarios Óptimos de Sueño por Ciclos de 90 Minutos (Despertar 7:00 AM)",
+      "fr": "Heures de Coucher Optimales par Cycles de 90 min (Réveil à 7h00)",
+      "ar": "أوقات النوم المثالية حسب دورات 90 دقيقة (للاستيقاظ 7:00 صباحاً)",
+      "ru": "Оптимальное время отхода ко сну по 90-минутным циклам (подъем в 07:00)"
+    },
+    "description": {
+      "en": "Includes ~15 minutes average sleep latency so you wake naturally between REM/light sleep cycles rather than deep slow-wave sleep.",
+      "he": "כולל ממוצע של ~15 דקות להירדמות כדי להתעורר בסיום מחזור שינה ולמנוע תחושת עייפות וכבדות בבוקר.",
+      "es": "Incluye ~15 minutos para conciliar el sueño y despertar al finalizar un ciclo completo.",
+      "fr": "Intègre ~15 minutes d'endormissement pour se réveiller en fin de cycle sans inertie du sommeil.",
+      "ar": "يتضمن ~15 دقيقة للاستغراق في النوم للاستيقاظ بنشاط في نهاية الدورة.",
+      "ru": "Учитывает ~15 минут на засыпание, чтобы пробуждение приходилось на легкую фазу в конце цикла."
+    },
+    "directAnswer": {
+      "en": "Waking at 7:00 AM after 15 minutes to fall asleep aligns cleanly with 5 full 90-minute cycles (7.5 hours) if you go to bed at 11:15 PM, or 6 cycles (9.0 hours) at 9:45 PM.",
+      "he": "כדי להתעורר רעננים בשעה 07:00 בבוקר (בהנחת 15 דקות הירדמות), מומלץ להיכנס למיטה ב-23:15 (5 מחזורים = 7.5 שעות שינה) או ב-21:45 (6 מחזורים = 9 שעות שינה).",
+      "es": "Para despertar a las 7:00 AM tras 5 ciclos completos (7.5 h), acuéstate a las 23:15; para 6 ciclos (9 h), a las 21:45.",
+      "fr": "Pour un réveil à 7h00 après 5 cycles (7h30 de sommeil), couchez-vous à 23h15, ou à 21h45 pour 6 cycles (9h00).",
+      "ar": "للاستيقاظ في 7:00 صباحاً بعد 5 دورات كاملة (7.5 ساعات)، يُفضل النوم الساعة 11:15 مساءً أو 9:45 مساءً لـ 6 دورات.",
+      "ru": "Для подъема в 07:00 утра оптимально лечь в 23:15 (5 циклов, 7,5 часов сна) или в 21:45 (6 циклов, 9 часов) с учетом 15 минут на засыпание."
+    },
+    "headers": {
+      "en": ["Sleep Cycles", "Total Sleep Time", "Bedtime (Wake 7:00 AM)", "Recovery Profile"],
+      "he": ["מחזורי שינה", "משך שינה נטו", "שעת שינה (ליקיצה 07:00)", "רמת התאוששות"],
+      "es": ["Ciclos de Sueño", "Horas Totales", "Hora de Dormir (7:00)", "Nivel de Descanso"],
+      "fr": ["Cycles", "Durée Totale", "Coucher (Réveil 7h00)", "Qualité de Récupération"],
+      "ar": ["دورات النوم", "ساعات النوم", "وقت النوم (7:00 صباحاً)", "مستوى التعافي"],
+      "ru": ["Циклы сна", "Длительность сна", "Время отбоя (подъем 07:00)", "Восстановление"]
+    },
+    "rows": [
+      { "label": "6 Cycles", "col1": "9.0 hours", "col2": "9:45 PM (21:45)", "col3": "Peak athletic & deep recovery" },
+      { "label": "5 Cycles", "col1": "7.5 hours", "col2": "11:15 PM (23:15)", "col3": "Recommended adult standard" },
+      { "label": "4 Cycles", "col1": "6.0 hours", "col2": "12:45 AM (00:45)", "col3": "Short-term minimum threshold" }
+    ],
+    "expertTip": {
+      "en": "Consistency matters even more than exact clock timing: keeping wake times within ±30 minutes on weekends stabilizes your circadian rhythm.",
+      "he": "עקביות שעת היקיצה חשובה אף יותר משעת הכניסה למיטה: שמירה על שעת התעוררות קבועה (±30 דקות) מייצבת את השעון הביולוגי.",
+      "es": "Mantener un horario de despertar constante incluso los fines de semana estabiliza tu ritmo circadiano.",
+      "fr": "Garder une heure de réveil régulière le week-end stabilise durablement votre rythme circadien.",
+      "ar": "الالتزام بموعد استيقاظ ثابت حتى في عطلة نهاية الأسبوع يعزز استقرار الساعة البيولوجية.",
+      "ru": "Стабильное время подъема (в пределах ±30 минут даже в выходные) укрепляет циркадные ритмы лучше разового отсыпания."
+    }
+  },
+  "percentage": {
+    "category": "math",
+    "title": {
+      "en": "Percentage Multipliers & Asymmetric Loss/Gain Recovery Benchmarks",
+      "he": "טבלת מכפילי אחוזים, הנחות ואחוז התיקון הנדרש לאחר ירידה",
+      "es": "Tabla de Multiplicadores Porcentuales y Recuperación tras Descuento",
+      "fr": "Multiplicateurs de Pourcentage et Taux de Récupération après Baisse",
+      "ar": "جدول مضاعفات النسب المئوية ونسبة التعويض بعد الخصم",
+      "ru": "Справочник процентных множителей и компенсации падения"
+    },
+    "description": {
+      "en": "Quick decimal multipliers for discounts, increases, and the exact percentage gain required to break even after a drop.",
+      "he": "מכפילים מהירים להוספה או הפחתת אחוזים, והסבר מדוע ירידה של 50% דורשת עלייה של 100% כדי לחזור לקרן.",
+      "es": "Multiplicadores rápidos y porcentaje exacto de subida necesario para compensar una caída previa.",
+      "fr": "Coefficients multiplicateurs rapides et hausse nécessaire pour annuler une baisse précédente.",
+      "ar": "معاملات الضرب السريعة والنسبة المئوية المطلوبة للتعافي بعد أي انخفاض.",
+      "ru": "Десятичные множители для скидок/надбавок и точный рост, нужный для выхода в ноль после падения."
+    },
+    "directAnswer": {
+      "en": "Percentages are asymmetric: a 20% decrease (×0.80) requires a 25% increase (÷0.80 = 1.25) to return to the original baseline, and a 50% loss requires a +100% gain to break even.",
+      "he": "אחוזים אינם סימטריים: ירידה של 20% במחיר או בתיק (כפל ב-0.80) דורשת עלייה של 25% כדי לחזור לסכום המקורי, וירידה של 50% מחייבת תשואה של +100%.",
+      "es": "Los porcentajes son asimétricos: tras caer un 20%, hace falta subir un 25% para recuperar el valor inicial.",
+      "fr": "Les pourcentages ne sont pas symétriques : après une baisse de 20 %, il faut une hausse de 25 % pour revenir au niveau initial.",
+      "ar": "النسب المئوية غير متماثلة: انخفاض بنسبة 20% يتطلب ارتفاعاً بنسبة 25% للعودة إلى القيمة الأصلية.",
+      "ru": "Проценты несимметричны: после снижения на 20% (×0,80) для возврата к исходной сумме нужен рост на 25% (÷0,80)."
+    },
+    "headers": {
+      "en": ["Rate (X%)", "Discount Multiplier", "Markup Multiplier", "Gain Needed to Recover -X%"],
+      "he": ["אחוז (X%)", "מכפיל הנחה", "מכפיל תוספת", "עלייה נדרשת לתיקון ירידה"],
+      "es": ["Tasa (X%)", "Multiplicador Desc.", "Multiplicador Aum.", "Subida para recuperar -X%"],
+      "fr": ["Taux (X%)", "Coeff. Baisse", "Coeff. Hausse", "Hausse pour annuler -X%"],
+      "ar": ["النسبة (X%)", "معامل الخصم", "معامل الزيادة", "الارتفاع للتعافي من -X%"],
+      "ru": ["Ставка (X%)", "Множитель скидки", "Множитель надбавки", "Рост для возврата после -X%"]
+    },
+    "rows": [
+      { "label": "10%", "col1": "× 0.90", "col2": "× 1.10", "col3": "+11.11%" },
+      { "label": "20%", "col1": "× 0.80", "col2": "× 1.20", "col3": "+25.00%" },
+      { "label": "25%", "col1": "× 0.75", "col2": "× 1.25", "col3": "+33.33%" },
+      { "label": "50%", "col1": "× 0.50", "col2": "× 1.50", "col3": "+100.00%" }
+    ],
+    "expertTip": {
+      "en": "Stacked discounts are multiplicative, not additive: a 20% discount followed by an extra 10% off yields 0.80 × 0.90 = 0.72 (28% total discount, not 30%).",
+      "he": "הנחות מצטברות אינן מתחברות אלא נכפלות: 20% הנחה ועוד 10% הנחה נוספת יוצרות 0.80 × 0.90 = 0.72 (28% הנחה משולבת ולא 30%).",
+      "es": "Dos descuentos sucesivos se multiplican, no se suman: un 20% seguido de un 10% equivale al 28% total.",
+      "fr": "Des remises successives se multiplient : -20 % puis -10 % donnent -28 % au total et non -30 %.",
+      "ar": "الخصومات المتتالية تُضرب ولا تُجمع: خصم 20% يليه 10% يعادل خصماً إجمالياً 28% وليس 30%.",
+      "ru": "Последовательные скидки перемножаются, а не складываются: -20% и еще -10% дают итоговую скидку 28%, а не 30%."
+    }
+  },
+  "stock-options-rsu": {
+    "category": "finance",
+    "title": {
+      "en": "Equity Compensation Benchmarks (10,000 Options @ $1 Strike → $10 Exit)",
+      "he": "השוואת מיסוי אופציות ו-RSU בהייטק (10,000 אופציות, תוספת $1, אקזיט $10)",
+      "es": "Comparativa Fiscal de Opciones y RSU (10,000 Opciones: $1 → $10)",
+      "fr": "Comparatif Fiscal Stock-Options et RSU (10 000 titres : 1 € → 10 €)",
+      "ar": "مقارنة ضرائب خيارات الأسهم و RSU (10,000 سهم بسعر خروج 10)",
+      "ru": "Сравнение налоговых режимов для опционов и RSU (10 000 акций: 1 → 10)"
+    },
+    "description": {
+      "en": "Net after-tax proceeds comparing Section 102 Capital Gains track (25%) vs ordinary marginal income tax (~47%).",
+      "he": "פער הנטו בכיס בין מסלול רווחי הון סעיף 102 (25%) לבין מיסוי פירותי לפי מס שולי (~47%).",
+      "es": "Ganancia neta tras impuestos comparando tributación de plusvalía (25%) frente a renta ordinaria (~47%).",
+      "fr": "Produit net après impôt entre régime des plus-values (25 %) et barème progressif du revenu (~47 %).",
+      "ar": "صافي العائد بعد الضريبة بين مسار الأرباح الرأسمالية (25%) وضريبة الدخل الشريحة العليا (~47%).",
+      "ru": "Чистый доход после налогов при льготной ставке на прирост капитала (25%) и стандартном подоходном налоге (~47%)."
+    },
+    "directAnswer": {
+      "en": "Qualifying for the 25% Section 102 capital gains route on a $90,000 option spread leaves $67,500 net—saving ~$19,800 compared to paying ~47% marginal income tax ($47,700 net).",
+      "he": "עמידה בתנאי סעיף 102 מסלול הוני (25% מס והחזקה בנאמנות שנתיים) משאירה 67,500$ נטו מתוך רווח של 90,000$ — חיסכון של כ-19,800$ לעומת מיסוי שולי רגיל.",
+      "es": "Aplicar el tramo de plusvalía del 25% frente al marginal del 47% sobre $90,000 de ganancia ahorra cerca de $19,800 en impuestos.",
+      "fr": "Bénéficier d'une imposition à 25 % au lieu de 47 % sur 90 000 € de plus-value économise environ 19 800 € d'impôt.",
+      "ar": "الاستفادة من مسار الضريبة الرأسمالية 25% بدلاً من 47% على ربح 90,000 يوفّر نحو 19,800 في الضرائب.",
+      "ru": "Применение льготной ставки 25% вместо предельной подоходной 47% на спреде 90 000 экономит около 19 800 налога."
+    },
+    "headers": {
+      "en": ["Tax Track", "Effective Tax Rate", "Total Tax Withheld", "Net Take-Home"],
+      "he": ["מסלול מס", "שיעור מס", "סך מס מנוכה", "נטו ביד לעובד"],
+      "es": ["Régimen Fiscal", "Tipo Efectivo", "Impuesto Retenido", "Neto Final"],
+      "fr": ["Régime Fiscal", "Taux Effectif", "Impôt Retenu", "Net Perçu"],
+      "ar": ["المسار الضريبي", "نسبة الضريبة", "الضريبة المقتطعة", "الصافي المستلم"],
+      "ru": ["Налоговый режим", "Ставка налога", "Сумма налога", "Чистыми на руки"]
+    },
+    "rows": [
+      {
+        "label": "Capital Gains (Sec. 102)",
+        "localizedLabel": { "en": "Capital Gains (Sec. 102)", "he": "מסלול הוני סעיף 102 (25%)", "es": "Plusvalía (25%)", "fr": "Plus-value (25 %)", "ar": "أرباح رأسمالية (25%)", "ru": "Прирост капитала (25%)" },
+        "col1": "25%",
+        "col2": "$22,500",
+        "col3": "$67,500"
+      },
+      {
+        "label": "Marginal Income Tax",
+        "localizedLabel": { "en": "Marginal Income Tax", "he": "מס הכנסה שולי (~47%)", "es": "Renta Ordinaria (~47%)", "fr": "Barème Revenu (~47%)", "ar": "ضريبة دخل (~47%)", "ru": "Подоходный налог (~47%)" },
+        "col1": "~47%",
+        "col2": "~$42,300",
+        "col3": "~$47,700"
+      },
+      {
+        "label": "RSU (0 Strike Cost)",
+        "localizedLabel": { "en": "RSU (0 Strike Cost)", "he": "מניות חסומות RSU", "es": "RSU (Coste 0)", "fr": "RSU (Prix 0)", "ar": "أسهم مقيدة RSU", "ru": "Акции RSU (без страйка)" },
+        "col1": "Blended marginal + 25%",
+        "col2": "Varies by grant FMV",
+        "col3": "~$62k–$75k (on $100k gross)"
+      }
+    ],
+    "expertTip": {
+      "en": "Track the 24-month trustee holding clock for each vesting batch and factor potential Series B/C/D dilution into your expected exit payout.",
+      "he": "שימו לב לתקופת החסימה של שנתיים אצל הנאמן מיום ההענקה ולתרחישי דילול (Dilution) בסבבי גיוס מתקדמים לפני חישוב הנטו הצפוי.",
+      "es": "Controla los plazos mínimos de tenencia fiscal y la dilución potencial por rondas futuras antes de estimar el valor de salida.",
+      "fr": "Vérifiez la durée minimale de conservation fiscale et l'impact de dilution des futures levées de fonds.",
+      "ar": "راقب فترة الاحتفاظ القانونية لدى أمين الحفظ وتأثير التخفيف (Dilution) في جولات التمويل اللاحقة.",
+      "ru": "Учитывайте минимальный срок удержания у трасти и возможное размытие доли в будущих раундах инвестиций."
+    }
+  },
+  "purchase-appreciation-tax": {
+    "category": "real-estate",
+    "title": {
+      "en": "Progressive Property Purchase Tax Benchmarks (Single vs Investment Home)",
+      "he": "טבלת מדרגות מס רכישה לדוגמה: דירה יחידה מול דירה נוספת להשקעה",
+      "es": "Tramos Progresivos de Impuesto de Compra (1ª Vivienda vs Inversión)",
+      "fr": "Comparatif Droits d'Acquisition (Résidence Principale vs Investissement)",
+      "ar": "مقارنة ضريبة الشراء العقاري المتدرجة (سكن أول مقابل عقار استثماري)",
+      "ru": "Прогрессивная шкала налога на покупку жилья (единственное и второе)"
+    },
+    "description": {
+      "en": "Comparing total purchase tax and effective rate across property price tiers using tiered progressive tax brackets.",
+      "he": "השוואת סכום מס הרכישה ושיעור המס האפקטיבי לפי שווי העסקה בהתאם למדרגות המס הרשמיות.",
+      "es": "Importe total y tipo efectivo de impuesto inmobiliario por rango de precio de compra.",
+      "fr": "Montant estimé des droits de mutation et taux effectif selon le prix d'acquisition.",
+      "ar": "مقارنة إجمالي ضريبة الشراء والنسبة الفعلية حسب سعر العقار.",
+      "ru": "Сравнение общей суммы и эффективной ставки налога на покупку недвижимости по ценовым порогам."
+    },
+    "directAnswer": {
+      "en": "Because single-home purchase tax uses progressive brackets (starting at 0% on the exempt base tier) whereas an additional/investor home is taxed from the first shekel (typically starting at 8%), effective tax differs sharply below ₪4M.",
+      "he": "מס רכישה לדירה יחידה מחושב במדרגות פרוגרסיביות (פטור מלא עד תקרת המדרגה הראשונה), בעוד דירה נוספת מחויבת החל מהשקל הראשון (החל מ-8%) — פער של מאות אלפי שקלים.",
+      "es": "La primera vivienda suele disfrutar de tramos exentos o reducidos progresivos, mientras que la segunda propiedad tributa desde el primer tramo.",
+      "fr": "Les barèmes progressifs protègent la première tranche d'une résidence principale alors qu'un bien locatif ou secondaire est taxé dès le premier palier.",
+      "ar": "تُحسب ضريبة المسكن الوحيد بشرائح تصاعدية تبدأ من الإعفاء الكامل، بينما يخضع العقار الاستثماري للضريبة من المبلغ الأول.",
+      "ru": "Для единственного жилья действует прогрессивная шкала с необлагаемым порогом, а второе (инвестиционное) облагается с первого порога по повышенной ставке."
+    },
+    "headers": {
+      "en": ["Property Price", "Single Home Tax", "Investor / 2nd Home Tax", "Tax Gap"],
+      "he": ["שווי הנכס", "מס דירה יחידה", "מס דירה נוספת", "פער המס"],
+      "es": ["Precio del Inmueble", "1ª Vivienda", "2ª Vivienda / Inv.", "Diferencia"],
+      "fr": ["Prix du Bien", "1er Achat", "Bien Supplémentaire", "Écart Fiscal"],
+      "ar": ["قيمة العقار", "ضريبة السكن الوحيد", "ضريبة العقار الإضافي", "الفارق الضريبي"],
+      "ru": ["Цена объекта", "Налог: 1-е жилье", "Налог: 2-е жилье", "Разница"]
+    },
+    "rows": [
+      { "label": "₪1,800,000", "col1": "₪0 (0.0%)", "col2": "₪144,000 (8.0%)", "col3": "₪144,000" },
+      { "label": "₪2,500,000", "col1": "~₪24,600 (1.0%)", "col2": "₪200,000 (8.0%)", "col3": "~₪175,400" },
+      { "label": "₪4,000,000", "col1": "~₪99,600 (2.5%)", "col2": "₪320,000 (8.0%)", "col3": "~₪220,400" },
+      { "label": "₪6,500,000", "col1": "~₪284,000 (4.4%)", "col2": "~₪548,000 (8.4%)", "col3": "~₪264,000" }
+    ],
+    "expertTip": {
+      "en": "When selling an investment property, retain invoices for brokerage, legal fees, purchase tax, and renovations—they reduce taxable linear appreciation gains.",
+      "he": "בעת חישוב מס שבח במכירה, שמרו קבלות על תיווך, עו״ד, שיפוץ ומס רכישה ששולם בקנייה — אלו הוצאות מותרות בניכוי מהשבח החייב.",
+      "es": "Conserva facturas de notaría, agencia, reformas e impuestos de compra para deducirlas al calcular futuras plusvalías.",
+      "fr": "Conservez les justificatifs de frais d'agence, notaire et travaux pour réduire la plus-value imposable lors de la revente.",
+      "ar": "احتفظ بفواتير السمسرة والمحاماة والترميم ورسوم الشراء لخصمها عند حساب ضريبة الأرباح العقارية مستقبلاً.",
+      "ru": "Сохраняйте чеки на услуги брокера, юриста, ремонт и налог на покупку — они уменьшают налогооблагаемую базу при перепродаже."
+    }
+  },
+  "employer-cost": {
+    "category": "finance",
+    "title": {
+      "en": "Employer Total Cost vs Employee Net Take-Home Benchmarks",
+      "he": "טבלת השוואת עלות מעסיק מלאה מול שכר ברוטו ונטו לעובד",
+      "es": "Coste Total Empresa vs Salario Bruto y Neto del Empleado",
+      "fr": "Coût Total Employeur vs Salaire Brut et Net Disponible",
+      "ar": "مقارنة تكلفة صاحب العمل الكاملة مع الراتب الإجمالي والصافي",
+      "ru": "Полные затраты работодателя против оклада Gross и дохода Net"
+    },
+    "description": {
+      "en": "Typical payroll multiplier (~1.26x–1.30x gross) covering employer pension, severance, study fund, and payroll social insurance.",
+      "he": "כיצד הפרשות מעסיק לפנסיה, פיצויים, קרן השתלמות וביטוח לאומי מעלות את העלות ל-1.26–1.30 משכר הברוטו.",
+      "es": "Multiplicador salarial típico (~1.26x–1.30x sobre el bruto) considerando cotizaciones patronales y pensiones.",
+      "fr": "Coefficient employeur moyen (~1,26x à 1,30x du brut) incluant charges sociales et retraite.",
+      "ar": "مضاعف التكلفة على صاحب العمل (~1.26x–1.30x من الإجمالي) شاملاً التقاعد والتأمينات.",
+      "ru": "Реальная нагрузка на фонд оплаты труда (~1,26–1,30x от Gross) с учетом страховых взносов и пенсионных отчислений."
+    },
+    "directAnswer": {
+      "en": "Hiring a salaried employee typically costs the company 26% to 32% above gross salary once statutory pension, severance, study fund, and employer social security are included—meaning a 20,000 gross salary costs ~25,600 while netting ~14,200.",
+      "he": "עלות העסקת עובד שכיר גבוהה בדרך כלל ב-26% עד 32% מהשכר הברוטו בגלל פנסיה (6.5%), פיצויים (8.33%), קרן השתלמות (7.5%) וביטוח לאומי מעסיק — עלות של כ-25,600 ₪ על ברוטו של 20,000 ₪.",
+      "es": "Contratar a un empleado cuesta entre un 26% y un 32% adicional sobre su salario bruto debido a seguridad social y prestaciones.",
+      "fr": "Le coût total employeur dépasse le salaire brut de 26 % à 32 % en moyenne selon les cotisations sociales et la prévoyance.",
+      "ar": "تزيد التكلفة الفعلية للموظف على صاحب العمل بنسبة 26% إلى 32% فوق الراتب الإجمالي بسبب التأمينات والتقاعد.",
+      "ru": "Полная стоимость сотрудника для компании на 26–32% выше оклада Gross из-за социальных, пенсионных и страховых отчислений."
+    },
+    "headers": {
+      "en": ["Gross Salary", "Total Employer Cost", "Employer Overhead", "Est. Employee Net"],
+      "he": ["שכר ברוטו", "עלות מעסיק כוללת", "תוספת עלות מעסיק", "נטו משוער לעובד"],
+      "es": ["Salario Bruto", "Coste Total Empresa", "Carga Patronal", "Neto Est. Empleado"],
+      "fr": ["Salaire Brut", "Coût Total Employeur", "Charges Patronales", "Net Est. Salarié"],
+      "ar": ["الراتب الإجمالي", "تكلفة صاحب العمل", "الزيادة الإلزامية", "صافي الموظف التقديري"],
+      "ru": ["Оклад Gross", "Затраты компании", "Надбавка компании", "Доход Net (оценка)"]
+    },
+    "rows": [
+      { "label": "10,000 Gross", "col1": "~12,700", "col2": "+27%", "col3": "~8,100" },
+      { "label": "20,000 Gross", "col1": "~25,600", "col2": "+28%", "col3": "~14,200" },
+      { "label": "35,000 Gross", "col1": "~44,800", "col2": "+28%", "col3": "~21,800" }
+    ],
+    "expertTip": {
+      "en": "Budget an extra 10%–15% beyond base payroll overhead for software licenses, equipment, onboarding, and annual vacation reserves.",
+      "he": "כדי לא להיות מופתעים בתקציב חברה או סטארטאפ, תמיד תמחרו את ה'תשורה הנסתרת' מעבר לתלוש (דמי הבראה, פדיון חופשה וציוד עבודה).",
+      "es": "Reserva un margen adicional para pagas extras, vacaciones acumuladas y equipamiento de trabajo al planificar contrataciones.",
+      "fr": "Prévoyez une réserve complémentaire pour les congés payés, l'équipement et la mutuelle d'entreprise.",
+      "ar": "أضف هامشاً إضافياً للتجهيزات وتأمينات الإجازات السنوية عند إعداد ميزانية التوظيف.",
+      "ru": "Закладывайте дополнительно 10–15% сверх налоговых отчислений на отпускные резервы, технику и ДМС."
+    }
+  },
+  "cap-rate": {
+    "category": "real-estate",
+    "title": {
+      "en": "Real Estate Cap Rate & NOI Benchmarks ($500,000 Property Value)",
+      "he": "טבלת תשואה תפעולית (Cap Rate) והכנסה נטו (NOI) לנכס ב-500,000",
+      "es": "Tasas de Capitalización (Cap Rate) e Ingreso Neto (NOI) en Inmuebles",
+      "fr": "Rendement Net d'Exploitation (Cap Rate) et NOI sur 500 000 €",
+      "ar": "مؤشرات معدل الرسملة العقارية (Cap Rate) وصافي الدخل التشغيلي",
+      "ru": "Оценочная таблица ставки капитализации (Cap Rate) и NOI для объекта 500 000"
+    },
+    "description": {
+      "en": "Comparing gross rent vs. Net Operating Income (NOI) and resulting Cap Rate across residential and commercial asset classes.",
+      "he": "הבדלים אופייניים בתשואה השנתית נטו (NOI חלקי שווי הנכס) בין דירות מגורים, נכסי מניב פריפריה ונכסים מסחריים.",
+      "es": "Comparativa de Cap Rate típico entre vivienda urbana, alquiler residencial de rendimiento y local comercial.",
+      "fr": "Comparaison des taux de rendement net (Cap Rate) entre résidentiel urbain, locatif et immobilier commercial.",
+      "ar": "مقارنة العائد الرأسمالي الصافي بين العقارات السكنية والتجارية على أساس الدخل التشغيلي.",
+      "ru": "Сравнение чистого операционного дохода (NOI) и ставки капитализации для жилой и коммерческой недвижимости."
+    },
+    "directAnswer": {
+      "en": "Cap Rate equals annual Net Operating Income (gross rent minus taxes, insurance, maintenance, and vacancy—before mortgage payments) divided by property price. Residential metros often yield 3%–5%, while commercial assets target 6%–9%.",
+      "he": "שיעור ההיוון (Cap Rate) מחושב כהכנסה תפעולית נטו שנתית (שכירות פחות ארנונה, תחזוקה וביטוח, לפני משכנתא) חלקי שווי הנכס: לרוב 2.8%–4.5% בדירות מרכז ו-6%–8.5% בנכסים מסחריים.",
+      "es": "El Cap Rate divide el NOI anual (alquiler menos gastos operativos, antes de hipoteca) entre el precio de compra: 3%–5% residencial, 6%–9% comercial.",
+      "fr": "Le Cap Rate rapporte le revenu net d'exploitation (hors crédit) au prix du bien : environ 3–5 % en résidentiel et 6–9 % en commercial.",
+      "ar": "يُحسب Cap Rate بقسمة صافي الدخل التشغيلي السنوي (قبل القرض) على سعر العقار: غالباً 3%–5% للسكني و6%–9% للتجاري.",
+      "ru": "Cap Rate — отношение годового чистого операционного дохода (NOI без учета ипотеки) к цене объекта: 3–5% для жилого сектора и 6–9% для коммерции."
+    },
+    "headers": {
+      "en": ["Property Type ($500k)", "Annual NOI (Pre-Debt)", "Cap Rate", "Risk & Growth Profile"],
+      "he": ["סוג נכס (שווי 500k)", "הכנסה תפעולית (NOI)", "שיעור Cap Rate", "פרופיל סיכון וצמיחה"],
+      "es": ["Tipo de Propiedad", "NOI Anual", "Cap Rate", "Perfil de Riesgo"],
+      "fr": ["Type d'Actif (500k)", "NOI Annuel", "Cap Rate", "Profil Risque / Valeur"],
+      "ar": ["نوع العقار", "الدخل التشغيلي (NOI)", "معدل Cap Rate", "ملف المخاطر"],
+      "ru": ["Тип объекта (500k)", "Годовой NOI", "Cap Rate", "Риск и потенциал"]
+    },
+    "rows": [
+      {
+        "label": "Prime Metro Apartment",
+        "localizedLabel": { "en": "Prime Metro Apartment", "he": "דירה באזור ביקוש מרכזי", "es": "Piso Urbano Céntrico", "fr": "Appartement Centre-Ville", "ar": "شقة في منطقة مركزية", "ru": "Квартира в центре мегаполиса" },
+        "col1": "$17,500 – $22,500",
+        "col2": "3.5% – 4.5%",
+        "col3": "Low vacancy, appreciation focus"
+      },
+      {
+        "label": "High-Yield Suburban Rental",
+        "localizedLabel": { "en": "High-Yield Suburban Rental", "he": "נכס מגורים מניב", "es": "Vivienda en Periferia", "fr": "Locatif Périurbain", "ar": "عقار سكني بعائد مرتفع", "ru": "Доходное жилье в пригороде" },
+        "col1": "$30,000 – $35,000",
+        "col2": "6.0% – 7.0%",
+        "col3": "Balanced cash flow & risk"
+      },
+      {
+        "label": "Commercial / Retail",
+        "localizedLabel": { "en": "Commercial / Retail", "he": "נדל״ן מסחרי / משרדים", "es": "Local Comercial / Oficinas", "fr": "Immobilier Commercial", "ar": "عقار تجاري / مكاتب", "ru": "Коммерческая недвижимость" },
+        "col1": "$40,000 – $45,000",
+        "col2": "8.0% – 9.0%",
+        "col3": "Higher yield, longer vacancy cycles"
+      }
+    ],
+    "expertTip": {
+      "en": "Cap Rate evaluates an asset unleveraged (as if bought in cash); always compare Cap Rate against your mortgage interest rate to avoid negative leverage.",
+      "he": "שיעור Cap Rate מודד את הנכס ללא מינוף (כאילו נרכש במזומן) — אם ריבית המשכנתא גבוהה מה-Cap Rate, נוצר 'מינוף שלילי' שמקטין את התשואה על ההון.",
+      "es": "El Cap Rate mide el rendimiento sin deuda; si el interés de tu hipoteca supera el Cap Rate existe apalancamiento negativo.",
+      "fr": "Le Cap Rate mesure la rentabilité hors crédit ; comparez-le au taux d'emprunt pour vérifier l'effet de levier.",
+      "ar": "يقيس معدل Cap Rate العائد بدون تمويل؛ إذا كانت فائدة القرض أعلى منه فهذا يعني رافعة مالية سلبية.",
+      "ru": "Cap Rate оценивает объект без кредитного плеча; сравнивайте его со ставкой ипотеки, чтобы не уйти в отрицательный леверидж."
+    }
+  }
+}

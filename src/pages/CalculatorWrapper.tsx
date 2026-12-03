@@ -14,6 +14,8 @@ import DisclaimerNotice, { DisclaimerType } from '../components/DisclaimerNotice
 import EmbedCtaBanner from '../components/EmbedCtaBanner';
 import FAQ from '../components/FAQ';
 import CalculatorCapabilities from '../components/CalculatorCapabilities';
+import ExpertReviewBox from '../components/ExpertReviewBox';
+import CalculatorComparison from '../components/CalculatorComparison';
 import {
   buildCalculatorFallbackFaqs,
   buildCalculatorOverview,
@@ -203,6 +205,16 @@ export default function CalculatorWrapper() {
 
       {!overviewContent && !hasChildGuide && calcData?.id && (
         <CalculatorCapabilities calcId={calcData.id} />
+      )}
+
+      {!hasChildGuide && calcData?.id && (
+        <>
+          <ExpertReviewBox
+            category={calcData.category || 'finance'}
+            className="max-w-4xl mx-auto mt-8"
+          />
+          <CalculatorComparison calcId={calcData.id} />
+        </>
       )}
 
       <div className="mt-6 mb-6">

@@ -1,0 +1,2279 @@
+{
+  "mortgage": {
+    "currentRole": {
+      "en": "Choose this calculator when you already know the loan principal, rate, and term and need full Spitzer amortization schedules, Plan A vs. Plan B comparisons, and Excel export.",
+      "he": "בחרו במחשבון זה כאשר ידועים סכום המשכנתא, הריבית והתקופה וברצונכם להפיק לוח סילוקין מלא, השוואת מסלולים A מול B וייצוא לאקסל.",
+      "es": "Úsala cuando ya conoces el capital, interés y plazo para obtener el cuadro de amortización completo y comparar dos planes.",
+      "fr": "Utilisez cet outil lorsque le montant, le taux et la durée sont connus pour obtenir le tableau d'amortissement et comparer deux plans.",
+      "ar": "استخدم هذه الحاسبة عندما تعرف قيمة القرض والفائدة والمدة للحصول على جدول السداد ومقارنة خطتين.",
+      "ru": "Используйте этот калькулятор, если известны сумма, ставка и срок кредита, чтобы получить график платежей, сравнить планы и выгрузить в Excel."
+    },
+    "alternatives": [
+      {
+        "targetId": "mortgage-affordability",
+        "whenToUse": {
+          "en": "You are starting from monthly household income and savings to discover your maximum safe home budget before shopping.",
+          "he": "התחילו מהכנסה פנויה והון עצמי כדי לגלות את תקציב הדירה המקסימלי לפני חיפוש נכס.",
+          "es": "Quieres calcular el precio máximo de vivienda según tus ingresos antes de buscar casa.",
+          "fr": "Vous partez de vos revenus pour connaître votre capacité d'emprunt maximale.",
+          "ar": "تريد تحديد الحد الأقصى لسعر المنزل المتاح بناءً على دخلك ومدخراتك.",
+          "ru": "Вы исходите из дохода семьи и хотите заранее узнать максимальный бюджет покупки жилья."
+        }
+      },
+      {
+        "targetId": "refinance",
+        "whenToUse": {
+          "en": "You already hold a mortgage and want to test whether dropping your rate covers closing fees and shortens payoff.",
+          "he": "כבר יש לכם משכנתא קיימת ואתם בודקים כדאיות מיחזור, נקודת איזון וחיסכון בריביות.",
+          "es": "Ya tienes una hipoteca y deseas evaluar si refinanciar a menor interés compensa los gastos.",
+          "fr": "Vous avez déjà un prêt immobilier et évaluez la rentabilité d'un rachat de crédit.",
+          "ar": "لديك قرض حالي وتريد فحص جدوى إعادة التمويل بفائدة أقل.",
+          "ru": "У вас уже есть ипотека, и нужно рассчитать окупаемость рефинансирования под более низкий процент."
+        }
+      },
+      {
+        "targetId": "rent-vs-buy",
+        "whenToUse": {
+          "en": "You are still deciding whether buying a home builds more long-term net worth than renting and investing the down payment.",
+          "he": "אתם מתלבטים בין רכישת דירה לשכירות ארוכת טווח והשקעת ההון העצמי בשוק ההון.",
+          "es": "Aún decides si te conviene financieramente comprar vivienda o seguir alquilando.",
+          "fr": "Vous hésitez encore entre acheter votre logement ou rester locataire et investir votre apport.",
+          "ar": "لا تزال تقارن بين شراء عقار أو الاستمرار بالإيجار واستثمار الدفعة الأولى.",
+          "ru": "Вы сравниваете долгосрочную выгоду покупки квартиры против аренды с инвестированием первого взноса."
+        }
+      }
+    ]
+  },
+  "mortgage-affordability": {
+    "currentRole": {
+      "en": "Choose this calculator at the very start of home shopping to translate household income, debts, and down payment into a safe property budget.",
+      "he": "בחרו בכלי זה בתחילת החיפוש כדי לתרגם הכנסה חודשית, התחייבויות והון עצמי לתקרת מחיר דירה בטיחותית.",
+      "es": "Ideal al inicio de la búsqueda para traducir tus ingresos, deudas y entrada en un presupuesto máximo de vivienda.",
+      "fr": "Idéal avant de visiter pour convertir revenus, dettes et apport en budget immobilier réaliste.",
+      "ar": "مثالي في بداية البحث لتحويل الدخل والالتزامات والدفعة الأولى إلى ميزانية شراء آمنة.",
+      "ru": "Идеально на старте поиска жилья для пересчета дохода, долгов и первого взноса в безопасный ценовой потолок."
+    },
+    "alternatives": [
+      {
+        "targetId": "mortgage",
+        "whenToUse": {
+          "en": "You have a specific loan quote and need monthly principal/interest schedules and side-by-side plan comparisons.",
+          "he": "כבר יש הצעת משכנתא ספציפית ורוצים לוח סילוקין מפורט והשוואת תמהילים.",
+          "es": "Ya tienes el importe exacto del préstamo y necesitas el cuadro de amortización mensual.",
+          "fr": "Vous connaissez le montant du prêt et voulez le tableau d'amortissement complet.",
+          "ar": "لديك عرض قرض محدد وتريد جدول السداد الشهري التفصيلي.",
+          "ru": "Сумма кредита уже определена, и вам нужен график ежемесячных платежей и переплаты."
+        }
+      },
+      {
+        "targetId": "purchase-appreciation-tax",
+        "whenToUse": {
+          "en": "You need exact tiered purchase tax and transaction brackets for a first home vs. second property.",
+          "he": "צריך לחשב מדרגות מס רכישה מדויקות לדירה יחידה או נוספת בנוסף למחיר הדירה.",
+          "es": "Necesitas calcular los impuestos progresivos exactos de compra de vivienda.",
+          "fr": "Vous devez chiffrer précisément les droits d'acquisition selon votre tranche.",
+          "ar": "تحتاج حساب شرائح ضريبة الشراء العقارية بدقة ضمن تكاليف الصفقة.",
+          "ru": "Нужно точно рассчитать прогрессивный налог при покупке первой или второй недвижимости."
+        }
+      }
+    ]
+  },
+  "refinance": {
+    "currentRole": {
+      "en": "Choose this calculator when comparing an existing mortgage balance and rate against a new offer to find your exact break-even month.",
+      "he": "בחרו במחשבון זה להשוואת יתרת המשכנתא הקיימת מול הצעה חדשה וחישוב תוך כמה חודשים עלויות המיחזור מתכסות.",
+      "es": "Úsala para comparar tu hipoteca actual frente a una nueva oferta y conocer el mes exacto de equilibrio.",
+      "fr": "À utiliser pour confronter votre prêt en cours à une nouvelle offre et trouver le seuil de rentabilité.",
+      "ar": "استخدمها لمقارنة قرضك الحالي بعرض جديد وحساب شهر التعادل بدقة.",
+      "ru": "Используйте для сравнения действующей ипотеки с новым предложением и поиска месяца окупаемости расходов."
+    },
+    "alternatives": [
+      {
+        "targetId": "mortgage",
+        "whenToUse": {
+          "en": "You are taking out a brand-new purchase mortgage or modeling full amortization schedules from scratch.",
+          "he": "מדובר במשכנתא חדשה לרכישה או בהפקת לוח סילוקין מלא לאקסל.",
+          "es": "Estás solicitando una hipoteca nueva desde cero o comparando dos plazos.",
+          "fr": "Vous simulez un tout nouvel emprunt immobilier avec export Excel.",
+          "ar": "أنت بصدد أخذ قرض شراء جديد وتريد جدول استهلاك كامل.",
+          "ru": "Вы оформляете новую ипотеку с нуля и хотите сравнить два графика платежей."
+        }
+      },
+      {
+        "targetId": "debt-snowball",
+        "whenToUse": {
+          "en": "You want to pay down multiple non-mortgage loans or credit cards faster using snowball sequencing.",
+          "he": "רוצים לחסל מספר הלוואות צרכניות או אשראי בשיטת כדור השלג ולא למחזר משכנתא.",
+          "es": "Buscas liquidar varias deudas o tarjetas de crédito más rápido en orden estratégico.",
+          "fr": "Vous voulez solder plusieurs crédits à la consommation par ordre de priorité.",
+          "ar": "تريد سداد عدة ديون أو بطاقات ائتمانية بأسرع وقت.",
+          "ru": "Вам нужно ускорить закрытие нескольких потребительских кредитов или карт методом снежного кома."
+        }
+      }
+    ]
+  },
+  "rent-vs-buy": {
+    "currentRole": {
+      "en": "Choose this calculator to weigh 10–30 year net worth between buying a property with mortgage/taxes vs. renting and investing your capital.",
+      "he": "בחרו בכלי זה להשוואה כלכלית רב-שנתית בין קניית דירה על כל עלויותיה לבין שכירות והשקעת ההון הפנוי.",
+      "es": "Elige esta herramienta para comparar el patrimonio neto a 10–30 años entre comprar vivienda o alquilar e invertir.",
+      "fr": "Choisissez cet outil pour comparer votre patrimoine à long terme entre achat immobilier et location investie.",
+      "ar": "اختر هذه الأداة لمقارنة صافي الثروة على المدى الطويل بين شراء عقار أو استئجاره واستثمار رأس المال.",
+      "ru": "Выберите этот инструмент для долгосрочного сравнения чистого капитала при покупке жилья или аренде с инвестированием."
+    },
+    "alternatives": [
+      {
+        "targetId": "cap-rate",
+        "whenToUse": {
+          "en": "You are buying a rental property strictly as an investment and need Net Operating Income and Cap Rate yield.",
+          "he": "מדובר בנכס להשקעה בלבד ונדרש חישוב תשואה תפעולית נטו (NOI / Cap Rate).",
+          "es": "Compras la propiedad como inversión pura para alquilar y buscas calcular su Cap Rate y NOI.",
+          "fr": "Vous achetez un bien locatif de rendement et voulez calculer son Cap Rate.",
+          "ar": "تشتري العقار للاستثمار وتحتاج حساب العائد الرأسمالي وصافي الدخل التشغيلي.",
+          "ru": "Вы покупаете объект как арендный бизнес и оцениваете его годовую доходность (Cap Rate и NOI)."
+        }
+      },
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You want to simulate the portfolio growth of your saved down payment independently across custom annual returns.",
+          "he": "ברצונכם לבדוק את צמיחת תיק ההשקעות של ההון העצמי והחיסכון החודשי בריבית דריבית.",
+          "es": "Quieres proyectar por separado cómo crecería tu capital invertido a interés compuesto.",
+          "fr": "Vous souhaitez simuler séparément la croissance de votre épargne placée en bourse.",
+          "ar": "تريد محاكاة نمو الدفعة الأولى في سوق الأسهم بشكل مستقل بالفائدة المركبة.",
+          "ru": "Вы хотите отдельно смоделировать рост инвестиционного портфеля со сложным процентом."
+        }
+      }
+    ]
+  },
+  "purchase-appreciation-tax": {
+    "currentRole": {
+      "en": "Choose this calculator for progressive single-home vs. investor purchase tax tiers and linear appreciation tax upon resale.",
+      "he": "בחרו במחשבון זה לחישוב מדרגות מס רכישה לדירה יחידה או נוספת וכן מס שבח ליניארי מוטב במכירה.",
+      "es": "Úsala para calcular tramos progresivos de impuestos de compra y plusvalía inmobiliaria al vender.",
+      "fr": "À utiliser pour chiffrer les droits d'acquisition progressifs et l'impôt sur la plus-value immobilière.",
+      "ar": "استخدمها لحساب شرائح ضريبة الشراء العقاري وضريبة الأرباح العقارية عند البيع.",
+      "ru": "Используйте для расчета ступенчатого налога на покупку и налога на прирост стоимости недвижимости при продаже."
+    },
+    "alternatives": [
+      {
+        "targetId": "capital-gains-tax",
+        "whenToUse": {
+          "en": "You are calculating real capital gains tax on stocks, ETFs, or crypto rather than residential real estate brackets.",
+          "he": "מדובר במיסוי רווחי הון על מניות, מדדים או קריפטו עם קיזוז הפסדים ואינפלציה.",
+          "es": "Quieres calcular el impuesto sobre plusvalías en acciones, fondos o criptomonedas.",
+          "fr": "Vous calculez l'impôt sur la plus-value de valeurs mobilières ou cryptomonnaies.",
+          "ar": "تحسب ضريبة أرباح الأسهم أو العملات الرقمية مع مقاصة الخسائر والتضخم.",
+          "ru": "Вы рассчитываете налог на прибыль от акций или криптовалюты с инфляционной индексацией."
+        }
+      },
+      {
+        "targetId": "mortgage-affordability",
+        "whenToUse": {
+          "en": "You want to check your maximum affordable purchase price based on salary and down payment.",
+          "he": "תרצו לבדוק מהי תקרת מחיר הנכס האפשרית לפי השכר וההון העצמי.",
+          "es": "Quieres verificar primero tu presupuesto máximo de compra según tus ingresos.",
+          "fr": "Vous souhaitez vérifier votre budget d'achat maximal selon vos revenus.",
+          "ar": "تريد أولاً معرفة أقصى ميزانية شراء تناسب دخلك.",
+          "ru": "Сначала нужно оценить максимальный бюджет покупки жилья исходя из вашего дохода."
+        }
+      }
+    ]
+  },
+  "cap-rate": {
+    "currentRole": {
+      "en": "Choose this calculator to evaluate an investment property's unleveraged annual return (NOI ÷ Property Price) before financing.",
+      "he": "בחרו במחשבון זה כדי למדוד את שיעור התשואה התפעולית הנטו (Cap Rate) של נכס מניב לפני השפעת המימון.",
+      "es": "Elígela para medir la rentabilidad operativa neta anual de un inmueble antes de hipoteca (NOI ÷ Precio).",
+      "fr": "Choisissez cet outil pour évaluer le rendement locatif net d'exploitation avant emprunt.",
+      "ar": "اخترها لتقييم العائد السنوي الصافي للعقار الاستثماري قبل احتساب التمويل.",
+      "ru": "Используйте для оценки чистой операционной доходности недвижимости без учета ипотечного плеча (NOI ÷ Цена)."
+    },
+    "alternatives": [
+      {
+        "targetId": "roi",
+        "whenToUse": {
+          "en": "You want total Return on Investment including leverage, down payment cash-on-cash, or non-real-estate ventures.",
+          "he": "ברצונכם לבדוק ROI כולל על ההון שהושקע בפועל (גם עם מינוף או בהשקעות עסקיות).",
+          "es": "Quieres calcular el retorno total sobre el capital invertido en cualquier proyecto o negocio.",
+          "fr": "Vous voulez mesurer le retour sur investissement global de n'importe quel projet.",
+          "ar": "تريد قياس العائد الإجمالي على رأس المال المستثمر في أي مشروع.",
+          "ru": "Вам нужен общий ROI на вложенный собственный капитал с учетом плеча или для другого бизнеса."
+        }
+      },
+      {
+        "targetId": "rent-vs-buy",
+        "whenToUse": {
+          "en": "You are deciding whether to live in the home yourself rather than renting it out to tenants.",
+          "he": "מדובר בדירת מגורים עבורכם ולא בנכס להשכרה, ואתם משווים קנייה מול שכירות.",
+          "es": "Evalúas comprar la vivienda para vivir en ella en lugar de alquilarla.",
+          "fr": "Vous comparez l'achat de votre propre résidence principale à la location.",
+          "ar": "تقارن شراء المنزل للسكن الشخصي مقابل الاستئجار بدلاً من تأجيره.",
+          "ru": "Вы покупаете жилье для собственного проживания и сравниваете это с арендой."
+        }
+      }
+    ]
+  },
+  "compound": {
+    "currentRole": {
+      "en": "Choose this calculator to project long-term investment growth with monthly contributions, reverse target modeling, Plan A vs. B comparison, and Excel export.",
+      "he": "בחרו במחשבון זה לחיזוי צמיחת תיק השקעות עם הפקדות חודשיות, חישוב הפוך ליעד הון, השוואת תרחישים וייצוא לאקסל.",
+      "es": "Úsala para proyectar patrimonio con aportaciones mensuales, comparar dos carteras y exportar a Excel.",
+      "fr": "À utiliser pour simuler la croissance d'un placement avec versements mensuels, comparer deux scénarios et exporter en Excel.",
+      "ar": "استخدمها لتوقع نمو الاستثمار مع الإيداعات الشهرية ومقارنة الخطط والتصدير لإكسل.",
+      "ru": "Выберите для прогноза роста портфеля с пополнениями, сравнения двух стратегий и выгрузки в Excel."
+    },
+    "alternatives": [
+      {
+        "targetId": "retirement-planner",
+        "whenToUse": {
+          "en": "You need pension-specific calculations including annuity conversion factors, management fees, and estimated monthly retirement payout.",
+          "he": "צריך תכנון פנסיוני ייעודי הכולל דמי ניהול מצבירה/הפקדה ומקדם המרה לקצבה חודשית.",
+          "es": "Buscas simular tu pensión mensual estimada y el impacto de comisiones de jubilación.",
+          "fr": "Vous voulez estimer votre rente mensuelle de retraite et l'impact des frais de gestion.",
+          "ar": "تريد محاكاة المعاش التقاعدي الشهري ورسوم الإدارة عند التقاعد.",
+          "ru": "Нужен расчет именно пенсионного капитала, комиссий фонда и ежемесячной пожизненной ренты."
+        }
+      },
+      {
+        "targetId": "goal-savings",
+        "whenToUse": {
+          "en": "Your target savings figure and deadline are fixed and you strictly want the required monthly deposit.",
+          "he": "היעד והתאריך קבועים ורוצים תשובה מהירה כמה להפקיד כל חודש כדי להגיע לסכום.",
+          "es": "Tienes una meta y fecha fijas y solo necesitas saber cuánto ahorrar cada mes.",
+          "fr": "Votre objectif et votre échéance sont fixés et vous cherchez l'effort d'épargne mensuel.",
+          "ar": "حددت المبلغ المطلوب والمدة وتريد معرفة الإيداع الشهري اللازم فوراً.",
+          "ru": "Цель и срок уже известны, и нужно быстро узнать обязательный ежемесячный взнос."
+        }
+      },
+      {
+        "targetId": "inflation",
+        "whenToUse": {
+          "en": "You want to measure how CPI inflation erodes purchasing power over time rather than nominal compounding.",
+          "he": "ברצונכם לבדוק את שחיקת כוח הקנייה של הכסף לאורך השנים כתוצאה מאינפלציה.",
+          "es": "Quieres medir cuánto pierde valor el dinero por la inflación acumulada.",
+          "fr": "Vous mesurez l'érosion du pouvoir d'achat liée à l'inflation.",
+          "ar": "تريد قياس تآكل القوة الشرائية بسبب التضخم بمرور الوقت.",
+          "ru": "Нужно оценить, насколько инфляция обесценит сбережения в реальной покупательной способности."
+        }
+      }
+    ]
+  },
+  "goal-savings": {
+    "currentRole": {
+      "en": "Choose this calculator when you know your target amount and deadline (wedding, down payment, emergency fund) and need the exact monthly saving requirement.",
+      "he": "בחרו במחשבון זה כשיש יעד כספי מוגדר ותאריך (קרן חירום, דירה, רכב) ונדרש ההפקדה החודשית המדויקת.",
+      "es": "Elígela cuando conoces la meta y el plazo para calcular el ahorro mensual exacto necesario.",
+      "fr": "À choisir lorsque le montant cible et la date sont fixés pour calculer l'épargne mensuelle requise.",
+      "ar": "اخترها عندما تعرف الهدف المالي والمدة الزمنية لحساب الادخار الشهري المطلوب بدقة.",
+      "ru": "Используйте, когда известны сумма финансовой цели и срок, чтобы найти точный размер ежемесячных отчислений."
+    },
+    "alternatives": [
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You want to test how varying monthly deposits grow over 10–30 years and export year-by-year Excel schedules.",
+          "he": "ברצונכם להשוות שני תרחישי השקעה ארוכי טווח ולהוריד לוח צמיחה שנתי לאקסל.",
+          "es": "Prefieres comparar dos planes de inversión a largo plazo y descargar el desglose anual.",
+          "fr": "Vous voulez comparer deux stratégies d'investissement et exporter le calendrier complet.",
+          "ar": "تريد مقارنة خطتي استثمار طويلتي الأمد وتصدير الجدول السنوي.",
+          "ru": "Вы хотите сравнить два долгосрочных инвестиционных плана с графиком капитализации."
+        }
+      },
+      {
+        "targetId": "household-budget",
+        "whenToUse": {
+          "en": "You need to map monthly income against housing, groceries, and bills to free up space for that saving goal.",
+          "he": "רוצים למפות את כלל ההוצאות וההכנסות החודשיות כדי לפנות תזרים לחיסכון.",
+          "es": "Necesitas organizar tus gastos mensuales para descubrir cuánto puedes destinar al ahorro.",
+          "fr": "Vous devez répartir votre budget mensuel pour dégager cette capacité d'épargne.",
+          "ar": "تحتاج أولاً لتنظيم دخلك ومصروفاتك الشهرية لتحديد المبلغ المتاح للادخار.",
+          "ru": "Сначала нужно распределить семейный бюджет, чтобы понять, сколько остается на сбережения."
+        }
+      }
+    ]
+  },
+  "retirement-planner": {
+    "currentRole": {
+      "en": "Choose this calculator for comprehensive pension planning with current balance, monthly contributions, management fees, and annuity payout factors.",
+      "he": "בחרו במחשבון זה לתכנון פרישה כולל: צבירה קיימת, הפקדות, דמי ניהול מצבירה/הפקדה וחישוב הקצבה החודשית בפרישה.",
+      "es": "Ideal para planificar tu jubilación integrando saldo actual, aportaciones, comisiones y renta mensual estimada.",
+      "fr": "Conçu pour la retraite : capital existant, cotisations, frais de gestion et estimation de la rente mensuelle.",
+      "ar": "مصمم لتخطيط التقاعد الشامل بما في ذلك الرصيد الحالي والرسوم ومعامل تحويل المعاش الشهري.",
+      "ru": "Предназначен для пенсионного планирования с учетом стартового капитала, комиссий и коэффициента выплаты ренты."
+    },
+    "alternatives": [
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You are modeling a general brokerage or index portfolio without pension annuity conversion factors.",
+          "he": "מדובר בחיסכון כללי בשוק ההון ללא מקדם קצבה פנסיוני ודמי ניהול ייעודיים.",
+          "es": "Simulas una cartera de inversión libre sin factores actuariales de pensión.",
+          "fr": "Vous simulez un portefeuille boursier classique sans conversion en rente viagère.",
+          "ar": "تحاكي محفظة استثمارية عامة دون معامل تحويل راتب تقاعدي.",
+          "ru": "Вы моделируете обычный брокерский портфель без пенсионного аннуитета."
+        }
+      },
+      {
+        "targetId": "capital-gains-tax",
+        "whenToUse": {
+          "en": "You are ready to sell appreciated stocks or crypto and want net after-tax proceeds.",
+          "he": "ברצונכם לחשב את המס נטו במכירת מניות או קריפטו לאחר אינפלציה וקיזוז הפסדים.",
+          "es": "Deseas estimar el impuesto neto al vender acciones o criptomonedas con ganancias.",
+          "fr": "Vous voulez chiffrer l'impôt sur la plus-value lors de la vente de titres.",
+          "ar": "تريد حساب الضريبة الصافية عند بيع الأسهم أو العملات الرقمية.",
+          "ru": "Нужно рассчитать чистый доход после налога при продаже акций или криптовалюты."
+        }
+      }
+    ]
+  },
+  "capital-gains-tax": {
+    "currentRole": {
+      "en": "Choose this calculator to compute real vs. nominal tax on stocks, ETFs, crypto, or assets with inflation indexing and loss carryforward offsets.",
+      "he": "בחרו במחשבון זה לחישוב מס רווחי הון (25%) על מניות וקריפטו כולל ניכוי אינפלציה וקיזוז הפסדי הון.",
+      "es": "Úsala para calcular impuestos sobre plusvalías en bolsa o cripto ajustados por inflación y compensación de pérdidas.",
+      "fr": "À utiliser pour estimer l'impôt sur les plus-values boursières ou crypto avec indexation et report de pertes.",
+      "ar": "استخدمها لحساب ضريبة أرباح الأسهم والعملات الرقمية مع خصم التضخم والخسائر المرحلة.",
+      "ru": "Используйте для расчета налога на прирост капитала по акциям и криптоактивам с учетом инфляции и зачета убытков."
+    },
+    "alternatives": [
+      {
+        "targetId": "stock-options-rsu",
+        "whenToUse": {
+          "en": "Your equity comes from employee stock options or RSUs with vesting schedules, strike prices, and Section 102 tax tracks.",
+          "he": "מדובר באופציות עובדים או מניות RSU עם מחיר מימוש, לוח הבשלה ומסלולי סעיף 102.",
+          "es": "Tus acciones provienen de stock options o RSU laborales con calendario de vesting y precio de ejercicio.",
+          "fr": "Vos titres proviennent de stock-options ou RSU d'entreprise avec calendrier d'acquisition.",
+          "ar": "تتعلق الأسهم بخيارات موظفين أو RSU مع جدول استحقاق وسعر ممارسة.",
+          "ru": "Речь идет об опционах сотрудников или RSU с графиком вестинга и ценой исполнения."
+        }
+      },
+      {
+        "targetId": "purchase-appreciation-tax",
+        "whenToUse": {
+          "en": "The asset being taxed is a residential property subject to tiered purchase tax or linear real estate appreciation tax.",
+          "he": "הנכס הנמכר או הנרכש הוא דירת מגורים הכפופה למס רכישה או מס שבח ליניארי.",
+          "es": "El activo es un inmueble sujeto a impuestos de compra y plusvalía inmobiliaria.",
+          "fr": "Le bien concerné est un actif immobilier soumis aux droits de mutation ou plus-value immobilière.",
+          "ar": "الأصل عقار يخضع لضريبة الشراء أو ضريبة الأرباح العقارية.",
+          "ru": "Объектом сделки является недвижимость с прогрессивным налогом на покупку или продажу."
+        }
+      }
+    ]
+  },
+  "stock-options-rsu": {
+    "currentRole": {
+      "en": "Choose this calculator for employee equity grants (Options & RSUs), 4-year vesting timelines, dilution scenarios, and Section 102 capital gains vs. marginal tax.",
+      "he": "בחרו בכלי זה לחישוב חבילות אופציות ו-RSU בהייטק, לוח הבשלה ל-4 שנים, דילול בסבבים ומס סעיף 102.",
+      "es": "Diseñada para compensación en acciones (Opciones/RSU), vesting a 4 años, dilución y cálculo neto en salida o IPO.",
+      "fr": "Conçue pour les stock-options et RSU : calendrier de vesting sur 4 ans, dilution et fiscalité de sortie.",
+      "ar": "مصممة لتقييم خيارات الأسهم و RSU وجداول الاستحقاق والتخفيف وضرائب التخارج.",
+      "ru": "Создан для оценки опционов и RSU: 4-летний вестинг, размытие долей и налогообложение при выходе."
+    },
+    "alternatives": [
+      {
+        "targetId": "capital-gains-tax",
+        "whenToUse": {
+          "en": "You are selling publicly traded stocks or crypto you bought directly in a personal brokerage account.",
+          "he": "אתם מוכרים מניות סחירות או קריפטו מחשבון השקעות פרטי ללא מחיר מימוש או הבשלה.",
+          "es": "Vendes acciones o criptomonedas compradas directamente en tu bróker personal.",
+          "fr": "Vous vendez des actions ou cryptos achetées directement sur un compte-titres.",
+          "ar": "تبيع أسهماً أو عملات رقمية اشتريتها مباشرة من حسابك الاستثماري.",
+          "ru": "Вы продаете биржевые акции или криптовалюту с обычного личного брокерского счета."
+        }
+      },
+      {
+        "targetId": "salary",
+        "whenToUse": {
+          "en": "You want to compare base cash compensation across hourly, monthly, and annual gross-to-net terms.",
+          "he": "ברצונכם להשוות את שכר הבסיס במזומן בין חודשי, שנתי ושעתי.",
+          "es": "Quieres comparar únicamente el salario base en efectivo anual, mensual o por hora.",
+          "fr": "Vous comparez le salaire fixe en numéraire brut/net et horaire.",
+          "ar": "تريد مقارنة الراتب النقدي الأساسي سنوياً وشهرياً وبالساعة.",
+          "ru": "Вы сравниваете базовую денежную зарплату в пересчете на час, месяц и год."
+        }
+      }
+    ]
+  },
+  "roi": {
+    "currentRole": {
+      "en": "Choose this calculator to measure percentage Return on Investment and annualized CAGR across any capital outlay and exit value.",
+      "he": "בחרו בכלי זה למדידת החזר השקעה (ROI) כולל ותשואה שנתית ממוצעת לכל פרויקט, קמפיין או נכס.",
+      "es": "Úsala para calcular el retorno porcentual total y anualizado de cualquier inversión o campaña.",
+      "fr": "À utiliser pour mesurer la rentabilité totale et annualisée de tout projet ou placement.",
+      "ar": "استخدمها لقياس نسبة العائد الإجمالي والسنوي على أي استثمار أو حملة.",
+      "ru": "Используйте для оценки общей и среднегодовой доходности (ROI и CAGR) любого проекта."
+    },
+    "alternatives": [
+      {
+        "targetId": "margin",
+        "whenToUse": {
+          "en": "You are pricing products and need per-unit gross profit margin vs. cost markup percentage.",
+          "he": "אתם מתמחרים מוצר ורוצים להבחין בין שולי רווח (Margin) לבין תוספת מחיר על עלות (Markup).",
+          "es": "Fijas precios de productos y necesitas distinguir margen bruto de markup.",
+          "fr": "Vous fixez des prix de vente et comparez taux de marge et taux de marque.",
+          "ar": "تقوم بتسعير المنتجات وتحتاج التمييز بين هامش الربح ونسبة الزيادة.",
+          "ru": "Вы рассчитываете цену продажи товара, маржинальность и торговую наценку."
+        }
+      },
+      {
+        "targetId": "cap-rate",
+        "whenToUse": {
+          "en": "You are evaluating rental real estate yield using Net Operating Income rather than resale gain.",
+          "he": "מדובר בהערכת נכס נדל״ן מניב לפי הכנסה שוטפת שנתית (NOI) ושווי נכס.",
+          "es": "Evalúas la rentabilidad por alquiler anual (Cap Rate) de un inmueble.",
+          "fr": "Vous évaluez le rendement locatif annuel net d'un bien immobilier.",
+          "ar": "تقيم العائد الإيجاري السنوي الصافي لعقار استثماري.",
+          "ru": "Вы оцениваете ежегодную арендную доходность недвижимости по Cap Rate."
+        }
+      }
+    ]
+  },
+  "inflation": {
+    "currentRole": {
+      "en": "Choose this calculator to see how cumulative inflation erodes purchasing power or raises future nominal prices over time.",
+      "he": "בחרו בכלי זה כדי לחשב כמה כוח הקנייה של סכום כסף נשחק לאורך השנים כתוצאה מהמדד.",
+      "es": "Úsala para ver cuánto poder adquisitivo pierde el dinero o cuánto suben los precios por la inflación.",
+      "fr": "À utiliser pour mesurer la perte de pouvoir d'achat et la hausse cumulée des prix dans le temps.",
+      "ar": "استخدمها لحساب تآكل القوة الشرائية وارتفاع الأسعار المتراكم بمرور الوقت.",
+      "ru": "Используйте для оценки обесценения денег и роста цен на заданном горизонте инфляции."
+    },
+    "alternatives": [
+      {
+        "targetId": "purchasing-power",
+        "whenToUse": {
+          "en": "You are comparing cost of living, rent, and equivalent net salary between two global cities today.",
+          "he": "אתם משווים עלות מחיה ושכר שווה-ערך בין שתי ערים בעולם נכון להיום (רילוקיישן).",
+          "es": "Comparas el coste de vida y salario equivalente entre dos ciudades del mundo hoy.",
+          "fr": "Vous comparez le coût de la vie et le salaire équivalent entre deux villes aujourd'hui.",
+          "ar": "تقارن تكلفة المعيشة والراتب المكافئ بين مدينتين عالميتين حالياً.",
+          "ru": "Вы сравниваете стоимость жизни и эквивалентную зарплату в разных городах мира сейчас."
+        }
+      },
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You want to simulate investing your cash so returns outpace inflation over 10–30 years.",
+          "he": "תרצו לבדוק איך השקעה בריבית דריבית מנצחת את האינפלציה ומגדילה את ההון.",
+          "es": "Quieres calcular cuánto crece tu capital al invertirlo para superar la inflación.",
+          "fr": "Vous simulez un placement pour faire fructifier votre épargne au-delà de l'inflation.",
+          "ar": "تريد حساب نمو أموالك عند استثمارها للتغلب على التضخم.",
+          "ru": "Нужно смоделировать рост вложений, чтобы инвестиционный доход обгонял инфляцию."
+        }
+      }
+    ]
+  },
+  "salary": {
+    "currentRole": {
+      "en": "Choose this calculator to convert hourly, weekly, monthly, and annual gross salaries—or reverse-calculate required gross pay from a target net income.",
+      "he": "בחרו בכלי זה להמרה מהירה בין שכר שעתי, שבועי, חודשי ושנתי או חישוב הברוטו הנדרש להשגת יעד נטו.",
+      "es": "Úsala para convertir salario por hora, mes y año o calcular el bruto necesario para un neto objetivo.",
+      "fr": "À utiliser pour convertir salaire horaire, mensuel et annuel ou retrouver le brut depuis un net cible.",
+      "ar": "استخدمها لتحويل الراتب بين الساعة والشهر والسنة أو حساب الإجمالي المطلوب لصافي محدد.",
+      "ru": "Используйте для пересчета ставки в час/месяц/год или обратного расчета необходимого Gross от желаемого Net."
+    },
+    "alternatives": [
+      {
+        "targetId": "employer-cost",
+        "whenToUse": {
+          "en": "You are budgeting headcount as an employer or checking full pension, severance, and payroll overhead on top of gross salary.",
+          "he": "נדרש חישוב מלא של עלות מעסיק (פנסיה, פיצויים, קרן השתלמות וביטוח לאומי מעסיק).",
+          "es": "Calculas el coste total para la empresa incluyendo cotizaciones patronales y prestaciones.",
+          "fr": "Vous évaluez le coût complet employeur avec charges patronales et prévoyance.",
+          "ar": "تحسب التكلفة الإجمالية على صاحب العمل شاملاً التأمينات والمزايا.",
+          "ru": "Вы оцениваете полные расходы работодателя с учетом страховых и пенсионных взносов."
+        }
+      },
+      {
+        "targetId": "freelance-net-income",
+        "whenToUse": {
+          "en": "You invoice clients as a freelancer or business owner and need to deduct expenses and self-employment taxes.",
+          "he": "אתם עצמאים או פרילנסרים המוציאים חשבוניות ומנכים הוצאות מוכרות ומקדמות מס.",
+          "es": "Facturas como autónomo o freelancer y debes descontar gastos y cuotas propias.",
+          "fr": "Vous facturez en indépendant et déduisez frais professionnels et cotisations TNS.",
+          "ar": "تعمل بشكل مستقل وتحتاج خصم مصروفات العمل والضرائب الخاصة.",
+          "ru": "Вы работаете на фрилансе или как ИП и вычитаете бизнес-расходы и налоги самозанятого."
+        }
+      },
+      {
+        "targetId": "severance-pay",
+        "whenToUse": {
+          "en": "You are leaving a job and need statutory severance compensation based on years of tenure and last monthly pay.",
+          "he": "אתם מחשבים פיצויי פיטורים לפי ותק בעבודה והשכר החודשי הקובע.",
+          "es": "Calculas la indemnización por despido o finiquito según tu antigüedad.",
+          "fr": "Vous estimez votre indemnité de licenciement selon votre ancienneté.",
+          "ar": "تحسب مكافأة نهاية الخدمة المستحقة وفق سنوات العمل.",
+          "ru": "Вам нужно рассчитать выходное пособие при увольнении исходя из стажа."
+        }
+      }
+    ]
+  },
+  "employer-cost": {
+    "currentRole": {
+      "en": "Choose this calculator to see the full employer payroll burden (social security, pension, severance, study fund) vs. employee take-home net.",
+      "he": "בחרו במחשבון זה לפירוט מדויק של כל הפרשות המעסיק והעובד ולגישור בין עלות השכר לחברה לבין הנטו בעובר ושב.",
+      "es": "Ideal para desglosar todas las cargas patronales frente al salario bruto y neto real del trabajador.",
+      "fr": "Idéal pour détailler l'ensemble des charges patronales et salariales entre coût total et net perçu.",
+      "ar": "مثالي لتفصيل كافة أعباء صاحب العمل والتأمينات مقارنة بصافي راتب الموظف.",
+      "ru": "Оптимально для детализации всех взносов компании, налогов и итоговой чистой выплаты сотруднику."
+    },
+    "alternatives": [
+      {
+        "targetId": "salary",
+        "whenToUse": {
+          "en": "You only want to convert your own hourly, monthly, or annual pay rates quickly.",
+          "he": "ברצונכם רק להמיר שכר אישי בין שעתי, חודשי ושנתי או לתכנן יעד נטו.",
+          "es": "Solo necesitas convertir rápidamente tu propio salario entre hora, mes y año.",
+          "fr": "Vous voulez simplement convertir un tarif horaire en brut mensuel ou annuel.",
+          "ar": "تريد فقط تحويل راتبك الشخصي بين الساعة والشهر والسنة.",
+          "ru": "Вам нужен только быстрый перевод вашей ставки между часом, месяцем и годом."
+        }
+      },
+      {
+        "targetId": "freelance-net-income",
+        "whenToUse": {
+          "en": "You are comparing a salaried job offer against billing clients as an independent contractor.",
+          "he": "אתם משווים הצעת שכר כשכיר מול תמחור כעצמאי שמנכה הוצאות מההכנסה.",
+          "es": "Comparas una oferta como empleado frente a trabajar por cuenta propia.",
+          "fr": "Vous comparez un statut salarié à une activité de freelance indépendant.",
+          "ar": "تقارن عرض عمل براتب ثابت مع العمل الحر المستقل.",
+          "ru": "Вы сравниваете найм с работой на себя как независимый специалист."
+        }
+      }
+    ]
+  },
+  "freelance-net-income": {
+    "currentRole": {
+      "en": "Choose this calculator for self-employed revenue modeling after business expenses, income tax, and social contributions.",
+      "he": "בחרו בכלי זה לחישוב הרווח הנקי בכיס לעצמאים ופרילנסרים לאחר קיזוז הוצאות עסק, מס וביטוח לאומי.",
+      "es": "Elígela para estimar tus ingresos netos reales como autónomo tras gastos profesionales e impuestos.",
+      "fr": "Choisissez cet outil pour estimer le revenu net d'un indépendant après frais et cotisations sociales.",
+      "ar": "اخترها لتقدير الدخل الصافي للعمل الحر بعد خصم المصروفات والضرائب.",
+      "ru": "Выберите для расчета чистой прибыли фрилансера после вычета рабочих расходов, налогов и взносов."
+    },
+    "alternatives": [
+      {
+        "targetId": "vat",
+        "whenToUse": {
+          "en": "You are issuing a client quote or invoice and need to add or extract VAT/sales tax.",
+          "he": "צריך להוסיף מע״מ להצעת מחיר או לחלץ מע״מ מתוך סכום שסוכם כולל מס.",
+          "es": "Necesitas añadir o desglosar el IVA en un presupuesto o factura.",
+          "fr": "Vous devez passer un devis ou une facture du HT au TTC (ou inversement).",
+          "ar": "تحتاج إضافة ضريبة القيمة المضافة أو استخراجها من الفاتورة.",
+          "ru": "Нужно начислить или выделить НДС при выставлении счета клиенту."
+        }
+      },
+      {
+        "targetId": "break-even",
+        "whenToUse": {
+          "en": "You want to find how many units or billable projects cover fixed monthly overhead.",
+          "he": "רוצים לדעת כמה מכירות או פרויקטים נדרשים כדי לכסות את ההוצאות הקבועות בעסק.",
+          "es": "Quieres calcular cuántas ventas cubren tus costes fijos y variables.",
+          "fr": "Vous cherchez le seuil de chiffre d'affaires pour couvrir vos charges fixes.",
+          "ar": "تريد معرفة حجم المبيعات اللازم لتغطية التكاليف الثابتة للمشروع.",
+          "ru": "Нужно определить объем продаж или проектов для выхода бизнеса в точку безубыточности."
+        }
+      }
+    ]
+  },
+  "severance-pay": {
+    "currentRole": {
+      "en": "Choose this calculator to estimate statutory severance entitlement, notice period pay, and tenure-based redundancy compensation.",
+      "he": "בחרו בכלי זה לחישוב פיצויי פיטורים לפי ותק ושכר קובע, כולל תקופת הודעה מוקדמת.",
+      "es": "Úsala para estimar indemnización por despido y finiquito según años trabajados y salario.",
+      "fr": "À utiliser pour estimer l'indemnité de licenciement et de préavis selon l'ancienneté.",
+      "ar": "استخدمها لتقدير مكافأة نهاية الخدمة والتعويضات بناءً على مدة الخدمة والراتب.",
+      "ru": "Используйте для оценки выходного пособия и компенсаций по стажу работы и среднему заработку."
+    },
+    "alternatives": [
+      {
+        "targetId": "salary",
+        "whenToUse": {
+          "en": "You want to convert a new job offer between hourly, monthly, and annual compensation.",
+          "he": "ברצונכם להשוות הצעת שכר חדשה בחישוב חודשי, שנתי ושעתי.",
+          "es": "Comparas una nueva oferta salarial mensual, anual o por hora.",
+          "fr": "Vous comparez une nouvelle offre de salaire brut/net.",
+          "ar": "تقارن عرض عمل جديداً على أساس شهري أو سنوي.",
+          "ru": "Вы оцениваете новое предложение о работе в расчете на месяц или год."
+        }
+      },
+      {
+        "targetId": "household-budget",
+        "whenToUse": {
+          "en": "You are planning monthly runway and cash-flow allocation during a career transition.",
+          "he": "מתכננים תקציב חודשי ויתרת מחיה לתקופת המעבר בין עבודות.",
+          "es": "Planificas tus gastos mensuales y flujo de caja durante una transición laboral.",
+          "fr": "Vous gérez votre budget mensuel durant une période de transition professionnelle.",
+          "ar": "تخطط لميزانية المصروفات الشهرية خلال فترة الانتقال الوظيفي.",
+          "ru": "Вы планируете ежемесячные траты и финансовую подушку на период смены работы."
+        }
+      }
+    ]
+  },
+  "household-budget": {
+    "currentRole": {
+      "en": "Choose this calculator to organize net monthly income across housing, groceries, utilities, transport, and savings to see remaining free cash.",
+      "he": "בחרו בכלי זה לניהול תקציב חודשי מאוזן מול דיור, מזון, חשבונות, תחבורה וחיסכון ומציאת היתרה הפנויה.",
+      "es": "Úsala para distribuir ingresos entre vivienda, comida, servicios, transporte y ahorro viendo tu saldo libre.",
+      "fr": "À utiliser pour répartir vos revenus entre logement, alimentation, charges, transport et épargne.",
+      "ar": "استخدمها لتوزيع الدخل الشهري على السكن والطعام والفواتير والادخار ومعرفة الفائض.",
+      "ru": "Используйте для распределения месячного дохода на жилье, продукты, счета, транспорт и накопления."
+    },
+    "alternatives": [
+      {
+        "targetId": "goal-savings",
+        "whenToUse": {
+          "en": "You already know how much surplus you have and want to calculate how fast it reaches a savings target.",
+          "he": "כבר יודעים כמה אפשר לחסוך בחודש ובודקים תוך כמה זמן מגיעים ליעד.",
+          "es": "Ya sabes cuánto puedes ahorrar al mes y quieres proyectar cuándo alcanzarás tu meta.",
+          "fr": "Vous connaissez votre capacité d'épargne mensuelle et calculez le délai pour atteindre un objectif.",
+          "ar": "تعرف قدرتك على الادخار الشهري وتريد حساب متى ستصل للهدف المالي.",
+          "ru": "Вы уже знаете свободный остаток и хотите рассчитать срок достижения цели накоплений."
+        }
+      },
+      {
+        "targetId": "debt-snowball",
+        "whenToUse": {
+          "en": "Multiple high-interest debts are squeezing your monthly cash flow and you need a payoff sequence.",
+          "he": "יש מספר הלוואות פעילות ורוצים תוכנית סילוק מסודרת שתשחרר את התקציב.",
+          "es": "Tienes varias deudas activas y necesitas un plan secuencial para eliminarlas.",
+          "fr": "Plusieurs dettes pèsent sur votre budget et vous voulez un plan d'extinction ordonné.",
+          "ar": "لديك عدة ديون نشطة وتحتاج خطة مرتبة للتخلص منها.",
+          "ru": "На бюджет давят несколько кредитов, и нужен пошаговый график их закрытия."
+        }
+      }
+    ]
+  },
+  "debt-snowball": {
+    "currentRole": {
+      "en": "Choose this calculator when juggling multiple debts (loans, cards, lines of credit) to plan payoff order and total interest saved.",
+      "he": "בחרו בכלי זה כשיש כמה הלוואות או חובות במקביל ורוצים לבנות סדר פירעון בשיטת כדור השלג.",
+      "es": "Elígela si gestionas múltiples deudas a la vez y quieres planificar el orden óptimo de liquidación.",
+      "fr": "Choisissez cet outil lorsque vous remboursez plusieurs crédits simultanément pour optimiser leur ordre de clôture.",
+      "ar": "اخترها عند وجود عدة ديون متزامنة لوضع خطة سداد متسلسلة وتوفير الفوائد.",
+      "ru": "Выберите, если нужно погасить сразу несколько разных долгов и карт по оптимальной очередности."
+    },
+    "alternatives": [
+      {
+        "targetId": "credit-card-payoff",
+        "whenToUse": {
+          "en": "You want to focus on a single credit card balance and test how raising the monthly payment cuts payoff months.",
+          "he": "רוצים להתמקד בכרטיס אשראי אחד ולבדוק כמה חודשים וריבית נחסכים בהגדלת ההחזר.",
+          "es": "Te enfocas en una sola tarjeta de crédito para ver cuánto ahorras subiendo la cuota mensual.",
+          "fr": "Vous ciblez une seule carte de crédit pour mesurer l'impact d'un versement plus élevé.",
+          "ar": "تركز على رصيد بطاقة ائتمانية واحدة لاختبار أثر زيادة الدفعة الشهرية.",
+          "ru": "Вы рассчитываете погашение одной конкретной кредитной карты при увеличении платежа."
+        }
+      },
+      {
+        "targetId": "refinance",
+        "whenToUse": {
+          "en": "Your debt is a home mortgage and you are evaluating refinancing to a lower interest rate.",
+          "he": "מדובר בהלוואת משכנתא גדולה ובחינת כדאיות מיחזור לריבית נמוכה יותר.",
+          "es": "Tu deuda principal es una hipoteca y evalúas refinanciar a menor tasa.",
+          "fr": "Votre dette est un prêt immobilier et vous étudiez un rachat de crédit.",
+          "ar": "الدين عبارة عن قرض عقاري وتدرس إعادة تمويله بفائدة أقل.",
+          "ru": "Речь идет об ипотечном кредите и оценке выгоды его рефинансирования."
+        }
+      }
+    ]
+  },
+  "credit-card-payoff": {
+    "currentRole": {
+      "en": "Choose this calculator for a focused revolving credit card balance to compare minimum payments against higher fixed monthly payoffs.",
+      "he": "בחרו בכלי זה לבדיקת יתרת חוב באשראי מתגלגל והשפעת הגדלת ההחזר החודשי על זמן הסילוק והריבית.",
+      "es": "Úsala para analizar una tarjeta de crédito concreta y comparar pagos mínimos frente a una cuota fija mayor.",
+      "fr": "À utiliser pour simuler le remboursement d'une carte de crédit entre paiement minimum et mensualité fixe.",
+      "ar": "استخدمها لتحليل رصيد بطاقة ائتمانية ومقارنة الحد الأدنى مع دفعة شهرية ثابتة أعلى.",
+      "ru": "Используйте для одной кредитной карты, чтобы сравнить минимальный взнос и ускоренное закрытие фиксированным платежом."
+    },
+    "alternatives": [
+      {
+        "targetId": "debt-snowball",
+        "whenToUse": {
+          "en": "You have 2 or more separate debts/cards and want to roll freed payments from one balance into the next.",
+          "he": "יש 2 הלוואות או כרטיסים ומעלה ורוצים לגלגל את ההחזר מחוב שנסגר לחוב הבא.",
+          "es": "Tienes 2 o más deudas distintas y quieres encadenar los pagos con el método bola de nieve.",
+          "fr": "Vous cumulez plusieurs crédits et voulez enchaîner leur remboursement.",
+          "ar": "لديك أكثر من دين وتريد دمج الدفعات بنظام كرة الثلج.",
+          "ru": "У вас два и более долга, и вы хотите объединить их в единый план погашения."
+        }
+      },
+      {
+        "targetId": "auto-loan",
+        "whenToUse": {
+          "en": "You are modeling a fixed-term installment car loan rather than revolving APR credit.",
+          "he": "מדובר בהלוואת רכב בתשלומים קבועים לתקופה מוגדרת ולא במסגרת אשראי מתחדשת.",
+          "es": "Calculas un préstamo automotriz con plazo y cuotas fijas en lugar de crédito rotativo.",
+          "fr": "Vous simulez un crédit auto amortissable à durée fixe.",
+          "ar": "تحسب قرض سيارة بأقساط ثابتة ومدة محددة.",
+          "ru": "Вы рассчитываете срочный автокредит с фиксированным графиком вместо револьверной карты."
+        }
+      }
+    ]
+  },
+  "auto-loan": {
+    "currentRole": {
+      "en": "Choose this calculator when financing a car with a standard bank/dealer loan to check monthly payments and total interest across 36–72 months.",
+      "he": "בחרו בכלי זה לחישוב החזר חודשי וסך ריבית להלוואת רכב ישירה (עם מקדמה ותקופת פריסה).",
+      "es": "Úsala para calcular cuotas mensuales e intereses totales de un préstamo de vehículo a plazo fijo.",
+      "fr": "À utiliser pour calculer la mensualité et le coût total d'un prêt auto classique.",
+      "ar": "استخدمها لحساب القسط الشهري وإجمالي الفائدة لقرض شراء سيارة بمدة محددة.",
+      "ru": "Используйте для быстрого расчета ежемесячного платежа и переплаты по банковскому автокредиту."
+    },
+    "alternatives": [
+      {
+        "targetId": "car-finance-lease",
+        "whenToUse": {
+          "en": "You are weighing whether to finance with a loan, sign a 3-year lease, or pay in full cash accounting for depreciation.",
+          "he": "אתם מתלבטים בין קניית רכב במזומן, ליסינג או מימון בנקאי ורוצים השוואת עלות אמת.",
+          "es": "Comparas préstamo bancario frente a leasing o pago al contado considerando depreciación.",
+          "fr": "Vous comparez crédit classique, LOA/LLD et achat comptant avec valeur résiduelle.",
+          "ar": "تقارن بين القرض والتأجير التمويلي والشراء نقداً مع احتساب الاستهلاك.",
+          "ru": "Вы выбираете между автокредитом, лизингом и покупкой за наличные с учетом остаточной стоимости."
+        }
+      },
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "You already own the car and want to calculate trip fuel expenses or split gas costs among passengers.",
+          "he": "צריך לחשב עלות דלק לנסיעה ספציפית או לחלק הוצאות נסיעה בין נוסעים.",
+          "es": "Ya tienes el coche y calculas el gasto de gasolina de un viaje compartido.",
+          "fr": "Vous estimez les frais de carburant d'un trajet ou d'un covoiturage.",
+          "ar": "تريد حساب تكلفة وقود رحلة وتقسيمها بين الركاب.",
+          "ru": "Нужно посчитать расход и стоимость бензина на поездку или разделить траты между попутчиками."
+        }
+      }
+    ]
+  },
+  "car-finance-lease": {
+    "currentRole": {
+      "en": "Choose this calculator for an apples-to-apples 3-way comparison between paying cash, financing with an auto loan, or leasing a vehicle.",
+      "he": "בחרו בכלי זה להשוואה תלת-כיוונית מלאה בין רכישה במזומן, מימון בנקאי ועסקת ליסינג כולל ירידת ערך.",
+      "es": "Ideal para comparar en paralelo compra al contado, préstamo financiado y leasing considerando valor residual.",
+      "fr": "Conçue pour arbitrer entre achat comptant, crédit auto et leasing (LOA/LLD) sur le coût réel.",
+      "ar": "مثالية للمقارنة الثلاثية المباشرة بين الشراء نقداً والقرض البنكي والتأجير التمويلي.",
+      "ru": "Идеально для одновременного сравнения покупки за наличные, автокредита и лизинга с учетом остаточной цены."
+    },
+    "alternatives": [
+      {
+        "targetId": "auto-loan",
+        "whenToUse": {
+          "en": "You have already decided on a car loan and just want to test different down payments and loan months.",
+          "he": "כבר החלטתם על הלוואה ורוצים רק לכוונן את המקדמה ומספר החודשים.",
+          "es": "Ya decidiste financiar con préstamo y solo ajustas entrada y plazo en meses.",
+          "fr": "Vous avez déjà opté pour le crédit et ajustez uniquement durée et apport.",
+          "ar": "اخترت القرض البنكي وتريد فقط ضبط الدفعة الأولى ومدة السداد.",
+          "ru": "Решение в пользу кредита уже принято, нужно лишь подобрать первый взнос и срок."
+        }
+      },
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You want to evaluate the opportunity cost of paying cash by modeling how that capital would grow if invested instead.",
+          "he": "ברצונכם לבחון את העלות האלטרנטיבית של תשלום מזומן ולבדוק כמה ההון יכול לצמוח בהשקעה בריבית דריבית.",
+          "es": "Quieres calcular el coste de oportunidad de pagar al contado simulando cuánto crecería ese capital invertido.",
+          "fr": "Vous voulez évaluer le coût d'opportunité d'un paiement comptant en simulant le placement de ce capital.",
+          "ar": "تريد قياس تكلفة الفرصة البديلة للدفع نقداً وحساب عائد استثمار هذا المبلغ بدلاً من ذلك.",
+          "ru": "Вы хотите оценить упущенную выгоду от покупки за наличные и рассчитать доход от инвестирования этой суммы."
+        }
+      }
+    ]
+  },
+  "vat": {
+    "currentRole": {
+      "en": "Choose this calculator to instantly add VAT/sales tax to a net price or extract included tax from a gross receipt price.",
+      "he": "בחרו במחשבון זה להוספה או חילוץ מיידי של מע״מ (17%, 18% או מותאם אישית) בלחיצה אחת.",
+      "es": "Úsala para añadir IVA al precio base o desglosarlo al instante desde el precio final.",
+      "fr": "À utiliser pour ajouter la TVA au montant HT ou extraire la TVA d'un total TTC en un clic.",
+      "ar": "استخدمها لإضافة ضريبة القيمة المضافة أو استخراجها فوراً من السعر الشامل.",
+      "ru": "Используйте для мгновенного начисления НДС сверху или выделения налога из итоговой суммы."
+    },
+    "alternatives": [
+      {
+        "targetId": "margin",
+        "whenToUse": {
+          "en": "You are setting retail prices from wholesale cost and need gross profit margin and markup percentages.",
+          "he": "אתם מחשבים תמחור מוצר, שולי רווח גולמיים ותוספת מחיר (Markup) מעבר למס.",
+          "es": "Calculas el margen comercial y el recargo sobre coste para fijar precios de venta.",
+          "fr": "Vous calculez votre marge commerciale brute et votre taux de marque.",
+          "ar": "تحسب هامش الربح ونسبة الزيادة لتسعير المنتجات.",
+          "ru": "Вы рассчитываете наценку и валовую маржу от себестоимости товара."
+        }
+      },
+      {
+        "targetId": "percentage",
+        "whenToUse": {
+          "en": "You need general discounts, percentage increases, or quick X-of-Y ratios unrelated to VAT brackets.",
+          "he": "מדובר בהנחות קניות, שינוי באחוזים או חישוב אחוז כללי שאינו קשור למע״מ.",
+          "es": "Necesitas calcular descuentos generales, variaciones porcentuales o proporciones.",
+          "fr": "Vous calculez des remises commerciales ou variations en pourcentage.",
+          "ar": "تحتاج حساب خصومات عامة أو نسب مئوية غير مرتبطة بالضريبة.",
+          "ru": "Вам нужны общие скидки, процентное изменение или отношение величин, не связанное с НДС."
+        }
+      }
+    ]
+  },
+  "margin": {
+    "currentRole": {
+      "en": "Choose this calculator to compute gross margin (profit ÷ revenue), markup (profit ÷ cost), and optimal selling prices.",
+      "he": "בחרו בכלי זה לתמחור עסקי מדויק והפרדה בין שולי רווח (Margin) לבין תוספת מעל עלות (Markup).",
+      "es": "Elígela para diferenciar margen sobre ventas de markup sobre coste y fijar precios rentables.",
+      "fr": "À utiliser pour distinguer taux de marge, taux de marque et prix de vente rentable.",
+      "ar": "اخترها لحساب هامش الربح الإجمالي ونسبة الزيادة على التكلفة وتسعير المبيعات.",
+      "ru": "Выберите для точного разделения маржи (от выручки) и наценки (от себестоимости)."
+    },
+    "alternatives": [
+      {
+        "targetId": "break-even",
+        "whenToUse": {
+          "en": "You know your per-unit profit margin and want to know how many units cover fixed monthly rent and payroll.",
+          "he": "כבר יודעים את הרווח ליחידה ובודקים כמה יחידות יש למכור לכיסוי הוצאות קבועות.",
+          "es": "Conoces tu margen unitario y buscas cuántas unidades cubren los costes fijos del negocio.",
+          "fr": "Vous connaissez votre marge unitaire et cherchez le volume de ventes d'équilibre.",
+          "ar": "تعرف ربح الوحدة وتريد معرفة عدد المبيعات لتغطية التكاليف الثابتة.",
+          "ru": "Вы знаете маржу с одной продажи и хотите найти количество единиц для покрытия постоянных затрат."
+        }
+      },
+      {
+        "targetId": "vat",
+        "whenToUse": {
+          "en": "You need to add local VAT/sales tax onto your finished net selling price.",
+          "he": "צריך להוסיף מע״מ על מחיר המכירה שנקבע או לחלץ מע״מ מתוך קבלה.",
+          "es": "Necesitas sumar o extraer el IVA sobre tu precio de venta.",
+          "fr": "Vous ajoutez ou extrayez la TVA sur votre prix de vente.",
+          "ar": "تحتاج لإضافة أو استخراج ضريبة القيمة المضافة من سعر البيع.",
+          "ru": "Нужно начислить или выделить НДС к рассчитанной цене реализации."
+        }
+      }
+    ]
+  },
+  "break-even": {
+    "currentRole": {
+      "en": "Choose this calculator to find the exact unit sales and revenue required to cover fixed overhead and variable unit costs.",
+      "he": "בחרו במחשבון זה למציאת כמות המכירות והפדיון המינימלי לכיסוי הוצאות קבועות ומשתנות בעסק.",
+      "es": "Úsala para calcular las unidades e ingresos mínimos necesarios para empezar a generar beneficios.",
+      "fr": "À utiliser pour trouver le volume de ventes et le chiffre d'affaires minimum pour couvrir vos charges.",
+      "ar": "استخدمها لتحديد عدد المبيعات والإيرادات اللازمة لتغطية التكاليف الثابتة والمتغيرة.",
+      "ru": "Используйте для определения минимального объема продаж и выручки, при которых бизнес выходит в ноль."
+    },
+    "alternatives": [
+      {
+        "targetId": "margin",
+        "whenToUse": {
+          "en": "You first need to determine unit selling price, gross margin percentage, and markup over wholesale cost.",
+          "he": "צריך קודם לקבוע מחיר מכירה ליחידה ואת שולי הרווח וה-Markup מהעלות.",
+          "es": "Primero necesitas calcular el margen unitario y el precio de venta por producto.",
+          "fr": "Vous devez d'abord déterminer votre prix de vente et votre marge unitaire.",
+          "ar": "تحتاج أولاً لتحديد سعر البيع وهامش الربح لكل منتج.",
+          "ru": "Сначала требуется подобрать отпускную цену и рассчитать маржинальность единицы товара."
+        }
+      },
+      {
+        "targetId": "roi",
+        "whenToUse": {
+          "en": "You are measuring percentage profitability on an upfront investment rather than ongoing unit break-even.",
+          "he": "אתם בודקים תשואה כוללת באחוזים (ROI) על השקעה חד-פעמית.",
+          "es": "Mides la rentabilidad porcentual total sobre el capital invertido.",
+          "fr": "Vous mesurez le retour sur investissement en pourcentage d'un projet.",
+          "ar": "تقيس العائد الإجمالي بنسبة مئوية على رأس المال المستثمر.",
+          "ru": "Вы оцениваете итоговый ROI в процентах на вложенный капитал."
+        }
+      }
+    ]
+  },
+  "currency-converter": {
+    "currentRole": {
+      "en": "Choose this calculator for live foreign exchange conversions across USD, EUR, ILS, GBP, and global currencies.",
+      "he": "בחרו בכלי זה להמרת מט״ח מיידית לפי שערי חליפין עדכניים בין שקל, דולר, יורו, פאונד ומטבעות נוספים.",
+      "es": "Úsala para convertir divisas internacionales al instante con tipos de cambio actualizados.",
+      "fr": "À utiliser pour convertir rapidement des devises mondiales au taux de change du jour.",
+      "ar": "استخدمها لتحويل العملات العالمية فورياً بأسعار الصرف المحدثة.",
+      "ru": "Используйте для быстрого перевода сумм между мировыми валютами по актуальному курсу."
+    },
+    "alternatives": [
+      {
+        "targetId": "purchasing-power",
+        "whenToUse": {
+          "en": "You are relocating abroad and want real cost-of-living and salary equivalence—not just nominal FX spot rates.",
+          "he": "אתם עוברים מדינה ובודקים יוקר מחיה ושכר מקביל בעיר יעד, ולא רק שער המרה יבש.",
+          "es": "Evalúas mudarte a otro país y comparas coste de vida real y salario equivalente.",
+          "fr": "Vous comparez le coût de la vie réel et le salaire équivalent entre deux métropoles.",
+          "ar": "تنتقل لمدينة أخرى وتقارن القوة الشرائية الفعلية وتكلفة السكن.",
+          "ru": "Вы оцениваете переезд и сравниваете реальную стоимость жизни, а не только биржевой курс валют."
+        }
+      },
+      {
+        "targetId": "inflation",
+        "whenToUse": {
+          "en": "You want to track how one currency loses purchasing power over future years due to CPI inflation.",
+          "he": "ברצונכם לבדוק שחיקה עתידית של ערך הכסף כתוצאה מאינפלציה שנתית.",
+          "es": "Analizas la pérdida de poder adquisitivo de una moneda a lo largo de los años.",
+          "fr": "Vous mesurez l'érosion future d'une devise sous l'effet de l'inflation.",
+          "ar": "تقيس تراجع القوة الشرائية للعملة مستقبلاً بسبب التضخم.",
+          "ru": "Вам нужно оценить обесценение одной валюты во времени из-за инфляции."
+        }
+      }
+    ]
+  },
+  "bmi": {
+    "currentRole": {
+      "en": "Choose this calculator for a fast WHO weight-to-height screening score and recommended healthy weight range.",
+      "he": "בחרו במחשבון זה לקבלת ציון סינון תקני לפי ארגון הבריאות העולמי (WHO) וטווח משקל מומלץ לגובה.",
+      "es": "Úsala para obtener tu índice de masa corporal (OMS) y el rango de peso saludable para tu estatura.",
+      "fr": "À utiliser pour obtenir votre indice OMS et votre zone de poids santé selon votre taille.",
+      "ar": "استخدمها لمعرفة تصنيف كتلة الجسم حسب منظمة الصحة العالمية ونطاق الوزن المثالي.",
+      "ru": "Используйте для быстрой оценки ИМТ по шкале ВОЗ и определения здорового диапазона веса для вашего роста."
+    },
+    "alternatives": [
+      {
+        "targetId": "bmr",
+        "whenToUse": {
+          "en": "You already know your weight goal and need exact daily TDEE calories for fat loss or muscle gain.",
+          "he": "אתם כבר יודעים את היעד ורוצים יעד קלורי יומי מדויק לחיטוב, שמירה או עלייה במסה.",
+          "es": "Ya conoces tu objetivo y necesitas tu consumo calórico diario (BMR / TDEE).",
+          "fr": "Vous cherchez vos besoins caloriques quotidiens précis pour maigrir ou prendre du muscle.",
+          "ar": "تريد معرفة احتياجك اليومي الدقيق من السعرات الحرارية للتنشيف أو التضخيم.",
+          "ru": "Вы хотите рассчитать точную суточную норму калорий (BMR и TDEE) для похудения или набора массы."
+        }
+      },
+      {
+        "targetId": "water-intake",
+        "whenToUse": {
+          "en": "You want a personalized daily hydration target in liters and cups based on weight and exercise.",
+          "he": "תרצו לחשב כמה ליטרים של מים עליכם לשתות ביום לפי המשקל והאימונים.",
+          "es": "Quieres calcular los litros diarios de agua recomendados según tu peso y actividad.",
+          "fr": "Vous calculez vos besoins quotidiens en hydratation selon votre poids.",
+          "ar": "تريد حساب كمية شرب الماء اليومية المناسبة لوزنك ونشاطك.",
+          "ru": "Нужно рассчитать индивидуальную дневную норму воды в литрах с учетом веса и тренировок."
+        }
+      }
+    ]
+  },
+  "bmr": {
+    "currentRole": {
+      "en": "Choose this calculator to compute resting metabolic burn (Mifflin-St Jeor BMR) and activity-adjusted daily calorie targets (TDEE).",
+      "he": "בחרו בכלי זה לחישוב קצב חילוף חומרים במנוחה (BMR) ויעד קלורי יומי מותאם פעילות (TDEE) לתפריט תזונה.",
+      "es": "Úsala para calcular tu metabolismo basal (Mifflin-St Jeor) y gasto calórico diario según actividad física.",
+      "fr": "À utiliser pour estimer votre métabolisme de base et votre dépense calorique quotidienne (TDEE).",
+      "ar": "استخدمها لحساب معدل الأيض الأساسي والسعرات اليومية المطلوبة وفق مستوى النشاط.",
+      "ru": "Используйте для расчета базового обмена (BMR) и суточной калорийности рациона (TDEE) под вашу активность."
+    },
+    "alternatives": [
+      {
+        "targetId": "bmi",
+        "whenToUse": {
+          "en": "You want to check where your current height and weight sit within WHO adult weight classifications.",
+          "he": "ברצונכם לבדוק את מדד מסת הגוף (BMI) וטווח המשקל התקני לגובה שלכם.",
+          "es": "Quieres comprobar primero tu categoría de peso saludable OMS según peso y estatura.",
+          "fr": "Vous vérifiez d'abord votre indice de masse corporelle (IMC) et zone de poids santé.",
+          "ar": "تريد فحص مؤشر كتلة الجسم وتصنيف الوزن الصحي أولاً.",
+          "ru": "Сначала хотите проверить индекс массы тела и границы нормы веса для вашего роста."
+        }
+      },
+      {
+        "targetId": "water-intake",
+        "whenToUse": {
+          "en": "You are dialing in daily hydration alongside your nutrition and training calorie plan.",
+          "he": "רוצים להתאים גם את כמות שתיית המים היומית למשקל הגוף ולמשך האימון.",
+          "es": "Complementas tu plan calórico calculando tu hidratación diaria en litros.",
+          "fr": "Vous complétez votre programme nutritionnel avec votre objectif d'hydratation.",
+          "ar": "تكمل خطتك الغذائية بحساب كمية الماء اليومية المطلوبة.",
+          "ru": "Вы дополняете план питания расчетом оптимального дневного объема воды."
+        }
+      }
+    ]
+  },
+  "water-intake": {
+    "currentRole": {
+      "en": "Choose this calculator to determine daily water needs adjusted for body weight, workout duration, and hot climate.",
+      "he": "בחרו בכלי זה לחישוב יעד שתייה יומי מותאם אישית לפי משקל הגוף, משך האימון ומזג האוויר.",
+      "es": "Úsala para calcular tus requerimientos diarios de agua según peso, ejercicio y clima.",
+      "fr": "À utiliser pour calculer vos apports en eau selon poids, durée de sport et climat.",
+      "ar": "استخدمها لحساب احتياجك اليومي من الماء حسب الوزن والرياضة والطقس.",
+      "ru": "Используйте для расчета нормы воды в сутки с поправкой на вес, тренировки и климат."
+    },
+    "alternatives": [
+      {
+        "targetId": "bmr",
+        "whenToUse": {
+          "en": "You also need daily energy and calorie intake targets for weight management.",
+          "he": "רוצים לחשב גם יעד קלוריות יומי לירידה או שמירה על המשקל.",
+          "es": "También necesitas calcular tu gasto calórico diario (BMR / TDEE).",
+          "fr": "Vous souhaitez également estimer votre dépense énergétique quotidienne.",
+          "ar": "تحتاج أيضاً لحساب احتياجك اليومي من السعرات الحرارية.",
+          "ru": "Вам также нужен расчет суточной нормы калорий (BMR / TDEE)."
+        }
+      },
+      {
+        "targetId": "pregnancy-calculator",
+        "whenToUse": {
+          "en": "You are tracking gestational weeks, trimesters, and prenatal hydration milestones during pregnancy.",
+          "he": "נמצאות בהריון ורוצות לעקוב אחר שבועות ההריון, הטרימסטרים ואבני הדרך השבועיות.",
+          "es": "Estás embarazada y quieres seguir las semanas de gestación y fechas clave.",
+          "fr": "Vous suivez les semaines de grossesse, trimestres et examens clés.",
+          "ar": "تتابعين أسابيع الحمل والأثلاث وموعد الولادة المتوقع.",
+          "ru": "Вы отслеживаете недели беременности, триместры и дату родов."
+        }
+      }
+    ]
+  },
+  "sleep-calculator": {
+    "currentRole": {
+      "en": "Choose this calculator to plan bedtimes or wake-up alarms aligned with complete 90-minute REM sleep cycles.",
+      "he": "בחרו בכלי זה למציאת שעות שינה והתעוררות אופטימליות בסיום מחזור שינה טבעי של 90 דקות.",
+      "es": "Úsala para planificar la hora ideal de dormir o despertar al final de ciclos de 90 minutos.",
+      "fr": "À utiliser pour caler coucher et réveil sur des cycles complets de sommeil de 90 minutes.",
+      "ar": "استخدمها لتحديد أفضل موعد للنوم أو الاستيقاظ وفق دورات النوم الطبيعية (90 دقيقة).",
+      "ru": "Используйте для подбора времени сна и пробуждения по 90-минутным циклам быстрого сна."
+    },
+    "alternatives": [
+      {
+        "targetId": "water-intake",
+        "whenToUse": {
+          "en": "You are optimizing daily wellness habits with personalized hydration targets.",
+          "he": "משלבים גם מעקב אחר כמות שתיית המים המומלצת לאנרגיה וערנות יומית.",
+          "es": "Quieres complementar tu descanso con tu objetivo diario de hidratación.",
+          "fr": "Vous complétez votre hygiène de sommeil par vos besoins d'hydratation.",
+          "ar": "تريد استكمال روتينك الصحي بحساب احتياجك اليومي من الماء.",
+          "ru": "Вы дополняете режим восстановления расчетом суточной нормы воды."
+        }
+      },
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You need exact calendar days or working business days between dates rather than hourly sleep timing.",
+          "he": "נדרש חישוב ימים קלנדריים או ימי עסקים בין תאריכים בלוח השנה.",
+          "es": "Necesitas contar días exactos o días laborables entre dos fechas del calendario.",
+          "fr": "Vous devez calculer un nombre exact de jours calendaires ou ouvrés.",
+          "ar": "تحتاج حساب عدد الأيام أو أيام العمل بين تاريخين في التقويم.",
+          "ru": "Нужен подсчет календарных или рабочих дней между двумя датами."
+        }
+      }
+    ]
+  },
+  "pregnancy-calculator": {
+    "currentRole": {
+      "en": "Choose this calculator to compute gestational age, due date (EDD), trimester progress, and weekly fetal milestones from LMP, conception, or IVF transfer.",
+      "he": "בחרו בכלי זה למעקב מלא אחר גיל ההריון, תאריך לידה משוער ולוח בדיקות לפי וסת אחרונה, התעברות או IVF.",
+      "es": "Úsala para calcular edad gestacional, fecha probable de parto y calendario por última regla, concepción o FIV.",
+      "fr": "À utiliser pour estimer terme, semaine de grossesse et étapes clés selon DDR, conception ou FIV.",
+      "ar": "استخدميها لحساب عمر الحمل وموعد الولادة ومراحل الجنين حسب آخر دورة أو التلقيح.",
+      "ru": "Используйте для определения срока беременности, триместра и ПДР по ПДМ, дате зачатия или переноса ЭКО."
+    },
+    "alternatives": [
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You simply want the exact number of days, weeks, or business days between any two calendar dates.",
+          "he": "נדרש חישוב כללי של הפרש ימים ושבועות בין שני תאריכים ללא מדדים קליניים.",
+          "es": "Solo quieres contar días o semanas exactas entre dos fechas cualquiera.",
+          "fr": "Vous souhaitez juste connaître le nombre de jours ou semaines entre deux dates.",
+          "ar": "تريد فقط حساب عدد الأيام أو الأسابيع بين أي تاريخين.",
+          "ru": "Нужен просто точный подсчет дней или недель между двумя произвольными датами."
+        }
+      },
+      {
+        "targetId": "bmi",
+        "whenToUse": {
+          "en": "You want baseline adult height-to-weight Body Mass Index tracking.",
+          "he": "רוצים לבדוק מדד BMI בסיסי לפי גובה ומשקל.",
+          "es": "Buscas verificar el Índice de Masa Corporal (IMC) según altura y peso.",
+          "fr": "Vous calculez l'indice de masse corporelle (IMC) standard.",
+          "ar": "تريد حساب مؤشر كتلة الجسم الأساسي وفق الطول والوزن.",
+          "ru": "Нужно рассчитать стандартный индекс массы тела (ИМТ) по росту и весу."
+        }
+      }
+    ]
+  },
+  "percentage": {
+    "currentRole": {
+      "en": "Choose this calculator for multi-mode percentage math: X% of Y, what % X is of Y, percentage change, and reverse pre-discount prices.",
+      "he": "בחרו במחשבון זה לכל חישובי האחוזים: כמה זה X% מתוך Y, שיעור שינוי, הנחות וחישוב אחוז הפוך.",
+      "es": "Úsala para todo tipo de porcentajes: X% de Y, variación porcentual, descuentos y precio original inverso.",
+      "fr": "À utiliser pour tout calcul de pourcentage : part, variation en %, remise et prix initial.",
+      "ar": "استخدمها لكافة حسابات النسب المئوية: النسبة من رقم، نسبة التغيير، والخصومات العكسية.",
+      "ru": "Используйте для всех операций с процентами: процент от числа, рост/падение в % и обратный расчет до скидки."
+    },
+    "alternatives": [
+      {
+        "targetId": "vat",
+        "whenToUse": {
+          "en": "You specifically need regional VAT/sales tax presets (17%, 18%, 20%, 21%) with instant net/gross toggle.",
+          "he": "אתם מחשבים מע״מ לחשבונית ונדרשים מעברי נטו/ברוטו בשיעורי מס מוכנים.",
+          "es": "Calculas específicamente el IVA o impuestos sobre facturas en neto o bruto.",
+          "fr": "Vous devez ajouter ou extraire la TVA sur des montants HT et TTC.",
+          "ar": "تحسب ضريبة القيمة المضافة تحديداً على الفواتير.",
+          "ru": "Нужно именно начислить или выделить НДС по типовым налоговым ставкам."
+        }
+      },
+      {
+        "targetId": "margin",
+        "whenToUse": {
+          "en": "You are pricing inventory and need to distinguish retail Gross Margin from Cost Markup.",
+          "he": "אתם מתמחרים סחורה בעסק וצריכים להבחין בין Margin ל-Markup.",
+          "es": "Calculas precios comerciales diferenciando margen bruto de markup.",
+          "fr": "Vous fixez vos tarifs en distinguant taux de marge et coefficient multiplicateur.",
+          "ar": "تسعّر منتجات وتريد التمييز بين هامش الربح ونسبة الزيادة.",
+          "ru": "Вы рассчитываете торговую цену с разграничением маржи и наценки."
+        }
+      }
+    ]
+  },
+  "unit": {
+    "currentRole": {
+      "en": "Choose this converter for everyday length, weight, and temperature switches (meters/feet, km/miles, kg/lbs, Celsius/Fahrenheit).",
+      "he": "בחרו בממיר זה להמרות יומיומיות מהירות של אורך, משקל וטמפרטורה (ק״ג/פאונד, מטר/רגל, צלזיוס/פרנהייט).",
+      "es": "Úsala para conversiones cotidianas rápidas de longitud, peso y temperatura.",
+      "fr": "À utiliser pour les conversions courantes de longueur, masse et température.",
+      "ar": "استخدمها للتحويلات اليومية السريعة للطول والوزن ودرجة الحرارة.",
+      "ru": "Используйте для бытовых переводов длины, веса и температуры (метры, мили, кг, фунты, °C/°F)."
+    },
+    "alternatives": [
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You need physics or engineering units such as Pressure (PSI/Bar/Pa), Energy (kWh/BTU/J), Torque, Flow Rate, Viscosity, or Bandwidth.",
+          "he": "נדרשות יחידות מדעיות והנדסיות כגון לחץ, אנרגיה, הספק, מומנט, ספיקה, צמיגות או רוחב פס.",
+          "es": "Necesitas unidades técnicas de presión, energía, potencia, fuerza, par o ancho de banda.",
+          "fr": "Vous convertissez des grandeurs scientifiques : pression, énergie, couple, débit ou viscosité.",
+          "ar": "تحتاج وحدات علمية وهندسية مثل الضغط والطاقة والعزم والتدفق.",
+          "ru": "Требуются инженерные величины: давление, энергия, мощность, сила, крутящий момент или вязкость."
+        }
+      },
+      {
+        "targetId": "currency-converter",
+        "whenToUse": {
+          "en": "You want live market foreign-exchange rates rather than physical measurement units.",
+          "he": "אתם ממירים מטבעות זרים (דולר, יורו, שקל) ולא יחידות מידה פיזיות.",
+          "es": "Conviertes divisas financieras en vivo en lugar de unidades físicas.",
+          "fr": "Vous convertissez des devises financières plutôt que des unités physiques.",
+          "ar": "تحوّل عملات مالية بأسعار الصرف بدلاً من وحدات القياس.",
+          "ru": "Нужна конвертация мировых валют по актуальному курсу вместо физических мер."
+        }
+      }
+    ]
+  },
+  "scientific-unit-engine": {
+    "currentRole": {
+      "en": "Choose this engine for engineering and physics conversions across Pressure, Energy, Power, Force, Torque, Flow Rate, Viscosity, Bandwidth, and Typography.",
+      "he": "בחרו במנוע זה להמרות הנדסיות ומדעיות בדיוק גבוה: לחץ, אנרגיה, הספק, כוח, מומנט, ספיקה, צמיגות ותקשורת.",
+      "es": "Motor técnico para convertir presión, energía, potencia, fuerza, par, caudal, viscosidad y ancho de banda.",
+      "fr": "Moteur scientifique pour convertir pression, énergie, puissance, force, couple, débit et viscosité.",
+      "ar": "محرك متقدم لتحويل وحدات الضغط والطاقة والقدرة والقوة والعزم والتدفق واللزوجة.",
+      "ru": "Инженерный конвертер для давления, энергии, мощности, силы, крутящего момента, расхода, вязкости и пропускной способности."
+    },
+    "alternatives": [
+      {
+        "targetId": "unit",
+        "whenToUse": {
+          "en": "You only want a quick everyday switch for km/miles, kg/lbs, meters/feet, or Celsius/Fahrenheit.",
+          "he": "צריך רק המרה יומיומית מהירה בין ק״ג לפאונד, מטר לרגל או צלזיוס לפרנהייט.",
+          "es": "Solo necesitas conversiones cotidianas rápidas de distancia, peso o temperatura.",
+          "fr": "Vous cherchez juste une conversion simple de longueur, poids ou température.",
+          "ar": "تحتاج فقط تحويلاً سريعاً للطول أو الوزن أو الحرارة.",
+          "ru": "Нужен лишь простой бытовой перевод веса, расстояния или температуры."
+        }
+      },
+      {
+        "targetId": "peltier-cooling",
+        "whenToUse": {
+          "en": "You are sizing a thermoelectric cooler (TEC) module to compute heat pumping capacity (Qc) and COP.",
+          "he": "אתם מתכננים מערכת קירור אלקטרונית ורוצים לחשב Qc ונצילות COP של רכיב פלטייה.",
+          "es": "Diseñas refrigeración termoeléctrica Peltier y calculas capacidad Qc y eficiencia COP.",
+          "fr": "Vous dimensionnez un module Peltier (capacité thermique Qc et rendement COP).",
+          "ar": "تصمم تبريداً كهروحرارياً وتريد حساب سعة التبريد ومعامل الأداء COP.",
+          "ru": "Вы рассчитываете термоэлектрический охладитель Пельтье: мощность Qc и эффективность COP."
+        }
+      }
+    ]
+  },
+  "z-score": {
+    "currentRole": {
+      "en": "Choose this calculator for normal distribution Z-scores, cumulative probabilities P(Z < z), p-values, population percentiles, and Bell Curve visualization.",
+      "he": "בחרו בכלי זה לחישוב ציון תקן Z, אחוזונים, הסתברויות זנב בעקומת גאוס והמרה הפוכה מציון תקן לערך גולמי.",
+      "es": "Úsala para puntuaciones Z de distribución normal, percentiles, valores p y curva de campana.",
+      "fr": "À utiliser pour les scores Z, probabilités cumulées, percentiles et courbe en cloche gaussienne.",
+      "ar": "استخدمها لحساب الدرجة المعيارية Z والاحتمالات التراكمية والرتب المئينية ومنحنى الجرس.",
+      "ru": "Используйте для Z-оценки, p-значений, процентилей нормального распределения и графика кривой Гаусса."
+    },
+    "alternatives": [
+      {
+        "targetId": "linear-regression",
+        "whenToUse": {
+          "en": "You have paired (X, Y) data points and want a best-fit line y = mx + b, Pearson r, and R².",
+          "he": "יש לכם זוגות נתונים (X, Y) ורוצים למצוא קו מגמה לינארי ומקדם מתאם r / R².",
+          "es": "Tienes pares de datos (X, Y) y necesitas ajustar una recta y = mx + b y correlación R².",
+          "fr": "Vous avez des couples (X, Y) pour tracer une régression linéaire et mesurer R².",
+          "ar": "لديك أزواج بيانات (X, Y) وتريد إيجاد خط الانحدار ومعامل الارتباط.",
+          "ru": "У вас есть таблица пар (X, Y), и нужно построить линию тренда и найти R²."
+        }
+      },
+      {
+        "targetId": "percentage",
+        "whenToUse": {
+          "en": "You need basic percentage shares or discounts without standard deviation statistics.",
+          "he": "מדובר בחישוב אחוזים פשוט ללא סטיית תקן או התפלגות נורמלית.",
+          "es": "Solo necesitas porcentajes básicos sin estadística inferencial.",
+          "fr": "Vous cherchez un simple calcul de pourcentage sans statistique.",
+          "ar": "تحتاج فقط حساب نسب مئوية بسيطة دون إحصاء معياري.",
+          "ru": "Нужны обычные проценты или скидки без статистических распределений."
+        }
+      }
+    ]
+  },
+  "linear-regression": {
+    "currentRole": {
+      "en": "Choose this calculator to fit an Ordinary Least Squares trendline y = mx + b with Pearson correlation r, R², and interactive scatter plot.",
+      "he": "בחרו בכלי זה לחישוב רגרסיה לינארית y = mx + b, מקדם מתאם פירסון r, שונות מוסברת R² וגרף פיזור.",
+      "es": "Úsala para calcular la recta de mínimos cuadrados y = mx + b, correlación de Pearson y R².",
+      "fr": "À utiliser pour ajuster une droite de régression y = mx + b, obtenir r, R² et le nuage de points.",
+      "ar": "استخدمها لحساب معادلة الانحدار الخطي ومعامل ارتباط بيرسون و R² مع مخطط التشتت.",
+      "ru": "Используйте для построения регрессии методом наименьших квадратов (y = mx + b), расчета r и R²."
+    },
+    "alternatives": [
+      {
+        "targetId": "z-score",
+        "whenToUse": {
+          "en": "You are analyzing a single variable's mean, standard deviation, and normal distribution percentile.",
+          "he": "אתם בודקים משתנה אחד בלבד ביחס לממוצע, סטיית תקן וציון תקן Z.",
+          "es": "Analizas una sola variable frente a su media, desviación estándar y percentil.",
+          "fr": "Vous étudiez une seule variable avec sa moyenne, son écart-type et son percentile.",
+          "ar": "تحلل متغيراً واحداً فقط لحساب درجته المعيارية Z والرتبة المئينية.",
+          "ru": "Вы оцениваете одну величину относительно среднего и стандартного отклонения (Z-оценка)."
+        }
+      },
+      {
+        "targetId": "linear-system",
+        "whenToUse": {
+          "en": "You have two exact deterministic equations and want their exact algebraic intersection (x, y).",
+          "he": "יש שתי משוואות מדויקות למציאת נקודת החיתוך (x, y) ולא נתונים סטטיסטיים רועשים.",
+          "es": "Resuelves dos ecuaciones exactas para encontrar su punto exacto de intersección.",
+          "fr": "Vous résolvez deux équations linéaires exactes pour trouver leur intersection.",
+          "ar": "تحل معادلتين خطيتين محددتين لإيجاد نقطة تقاطعهما بالضبط.",
+          "ru": "Вы решаете точную систему из двух линейных уравнений для поиска точки пересечения."
+        }
+      }
+    ]
+  },
+  "quadratic-equation": {
+    "currentRole": {
+      "en": "Choose this solver for ax² + bx + c = 0 equations to compute the discriminant, real or complex roots, parabola vertex, and curve graph.",
+      "he": "בחרו בכלי זה לפתרון משוואה ריבועית, חישוב דלתא (דיסקרימיננטה), שורשים ממשיים או מרוכבים וקודקוד פרבולה.",
+      "es": "Úsala para resolver ax² + bx + c = 0 con discriminante, raíces reales o complejas y vértice.",
+      "fr": "À utiliser pour résoudre ax² + bx + c = 0 : discriminant Δ, racines réelles/complexes et sommet.",
+      "ar": "استخدمها لحل المعادلات التربيعية وإيجاد المميز والجذور الحقيقية أو المركبة ورأس القطع المكافئ.",
+      "ru": "Используйте для решения квадратных уравнений: дискриминант, действительные или комплексные корни и вершина параболы."
+    },
+    "alternatives": [
+      {
+        "targetId": "linear-system",
+        "whenToUse": {
+          "en": "You are solving two first-degree equations with two unknowns (x, y) rather than a degree-2 parabola.",
+          "he": "מדובר במערכת של שתי משוואות לינאריות ב-2 נעלמים ולא במשוואה ריבועית.",
+          "es": "Resuelves un sistema de dos ecuaciones lineales con dos incógnitas (x, y).",
+          "fr": "Vous résolvez un système de deux équations linéaires à deux inconnues.",
+          "ar": "تحل نظام معادلتين خطيتين بمجهولين بدلاً من معادلة تربيعية.",
+          "ru": "Вам нужно решить систему из двух линейных уравнений с двумя неизвестными."
+        }
+      },
+      {
+        "targetId": "complex-numbers",
+        "whenToUse": {
+          "en": "You want to perform full arithmetic, polar Euler conversion, and De Moivre powers on complex numbers (a + bi).",
+          "he": "כבר יש מספר מרוכב (a + bi) ונדרשות פעולות כפל, הצגה קוטבית וחזקות דה-מואבר.",
+          "es": "Operas directamente con números complejos en forma binómica, polar y de Euler.",
+          "fr": "Vous effectuez des opérations algébriques ou polaires directement sur des complexes.",
+          "ar": "تريد إجراء عمليات حسابية أو تحويلات قطبية على الأعداد المركبة مباشرة.",
+          "ru": "Нужны операции с комплексными числами: алгебра, полярная форма, модуль и формула Муавра."
+        }
+      }
+    ]
+  },
+  "linear-system": {
+    "currentRole": {
+      "en": "Choose this solver to find the exact (x, y) solution to two simultaneous linear equations using Cramer's rule determinants and plotted lines.",
+      "he": "בחרו בכלי זה לפתרון מערכת של 2 משוואות לינאריות בשני נעלמים לפי כלל קרמר כולל הצגה גרפית של הישרים.",
+      "es": "Úsala para resolver sistemas 2×2 por la regla de Cramer y visualizar la intersección de rectas.",
+      "fr": "À utiliser pour résoudre un système 2×2 via les déterminants de Cramer avec graphique des droites.",
+      "ar": "استخدمها لحل نظام معادلتين (2×2) بقاعدة كرامر مع الرسم البياني لتقاطع المستقيمين.",
+      "ru": "Используйте для точного решения систем 2×2 методом Крамера с графиком пересечения прямых."
+    },
+    "alternatives": [
+      {
+        "targetId": "matrix-calculator",
+        "whenToUse": {
+          "en": "You are working with 3×3 or larger matrices and need determinants, transposes, inverses, rank, or matrix multiplication.",
+          "he": "יש מטריצות גדולות מ-2×2 או צורך בהופכית, דטרמיננטה, דרגה וכפל מטריצות.",
+          "es": "Trabajas con matrices 3×3 o necesitas inversas, rango, traza y producto matricial.",
+          "fr": "Vous manipulez des matrices plus grandes (inverses, rang, trace et produits).",
+          "ar": "تتعامل مع مصفوفات أكبر أو تحتاج المعكوس والرتبة وضرب المصفوفات.",
+          "ru": "Вы работаете с матрицами 3×3 и более: определитель, обратная матрица, ранг и умножение."
+        }
+      },
+      {
+        "targetId": "quadratic-equation",
+        "whenToUse": {
+          "en": "Your equation contains an x² term forming a parabola.",
+          "he": "המשוואה כוללת x² (מעלה שנייה) ולא מערכת ישרים לינארית.",
+          "es": "Tu ecuación incluye un término cuadrático x².",
+          "fr": "Votre équation est du second degré (terme en x²).",
+          "ar": "المعادلة من الدرجة الثانية وتحتوي على x².",
+          "ru": "Ваше уравнение квадратное (содержит x²) и задает параболу."
+        }
+      }
+    ]
+  },
+  "matrix-calculator": {
+    "currentRole": {
+      "en": "Choose this calculator for full linear algebra operations: A×B multiplication, determinants, matrix inverses, transposes, trace, and rank.",
+      "he": "בחרו בכלי זה לפעולות אלגברה לינארית על מטריצות: כפל מטריצות, דטרמיננטה, הופכית, שחלוף, דרגה ועקבה.",
+      "es": "Úsala para multiplicar matrices y calcular determinante, inversa, traspuesta, rango y traza.",
+      "fr": "À utiliser pour le calcul matriciel : produit, déterminant, inverse, transposée, trace et rang.",
+      "ar": "استخدمها لعمليات المصفوفات: الضرب، المحدد، المعكوس، المنقول، الرتبة والأثر.",
+      "ru": "Используйте для линейной алгебры: умножение матриц, определитель, обратная матрица, транспонирование и ранг."
+    },
+    "alternatives": [
+      {
+        "targetId": "linear-system",
+        "whenToUse": {
+          "en": "You just need a quick (x, y) intersection and graphical line plot for a 2×2 system of equations.",
+          "he": "נדרש רק פתרון מהיר וגרף חיתוך למערכת של 2 משוואות ב-2 נעלמים.",
+          "es": "Solo buscas la solución gráfica (x, y) de dos ecuaciones simultáneas.",
+          "fr": "Vous résolvez simplement un système 2×2 avec représentation graphique.",
+          "ar": "تريد فقط حل معادلتين بمجهولين مع رسم بياني للتقاطع.",
+          "ru": "Вам нужно только быстрое решение и график для системы 2×2."
+        }
+      },
+      {
+        "targetId": "complex-numbers",
+        "whenToUse": {
+          "en": "Your math involves imaginary numbers (i), Argand diagrams, or Euler polar coordinates rather than matrices.",
+          "he": "החישוב עוסק במספרים מרוכבים (i), מישור ארגנד והצגה קוטבית.",
+          "es": "Trabajas con números imaginarios, plano complejo y forma polar.",
+          "fr": "Vos calculs portent sur les nombres complexes et le plan d'Argand.",
+          "ar": "تعمل على الأعداد التخيلية والمركبة بدلاً من المصفوفات.",
+          "ru": "Ваши вычисления связаны с мнимой единицей (i) и комплексными числами."
+        }
+      }
+    ]
+  },
+  "complex-numbers": {
+    "currentRole": {
+      "en": "Choose this calculator for complex arithmetic (a + bi), modulus/argument polar conversion, Euler form, De Moivre powers, and Argand vector plots.",
+      "he": "בחרו בכלי זה לחישובים במספרים מרוכבים, המרה להצגה קוטבית/אוילר, חזקות דה-מואבר ודיאגרמת ארגנד.",
+      "es": "Úsala para aritmética compleja, conversión polar/Euler, potencias de De Moivre y diagrama de Argand.",
+      "fr": "À utiliser pour l'arithmétique complexe, forme polaire/Euler, puissances de De Moivre et plan d'Argand.",
+      "ar": "استخدمها لحسابات الأعداد المركبة والتحويل القطبي وأويلر وقوى دي موافر.",
+      "ru": "Используйте для комплексных чисел: арифметика, полярная и форма Эйлера, формула Муавра и диаграмма Аргана."
+    },
+    "alternatives": [
+      {
+        "targetId": "quadratic-equation",
+        "whenToUse": {
+          "en": "You want to find where complex conjugate roots come from when solving ax² + bx + c = 0 with negative discriminant.",
+          "he": "רוצים לפתור משוואה ריבועית עם דלתא שלילית ולקבל את השורשים המרוכבים שלה.",
+          "es": "Buscas las raíces complejas resultantes de una ecuación cuadrática con discriminante negativo.",
+          "fr": "Vous cherchez les racines complexes d'une équation du second degré à discriminant négatif.",
+          "ar": "تريد إيجاد الجذور المركبة الناتجة عن معادلة تربيعية بمميز سالب.",
+          "ru": "Нужно найти комплексные корни конкретного квадратного уравнения при отрицательном дискриминанте."
+        }
+      },
+      {
+        "targetId": "triangle-solver",
+        "whenToUse": {
+          "en": "You are solving real geometric triangle angles, side lengths, and trigonometric laws.",
+          "he": "אתם פותרים משולש גיאומטרי ממשי (צלעות, זוויות ושטח) באמצעות טריגונומטריה.",
+          "es": "Resuelves lados y ángulos reales de un triángulo mediante trigonometría.",
+          "fr": "Vous calculez côtés et angles d'un triangle réel en trigonométrie.",
+          "ar": "تحسب أضلاع وزوايا مثلث هندسي حقيقي.",
+          "ru": "Вы решаете геометрический треугольник: стороны, углы и площадь."
+        }
+      }
+    ]
+  },
+  "triangle-solver": {
+    "currentRole": {
+      "en": "Choose this solver for SSS, SAS, or ASA triangles to find missing sides, angles, Heron area, inradius, and circumradius.",
+      "he": "בחרו בכלי זה לפתרון משולשים (SSS, SAS, ASA): מציאת צלעות, זוויות, שטח לפי הרון ומעגל חוסם/חסום.",
+      "es": "Úsala para resolver triángulos (lados, ángulos, área de Herón y radios inscrito y circunscrito).",
+      "fr": "À utiliser pour résoudre tout triangle : côtés, angles, aire de Héron et cercles inscrit/circonscrit.",
+      "ar": "استخدمها لحل المثلثات وإيجاد الأضلاع والزوايا والمساحة بصيغة هيرون.",
+      "ru": "Используйте для решения треугольников (стороны, углы, площадь по Герону, радиусы окружностей)."
+    },
+    "alternatives": [
+      {
+        "targetId": "circle-sector",
+        "whenToUse": {
+          "en": "Your geometry shape is a circular arc, pizza-slice sector, chord, or circle segment.",
+          "he": "הצורה ההנדסית היא מעגל, גזרה, קשת או מיתר ולא משולש.",
+          "es": "Tu problema trata sobre arcos, sectores circulares, cuerdas o segmentos de círculo.",
+          "fr": "Votre figure est un arc, un secteur circulaire, une corde ou un segment.",
+          "ar": "المسألة تتعلق بدائرة أو قطاع دائري أو طول قوس ووتر.",
+          "ru": "Ваша задача относится к кругу: длина дуги, площадь сектора, хорда или сегмент."
+        }
+      },
+      {
+        "targetId": "complex-numbers",
+        "whenToUse": {
+          "en": "You are computing vector magnitude and phase angles in the complex plane.",
+          "he": "אתם מחשבים מודולוס וזווית ארגומנט של מספרים מרוכבים במישור ארגנד.",
+          "es": "Calculas módulos y ángulos de fase en el plano complejo.",
+          "fr": "Vous calculez module et argument dans le plan complexe.",
+          "ar": "تحسب المقياس والزاوية للأعداد المركبة.",
+          "ru": "Вы вычисляете модуль и аргумент (угол) вектора на комплексной плоскости."
+        }
+      }
+    ]
+  },
+  "circle-sector": {
+    "currentRole": {
+      "en": "Choose this calculator to compute arc length, sector area, chord length, and circular segment area from radius and central angle.",
+      "he": "בחרו בכלי זה לחישוב אורך קשת, שטח גזרה, אורך מיתר ושטח מקטע מעגלי מרדיוס וזווית (מעלות/רדיאנים).",
+      "es": "Úsala para calcular longitud de arco, área de sector circular, cuerda y segmento desde radio y ángulo.",
+      "fr": "À utiliser pour calculer arc, secteur, corde et segment circulaire à partir du rayon et de l'angle.",
+      "ar": "استخدمها لحساب طول القوس ومساحة القطاع الدائري والوتر من نصف القطر والزاوية.",
+      "ru": "Используйте для расчета длины дуги, площади сектора, хорды и сегмента круга по радиусу и углу."
+    },
+    "alternatives": [
+      {
+        "targetId": "triangle-solver",
+        "whenToUse": {
+          "en": "You are solving polygonal triangles using Law of Sines, Law of Cosines, or Heron's formula.",
+          "he": "מדובר במשולש וזוויות פנים עם משפט הסינוסים, הקוסינוסים ונוסחת הרון.",
+          "es": "Resuelves un triángulo con ley de senos, cosenos o fórmula de Herón.",
+          "fr": "Vous résolvez un triangle avec les théorèmes des sinus, cosinus ou Héron.",
+          "ar": "تحل مثلثاً هندسياً بقانون الجيوب أو جيب التمام.",
+          "ru": "Вы решаете геометрический треугольник по теоремам синусов, косинусов или формуле Герона."
+        }
+      },
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You need multi-unit engineering conversions for energy, torque, pressure, or physics constants.",
+          "he": "נדרשות המרות הנדסיות של מומנט, לחץ, אנרגיה והספק.",
+          "es": "Necesitas conversiones de ingeniería para par, presión, energía o potencia.",
+          "fr": "Vous convertissez des unités techniques de couple, pression ou énergie.",
+          "ar": "تحتاج تحويل وحدات هندسية مثل العزم والضغط والطاقة.",
+          "ru": "Требуется перевод физических и инженерных величин (давление, энергия, момент)."
+        }
+      }
+    ]
+  },
+  "base-converter": {
+    "currentRole": {
+      "en": "Choose this tool to translate integers accurately across Binary (Base 2), Octal (Base 8), Decimal (Base 10), Hexadecimal (Base 16), and any radix up to Base 36.",
+      "he": "בחרו בכלי זה להמרה מהירה של מספרים בין בסיס בינארי, אוקטלי, עשרוני, הקסדצימלי וכל בסיס בין 2 ל-36.",
+      "es": "Úsala para convertir enteros entre binario, octal, decimal, hexadecimal y cualquier base hasta 36.",
+      "fr": "À utiliser pour convertir des entiers entre binaire, octal, décimal, hexadécimal et toute base 2–36.",
+      "ar": "استخدمها لتحويل الأعداد الصحيحة بين الثنائي والثماني والعشري والسداسي عشر وأي أساس حتى 36.",
+      "ru": "Используйте для перевода целых чисел между двоичной, восьмеричной, десятичной, шестнадцатеричной и любыми системами с основанием 2–36."
+    },
+    "alternatives": [
+      {
+        "targetId": "bitwise-calculator",
+        "whenToUse": {
+          "en": "You need to evaluate bit-level AND, OR, XOR, NOT, or bit shifts (<<, >>) on 8/16/32-bit masks.",
+          "he": "צריך לבצע פעולות לוגיות על ביטים (AND, OR, XOR, NOT) והזזות סיביות (<<, >>) ב-8/16/32 ביט.",
+          "es": "Necesitas aplicar compuertas bit a bit AND, OR, XOR, NOT o desplazamientos.",
+          "fr": "Vous devez exécuter des opérations logiques bit à bit (AND, OR, XOR, décalages).",
+          "ar": "تحتاج تنفيذ عمليات منطقية على البتات مثل AND و XOR والإزاحة.",
+          "ru": "Требуются побитовые логические операции AND, OR, XOR, NOT и битовые сдвиги << >>."
+        }
+      },
+      {
+        "targetId": "download-time",
+        "whenToUse": {
+          "en": "You are converting file sizes (MB/GB) and Mbps internet speeds into network transfer duration.",
+          "he": "ברצונכם לחשב כמה זמן תימשך הורדת קובץ לפי מהירות האינטרנט במגה-ביט לשנייה.",
+          "es": "Calculas el tiempo de transferencia de archivos según megabits por segundo.",
+          "fr": "Vous estimez le temps de transfert d'un fichier selon votre débit internet.",
+          "ar": "تحسب وقت تنزيل ملف حسب سرعة الإنترنت.",
+          "ru": "Нужно посчитать время скачивания файла по размеру и скорости интернет-канала."
+        }
+      }
+    ]
+  },
+  "bitwise-calculator": {
+    "currentRole": {
+      "en": "Choose this tool for binary bitmask debugging: AND, OR, XOR, NOT, and arithmetic/logical bit shifts across 8, 16, or 32-bit widths.",
+      "he": "בחרו בכלי זה לפענוח מסכות ביטים ושערים לוגיים (AND, OR, XOR, NOT, הזזות) ברוחב 8, 16 או 32 ביט.",
+      "es": "Úsala para depurar máscaras de bits, compuertas AND/OR/XOR/NOT y desplazamientos en 8/16/32 bits.",
+      "fr": "À utiliser pour tester masques binaires, opérateurs AND/OR/XOR/NOT et décalages 8/16/32 bits.",
+      "ar": "استخدمها لتجربة البوابات المنطقية على مستوى البتات وإزاحة البتات في أنظمة 8 و16 و32 بت.",
+      "ru": "Используйте для отладки битовых масок: AND, OR, XOR, NOT и сдвиги << >> в 8, 16 или 32-битном представлении."
+    },
+    "alternatives": [
+      {
+        "targetId": "base-converter",
+        "whenToUse": {
+          "en": "You only want to convert a single number across Binary, Octal, Decimal, Hex, or Base 2–36.",
+          "he": "רוצים רק להמיר מספר בודד בין בינארי, עשרוני והקסדצימלי או בסיס מותאם.",
+          "es": "Solo quieres convertir un número entre binario, octal, decimal o hexadecimal.",
+          "fr": "Vous souhaitez juste convertir un nombre entre binaire, décimal et hexadécimal.",
+          "ar": "تريد فقط تحويل عدد واحد بين الأنظمة الثنائي والعشري والسداسي عشر.",
+          "ru": "Вам нужно только перевести одно число между двоичной, десятичной и hex-системами."
+        }
+      },
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You are converting data storage/bandwidth units (Bytes, Bits, MiB, Gbps) or physical units.",
+          "he": "ממירים יחידות אחסון ורוחב פס (Bytes, MiB, Gbps) או גדלים פיזיקליים.",
+          "es": "Conviertes unidades de almacenamiento, ancho de banda o magnitudes físicas.",
+          "fr": "Vous convertissez des débits réseau, capacités mémoire ou grandeurs physiques.",
+          "ar": "تحول وحدات التخزين وسرعة الشبكة أو الوحدات الفيزيائية.",
+          "ru": "Нужен перевод единиц памяти, пропускной способности сети или физических величин."
+        }
+      }
+    ]
+  },
+  "download-time": {
+    "currentRole": {
+      "en": "Choose this calculator to convert internet Mbps/Gbps bandwidth and GB/TB file sizes into exact transfer hours, minutes, and seconds.",
+      "he": "בחרו בכלי זה כדי לחשב כמה זמן ייקח להוריד או לגבות קובץ לפי גודלו (MB/GB) ומהירות הקו (Mbps/Gbps).",
+      "es": "Úsala para calcular horas y minutos exactos de descarga según el tamaño del archivo y tu velocidad Mbps.",
+      "fr": "À utiliser pour estimer le temps exact de téléchargement selon la taille du fichier et le débit Mbps.",
+      "ar": "استخدمها لحساب الوقت الدقيق لتنزيل أو رفع الملفات حسب الحجم وسرعة الإنترنت.",
+      "ru": "Используйте для точного расчета времени передачи файла по его объему (ГБ) и скорости сети (Мбит/с)."
+    },
+    "alternatives": [
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You want pure conversion between bits, bytes, KB, KiB, MB, MiB, GB, and Mbps/MBps without transfer duration.",
+          "he": "נדרשת רק המרת יחידות אחסון ורוחב פס (Bit מול Byte, MiB מול MB) ללא זמני העברה.",
+          "es": "Solo quieres convertir entre bits, bytes, MiB, GB y Mbps.",
+          "fr": "Vous convertissez simplement bits, octets, Mio, Go et débits.",
+          "ar": "تريد فقط التحويل بين البت والبايت ووحدات التخزين والسرعة.",
+          "ru": "Нужна чистая конвертация битов, байтов, МиБ, ГБ и Мбит/с без расчета времени."
+        }
+      },
+      {
+        "targetId": "peltier-cooling",
+        "whenToUse": {
+          "en": "You are evaluating hardware thermal cooling power (Qc / COP) rather than network file transfer.",
+          "he": "אתם בודקים חישוב הנדסי של קירור חומרה ורכיב פלטייה.",
+          "es": "Calculas refrigeración térmica de hardware (módulos Peltier).",
+          "fr": "Vous dimensionnez le refroidissement thermique d'un composant matériel.",
+          "ar": "تحسب قدرات التبريد الحراري للأجهزة الإلكترونية.",
+          "ru": "Вы проектируете охлаждение электроники с помощью элементов Пельтье."
+        }
+      }
+    ]
+  },
+  "peltier-cooling": {
+    "currentRole": {
+      "en": "Choose this calculator for thermoelectric cooler (TEC) thermodynamics: cooling capacity Qc, waste heat Qh, electrical draw, and Coefficient of Performance (COP).",
+      "he": "בחרו בכלי זה לתכנון מודול קירור תרמואלקטרי (Peltier): קיבולת קירור Qc, חום נפלט Qh, הספק חשמלי ויעילות COP.",
+      "es": "Úsala para calcular capacidad frigorífica Qc, calor disipado Qh, potencia y eficiencia COP en módulos Peltier.",
+      "fr": "À utiliser pour modéliser un module Peltier : puissance frigorifique Qc, chaleur rejetée Qh et COP.",
+      "ar": "استخدمها لحساب سعة التبريد Qc والحرارة المطرودة والقدرة الكهربائية ومعامل الأداء لوحدات بيلتير.",
+      "ru": "Используйте для теплофизического расчета элементов Пельтье: мощность охлаждения Qc, сброс тепла Qh и КПД (COP)."
+    },
+    "alternatives": [
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You need to convert Watts, BTU/hr, Joules, Kelvins, or Pressure/Flow engineering units.",
+          "he": "רוצים להמיר יחידות הספק, אנרגיה (Watts / BTU / Joules) וטמפרטורה הנדסית.",
+          "es": "Necesitas convertir vatios, BTU/h, julios u otras magnitudes físicas.",
+          "fr": "Vous convertissez watts, BTU/h, joules ou pressions.",
+          "ar": "تحتاج تحويل وحدات الطاقة والقدرة مثل واط وBTU والجول.",
+          "ru": "Требуется перевод ватт, БТЕ/ч, джоулей, градусов и других физических величин."
+        }
+      },
+      {
+        "targetId": "download-time",
+        "whenToUse": {
+          "en": "You are calculating file download speeds and network bandwidth timing instead of thermal hardware.",
+          "he": "עוברים לחישוב זמני העברת נתונים ומהירות אינטרנט.",
+          "es": "Calculas tiempos de descarga de red en lugar de disipación térmica.",
+          "fr": "Vous calculez des temps de transfert réseau plutôt que de la thermique.",
+          "ar": "تحسب أوقات تنزيل البيانات عبر الشبكة.",
+          "ru": "Вы рассчитываете время скачивания по сети, а не тепловую нагрузку."
+        }
+      }
+    ]
+  },
+  "tip": {
+    "currentRole": {
+      "en": "Choose this calculator for a super-fast, lightweight gratuity check and equal per-person split right at the table.",
+      "he": "בחרו בכלי זה לחישוב מהיר ומינימליסטי של אחוז טיפ וחלוקה שווה במסעדה תוך שניות.",
+      "es": "Úsala para un cálculo ultrarrápido de propina y división equitativa directamente en la mesa.",
+      "fr": "À utiliser pour calculer en quelques secondes un pourboire et partager l'addition à parts égales.",
+      "ar": "استخدمها لحساب الإكرامية وتقسيم الحساب بالتساوي في المطعم خلال ثوانٍ.",
+      "ru": "Используйте для моментального расчета чаевых и простого деления счета поровну за столом."
+    },
+    "alternatives": [
+      {
+        "targetId": "bill-splitter",
+        "whenToUse": {
+          "en": "You need detailed shared-expense splitting with custom party adjustments and item/tax clarity.",
+          "he": "צריך פיצול חשבון מפורט יותר עם בקרה על מס, טיפ וסך סועדים מרובה.",
+          "es": "Necesitas un desglose detallado para dividir gastos de grupo con propina e impuestos.",
+          "fr": "Vous voulez une répartition plus détaillée entre convives avec taxes et pourboire.",
+          "ar": "تحتاج تقسيماً أكثر تفصيلاً للفواتير الجماعية مع الضرائب والإكرامية.",
+          "ru": "Нужен более детальный калькулятор разделения группового счета с налогами и чаевыми."
+        }
+      },
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "You are splitting road-trip gasoline expenses by distance and fuel efficiency rather than a restaurant check.",
+          "he": "אתם מפצלים הוצאות דלק ונסיעה משותפת לפי קילומטראז׳ וצריכת רכב.",
+          "es": "Divides gastos de gasolina de un viaje por carretera entre pasajeros.",
+          "fr": "Vous partagez les frais d'essence d'un trajet en voiture.",
+          "ar": "تقسّم مصاريف الوقود لرحلة بالسيارة حسب المسافة.",
+          "ru": "Вы делите расходы на бензин в совместной поездке с учетом расстояния и расхода топлива."
+        }
+      }
+    ]
+  },
+  "bill-splitter": {
+    "currentRole": {
+      "en": "Choose this calculator for comprehensive group restaurant bill splitting with tax, tip percentages, and exact per-person totals.",
+      "he": "בחרו בכלי זה לפיצול מסודר של חשבונות קבוצתיים במסעדות ואירועים כולל טיפ ומס לכל סועד.",
+      "es": "Úsala para dividir cuentas de grupo en restaurantes con desglose de impuestos, propina y cuota individual.",
+      "fr": "À utiliser pour partager une addition de groupe avec taxes, pourboire et montant exact par convive.",
+      "ar": "استخدمها لتقسيم فواتير المطاعم الجماعية بدقة مع الضريبة والإكرامية وحصة كل فرد.",
+      "ru": "Используйте для подробного разделения ресторанного счета в компании с учетом налогов и чаевых."
+    },
+    "alternatives": [
+      {
+        "targetId": "tip",
+        "whenToUse": {
+          "en": "You just want the quickest single-screen tip percentage and split.",
+          "he": "רוצים מחשבון טיפ קצר ומהיר במיוחד במסך אחד פשוט.",
+          "es": "Solo quieres calcular la propina de la forma más rápida posible.",
+          "fr": "Vous cherchez juste le calcul de pourboire le plus rapide.",
+          "ar": "تريد أسرع حساب بسيط للإكرامية في شاشة واحدة.",
+          "ru": "Нужен максимально быстрый и простой расчет чаевых в один клик."
+        }
+      },
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "You are calculating and splitting carpool fuel costs rather than dining bills.",
+          "he": "מחלקים הוצאות דלק ונסיעה ברכב ולא חשבון אוכל.",
+          "es": "Calculas y divides el coste de combustible de un viaje.",
+          "fr": "Vous partagez des frais d'essence de trajet.",
+          "ar": "تحسب وتقسّم تكلفة الوقود لرحلة.",
+          "ru": "Вы делите стоимость топлива за поездку, а не чек из ресторана."
+        }
+      }
+    ]
+  },
+  "fuel-split": {
+    "currentRole": {
+      "en": "Choose this calculator to compute total trip fuel cost from distance, L/100km or MPG, and pump price, then split evenly across passengers.",
+      "he": "בחרו בכלי זה לחישוב עלות הדלק הכוללת לנסיעה לפי מרחק וצריכת דלק וחלוקתה ההוגנת בין הנוסעים.",
+      "es": "Úsala para calcular el gasto total de combustible según distancia y consumo y repartirlo entre viajeros.",
+      "fr": "À utiliser pour estimer le coût d'essence d'un trajet selon distance et consommation et le partager.",
+      "ar": "استخدمها لحساب تكلفة البنزين للرحلة وتوزيعها بعدالة بين الركاب.",
+      "ru": "Используйте для расчета затрат на топливо по расстоянию и расходу с делением на число пассажиров."
+    },
+    "alternatives": [
+      {
+        "targetId": "bill-splitter",
+        "whenToUse": {
+          "en": "You are splitting meals, café, or group dinner bills during the trip.",
+          "he": "אתם מפצלים חשבון מסעדה או קנייה משותפת ללא תלות בקילומטראז׳.",
+          "es": "Divides cuentas de restaurante o comidas durante el viaje.",
+          "fr": "Vous partagez l'addition du restaurant pendant le voyage.",
+          "ar": "تقسم فواتير المطاعم أثناء الرحلة.",
+          "ru": "Вы делите счет за ужин или кафе вместо расходов на дорогу."
+        }
+      },
+      {
+        "targetId": "auto-loan",
+        "whenToUse": {
+          "en": "You are estimating monthly financing payments to buy a car rather than daily driving fuel.",
+          "he": "בודקים החזר חודשי לרכישת רכב בהלוואה.",
+          "es": "Calculas la financiación mensual para comprar un coche.",
+          "fr": "Vous simulez le crédit d'achat du véhicule.",
+          "ar": "تحسب أقساط شراء سيارة جديدة.",
+          "ru": "Вы оцениваете ежемесячный платеж при покупке автомобиля в кредит."
+        }
+      }
+    ]
+  },
+  "age": {
+    "currentRole": {
+      "en": "Choose this calculator to compute exact chronological age from a birth date in years, months, and days.",
+      "he": "בחרו בכלי זה לחישוב גיל מדויק מתאריך הלידה בשנים, חודשים וימים.",
+      "es": "Úsala para calcular tu edad cronológica exacta en años, meses y días desde tu nacimiento.",
+      "fr": "À utiliser pour connaître votre âge exact en années, mois et jours à partir de votre date de naissance.",
+      "ar": "استخدمها لحساب العمر الدقيق بالسنوات والأشهر والأيام من تاريخ الميلاد.",
+      "ru": "Используйте для точного определения возраста в годах, месяцах и днях от даты рождения."
+    },
+    "alternatives": [
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You need the duration, weeks, or working business days between any two custom start and end dates.",
+          "he": "נדרש הפרש ימים או ימי עסקים בין שני תאריכים כלשהם (חוזים, פרויקטים, חופשות).",
+          "es": "Necesitas los días o días hábiles entre dos fechas personalizadas cualesquiera.",
+          "fr": "Vous voulez compter les jours calendaires ou ouvrés entre deux dates quelconques.",
+          "ar": "تريد حساب الأيام أو أيام العمل بين أي تاريخين محددين.",
+          "ru": "Требуется посчитать разницу и число рабочих дней между любыми двумя датами."
+        }
+      },
+      {
+        "targetId": "pregnancy-calculator",
+        "whenToUse": {
+          "en": "You are calculating gestational weeks and estimated due date rather than chronological age.",
+          "he": "אתם מחשבים שבועות הריון ותאריך לידה משוער.",
+          "es": "Calculas semanas de embarazo y fecha probable de parto.",
+          "fr": "Vous calculez l'âge gestationnel et la date d'accouchement.",
+          "ar": "تحسبين أسابيع الحمل وموعد الولادة المتوقع.",
+          "ru": "Нужен расчет срока беременности и предполагаемой даты родов."
+        }
+      }
+    ]
+  },
+  "date-difference": {
+    "currentRole": {
+      "en": "Choose this calculator to count exact days, weeks, months, years, and Mon–Fri / Sun–Thu working business days between any two dates.",
+      "he": "בחרו בכלי זה לספירה מדויקת של ימים, שבועות, חודשים וימי עסקים בין שני תאריכים.",
+      "es": "Úsala para contar días exactos, semanas, meses y días hábiles entre dos fechas.",
+      "fr": "À utiliser pour compter les jours exacts, semaines et jours ouvrés entre deux dates.",
+      "ar": "استخدمها لحساب عدد الأيام والأسابيع وأيام العمل الرسمية بين أي تاريخين.",
+      "ru": "Используйте для подсчета точного числа календарных и рабочих дней, недель и месяцев между двумя датами."
+    },
+    "alternatives": [
+      {
+        "targetId": "age",
+        "whenToUse": {
+          "en": "You want your current chronological age relative to today from a date of birth.",
+          "he": "ברצונכם לחשב גיל מדויק מתאריך לידה נכון להיום.",
+          "es": "Buscas calcular tu edad exacta a día de hoy desde tu fecha de nacimiento.",
+          "fr": "Vous calculez un âge exact depuis une date de naissance jusqu'à aujourd'hui.",
+          "ar": "تريد حساب العمر الدقيق من تاريخ الميلاد حتى اليوم.",
+          "ru": "Вам нужен точный возраст человека на сегодняшний день."
+        }
+      },
+      {
+        "targetId": "pregnancy-calculator",
+        "whenToUse": {
+          "en": "You are tracking a 40-week prenatal timeline and medical trimester milestones.",
+          "he": "רוצים לחשב שבועות הריון וטרימסטרים מתאריך וסת אחרונה או IVF.",
+          "es": "Calculas trimestres y fecha estimada de parto.",
+          "fr": "Vous suivez un calendrier de grossesse et ses trimestres.",
+          "ar": "تتابعين جدول الحمل والأثلاث وموعد الولادة.",
+          "ru": "Вы рассчитываете календарь беременности по триместрам."
+        }
+      }
+    ]
+  },
+  "cooking-timer": {
+    "currentRole": {
+      "en": "Choose this calculator to compute oven roasting duration, core internal target temperature, and resting time for beef, poultry, pork, or lamb by weight.",
+      "he": "בחרו בכלי זה לחישוב מדויק של זמן צלייה בתנור, טמפרטורה מומלצת ומידת עשייה לבשר ועוף לפי משקל.",
+      "es": "Úsala para calcular tiempo de horneado, temperatura interna y reposo según tipo de carne y peso.",
+      "fr": "À utiliser pour calculer durée de cuisson au four et température à cœur selon la viande et son poids.",
+      "ar": "استخدمها لحساب وقت الشواء ودرجة حرارة الفرن والقلب الداخلي للحوم حسب الوزن.",
+      "ru": "Используйте для точного времени запекания и целевой внутренней температуры мяса и птицы по весу."
+    },
+    "alternatives": [
+      {
+        "targetId": "unit",
+        "whenToUse": {
+          "en": "You just need a quick Fahrenheit/Celsius or kg/lbs kitchen unit conversion.",
+          "he": "צריך רק להמיר במהירות מעלות פרנהייט לצלזיוס או פאונד לקילוגרם.",
+          "es": "Solo quieres convertir grados Fahrenheit a Celsius o libras a kilos.",
+          "fr": "Vous convertissez simplement °F en °C ou livres en kilogrammes.",
+          "ar": "تريد فقط تحويل فهرنهايت إلى مئوية أو الرطل إلى كيلوغرام.",
+          "ru": "Нужен лишь быстрый перевод °F в °C или фунтов в килограммы."
+        }
+      },
+      {
+        "targetId": "water-intake",
+        "whenToUse": {
+          "en": "You are calculating personal daily hydration needs rather than recipe timings.",
+          "he": "מחשבים יעד שתיית מים יומי אישי ולא זמני בישול.",
+          "es": "Calculas necesidades diarias de hidratación.",
+          "fr": "Vous évaluez vos besoins quotidiens en eau.",
+          "ar": "تحسب احتياجك اليومي من الماء.",
+          "ru": "Вы рассчитываете суточную норму воды для организма."
+        }
+      }
+    ]
+  },
+  "purchasing-power": {
+    "currentRole": {
+      "en": "Choose this calculator to compare real cost of living, apartment rent, groceries, and equivalent salary across Tel Aviv, New York, London, Berlin, Singapore, Dubai, and more.",
+      "he": "בחרו בכלי זה להשוואת יוקר מחיה, שכירות ושכר נדרש לשמירת רמת חיים בין ערים מובילות בעולם.",
+      "es": "Úsala para comparar coste de vida, alquiler y salario equivalente entre grandes ciudades globales.",
+      "fr": "À utiliser pour comparer coût de la vie, loyers et salaire équivalent entre métropoles mondiales.",
+      "ar": "استخدمها لمقارنة تكلفة المعيشة والإيجار والراتب المكافئ بين أبرز مدن العالم.",
+      "ru": "Используйте для сравнения стоимости жизни, аренды и эквивалентной зарплаты в крупнейших городах мира."
+    },
+    "alternatives": [
+      {
+        "targetId": "currency-converter",
+        "whenToUse": {
+          "en": "You only want to convert a raw sum at today's FX exchange rate without local price indexes.",
+          "he": "צריך רק המרת מטבע יבשה לפי שער חליפין נוכחי ללא שקלול יוקר מחיה.",
+          "es": "Solo quieres convertir una cantidad al tipo de cambio oficial actual.",
+          "fr": "Vous convertissez simplement une somme au taux de change du jour.",
+          "ar": "تريد فقط تحويل مبلغ بسعر الصرف الحالي دون مقارنة الأسعار المحلية.",
+          "ru": "Вам нужен только пересчет суммы по биржевому курсу валют без учета индекса цен."
+        }
+      },
+      {
+        "targetId": "salary",
+        "whenToUse": {
+          "en": "You are breaking down a single salary offer into hourly, monthly, and annual net pay.",
+          "he": "מפרקים הצעת שכר מקומית לשעתי, חודשי, שנתי ונטו.",
+          "es": "Desglosas un salario concreto en pago por hora, mensual y neto.",
+          "fr": "Vous décomposez un salaire en taux horaire, brut et net.",
+          "ar": "تحلل عرض راتب محدد إلى أجر الساعة والشهري والصافي.",
+          "ru": "Вы переводите конкретный оклад в почасовую ставку, месяц и чистый доход."
+        }
+      }
+    ]
+  },
+  "material-cutting-optimizer": {
+    "currentRole": {
+      "en": "Choose this tool to optimize 1D bars or 2D plywood, glass, and fabric sheet cuts with kerf and grain rules.",
+      "he": "בחרו בכלי זה לאופטימיזציית חיתוך לוחות (2D) ומוטות/פרופילים (1D) עם עובי מסור וכיוון סיבים.",
+      "es": "Úsala para optimizar cortes de tableros, vidrio o perfiles reduciendo mermas con grosor de sierra.",
+      "fr": "À utiliser pour optimiser vos plans de découpe 1D/2D de bois, verre ou profilés avec trait de scie.",
+      "ar": "استخدمها لتقليل هدر قص الألواح الخشبية والزجاج والقضبان مع احتساب سمك المنشار.",
+      "ru": "Используйте для раскроя листов, стекла и профилей с минимизацией отходов и учётом пропила."
+    },
+    "alternatives": [
+      {
+        "targetId": "packing-3d-planner",
+        "whenToUse": {
+          "en": "You need to pack 3D boxes inside a volume container or suitcase rather than cutting flat 2D sheets.",
+          "he": "נדרשת אריזת קופסאות בתלת-ממד בתוך מכולה או מזוודה ולא חיתוך לוחות שטוחים.",
+          "es": "Necesitas empacar cajas en volumen 3D dentro de un contenedor o maleta.",
+          "fr": "Vous devez organiser des colis en volume 3D plutôt que découper des panneaux plats.",
+          "ar": "تحتاج ترتيب صناديق ثلاثية الأبعاد داخل حاوية أو حقيبة وليس قص ألواح مسطحة.",
+          "ru": "Нужна объёмная 3D-укладка коробок в контейнер или чемодан вместо плоского раскроя."
+        }
+      },
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You are arranging printable labels, tags, or stickers onto A4/A3 paper sheets with PDF print output.",
+          "he": "אתם מסדרים מדבקות וכרטיסים להדפסה על דפי A4 או A3.",
+          "es": "Organizas etiquetas adhesivas o tarjetas para imprimir en papel A4/A3.",
+          "fr": "Vous mettez en page des étiquettes ou stickers à imprimer sur feuilles A4/A3.",
+          "ar": "تقوم بتنسيق ملصقات وبطاقات جاهزة للطباعة على ورق A4.",
+          "ru": "Вы размещаете стикеры или визитки на бумаге А4 для печати в PDF."
+        }
+      }
+    ]
+  },
+  "packing-3d-planner": {
+    "currentRole": {
+      "en": "Choose this planner for 3D volumetric container, car trunk, and suitcase packing with weight and fragile orientation constraints.",
+      "he": "בחרו בכלי זה לתכנון טעינה תלת-ממדית של מזוודה, תא מטען או משטח לוגיסטי עם מגבלת משקל.",
+      "es": "Úsala para empacar maletas, maleteros o palés en 3D respetando peso y posición vertical.",
+      "fr": "À utiliser pour optimiser le chargement 3D de valises, coffres ou palettes sous contrainte de poids.",
+      "ar": "استخدمها لتخطيط التعبئة ثلاثية الأبعاد للحقائب وصناديق السيارات والحاويات مع حدود الوزن.",
+      "ru": "Используйте для 3D-укладки багажа, коробок и паллет с учётом грузоподъёмности и хрупкости."
+    },
+    "alternatives": [
+      {
+        "targetId": "material-cutting-optimizer",
+        "whenToUse": {
+          "en": "You are cutting wood, glass, or metal stock boards in 1D/2D rather than packing volumetric 3D boxes.",
+          "he": "נדרש חיתוך פלטות עץ או פרופילי מתכת בדו-ממד (2D) ולא אריזת נפח תלת-ממדית.",
+          "es": "Cortas tableros de madera, vidrio o barras lineales en 1D/2D.",
+          "fr": "Vous découpez des panneaux ou profilés en 1D/2D plutôt que charger des colis 3D.",
+          "ar": "تقوم بقص ألواح خشبية أو قضبان معدنية وليس تعبئة صناديق 3D.",
+          "ru": "Требуется 1D/2D раскрой листовых или профильных заготовок."
+        }
+      },
+      {
+        "targetId": "multi-stop-route-planner",
+        "whenToUse": {
+          "en": "Once the truck is loaded, you want the shortest road stop sequence across your delivery destinations.",
+          "he": "לאחר טעינת הרכב, תרצו לתכנן את מסלול העצירות הקצר ביותר בין היעדים.",
+          "es": "Tras cargar el vehículo, necesitas ordenar la ruta de entrega más corta entre paradas.",
+          "fr": "Une fois le chargement prêt, vous voulez optimiser l'ordre des arrêts de livraison.",
+          "ar": "بعد تحميل المركبة، تحتاج لترتيب مسار التوصيل بأقصر مسافة بين المحطات.",
+          "ru": "После погрузки нужно построить кратчайший маршрут объезда между точками доставки."
+        }
+      }
+    ]
+  },
+  "print-label-layout": {
+    "currentRole": {
+      "en": "Choose this generator to nest labels, product stickers, or name badges onto printable A4, A3, or US Letter sheets.",
+      "he": "בחרו במחולל זה לסידור מדבקות, תוויות וכרטיסים בקנה מידה מדויק על דפי הדפסה A4 / A3.",
+      "es": "Úsala para distribuir etiquetas, stickers y tarjetas en hojas A4, A3 o Carta listas para imprimir.",
+      "fr": "À utiliser pour agencer étiquettes, autocollants et cartes sur planches A4, A3 ou Letter imprimables.",
+      "ar": "استخدمها لتوزيع الملصقات والبطاقات على أوراق A4 و A3 بدقة مليمترية جاهزة للطباعة.",
+      "ru": "Используйте для раскладки стикеров, этикеток и карточек на листах А4/А3 под печать в PDF."
+    },
+    "alternatives": [
+      {
+        "targetId": "material-cutting-optimizer",
+        "whenToUse": {
+          "en": "You are cutting industrial plywood, glass, or metal sheets with saw blade kerf widths rather than paper print layouts.",
+          "he": "מדובר בחיתוך תעשייתי של פלטות עץ או זכוכית עם רוחב להב מסור (Kerf) ולא בדפי מדבקות.",
+          "es": "Necesitas despiece industrial de tableros con espesor de disco de corte (kerf).",
+          "fr": "Vous optimisez la découpe de bois ou verre avec trait de scie plutôt que des planches papier.",
+          "ar": "تريد قص ألواح الخشب أو الزجاج مع سمك المنشار وليس أوراق ملصقات.",
+          "ru": "Нужен промышленный раскрой фанеры или стекла с учётом ширины пропила."
+        }
+      },
+      {
+        "targetId": "puzzle-worksheet-generator",
+        "whenToUse": {
+          "en": "You want to generate printable educational Sudoku or multilingual Word Search worksheets instead of labels.",
+          "he": "תרצו להפיק דפי עבודה להדפסה של סודוקו ותפזורות מילים ולא מדבקות.",
+          "es": "Quieres imprimir fichas educativas de Sudoku o sopas de letras con soluciones.",
+          "fr": "Vous créez des fiches imprimables de Sudoku ou mots mêlés plutôt que des étiquettes.",
+          "ar": "تريد طباعة أوراق عمل سودوكو أو ألغاز كلمات وليس ملصقات.",
+          "ru": "Вам нужны печатные задания Судоку и филворды вместо наклеек."
+        }
+      }
+    ]
+  },
+  "list-deduplicator": {
+    "currentRole": {
+      "en": "Choose this tool to find and merge near-duplicate names, leads, or CSV rows in your browser via Levenshtein similarity.",
+      "he": "בחרו בכלי זה לניקוי רשימות CSV, זיהוי שמות כמעט-זהים ואיחוד כפילויות בפרטיות מלאה בדפדפן.",
+      "es": "Úsala para limpiar listados CSV y fusionar nombres duplicados con errores tipográficos localmente.",
+      "fr": "À utiliser pour nettoyer vos fichiers CSV et fusionner les doublons approximatifs par distance de Levenshtein.",
+      "ar": "استخدمها لتنظيف قوائم CSV ودمج الأسماء المتشابهة ذات الأخطاء الإملائية داخل المتصفح.",
+      "ru": "Используйте для приватной очистки баз CSV и объединения почти одинаковых записей по Левенштейну."
+    },
+    "alternatives": [
+      {
+        "targetId": "text-diff-tool",
+        "whenToUse": {
+          "en": "You want a line-by-line comparison between two versions of a file or contract instead of clustering one list.",
+          "he": "ברצונכם להשוות הבדלים שורה-אחר-שורה בין שתי גרסאות שונות של מסמך או קוד.",
+          "es": "Buscas comparar dos versiones distintas de un texto o código línea por línea.",
+          "fr": "Vous comparez deux versions d'un document ligne par ligne au lieu de dédupliquer une liste.",
+          "ar": "تريد مقارنة نسختين من مستند سطراً بسطر بدلاً من تنظيف قائمة واحدة.",
+          "ru": "Нужно построчно сравнить две разные версии документа, а не искать дубли в списке."
+        }
+      },
+      {
+        "targetId": "textrank-summarizer",
+        "whenToUse": {
+          "en": "You have a long prose article and want key sentence and keyword extraction rather than row deduplication.",
+          "he": "יש מאמר טקסט ארוך שתרצו לחלץ ממנו משפטי מפתח ונושאים עיקריים.",
+          "es": "Tienes un artículo extenso y deseas extraer las ideas y palabras clave principales.",
+          "fr": "Vous souhaitez résumer un long texte plutôt que nettoyer un fichier de contacts.",
+          "ar": "لديك مقال طويل وتريد استخراج أهم جمله وكلماته المفتاحية.",
+          "ru": "Требуется выделить главные тезисы из длинной статьи, а не чистить таблицу."
+        }
+      }
+    ]
+  },
+  "text-diff-tool": {
+    "currentRole": {
+      "en": "Choose this tool for exact LCS line-by-line diff comparisons between two sensitive texts, contracts, JSON configs, or source files.",
+      "he": "בחרו בכלי זה להשוואה פרטית ומדויקת של תוספות ומחיקות בין שתי גרסאות טקסט, חוזה או קוד.",
+      "es": "Úsala para comparar línea por línea dos versiones de textos, contratos o código sin subir datos.",
+      "fr": "À utiliser pour comparer deux versions de documents, contrats ou code source localement via LCS.",
+      "ar": "استخدمها لكشف الفروقات الدقيقة بين نسختين من أي عقد أو نص أو كود محلياً.",
+      "ru": "Используйте для точного построчного сравнения двух версий договора, конфига или кода."
+    },
+    "alternatives": [
+      {
+        "targetId": "list-deduplicator",
+        "whenToUse": {
+          "en": "You have one messy CSV or contact list and want fuzzy clustering to remove near-duplicates.",
+          "he": "יש רשימת שורות אחת שצריך לנקות ולאחד בה כפילויות דומות (Levenshtein).",
+          "es": "Tienes un único listado CSV y necesitas eliminar registros casi duplicados.",
+          "fr": "Vous souhaitez dédupliquer une liste CSV unique plutôt que comparer deux textes.",
+          "ar": "لديك قائمة واحدة وتريد حذف التكرارات المتشابهة بداخلها.",
+          "ru": "У вас один список строк и нужно убрать в нём похожие дубликаты."
+        }
+      },
+      {
+        "targetId": "textrank-summarizer",
+        "whenToUse": {
+          "en": "You want an automatic extractive summary and keyword list of a single long document.",
+          "he": "תרצו להפיק סיכום מתמטי תמציתי של מסמך ארוך במקום השוואת גרסאות.",
+          "es": "Necesitas resumir automáticamente un texto largo extrayendo sus frases clave.",
+          "fr": "Vous voulez extraire les phrases clés d'un document long sans comparaison.",
+          "ar": "تريد تلخيص مقال واحد طويل واستخراج أفكاره الرئيسية.",
+          "ru": "Нужно сократить одну длинную статью до ключевых тезисов."
+        }
+      }
+    ]
+  },
+  "textrank-summarizer": {
+    "currentRole": {
+      "en": "Choose this tool to extract core sentences and top weighted TF-IDF keywords from long articles mathematically offline.",
+      "he": "בחרו בכלי זה לחילוץ משפטי מפתח ומילות מפתח חשובים ממאמר ארוך באמצעות אלגוריתם TextRank בדפדפן.",
+      "es": "Úsala para extraer las oraciones clave y términos relevantes de textos largos sin servidor ni IA externa.",
+      "fr": "À utiliser pour extraire les phrases centrales et mots-clés pondérés d'un article hors ligne.",
+      "ar": "استخدمها لاستخلاص أهم جمل المقال والكلمات المفتاحية رياضياً داخل المتصفح.",
+      "ru": "Используйте для математического выделения тезисов и ключевых слов из длинных статей."
+    },
+    "alternatives": [
+      {
+        "targetId": "text-diff-tool",
+        "whenToUse": {
+          "en": "You have two drafts of the same text and need to pinpoint every added or deleted line.",
+          "he": "יש שתי טיוטות שונות וברצונכם לראות איזה שורות שונו, נוספו או נמחקו.",
+          "es": "Tienes dos versiones de un borrador y necesitas revisar cada cambio línea por línea.",
+          "fr": "Vous comparez deux révisions d'un document pour lister ajouts et suppressions.",
+          "ar": "لديك نسختان من النص وتريد معرفة التعديلات والأسطر المتغيرة بينهما.",
+          "ru": "У вас две редакции текста и нужно увидеть все построчные отличия."
+        }
+      },
+      {
+        "targetId": "list-deduplicator",
+        "whenToUse": {
+          "en": "You are cleaning lists of names, emails, or SKUs rather than summarizing full paragraphs.",
+          "he": "מדובר ברשימת שמות או רשומות לניקוי כפילויות ולא במאמר טקסט.",
+          "es": "Limpias una lista de nombres o registros en lugar de resumir un artículo.",
+          "fr": "Vous nettoyez une liste de contacts CSV plutôt que résumer un texte rédigé.",
+          "ar": "تنظف قائمة أسماء أو سجلات وليس نصاً مقالياً.",
+          "ru": "Вы чистите список строк и имён от дублей вместо анализа связного текста."
+        }
+      }
+    ]
+  },
+  "multi-stop-route-planner": {
+    "currentRole": {
+      "en": "Choose this optimizer to order multiple delivery stops, field visits, or travel points into the shortest Haversine path.",
+      "he": "בחרו בכלי זה לחישוב סדר הנסיעה הקצר ביותר בין מספר תחנות ועצירות עם אופטימיזציית 2-Opt.",
+      "es": "Úsala para ordenar múltiples paradas de reparto o viaje en la secuencia kilométrica más corta.",
+      "fr": "À utiliser pour ordonner plusieurs étapes de livraison ou visite selon le trajet le plus court.",
+      "ar": "استخدمها لترتيب عدة محطات توصيل أو زيارة في أقصر مسار ممكن على الجهاز.",
+      "ru": "Используйте для построения кратчайшего порядка объезда нескольких точек (TSP + 2-Opt)."
+    },
+    "alternatives": [
+      {
+        "targetId": "dependency-topo-planner",
+        "whenToUse": {
+          "en": "Your stops have strict prerequisite ordering ('A must happen before B') rather than free spatial TSP optimization.",
+          "he": "למשימות יש סדר תלות מחייב (A חייב לפני B) ולא מרחקי נסיעה חופשיים.",
+          "es": "Tus tareas tienen dependencias previas estrictas y necesitas ordenamiento topológico.",
+          "fr": "Vos étapes imposent des prérequis stricts (tri topologique) plutôt qu'une tournée libre.",
+          "ar": "المهام مقيدة بترتيب اعتمادي مسبق وليست حرة الترتيب الجغرافي.",
+          "ru": "Задачи связаны жёсткими зависимостями порядка, и нужен топологический план."
+        }
+      },
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "Your route distance is already known and you want to split exact fuel liters and trip costs among passengers.",
+          "he": "מרחק הנסיעה כבר ידוע וברצונכם לחשב כמה עולה הדלק ולחלק הוגנת בין הנוסעים.",
+          "es": "Ya conoces la distancia y deseas dividir el coste de combustible entre pasajeros.",
+          "fr": "Vous connaissez la distance totale et voulez partager les frais d'essence entre passagers.",
+          "ar": "مسافة الرحلة معروفة وتريد فقط حساب وتقسيم تكلفة الوقود بين الركاب.",
+          "ru": "Маршрут уже известен, и нужно только разделить стоимость бензина между пассажирами."
+        }
+      }
+    ]
+  },
+  "dependency-topo-planner": {
+    "currentRole": {
+      "en": "Choose this planner for project tasks or academic courses with prerequisites to extract execution waves and Critical Path bottlenecks.",
+      "he": "בחרו בכלי זה לסדר ביצוע פרויקטים וקורסים לפי דרישות קדם, גילוי הנתיב הקריטי ואיתור מעגלים.",
+      "es": "Úsala para ordenar tareas o cursos por sus requisitos previos, identificar ruta crítica y ciclos.",
+      "fr": "À utiliser pour ordonnancer tâches ou cours avec prérequis, révéler le chemin critique et détecter les cycles.",
+      "ar": "استخدمها لترتيب المهام أو المساقات وفق متطلباتها المسبقة وكشف المسار الحرج والحلقات.",
+      "ru": "Используйте для планирования задач и курсов с зависимостями, расчёта критического пути и проверки циклов."
+    },
+    "alternatives": [
+      {
+        "targetId": "shift-roster-scheduler",
+        "whenToUse": {
+          "en": "You need to assign team members to calendar time shifts rather than sequencing task prerequisites.",
+          "he": "עליכם לשבץ עובדים במשמרות שבועיות הוגנות ולא סדר משימות הנדסי.",
+          "es": "Necesitas asignar personas a turnos horarios en lugar de ordenar dependencias técnicas.",
+          "fr": "Vous planifiez des gardes d'équipe plutôt que des dépendances de projet.",
+          "ar": "تريد توزيع الموظفين على جداول المناوبات وليس ترتيب تبعيات المشروع.",
+          "ru": "Нужно распределить сотрудников по рабочим сменам, а не выстроить граф задач."
+        }
+      },
+      {
+        "targetId": "multi-stop-route-planner",
+        "whenToUse": {
+          "en": "You are optimizing physical geographic delivery coordinates rather than logical task prerequisites.",
+          "he": "מדובר בנקודות ציון גיאוגרפיות למסלול נסיעה ולא בתלויות משימה.",
+          "es": "Optimizas coordenadas geográficas de viaje en vez de dependencias de proyecto.",
+          "fr": "Vous optimisez des coordonnées géographiques de tournée plutôt que des prérequis.",
+          "ar": "تخطط لمسار جغرافي على الخريطة بدلاً من تبعيات المهام.",
+          "ru": "Вы оптимизируете географический маршрут по координатам, а не граф зависимостей."
+        }
+      }
+    ]
+  },
+  "image-palette-extractor": {
+    "currentRole": {
+      "en": "Choose this extractor to sample an image in Canvas and extract 3–8 dominant brand colors with HEX, HSL, and WCAG contrast scores.",
+      "he": "בחרו בכלי זה לחילוץ 3 עד 8 הצבעים המובילים מכל תמונה ב-Canvas עם קודי HEX ויחסי ניגודיות WCAG.",
+      "es": "Úsala para extraer los 3–8 colores dominantes HEX, RGB y HSL de una imagen con contraste WCAG.",
+      "fr": "À utiliser pour extraire les 3 à 8 couleurs clés d'une image en HEX/RGB/HSL avec vérification WCAG.",
+      "ar": "استخدمها لاستخراج أبرز 3 إلى 8 ألوان من أي صورة مع أكواد HEX وتباين القراءة WCAG.",
+      "ru": "Используйте для извлечения 3–8 главных цветов изображения в HEX/HSL с проверкой контраста WCAG."
+    },
+    "alternatives": [
+      {
+        "targetId": "image-compressor-resizer",
+        "whenToUse": {
+          "en": "You want to shrink image file size and pixel dimensions into WebP/JPEG rather than analyzing brand colors.",
+          "he": "מטרתכם היא כיווץ נפח התמונה והקטנת רזולוציה ל-WebP או JPEG ולא דגימת צבעים.",
+          "es": "Necesitas reducir el peso y las dimensiones de la imagen a WebP o JPEG.",
+          "fr": "Vous souhaitez réduire le poids et la taille d'une image plutôt qu'extraire sa palette.",
+          "ar": "تريد ضغط حجم الصورة وتقليص أبعادها إلى WebP أو JPEG وليس استخراج الألوان.",
+          "ru": "Нужно сжать вес и размер картинки в WebP/JPEG вместо подбора цветовой палитры."
+        }
+      },
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You are ready to lay out branded stickers or tags across printable A4 sheets.",
+          "he": "אתם כבר מוכנים לסדר תגיות ומדבקות מעוצבות על דף A4 להדפסה.",
+          "es": "Quieres organizar tus diseños de etiquetas en hojas A4 imprimibles.",
+          "fr": "Vous préparez vos étiquettes sur planche A4 pour l'impression.",
+          "ar": "تستعد لتنسيق ملصقات مصممة على ورق A4 للطباعة.",
+          "ru": "Вы готовите сверстанные наклейки к печати на листе А4."
+        }
+      }
+    ]
+  },
+  "image-compressor-resizer": {
+    "currentRole": {
+      "en": "Choose this compressor to resize and convert photos locally in HTML5 Canvas into lighter WebP or JPEG files with Safari protection.",
+      "he": "בחרו בכלי זה להקטנת משקל ורוחב תמונות בדפדפן ל-WebP או JPEG עם גיבוי אוטומטי לספארי וללא העלאה.",
+      "es": "Úsala para comprimir y escalar fotos localmente a WebP o JPEG con respaldo automático en Safari.",
+      "fr": "À utiliser pour compresser et redimensionner vos images en WebP ou JPEG localement avec repli Safari.",
+      "ar": "استخدمها لضغط وتصغير أبعاد الصور محلياً إلى WebP أو JPEG مع حماية تلقائية لمتصفح Safari.",
+      "ru": "Используйте для приватного сжатия и ресайза фото в WebP или JPEG прямо в браузере."
+    },
+    "alternatives": [
+      {
+        "targetId": "image-palette-extractor",
+        "whenToUse": {
+          "en": "You want to analyze dominant colors, HEX codes, and WCAG accessibility contrast instead of shrinking file size.",
+          "he": "אתם רוצים לחלץ פלטת צבעים ו-WCAG מתמונה ולא לכווץ את משקל הקובץ.",
+          "es": "Quieres extraer la paleta de colores HEX y contraste WCAG de la imagen.",
+          "fr": "Vous extrayez la palette chromatique d'un visuel plutôt que réduire son poids.",
+          "ar": "تريد استخلاص لوحة الألوان ونسب التباين بدلاً من ضغط حجم الصورة.",
+          "ru": "Нужно извлечь доминантные цвета HEX/WCAG вместо сжатия веса файла."
+        }
+      },
+      {
+        "targetId": "download-time",
+        "whenToUse": {
+          "en": "You want to calculate how long transferring your final files or media batches will take at a given Mbps speed.",
+          "he": "רוצים לחשב כמה זמן ייקח להוריד או לשלוח קבצים בנפח מסוים לפי מהירות האינטרנט.",
+          "es": "Calculas cuánto tardará descargar tus archivos según tu ancho de banda en Mbps.",
+          "fr": "Vous estimez le temps de transfert de vos fichiers selon votre débit Mbps.",
+          "ar": "تريد حساب وقت تحميل أو إرسال الملفات حسب سرعة الإنترنت المتاحة.",
+          "ru": "Вы рассчитываете время передачи готовых файлов при заданной скорости канала."
+        }
+      }
+    ]
+  },
+  "fft-instrument-tuner": {
+    "currentRole": {
+      "en": "Choose this tuner for real-time Web Audio pitch detection, live FFT frequency bars, and concert A4 / Guitar reference sine tones.",
+      "he": "בחרו בטיונר זה לכיוון כלי נגינה מהמיקרופון בזמן אמת, תצוגת ספקטרום FFT והשמעת צלילי ייחוס.",
+      "es": "Úsala para afinar instrumentos en vivo por micrófono con espectro FFT y tonos de referencia EADGBE / A4.",
+      "fr": "À utiliser pour accorder vos instruments en direct au micro avec spectre FFT et diapason A4.",
+      "ar": "استخدمها لموالفة الآلات الموسيقية عبر الميكروفون مع طيف FFT ونغمات مرجعية.",
+      "ru": "Используйте для настройки инструментов по микрофону, просмотра спектра FFT и синтеза эталонных нот."
+    },
+    "alternatives": [
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You need physical or acoustic unit conversions (like Energy, Power, Bandwidth, Pressure) rather than live audio capture.",
+          "he": "אתם ממירים יחידות מדעיות והנדסיות (אנרגיה, הספק, רוחב פס, לחץ) ולא דוגמים שמע.",
+          "es": "Conviertes unidades científicas de energía, potencia o ancho de banda en lugar de audio.",
+          "fr": "Vous convertissez des grandeurs scientifiques (puissance, énergie, débit) plutôt que capter le son.",
+          "ar": "تحول وحدات علمية كالقدرة والطاقة والضغط بدلاً من التقاط الصوت.",
+          "ru": "Нужен пересчёт физических величин (мощность, энергия, давление) вместо анализа микрофона."
+        }
+      },
+      {
+        "targetId": "image-palette-extractor",
+        "whenToUse": {
+          "en": "You are processing visual Canvas pixel clusters for design palettes rather than Web Audio frequency waves.",
+          "he": "המשימה היא עיבוד פיקסלים של תמונה לפלטת עיצוב ולא ניתוח גלי קול.",
+          "es": "Analizas píxeles visuales de una imagen en vez de ondas sonoras.",
+          "fr": "Vous analysez des pixels d'image plutôt que des fréquences audio.",
+          "ar": "تعالج ألوان الصور بصرياً بدلاً من الترددات الصوتية.",
+          "ru": "Вы анализируете цвета изображения, а не частотный спектр звука."
+        }
+      }
+    ]
+  },
+  "shift-roster-scheduler": {
+    "currentRole": {
+      "en": "Choose this scheduler to assign conflict-free employee shifts respecting unavailability blocks, daily caps, and fairness balance.",
+      "he": "בחרו בכלי זה לבניית סידור משמרות צודק לצוות עם חסימות ימים, תקרת משמרות ואיזון הוגן.",
+      "es": "Úsala para repartir turnos de equipo sin solapamientos diarios respetando días bloqueados y equidad.",
+      "fr": "À utiliser pour générer des plannings d'équipe sans conflit respectant disponibilités et équité.",
+      "ar": "استخدمها لتوزيع مناوبات الفريق تلقائياً مع مراعاة الأوقات المحظورة وميزان العدالة.",
+      "ru": "Используйте для составления сменных графиков без накладок в один день и с равной нагрузкой."
+    },
+    "alternatives": [
+      {
+        "targetId": "dependency-topo-planner",
+        "whenToUse": {
+          "en": "You are ordering project milestones with strict prerequisite dependencies rather than staffing calendar shifts.",
+          "he": "אתם מתזמנים משימות פרויקט לפי דרישות קדם (Topological Sort) ולא משמרות עובדים.",
+          "es": "Ordenas hitos de proyecto con requisitos previos en lugar de turnos de personal.",
+          "fr": "Vous ordonnancez des tâches à prérequis plutôt que des rotations de personnel.",
+          "ar": "ترتب مهام المشروع وفق متطلباتها المسبقة وليس مناوبات الموظفين.",
+          "ru": "Вы планируете этапы проекта по зависимостям вместо распределения смен команды."
+        }
+      },
+      {
+        "targetId": "puzzle-worksheet-generator",
+        "whenToUse": {
+          "en": "You want Backtracking-generated Sudoku or custom multilingual Word Search puzzles instead of workforce scheduling.",
+          "he": "אתם רוצים ליצור לוחות סודוקו או תפזורות מילים להדפסה באמצעות Backtracking.",
+          "es": "Quieres generar Sudokus o sopas de letras imprimibles mediante Backtracking.",
+          "fr": "Vous créez des grilles de Sudoku ou mots mêlés imprimables plutôt qu'un planning.",
+          "ar": "تريد توليد ألغاز سودوكو أو كلمات متقاطعة بدلاً من جدول مناوبات.",
+          "ru": "Вам нужны головоломки Судоку и филворды для печати вместо рабочего графика."
+        }
+      }
+    ]
+  },
+  "puzzle-worksheet-generator": {
+    "currentRole": {
+      "en": "Choose this generator to create printable 9×9 Sudoku sheets or custom Hebrew, Arabic, Cyrillic, and English Word Search puzzles.",
+      "he": "בחרו במחולל זה להכנת דפי סודוקו ותפזורות מילים בעברית, ערבית ואנגלית להדפסה כולל מפתח תשובות.",
+      "es": "Úsala para crear tableros Sudoku 9×9 y sopas de letras multilingües listas para imprimir con respuestas.",
+      "fr": "À utiliser pour imprimer grilles de Sudoku 9×9 et mots mêlés multilingues avec corrigés.",
+      "ar": "استخدمها لإعداد أوراق سودوكو وألغاز بحث عن الكلمات باللغات المختلفة مع نموذج الإجابة.",
+      "ru": "Используйте для генерации печатных головоломок Судоку и мультиязычных филвордов с ответами."
+    },
+    "alternatives": [
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You are laying out commercial product stickers or shipping tags onto A4 sheets instead of educational puzzles.",
+          "he": "אתם מדפיסים מדבקות, תגיות משלוח או כרטיסים על דפי A4 ולא דפי חידות.",
+          "es": "Necesitas imprimir etiquetas adhesivas o tarjetas en hojas A4 en lugar de pasatiempos.",
+          "fr": "Vous mettez en page des planches d'étiquettes sur A4 plutôt que des jeux imprimables.",
+          "ar": "تنظم ملصقات وبطاقات للطباعة على A4 بدلاً من الألغاز.",
+          "ru": "Вы верстаете стикеры и этикетки на листы А4 вместо головоломок."
+        }
+      },
+      {
+        "targetId": "shift-roster-scheduler",
+        "whenToUse": {
+          "en": "You need Backtracking constraint solving for business shift rosters rather than leisure puzzles.",
+          "he": "מדובר בשיבוץ משמרות עבודה ותורנויות צוות באמצעות Backtracking ולא בהדפסת סודוקו.",
+          "es": "Resuelves asignación de turnos laborales mediante Backtracking en vez de pasatiempos.",
+          "fr": "Vous utilisez le Backtracking pour un planning d'équipe plutôt que des grilles de jeu.",
+          "ar": "تستخدم حل القيود لجدولة مناوبات العمل بدلاً من الألغاز.",
+          "ru": "Нужен поиск расписания смен для команды, а не генерация головоломок."
+        }
+      }
+    ]
+  }
+}

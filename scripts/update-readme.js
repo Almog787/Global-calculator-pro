@@ -49,10 +49,12 @@ if (fs.existsSync(CALCS_DIR)) {
       const lower = (slug + ' ' + title + ' ' + desc).toLowerCase();
       if (lower.match(/tax|vat|salary|mortgage|interest|loan|credit|debt|roi|margin|stock|equity|severance|pension|break-even|savings|inflation|cap-rate|finance/)) {
         category = 'Finance & Real Estate';
-      } else if (lower.match(/matrix|linear|equation|regression|z-score|complex|quadratic|triangle|circle|bitwise|binary|math/)) {
+      } else if (lower.match(/matrix|linear|equation|regression|z-score|complex|quadratic|triangle|circle|bitwise|binary|math|cutting|packing|topo|dependency|sudoku|puzzle/)) {
         category = 'Math & Science';
       } else if (lower.match(/bmi|pregnancy|bmr|health|sleep|water/)) {
         category = 'Health & Medical';
+      } else if (lower.match(/dedup|diff|textrank|route|palette|compressor|tuner|roster|shift|label/)) {
+        category = 'Algorithmic & Browser Tools';
       }
 
       dynamicCalculators.push({
@@ -245,6 +247,21 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Percentage Calculator](https://globalcalcpro.com/percentage-finder)** - Percentage change, fraction to percent, discount calculation, and ratios.
 - **[Age & Birthday Milestone Calculator](https://globalcalcpro.com/age-calculator)** - Exact chronological age in years, months, days, hours, and birthday countdown.
 - **[Download & Upload Time Calculator](https://globalcalcpro.com/calculators/download-time)** - Transfer duration for files, videos, and backups given network bandwidth.
+
+### 🧠 Client-Side Algorithmic & Engineering Tools
+- **[2D Material Cutting Optimizer](https://globalcalcpro.com/calculators/material-cutting-optimizer)** - Guillotine sheet cutting optimization with kerf width, trim margins, grain direction, and SVG cut plan.
+- **[3D Packing & Container Planner](https://globalcalcpro.com/calculators/packing-3d-planner)** - Interactive 3D Three.js First-Fit Decreasing packing for suitcases, trunks, and containers.
+- **[Print Sheet & Label Layout](https://globalcalcpro.com/calculators/print-label-layout)** - Automated A4/Letter label and card imposition generator with crisp print preview.
+- **[CSV & List Deduplicator](https://globalcalcpro.com/calculators/list-deduplicator)** - Fuzzy duplicate detection using Levenshtein edit distance with Excel export.
+- **[Private Text & Code Diff](https://globalcalcpro.com/calculators/text-diff-tool)** - Client-side Myers LCS side-by-side and inline word diff viewer.
+- **[TextRank & TF-IDF Summarizer](https://globalcalcpro.com/calculators/textrank-summarizer)** - Graph-based extractive article summarizer across 6 languages.
+- **[Multi-Stop Route Planner (TSP)](https://globalcalcpro.com/calculators/multi-stop-route-planner)** - Nearest-Neighbor + 2-Opt delivery/travel route optimization.
+- **[Project Dependency & Critical Path](https://globalcalcpro.com/calculators/dependency-topo-planner)** - Kahn topological sorting, cycle detection, and CPM slack calculation.
+- **[Image Color Palette Extractor](https://globalcalcpro.com/calculators/image-palette-extractor)** - K-Means pixel quantization for dominant HEX, RGB, HSL, and CSS palettes.
+- **[Private Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer)** - Local HTML5 Canvas optimization to WebP/JPEG/PNG with zero cloud uploads.
+- **[Real-Time FFT Instrument Tuner](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Live Web Audio API microphone pitch detection and FFT frequency spectrum analyzer.
+- **[Fair Shift Roster Scheduler](https://globalcalcpro.com/calculators/shift-roster-scheduler)** - CSP backtracking shift scheduling with unavailability constraints and Excel export.
+- **[Sudoku & Word Search Studio](https://globalcalcpro.com/calculators/puzzle-worksheet-generator)** - Printable unique-solution Sudoku and multilingual Word Search worksheets.
 
 ---
 

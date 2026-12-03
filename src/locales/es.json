@@ -1260,6 +1260,263 @@
           "answer": "Calcula el sueldo necesario para igualar tu capacidad de ahorro actual antes de fijar la cifra de negociación."
         }
       ]
+    },
+    "material-cutting-optimizer": {
+      "guideTitle": "Guía de Optimización de Cortes 1D y 2D (Carpintería, Vidrio y Metal)",
+      "guideDesc": "Reducir mermas en corte industrial requiere combinar heurísticas guillotina BSSF con descuento exacto del grosor de sierra y bloqueo de veta.",
+      "formulaHeading": "Fórmulas Clave de Corte y Desperdicio",
+      "formulaLines": [
+        "Ancho útil = Ancho total del tablero − (2 × Recorte perimetral)",
+        "Huella efectiva = Medida de pieza + Grosor de disco (Kerf)",
+        "Desperdicio (%) = (Superficie total − Área neta de piezas) ÷ Superficie total × 100"
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué influye el grosor de sierra (Kerf)?",
+          "answer": "Cada pasada consume entre 2 y 4 mm de material; ignorarlo acumula desvíos que impiden encajar las últimas piezas."
+        },
+        {
+          "question": "¿Cuándo bloquear el giro de 90°?",
+          "answer": "En chapas con veta visible o telas direccionales donde girar la pieza arruinaría la estética."
+        },
+        {
+          "question": "¿Funciona sin conexión?",
+          "answer": "Sí, el motor corre íntegramente en el navegador con exportación directa a Excel."
+        }
+      ]
+    },
+    "packing-3d-planner": {
+      "guideTitle": "Guía de Empaque 3D y Carga Volumétrica (Maletas y Contenedores)",
+      "guideDesc": "La heurística Extreme-Points 3D coloca bultos de abajo hacia arriba respetando límites de peso y orientación vertical frágil.",
+      "formulaHeading": "Fórmulas de Volumen y Carga",
+      "formulaLines": [
+        "Aprovechamiento (%) = Suma(Volumen colocado) ÷ Volumen contenedor × 100",
+        "Regla frágil: Limita a 2 rotaciones horizontales manteniendo eje Z fijo",
+        "Tope de peso: Carga acumulada ≤ Peso máximo permitido"
+      ],
+      "faq": [
+        {
+          "question": "¿Para qué sirve 'Solo vertical'?",
+          "answer": "Evita volcar líquidos o equipos delicados de lado manteniendo la cara superior hacia arriba."
+        },
+        {
+          "question": "¿Por qué se ordenan primero las cajas grandes?",
+          "answer": "Colocar primero bultos grandes crea una base sólida y deja huecos fáciles para artículos pequeños."
+        },
+        {
+          "question": "¿Se puede exportar el inventario cargado?",
+          "answer": "Sí, puedes descargar la posición exacta X/Y/Z de cada bulto en Excel (.xlsx)."
+        }
+      ]
+    },
+    "print-label-layout": {
+      "guideTitle": "Guía de Impresión de Etiquetas y Adhesivos (A4/PDF)",
+      "guideDesc": "Organiza etiquetas en milímetros exactos reduciendo hojas desperdiciadas.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Uso de hoja (%) = Área de etiquetas ÷ Área de página × 100",
+        "Escala real: 1 unidad SVG = 1 milímetro físico"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Impresión de Etiquetas y Adhesivos (A4/PDF) — ¿Funciona localmente?",
+          "answer": "Organiza etiquetas en milímetros exactos reduciendo hojas desperdiciadas."
+        },
+        {
+          "question": "Guía de Impresión de Etiquetas y Adhesivos (A4/PDF) — ¿Qué resultados genera?",
+          "answer": "Uso de hoja (%) = Área de etiquetas ÷ Área de página × 100 | Escala real: 1 unidad SVG = 1 milímetro físico"
+        }
+      ]
+    },
+    "list-deduplicator": {
+      "guideTitle": "Guía de Limpieza CSV y Similitud Levenshtein",
+      "guideDesc": "La distancia de Levenshtein normalizada detecta erratas tipográficas sin subir archivos.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Similitud (%) = (1 − Distancia ÷ Longitud Máxima) × 100",
+        "Limpieza Unicode automática de tildes y espacios"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Limpieza CSV y Similitud Levenshtein — ¿Funciona localmente?",
+          "answer": "La distancia de Levenshtein normalizada detecta erratas tipográficas sin subir archivos."
+        },
+        {
+          "question": "Guía de Limpieza CSV y Similitud Levenshtein — ¿Qué resultados genera?",
+          "answer": "Similitud (%) = (1 − Distancia ÷ Longitud Máxima) × 100 | Limpieza Unicode automática de tildes y espacios"
+        }
+      ]
+    },
+    "text-diff-tool": {
+      "guideTitle": "Guía de Comparación de Textos y Código (LCS Diff)",
+      "guideDesc": "La programación dinámica LCS identifica con exactitud cada línea añadida o borrada en local.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Recurrencia LCS: dp[i][j] = dp[i+1][j+1] + 1 si líneas coinciden",
+        "Filtros opcionales para ignorar espacios o mayúsculas"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Comparación de Textos y Código (LCS Diff) — ¿Funciona localmente?",
+          "answer": "La programación dinámica LCS identifica con exactitud cada línea añadida o borrada en local."
+        },
+        {
+          "question": "Guía de Comparación de Textos y Código (LCS Diff) — ¿Qué resultados genera?",
+          "answer": "Recurrencia LCS: dp[i][j] = dp[i+1][j+1] + 1 si líneas coinciden | Filtros opcionales para ignorar espacios o mayúsculas"
+        }
+      ]
+    },
+    "textrank-summarizer": {
+      "guideTitle": "Guía de Resumen Extractivo TextRank y TF-IDF",
+      "guideDesc": "TextRank puntúa oraciones como nodos en un grafo de similitud TF-IDF para resumir sin servidor.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Peso TF-IDF = TF × log(1 + N ÷ (1 + DF))",
+        "Factor de amortiguación TextRank d = 0.85"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Resumen Extractivo TextRank y TF-IDF — ¿Funciona localmente?",
+          "answer": "TextRank puntúa oraciones como nodos en un grafo de similitud TF-IDF para resumir sin servidor."
+        },
+        {
+          "question": "Guía de Resumen Extractivo TextRank y TF-IDF — ¿Qué resultados genera?",
+          "answer": "Peso TF-IDF = TF × log(1 + N ÷ (1 + DF)) | Factor de amortiguación TextRank d = 0.85"
+        }
+      ]
+    },
+    "multi-stop-route-planner": {
+      "guideTitle": "Guía de Optimización de Rutas (TSP + 2-Opt)",
+      "guideDesc": "Combina Vecino más Cercano y 2-Opt sobre distancias geodésicas Haversine para ahorrar kilómetros.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Distancia Haversine con radio terrestre R = 6.371 km",
+        "Ahorro (%) = (Ruta inicial − Ruta 2-Opt) ÷ Ruta inicial × 100"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Optimización de Rutas (TSP + 2-Opt) — ¿Funciona localmente?",
+          "answer": "Combina Vecino más Cercano y 2-Opt sobre distancias geodésicas Haversine para ahorrar kilómetros."
+        },
+        {
+          "question": "Guía de Optimización de Rutas (TSP + 2-Opt) — ¿Qué resultados genera?",
+          "answer": "Distancia Haversine con radio terrestre R = 6.371 km | Ahorro (%) = (Ruta inicial − Ruta 2-Opt) ÷ Ruta inicial × 100"
+        }
+      ]
+    },
+    "dependency-topo-planner": {
+      "guideTitle": "Guía de Orden Topológico y Camino Crítico (CPM)",
+      "guideDesc": "Kahn agrupa fases paralelas y CPM detecta tareas con holgura cero y ciclos circulares.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Inicio temprano = máx(Fin temprano de prerrequisitos)",
+        "Holgura (Slack) = Inicio tardío − Inicio temprano"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Orden Topológico y Camino Crítico (CPM) — ¿Funciona localmente?",
+          "answer": "Kahn agrupa fases paralelas y CPM detecta tareas con holgura cero y ciclos circulares."
+        },
+        {
+          "question": "Guía de Orden Topológico y Camino Crítico (CPM) — ¿Qué resultados genera?",
+          "answer": "Inicio temprano = máx(Fin temprano de prerrequisitos) | Holgura (Slack) = Inicio tardío − Inicio temprano"
+        }
+      ]
+    },
+    "image-palette-extractor": {
+      "guideTitle": "Guía de Extracción K-Means++ y Contraste WCAG",
+      "guideDesc": "Agrupa vectores RGB de Canvas en K centroides evaluando contraste accesible frente a blanco y negro.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Distancia RGB² = ΔR² + ΔG² + ΔB²",
+        "Ratio WCAG = (L_claro + 0.05) ÷ (L_oscuro + 0.05)"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Extracción K-Means++ y Contraste WCAG — ¿Funciona localmente?",
+          "answer": "Agrupa vectores RGB de Canvas en K centroides evaluando contraste accesible frente a blanco y negro."
+        },
+        {
+          "question": "Guía de Extracción K-Means++ y Contraste WCAG — ¿Qué resultados genera?",
+          "answer": "Distancia RGB² = ΔR² + ΔG² + ΔB² | Ratio WCAG = (L_claro + 0.05) ÷ (L_oscuro + 0.05)"
+        }
+      ]
+    },
+    "image-compressor-resizer": {
+      "guideTitle": "Guía de Compresión Local WebP/JPEG y Protección Safari",
+      "guideDesc": "Reescalar y comprimir dentro de Canvas protege la privacidad y soluciona el respaldo WebP de Safari.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Escala proporcional = min(1, AnchoMáx ÷ AnchoOriginal)",
+        "Verificación MIME: Si blob.type falla WebP, recomprime en JPEG"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Compresión Local WebP/JPEG y Protección Safari — ¿Funciona localmente?",
+          "answer": "Reescalar y comprimir dentro de Canvas protege la privacidad y soluciona el respaldo WebP de Safari."
+        },
+        {
+          "question": "Guía de Compresión Local WebP/JPEG y Protección Safari — ¿Qué resultados genera?",
+          "answer": "Escala proporcional = min(1, AnchoMáx ÷ AnchoOriginal) | Verificación MIME: Si blob.type falla WebP, recomprime en JPEG"
+        }
+      ]
+    },
+    "fft-instrument-tuner": {
+      "guideTitle": "Guía de Detección de Tono FFT y Desviación en Cents",
+      "guideDesc": "La autocorrelación sobre Web Audio mide la frecuencia fundamental y la diferencia logarítmica en cents.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Nota MIDI = 69 + 12 × log₂(f ÷ A4)",
+        "Cents = 1200 × log₂(f_medida ÷ f_objetivo)"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Detección de Tono FFT y Desviación en Cents — ¿Funciona localmente?",
+          "answer": "La autocorrelación sobre Web Audio mide la frecuencia fundamental y la diferencia logarítmica en cents."
+        },
+        {
+          "question": "Guía de Detección de Tono FFT y Desviación en Cents — ¿Qué resultados genera?",
+          "answer": "Nota MIDI = 69 + 12 × log₂(f ÷ A4) | Cents = 1200 × log₂(f_medida ÷ f_objetivo)"
+        }
+      ]
+    },
+    "shift-roster-scheduler": {
+      "guideTitle": "Guía de Planificación por Restricciones (CSP & MRV)",
+      "guideDesc": "Priorizar turnos más restringidos e igualar cargas genera cuadrantes sin conflictos.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Reglas: Sin bloqueo ∧ ≤ MáxTurnos ∧ 1 turno por día",
+        "Brecha = MáxTurnosAsignados − MínTurnosAsignados"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Planificación por Restricciones (CSP & MRV) — ¿Funciona localmente?",
+          "answer": "Priorizar turnos más restringidos e igualar cargas genera cuadrantes sin conflictos."
+        },
+        {
+          "question": "Guía de Planificación por Restricciones (CSP & MRV) — ¿Qué resultados genera?",
+          "answer": "Reglas: Sin bloqueo ∧ ≤ MáxTurnos ∧ 1 turno por día | Brecha = MáxTurnosAsignados − MínTurnosAsignados"
+        }
+      ]
+    },
+    "puzzle-worksheet-generator": {
+      "guideTitle": "Guía de Sudoku Backtracking y Sopas Multilingües",
+      "guideDesc": "El algoritmo rellena un tablero completo válido y retira pistas según dificultad.",
+      "formulaHeading": "Fórmulas y Lógica del Algoritmo",
+      "formulaLines": [
+        "Invariante Sudoku: Dígitos 1–9 únicos por fila, columna y bloque 3×3",
+        "Autodetección alfabética para hebreo, árabe, cirílico o latino"
+      ],
+      "faq": [
+        {
+          "question": "Guía de Sudoku Backtracking y Sopas Multilingües — ¿Funciona localmente?",
+          "answer": "El algoritmo rellena un tablero completo válido y retira pistas según dificultad."
+        },
+        {
+          "question": "Guía de Sudoku Backtracking y Sopas Multilingües — ¿Qué resultados genera?",
+          "answer": "Invariante Sudoku: Dígitos 1–9 únicos por fila, columna y bloque 3×3 | Autodetección alfabética para hebreo, árabe, cirílico o latino"
+        }
+      ]
     }
   },
   "assistant": {

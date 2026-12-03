@@ -52,7 +52,67 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
     expect(prerenderScript).toContain('googleAppCategoryMap');
     expect(prerenderScript).toContain('/terms-of-service');
     expect(prerenderScript).toContain('calculatorCapabilities.json');
+    expect(prerenderScript).toContain('calculatorComparisons.json');
+    expect(prerenderScript).toContain('eeatAttribution.json');
+    expect(prerenderScript).toContain('programmaticScenarios.json');
+    expect(prerenderScript).toContain('benchmarks.json');
     expect(prerenderScript).toContain('featureList');
+  });
+
+  it('benchmarks.json, eeatAttribution.json, and calculatorComparisons.json cover all locales and calculators', async () => {
+    const { calculators } = await import('../../data/calculators');
+    const benchmarks = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'src/data/benchmarks.json'), 'utf8')
+    );
+    const eeat = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'src/data/eeatAttribution.json'), 'utf8')
+    );
+    const comparisons = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'src/data/calculatorComparisons.json'), 'utf8')
+    );
+
+    const benchKeys = Object.keys(benchmarks);
+    expect(benchKeys.length).toBeGreaterThanOrEqual(24);
+    for (const key of benchKeys) {
+      const entry = benchmarks[key];
+      expect(Array.isArray(entry.rows) && entry.rows.length).toBeGreaterThanOrEqual(3);
+      for (const lang of SUPPORTED_LANGUAGES) {
+        expect(entry.title?.[lang]?.trim().length, `Missing benchmark title for ${key}:${lang}`).toBeGreaterThan(3);
+        expect(entry.description?.[lang]?.trim().length, `Missing benchmark description for ${key}:${lang}`).toBeGreaterThan(5);
+        expect(entry.directAnswer?.[lang]?.trim().length, `Missing benchmark directAnswer for ${key}:${lang}`).toBeGreaterThan(10);
+        expect(Array.isArray(entry.headers?.[lang]) && entry.headers[lang].length, `Missing benchmark headers for ${key}:${lang}`).toBeGreaterThanOrEqual(3);
+        expect(entry.expertTip?.[lang]?.trim().length, `Missing benchmark expertTip for ${key}:${lang}`).toBeGreaterThan(10);
+      }
+    }
+
+    const categories = ['finance', 'real-estate', 'health', 'math', 'lifestyle', 'tech'];
+    for (const cat of categories) {
+      for (const lang of SUPPORTED_LANGUAGES) {
+        const rev = eeat.categoryReviewers?.[cat]?.[lang];
+        expect(rev, `Missing E-E-A-T reviewer for ${cat}:${lang}`).toBeDefined();
+        expect(rev.role?.trim().length).toBeGreaterThan(3);
+        expect(rev.cert?.trim().length).toBeGreaterThan(3);
+        expect(rev.methodology?.trim().length).toBeGreaterThan(10);
+        expect(rev.ymylNotice?.trim().length).toBeGreaterThan(10);
+      }
+    }
+
+    const validIds = new Set(calculators.map((c) => c.id));
+    for (const calc of calculators) {
+      const comp = comparisons[calc.id];
+      expect(comp, `Missing comparison entry for calculator ${calc.id}`).toBeDefined();
+      for (const lang of SUPPORTED_LANGUAGES) {
+        expect(comp.currentRole?.[lang]?.trim().length, `Missing currentRole for ${calc.id}:${lang}`).toBeGreaterThan(10);
+      }
+      expect(Array.isArray(comp.alternatives) && comp.alternatives.length).toBeGreaterThanOrEqual(2);
+      for (const alt of comp.alternatives) {
+        expect(validIds.has(alt.targetId), `Invalid targetId "${alt.targetId}" in ${calc.id}`).toBe(true);
+        expect(alt.targetId, `Self-referencing comparison target in ${calc.id}`).not.toBe(calc.id);
+        for (const lang of SUPPORTED_LANGUAGES) {
+          expect(alt.whenToUse?.[lang]?.trim().length, `Missing whenToUse for ${calc.id}->${alt.targetId}:${lang}`).toBeGreaterThan(10);
+        }
+      }
+    }
   });
 
   it('every calculator resolves a complete localized guide and FAQ in all 6 languages', async () => {

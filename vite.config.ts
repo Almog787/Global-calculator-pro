@@ -43,7 +43,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: null,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2,wasm}'],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === 'navigate',

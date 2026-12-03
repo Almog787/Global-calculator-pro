@@ -446,6 +446,11 @@ function SlugCanonicalOrNotFound() {
     'triangle-solver', 'circle-sector', 'matrix-calculator', 'complex-numbers',
     'pregnancy-calculator', 'retirement-planner', 'capital-gains-tax', 'car-finance-lease',
     'scientific-unit-engine', 'purchasing-power', 'household-budget',
+    'material-cutting-optimizer', 'packing-3d-planner', 'print-label-layout',
+    'list-deduplicator', 'text-diff-tool', 'textrank-summarizer',
+    'multi-stop-route-planner', 'dependency-topo-planner', 'image-palette-extractor',
+    'image-compressor-resizer', 'fft-instrument-tuner', 'shift-roster-scheduler',
+    'puzzle-worksheet-generator',
   ];
   if (knownDynamic.includes(clean)) {
     return <Navigate to={`../calculators/${clean}`} replace />;

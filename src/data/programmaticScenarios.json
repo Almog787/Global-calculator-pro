@@ -1,0 +1,496 @@
+{
+  "mortgage": [
+    {
+      "id": "mortgage-1m-30y-5p",
+      "category": "mortgage",
+      "title": {
+        "en": "$1,000,000 Mortgage for 30 Years at 5.0%",
+        "he": "משכנתא 1,000,000 ₪ ל-30 שנה בריבית 5.0%",
+        "es": "Hipoteca de $1.000.000 a 30 años al 5.0%",
+        "fr": "Prêt de 1 000 000 € sur 30 ans à 5,0%",
+        "ar": "رهن عقاري 1,000,000 لـ 30 سنة بفائدة 5.0%",
+        "ru": "Ипотека 1 000 000 на 30 лет под 5.0%"
+      },
+      "description": {
+        "en": "Exact monthly repayment, total interest, and Spitzer amortization schedule for a $1,000,000 home loan.",
+        "he": "חישוב מדויק של החזר חודשי, ריבית מצטברת ולוח סילוקין שפיצר למשכנתא של מיליון ש״ח בריבית שוק ממוצעת.",
+        "es": "Cálculo de cuota mensual y coste total para préstamo de 1 millón a 30 años.",
+        "fr": "Simulation complète d'un emprunt d'un million d'euros sur 30 ans.",
+        "ar": "حساب الأقساط الشهرية وجدول السداد لقرض مليون على 30 عاماً.",
+        "ru": "Точный ежемесячный платеж, переплата по процентам и график амортизации для кредита 1 000 000 на 30 лет."
+      },
+      "badge": "1M / 30Y",
+      "params": { "principal": 1000000, "rate": 5.0, "years": 30, "mode": "standard" },
+      "path": "/mortgage-calculator?principal=1000000&rate=5.0&years=30",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Monthly: $5,368 / mo",
+          "he": "החזר חודשי: 5,368 ₪",
+          "es": "Cuota: 5.368 $ / mes",
+          "fr": "Mensualité : 5 368 € / mois",
+          "ar": "القسط الشهري: 5,368",
+          "ru": "Платеж: 5 368 / мес"
+        },
+        "secondaryMetric": {
+          "en": "Total Interest: $932,558",
+          "he": "סה״כ ריבית: 932,558 ₪",
+          "es": "Interés Total: 932.558 $",
+          "fr": "Coût Intérêts : 932 558 €",
+          "ar": "إجمالي الفوائد: 932,558",
+          "ru": "Всего процентов: 932 558"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "How much is the monthly payment on a $1,000,000 mortgage for 30 years at 5%?",
+            "he": "כמה החזר חודשי יוצא על משכנתא של 1,000,000 ש״ח ל-30 שנה בריבית 5%?",
+            "es": "¿Cuánto se paga al mes por una hipoteca de 1.000.000 a 30 años al 5%?",
+            "fr": "Quelle est la mensualité pour un crédit de 1 000 000 € sur 30 ans à 5% ?",
+            "ar": "كم يبلغ القسط الشهري لقرض بقيمة مليون على 30 سنة بفائدة 5%؟",
+            "ru": "Какой ежемесячный платеж по ипотеке 1 000 000 на 30 лет под 5%?"
+          },
+          "answer": {
+            "en": "The monthly amortized payment is approximately $5,368 per month. Over 30 years (360 payments), you will repay a total of $1,932,558, of which $932,558 is total interest.",
+            "he": "ההחזר החודשי בלוח שפיצר עומד על כ-5,368 ₪ לחודש. לאורך 30 שנה (360 תשלומים), סך כל ההחזרים לבנק יעמוד על כ-1,932,558 ₪, מתוכם 932,558 ₪ ריבית.",
+            "es": "La cuota mensual aproximada es de 5.368 $. El total pagado en 30 años ascenderá a 1.932.558 $, de los cuales 932.558 $ corresponden a intereses.",
+            "fr": "La mensualité estimée est de 5 368 €. Sur 30 ans, le remboursement total s'élèvera à 1 932 558 €, dont 932 558 € d'intérêts.",
+            "ar": "القسط الشهري التقديري هو 5,368 شهرياً، بإجمالي سداد يصل إلى 1,932,558 منها 932,558 فوائد.",
+            "ru": "Ежемесячный аннуитетный платеж составляет около 5 368. За 30 лет (360 платежей) общая сумма выплат составит 1 932 558, из которых 932 558 — проценты."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mortgage-800k-25y-4.8p",
+      "category": "mortgage",
+      "title": {
+        "en": "$800,000 Mortgage for 25 Years at 4.8%",
+        "he": "משכנתא 800,000 ₪ ל-25 שנה בריבית 4.8%",
+        "es": "Hipoteca de $800.000 a 25 años al 4.8%",
+        "fr": "Prêt de 800 000 € sur 25 ans à 4,8%",
+        "ar": "رهن عقاري 800,000 لـ 25 سنة بفائدة 4.8%",
+        "ru": "Ипотека 800 000 на 25 лет под 4.8%"
+      },
+      "description": {
+        "en": "Popular balanced loan scenario: 25 years with a competitive 4.8% rate.",
+        "he": "תרחיש נפוץ מאוד לשדרוג דירה: הלוואה של 800 אלף ש״ח ל-25 שנה בריבית יציבה.",
+        "es": "Escenario habitual de compra de vivienda con plazo equilibrado a 25 años.",
+        "fr": "Prêt immobilier standard pour l'acquisition d'une résidence familiale.",
+        "ar": "سيناريو قياسي لشراء منزل على مدى 25 عاماً بفائدة منافسة.",
+        "ru": "Сбалансированный ипотечный сценарий: 800 000 на 25 лет по ставке 4.8% годовых."
+      },
+      "badge": "800K / 25Y",
+      "params": { "principal": 800000, "rate": 4.8, "years": 25, "mode": "standard" },
+      "path": "/mortgage-calculator?principal=800000&rate=4.8&years=25",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Monthly: $4,583 / mo",
+          "he": "החזר חודשי: 4,583 ₪",
+          "es": "Cuota: 4.583 $ / mes",
+          "fr": "Mensualité : 4 583 € / mois",
+          "ar": "القسط الشهري: 4,583",
+          "ru": "Платеж: 4 583 / мес"
+        },
+        "secondaryMetric": {
+          "en": "Total Interest: $574,842",
+          "he": "סה״כ ריבית: 574,842 ₪",
+          "es": "Interés Total: 574.842 $",
+          "fr": "Coût Intérêts : 574 842 €",
+          "ar": "إجمالي الفوائد: 574,842",
+          "ru": "Всего процентов: 574 842"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "What is the payment for an $800k mortgage over 25 years at 4.8%?",
+            "he": "כמה משלמים בחודש על משכנתא של 800 אלף ש״ח ל-25 שנה בריבית 4.8%?",
+            "es": "¿Cuánto se paga por una hipoteca de 800.000 a 25 años al 4.8%?",
+            "fr": "Combien coûte un emprunt de 800 000 € sur 25 ans à 4,8% ?",
+            "ar": "ما هو القسط الشهري لقرض 800 ألف على 25 عاماً بفائدة 4.8%؟",
+            "ru": "Какой платеж по кредиту 800 000 на 25 лет под 4.8%?"
+          },
+          "answer": {
+            "en": "Your monthly payment is $4,583. Shortening the loan from 30 to 25 years saves more than $140,000 in total interest!",
+            "he": "ההחזר החודשי הוא כ-4,583 ₪. קיצור התקופה מ-30 ל-25 שנה חוסך מעל 140,000 ₪ בתשלומי ריבית לבנק!",
+            "es": "La cuota es de 4.583 $. ¡Reducir el plazo a 25 años ahorra más de 140.000 $ en intereses!",
+            "fr": "La mensualité est de 4 583 €. Raccourcir le prêt à 25 ans permet d'économiser plus de 140 000 € d'intérêts !",
+            "ar": "القسط هو 4,583، وتقليص المدة إلى 25 عاماً يوفر أكثر من 140,000 من الفوائد الإجمالية!",
+            "ru": "Ежемесячный платеж составляет 4 583. Сокращение срока с 30 до 25 лет экономит более 140 000 на процентах!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mortgage-500k-20y-4.5p",
+      "category": "mortgage",
+      "title": {
+        "en": "$500,000 Mortgage for 20 Years at 4.5%",
+        "he": "משכנתא 500,000 ₪ ל-20 שנה בריבית 4.5%",
+        "es": "Hipoteca de $500.000 a 20 años al 4.5%",
+        "fr": "Prêt de 500 000 € sur 20 ans à 4,5%",
+        "ar": "رهن عقاري 500,000 لـ 20 سنة بفائدة 4.5%",
+        "ru": "Ипотека 500 000 на 20 лет под 4.5%"
+      },
+      "description": {
+        "en": "Fast payoff scenario: $500k loan cleared in 20 years with minimal interest waste.",
+        "he": "מסלול חיסכון מואץ: הלוואה של חצי מיליון ש״ח המסתיימת תוך 20 שנה במינימום ריבית.",
+        "es": "Amortización rápida de $500k en 20 años con mínimo gasto en intereses.",
+        "fr": "Remboursement rapide sur 20 ans pour minimiser le coût du crédit.",
+        "ar": "خطة سداد سريعة خلال 20 عاماً مع تقليل الفوائد إلى أدنى حد.",
+        "ru": "Ускоренное погашение: кредит 500 000 за 20 лет с минимальной переплатой по процентам."
+      },
+      "badge": "500K / 20Y",
+      "params": { "principal": 500000, "rate": 4.5, "years": 20, "mode": "standard" },
+      "path": "/mortgage-calculator?principal=500000&rate=4.5&years=20",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Monthly: $3,163 / mo",
+          "he": "החזר חודשי: 3,163 ₪",
+          "es": "Cuota: 3.163 $ / mes",
+          "fr": "Mensualité : 3 163 € / mois",
+          "ar": "القسط الشهري: 3,163",
+          "ru": "Платеж: 3 163 / мес"
+        },
+        "secondaryMetric": {
+          "en": "Total Interest: $259,165",
+          "he": "סה״כ ריבית: 259,165 ₪",
+          "es": "Interés Total: 259.165 $",
+          "fr": "Coût Intérêts : 259 165 €",
+          "ar": "إجمالي الفوائد: 259,165",
+          "ru": "Всего процентов: 259 165"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "How much interest do I pay on a $500,000 20-year mortgage at 4.5%?",
+            "he": "כמה ריבית משלמים בסה״כ על משכנתא 500,000 ש״ח ל-20 שנה ב-4.5%?",
+            "es": "¿Cuánto interés se paga por $500,000 a 20 años al 4.5%?",
+            "fr": "Combien d'intérêts paye-t-on pour 500 000 € sur 20 ans à 4,5% ?",
+            "ar": "كم إجمالي الفوائد لقرض 500,000 على 20 سنة بنسبة 4.5%؟",
+            "ru": "Сколько процентов переплаты при ипотеке 500 000 на 20 лет под 4.5%?"
+          },
+          "answer": {
+            "en": "Total interest paid is approximately $259,165. Total payments equal $759,165.",
+            "he": "סך הריבית שתשולם עומדת על כ-259,165 ₪ בלבד, וסך כל התשלומים יעמוד על 759,165 ₪.",
+            "es": "El total de intereses será de aproximadamente 259.165 $, con un pago global de 759.165 $.",
+            "fr": "Le total des intérêts payés est d'environ 259 165 €, pour un coût global de 759 165 €.",
+            "ar": "إجمالي الفوائد هو 259,165 فقط، مع سداد كلي قدره 759,165.",
+            "ru": "Суммарная переплата по процентам составит около 259 165, а общие выплаты за 20 лет — 759 165."
+          }
+        }
+      ]
+    }
+  ],
+  "compound": [
+    {
+      "id": "compound-500-20y-8p",
+      "category": "compound",
+      "title": {
+        "en": "$500 / Month Investment for 20 Years at 8% Return",
+        "he": "חיסכון של 500 ₪ בחודש ל-20 שנה בריבית 8%",
+        "es": "Inversión de $500 al mes por 20 años al 8%",
+        "fr": "Épargne de 500 € par mois pendant 20 ans à 8%",
+        "ar": "استثمار 500 شهرياً لمدة 20 سنة بعائد 8%",
+        "ru": "Инвестиции 500 / мес. на 20 лет под 8% годовых"
+      },
+      "description": {
+        "en": "See the compound interest snowball: how a modest $500 monthly deposit turns into nearly $300,000.",
+        "he": "כוחה האמיתי של ריבית דריבית: כיצד הפקדה צנועה של 500 ₪ בחודש צומחת לכמעט 300,000 ₪.",
+        "es": "El poder del interés compuesto: cómo $500 mensuales se convierten en casi $300.000.",
+        "fr": "L'effet boule de neige : comment 500 € mensuels génèrent près de 300 000 €.",
+        "ar": "أثر الفائدة المركبة: كيف تتحول 500 شهرياً إلى نحو 300 ألف.",
+        "ru": "Эффект сложного процента: как регулярное пополнение по 500 в месяц вырастает почти до 320 000."
+      },
+      "badge": "500/MO • 20Y",
+      "params": { "principal": 5000, "contribution": 500, "rate": 8.0, "years": 20 },
+      "path": "/compound-interest?principal=5000&contribution=500&rate=8.0&years=20",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Future Wealth: $318,367",
+          "he": "הון עתידי: 318,367 ₪",
+          "es": "Patrimonio Final: 318.367 $",
+          "fr": "Capital Futur : 318 367 €",
+          "ar": "القيمة المستقبلية: 318,367",
+          "ru": "Итоговый капитал: 318 367"
+        },
+        "secondaryMetric": {
+          "en": "Interest Earned: $193,367 (61%)",
+          "he": "רווחי ריבית: 193,367 ₪ (61%)",
+          "es": "Intereses Ganados: 193.367 $ (61%)",
+          "fr": "Intérêts Générés : 193 367 € (61%)",
+          "ar": "أرباح الفوائد: 193,367 (61%)",
+          "ru": "Доход от процентов: 193 367 (61%)"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "How much will $500 a month be worth in 20 years at 8% compound interest?",
+            "he": "כמה שווה הפקדה של 500 ₪ בחודש אחרי 20 שנה בריבית דריבית של 8%?",
+            "es": "¿Cuánto valdrá ahorrar $500 al mes durante 20 años al 8%?",
+            "fr": "Que vaut une épargne de 500 € par mois après 20 ans à 8% ?",
+            "ar": "كم تبلغ قيمة استثمار 500 شهرياً بعد 20 عاماً بعائد 8%؟",
+            "ru": "Сколько накопится за 20 лет при вложении по 500 в месяц под 8%?"
+          },
+          "answer": {
+            "en": "With an initial deposit of $5,000 and $500 monthly at 8%, your portfolio grows to over $318,000. You deposited only $125,000, earning over $193,000 in pure compound interest!",
+            "he": "בהפקדה ראשונית של 5,000 ₪ ו-500 ₪ בכל חודש בריבית שנתית של 8%, התיק יצמח לכ-318,000 ₪. מתוכם הפקדת מכיסך רק 125,000 ₪ והרווחת מעל 193,000 ₪ בריבית נטו!",
+            "es": "Aportando $125.000 de tu bolsillo, tu capital superará los $318.000 gracias a más de $193.000 en ganancias.",
+            "fr": "En ayant versé 125 000 €, votre capital atteint 318 000 € grâce à plus de 193 000 € d'intérêts composés.",
+            "ar": "بإيداع 125 ألفاً من مالك، يرتفع رصيدك إلى أكثر من 318 ألفاً بفضل أكثر من 193 ألفاً من الأرباح المركبة.",
+            "ru": "При стартовом взносе 5 000 и ежемесячном пополнении 500 под 8% капитал превысит 318 000 (при собственных вложениях 125 000)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "compound-1000-25y-9p",
+      "category": "compound",
+      "title": {
+        "en": "$1,000 / Month Investment for 25 Years at 9% (S&P 500)",
+        "he": "חיסכון של 1,000 ₪ בחודש ל-25 שנה בריבית 9% (מדד S&P 500)",
+        "es": "Inversión de $1.000 al mes por 25 años al 9% (S&P 500)",
+        "fr": "Épargne de 1 000 € par mois pendant 25 ans à 9% (S&P 500)",
+        "ar": "استثمار 1,000 شهرياً لمدة 25 سنة بعائد 9% (مؤشر S&P 500)",
+        "ru": "Инвестиции 1 000 / мес. на 25 лет под 9% (индекс S&P 500)"
+      },
+      "description": {
+        "en": "Retirement wealth builder based on historical stock market index compounding: turns into over $1,100,000.",
+        "he": "בניית הון לפרישה לפי התשואה ההיסטורית של שוק ההון: הפקדה חודשית של אלף שקל שהופכת למיליון ומאה אלף!",
+        "es": "Plan de jubilación basado en la rentabilidad histórica bursátil: supera los $1.100.000.",
+        "fr": "Stratégie retraite basée sur le rendement boursier historique : dépasse 1 100 000 €.",
+        "ar": "بناء ثروة التقاعد بناءً على عوائد الأسهم التاريخية لتصل إلى أكثر من 1.1 مليون.",
+        "ru": "Накопление пенсионного капитала на базе исторической доходности рынка акций: свыше 1 190 000 за 25 лет."
+      },
+      "badge": "1,000/MO • 25Y",
+      "params": { "principal": 10000, "contribution": 1000, "rate": 9.0, "years": 25 },
+      "path": "/compound-interest?principal=10000&contribution=1000&rate=9.0&years=25",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Future Wealth: $1,192,204",
+          "he": "הון עתידי: 1,192,204 ₪",
+          "es": "Patrimonio Final: 1.192.204 $",
+          "fr": "Capital Futur : 1 192 204 €",
+          "ar": "القيمة المستقبلية: 1,192,204",
+          "ru": "Итоговый капитал: 1 192 204"
+        },
+        "secondaryMetric": {
+          "en": "Interest Earned: $882,204 (74%)",
+          "he": "רווחי ריבית: 882,204 ₪ (74%)",
+          "es": "Intereses Ganados: 882.204 $ (74%)",
+          "fr": "Intérêts Générés : 882 204 € (74%)",
+          "ar": "أرباح الفوائد: 882,204 (74%)",
+          "ru": "Доход от процентов: 882 204 (74%)"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "Can you become a millionaire by investing $1,000 a month?",
+            "he": "האם אפשר להגיע למיליון ש״ח על ידי השקעה של 1,000 ₪ בחודש?",
+            "es": "¿Se puede llegar a 1 millón invirtiendo $1.000 al mes?",
+            "fr": "Peut-on devenir millionnaire en épargnant 1 000 € par mois ?",
+            "ar": "هل يمكن الوصول إلى مليون باستثمار 1,000 شهرياً؟",
+            "ru": "Можно ли накопить 1 миллион, инвестируя по 1 000 в месяц?"
+          },
+          "answer": {
+            "en": "Yes. At an average 9% annual return over 25 years, depositing $1,000 per month creates over $1.19 million, with interest accounting for nearly 75% of the total fortune.",
+            "he": "כן בהחלט. בתשואה ממוצעת של 9% לשנה (קרובה לממוצע ההיסטורי של מדד S&P 500) לאורך 25 שנה, הפקדה של 1,000 ₪ בחודש מניבה מעל 1,190,000 ₪!",
+            "es": "Sí. Con un 9% anual durante 25 años, $1.000 al mes producen más de 1,19 millones de dólares.",
+            "fr": "Oui, avec un rendement moyen de 9% sur 25 ans, 1 000 € par mois génèrent plus de 1,19 million d'euros.",
+            "ar": "نعم، بعائد سنوي متوسط 9% على مدى 25 عاماً، يولد استثمار 1,000 شهرياً أكثر من 1.19 مليون.",
+            "ru": "Да. При средней доходности 9% годовых за 25 лет вложения по 1 000 в месяц приносят свыше 1,19 млн, где 74% — сложный процент."
+          }
+        }
+      ]
+    }
+  ],
+  "salary": [
+    {
+      "id": "salary-50k-year",
+      "category": "salary",
+      "title": {
+        "en": "$50,000 Annual Salary Breakdown (Hourly, Monthly & Net)",
+        "he": "שכר שנתי 50,000 / 4,167 לחודש – המרה לשעתי ונטו משוער",
+        "es": "Desglose de Salario Anual de $50,000 (Hora, Mes y Neto)",
+        "fr": "Détail d'un Salaire Annuel de 50 000 € (Horaire, Mensuel et Net)",
+        "ar": "تحليل الراتب السنوي 50,000 (بالساعة، شهرياً وصافي الدخل)",
+        "ru": "Разбор годового дохода 50 000 (в час, в месяц и чистый Net)"
+      },
+      "description": {
+        "en": "Convert a $50,000 annual gross salary into exact hourly rate ($24.04/hr), monthly gross ($4,167), and estimated take-home pay.",
+        "he": "פירוט מלא של שכר שנתי 50,000: תעריף שעתי מדויק (24.04 לשעה ב-2,080 שעות), חודשי ברוטו והערכת נטו.",
+        "es": "Convierte $50,000 anuales en tarifa por hora ($24.04/h), sueldo mensual bruto ($4,167) y salario neto estimado.",
+        "fr": "Convertissez 50 000 € annuels en taux horaire (24,04 €/h), mensuel brut (4 167 €) et salaire net estimé.",
+        "ar": "تحويل الراتب السنوي 50,000 إلى أجر الساعة (24.04)، الراتب الشهري الإجمالي (4,167) وصافي الدخل التقديري.",
+        "ru": "Перевод оклада 50 000 в год в почасовую ставку (24.04/ч), ежемесячный Gross (4 167) и ориентировочный чистый доход."
+      },
+      "badge": "50K / YR",
+      "params": { "amount": 50000, "frequency": "yearly" },
+      "path": "/salary-calculator?amount=50000&frequency=yearly",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Hourly: $24.04/hr • Monthly: $4,167",
+          "he": "שעתי: 24.04 לשעה • חודשי: 4,167",
+          "es": "Hora: $24.04/h • Mensual: $4,167",
+          "fr": "Horaire : 24,04 €/h • Mensuel : 4 167 €",
+          "ar": "بالساعة: 24.04 • شهرياً: 4,167",
+          "ru": "В час: 24.04 • В месяц: 4 167"
+        },
+        "secondaryMetric": {
+          "en": "Est. Net Monthly (30% ded.): $2,917",
+          "he": "נטו חודשי משוער (ניכוי 30%): 2,917",
+          "es": "Neto Mensual Est. (30% ded.): $2,917",
+          "fr": "Net Mensuel Est. (30% déd.) : 2 917 €",
+          "ar": "الصافي الشهري التقديري (خصم 30%): 2,917",
+          "ru": "Чистый доход/мес. (при 30% вычете): 2 917"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "How much is $50,000 a year per hour and per month?",
+            "he": "כמה זה שכר שנתי של 50,000 לשעה ולחודש?",
+            "es": "¿Cuánto es $50,000 al año por hora y por mes?",
+            "fr": "Combien représente 50 000 € par an à l'heure et par mois ?",
+            "ar": "كم يساوي الراتب السنوي 50,000 في الساعة وفي الشهر؟",
+            "ru": "Сколько составляет годовой доход 50 000 в час и в месяц?"
+          },
+          "answer": {
+            "en": "Based on a standard 40-hour workweek (2,080 hours/year), $50,000 annually equals $24.04 per hour, $961.54 per week, and $4,166.67 gross per month.",
+            "he": "לפי שבוע עבודה מלא של 40 שעות (2,080 שעות בשנה), סכום של 50,000 בשנה שווה ל-24.04 לשעה, 961.54 לשבוע ו-4,166.67 לחודש ברוטו.",
+            "es": "Con 40 horas semanales (2,080 horas/año), $50,000 anuales equivalen a $24.04 por hora, $961.54 por semana y $4,166.67 brutos al mes.",
+            "fr": "Sur une base de 2 080 heures annuelles, 50 000 € par an correspondent à 24,04 €/h et 4 166,67 € brut par mois.",
+            "ar": "على أساس 2,080 ساعة عمل سنوياً، يعادل 50,000 سنوياً نحو 24.04 في الساعة و4,166.67 شهرياً إجمالياً.",
+            "ru": "При стандартной 40-часовой рабочей неделе (2 080 часов в год) 50 000 в год — это 24.04 в час и 4 166.67 Gross в месяц."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salary-15k-month",
+      "category": "salary",
+      "title": {
+        "en": "15,000 Monthly Gross Salary (180,000 / Year)",
+        "he": "משכורת 15,000 ₪ ברוטו בחודש (180,000 ₪ בשנה)",
+        "es": "Salario Mensual Bruto de 15,000 (180,000 al año)",
+        "fr": "Salaire Mensuel Brut de 15 000 € (180 000 € / an)",
+        "ar": "راتب شهري إجمالي 15,000 (180,000 سنوياً)",
+        "ru": "Месячная зарплата 15 000 Gross (180 000 в год)"
+      },
+      "description": {
+        "en": "Calculate annualized pay, effective hourly rate (~86.54/hr), and estimated net take-home for a 15,000/month salary.",
+        "he": "בדיקת שווי שעתי (~86.54 ₪/שעה), שכר שנתי כולל והערכת נטו למשכורת ברוטו נפוצה של 15,000 ₪ בחודש.",
+        "es": "Calcula el salario anual equivalente, tarifa horaria (~86.54/h) y neto estimado para 15,000 al mes.",
+        "fr": "Estimez le salaire annuel, le taux horaire (~86,54 €/h) et le net après cotisations pour 15 000 € mensuels.",
+        "ar": "احسب الراتب السنوي والأجر بالساعة (~86.54) وصافي الراتب المتوقع لراتب شهري 15,000.",
+        "ru": "Расчет годового дохода, почасовой ставки (~86.54/ч) и чистого заработка для оклада 15 000 в месяц."
+      },
+      "badge": "15K / MO",
+      "params": { "amount": 15000, "frequency": "monthly" },
+      "path": "/salary-calculator?amount=15000&frequency=monthly",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Annual: 180,000 • Hourly: ~86.54",
+          "he": "שנתי: 180,000 ₪ • שעתי: ~86.54 ₪",
+          "es": "Anual: 180,000 • Hora: ~86.54",
+          "fr": "Annuel : 180 000 € • Horaire : ~86,54 €",
+          "ar": "سنوياً: 180,000 • بالساعة: ~86.54",
+          "ru": "За год: 180 000 • В час: ~86.54"
+        },
+        "secondaryMetric": {
+          "en": "Est. Net Monthly: ~10,500–11,400",
+          "he": "נטו משוער: כ-10,500–11,400 ₪",
+          "es": "Neto Mensual Est.: ~10,500–11,400",
+          "fr": "Net Mensuel Est. : ~10 500–11 400 €",
+          "ar": "الصافي التقديري: ~10,500–11,400",
+          "ru": "Чистый доход (оценка): ~10 500–11 400"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "What is the annual and hourly equivalent of a 15,000 monthly salary?",
+            "he": "כמה זה משכורת 15,000 ₪ בחודש בחישוב שנתי ולשעה?",
+            "es": "¿A cuánto equivale un sueldo mensual de 15,000 al año y por hora?",
+            "fr": "À combien correspond un salaire de 15 000 € par mois à l'année et à l'heure ?",
+            "ar": "كم يعادل راتب 15,000 شهرياً سنوياً وبحسب الساعة؟",
+            "ru": "Сколько составляет зарплата 15 000 в месяц за год и за час?"
+          },
+          "answer": {
+            "en": "15,000 per month equals 180,000 per year before bonuses, or roughly 86.54 per hour on a 2,080-hour annual schedule (about 82.42/hr on a 182-hour local monthly standard).",
+            "he": "משכורת של 15,000 ₪ בחודש שווה ל-180,000 ₪ בשנה (לפני הבראה ובונוסים), וכ-82.42 ₪ לשעה לפי תקן ישראלי של 182 שעות חודשיות (או 86.54 לשעה לפי 2,080 שעות בשנה).",
+            "es": "15,000 al mes equivalen a 180,000 al año y aproximadamente 86.54 por hora en jornada estándar de 40 horas semanales.",
+            "fr": "15 000 € par mois correspondent à 180 000 € par an, soit environ 86,54 € de l'heure sur une base de 2 080 heures annuelles.",
+            "ar": "15,000 شهرياً تعادل 180,000 سنوياً، وحوالي 86.54 في الساعة على أساس 2,080 ساعة عمل سنوية.",
+            "ru": "Оклад 15 000 в месяц равен 180 000 в год до налогов, или примерно 86.54 в час при 40-часовой рабочей неделе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "salary-120k-year",
+      "category": "salary",
+      "title": {
+        "en": "$120,000 Senior Compensation ($10,000 / Month Gross)",
+        "he": "שכר 120,000 בשנה / 10,000 בחודש – פירוט ברוטו ונטו",
+        "es": "Compensación Senior de $120,000 ($10,000 / Mes Brutos)",
+        "fr": "Rémunération Cadre de 120 000 € (10 000 € / Mois Brut)",
+        "ar": "راتب 120,000 سنوياً (10,000 شهرياً إجمالي)",
+        "ru": "Доход 120 000 в год (10 000 в месяц Gross)"
+      },
+      "description": {
+        "en": "High-income bracket simulation showing hourly rate ($57.69/hr), monthly gross ($10,000), and net pay after deductions.",
+        "he": "סימולציית מדרגות גבוהות: שווי שעתי (57.69 לשעה), ברוטו חודשי (10,000) ונטו משוער לאחר מיסים ופנסיה.",
+        "es": "Simulación de ingresos altos con tarifa horaria ($57.69/h), salario mensual bruto ($10,000) y neto estimado.",
+        "fr": "Simulation pour hauts revenus : taux horaire (57,69 €/h), mensuel brut (10 000 €) et net après impôts.",
+        "ar": "محاكاة الرواتب المرتفعة: الأجر بالساعة (57.69)، الشهري الإجمالي (10,000) والصافي بعد الخصومات.",
+        "ru": "Моделирование высокого дохода: ставка 57.69/ч, 10 000 в месяц Gross и оценка чистого дохода."
+      },
+      "badge": "120K / YR",
+      "params": { "amount": 120000, "frequency": "yearly" },
+      "path": "/salary-calculator?amount=120000&frequency=yearly",
+      "computedResult": {
+        "keyMetric": {
+          "en": "Hourly: $57.69/hr • Monthly: $10,000",
+          "he": "שעתי: 57.69 לשעה • חודשי: 10,000",
+          "es": "Hora: $57.69/h • Mensual: $10,000",
+          "fr": "Horaire : 57,69 €/h • Mensuel : 10 000 €",
+          "ar": "بالساعة: 57.69 • شهرياً: 10,000",
+          "ru": "В час: 57.69 • В месяц: 10 000"
+        },
+        "secondaryMetric": {
+          "en": "Est. Net Monthly (30% ded.): $7,000",
+          "he": "נטו חודשי משוער (ניכוי 30%): 7,000",
+          "es": "Neto Mensual Est. (30% ded.): $7,000",
+          "fr": "Net Mensuel Est. (30% déd.) : 7 000 €",
+          "ar": "الصافي التقديري (خصم 30%): 7,000",
+          "ru": "Чистый доход/мес. (при 30% вычете): 7 000"
+        }
+      },
+      "faq": [
+        {
+          "question": {
+            "en": "What is $120,000 a year in hourly and monthly pay?",
+            "he": "כמה שווה שכר של 120,000 בשנה בחישוב חודשי ושעתי?",
+            "es": "¿Cuánto equivale un sueldo de $120,000 al año por hora y por mes?",
+            "fr": "Quel est le salaire horaire et mensuel pour 120 000 € par an ?",
+            "ar": "كم يبلغ الأجر بالساعة والشهر لراتب 120,000 سنوياً؟",
+            "ru": "Сколько составляет 120 000 в год в пересчете на месяц и час?"
+          },
+          "answer": {
+            "en": "$120,000 per year equals $10,000 per month gross, $2,307.69 per week, and $57.69 per hour across a full 2,080-hour work year.",
+            "he": "סכום של 120,000 בשנה שווה ל-10,000 בחודש ברוטו, 2,307.69 לשבוע ו-57.69 לשעה במשרה מלאה.",
+            "es": "$120,000 al año corresponden a $10,000 brutos al mes, $2,307.69 a la semana y $57.69 por hora.",
+            "fr": "120 000 € par an équivalent à 10 000 € brut par mois et 57,69 € de l'heure.",
+            "ar": "يعادل 120,000 سنوياً نحو 10,000 شهرياً إجمالياً و57.69 في الساعة.",
+            "ru": "120 000 в год — это ровно 10 000 в месяц Gross и 57.69 в час при 40-часовой рабочей неделе."
+          }
+        }
+      ]
+    }
+  ]
+}

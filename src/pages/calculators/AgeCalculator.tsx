@@ -7,6 +7,8 @@ import ShareActions from '../../components/ShareActions';
 import FAQ from '../../components/FAQ';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import CalculatorCapabilities from '../../components/CalculatorCapabilities';
+import ExpertReviewBox from '../../components/ExpertReviewBox';
+import CalculatorComparison from '../../components/CalculatorComparison';
 
 export default function AgeCalculator() {
   const { t, lang, guides } = useI18n();
@@ -151,6 +153,10 @@ export default function AgeCalculator() {
       </section>
 
       <CalculatorCapabilities calcId="age" />
+
+      <ExpertReviewBox category="lifestyle" className="max-w-4xl mx-auto mt-8" />
+
+      <CalculatorComparison calcId="age" />
 
       {/* General Estimation Disclaimer */}
       <DisclaimerNotice type="general" className="mt-8 mb-6" />

@@ -85,12 +85,12 @@ describe('SEO Schema & Graph Generator Suite', () => {
     expect(hreflangs.find(h => h.lang === 'ru')?.url).toBe('https://globalcalcpro.com/ru/mortgage-calculator');
   });
 
-  it('should provide distinct localized featureList and bestFor for all 53 calculators across all 6 languages', async () => {
+  it('should provide distinct localized featureList and bestFor for all 66 calculators across all 6 languages', async () => {
     const { calculators } = await import('../data/calculators');
     const capsModule = await import('../data/calculatorCapabilities.json');
     const caps = capsModule.default as Record<string, { bestFor: Record<string, string>; features: Record<string, string[]> }>;
 
-    expect(calculators.length).toBe(53);
+    expect(calculators.length).toBe(66);
 
     for (const lang of validLangs) {
       const seenFeatureSignatures = new Set<string>();

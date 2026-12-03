@@ -1256,6 +1256,263 @@
           "answer": "Comparez le reste à épargner net mensuel après loyer et charges plutôt que le seul salaire brut."
         }
       ]
+    },
+    "material-cutting-optimizer": {
+      "guideTitle": "Guide d'Optimisation de Découpe 1D & 2D (Bois, Verre, Profilés)",
+      "guideDesc": "Minimiser les chutes de matière demande des coupes guillotines ordonnées avec prise en compte exacte du trait de scie et du fil.",
+      "formulaHeading": "Formules Essentielles de Calepinage",
+      "formulaLines": [
+        "Largeur utile = Largeur brute du panneau − (2 × Délignage bord)",
+        "Emprise réelle = Dimension pièce + Trait de scie (Kerf)",
+        "Taux de chute (%) = (Surface consommée − Surface nette) ÷ Surface consommée × 100"
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi saisir le trait de scie (Kerf) ?",
+          "answer": "Chaque coupe détruit 2 à 4 mm de matière ; l'omettre rend les dernières pièces trop courtes."
+        },
+        {
+          "question": "À quoi sert le verrouillage de rotation ?",
+          "answer": "Il respecte le sens du fil du bois ou des motifs textiles lors de l'imbrication."
+        },
+        {
+          "question": "Mes plans restent-ils privés ?",
+          "answer": "Oui, tout le calcul et l'export Excel se déroulent localement dans votre navigateur."
+        }
+      ]
+    },
+    "packing-3d-planner": {
+      "guideTitle": "Guide de Chargement 3D et Optimisation Volumétrique",
+      "guideDesc": "L'algorithme Extreme-Points place vos colis du bas vers le haut en respectant la limite de masse et le sens fragile.",
+      "formulaHeading": "Indicateurs de Volume et de Charge",
+      "formulaLines": [
+        "Taux d'occupation (%) = Somme(dx × dy × dz) ÷ Volume conteneur × 100",
+        "Sens fragile : Restreint à 2 rotations à plat sans basculement",
+        "Plafond masse : Poids total ≤ Masse maximale du conteneur"
+      ],
+      "faq": [
+        {
+          "question": "Que garantit l'option « Haut uniquement » ?",
+          "answer": "Elle interdit le basculement sur le côté pour les bouteilles ou équipements optiques."
+        },
+        {
+          "question": "Pourquoi charger les gros volumes d'abord ?",
+          "answer": "Cela stabilise la couche inférieure et comble les vides résiduels avec les petits paquets."
+        },
+        {
+          "question": "Puis-je exporter le plan de chargement ?",
+          "answer": "Oui, un bouton exporte la liste et les coordonnées XYZ au format Excel (.xlsx)."
+        }
+      ]
+    },
+    "print-label-layout": {
+      "guideTitle": "Guide d’Impression d’Étiquettes et Stickers (A4/PDF)",
+      "guideDesc": "Optimisez vos planches papier grâce au placement millimétrique et rotation 90°.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Efficacité (%) = Surface étiquettes ÷ Surface feuille × 100",
+        "Échelle réelle : 1 unité SVG = 1 millimètre physique"
+      ],
+      "faq": [
+        {
+          "question": "Guide d’Impression d’Étiquettes et Stickers (A4/PDF) — Fonctionne-t-il hors ligne ?",
+          "answer": "Optimisez vos planches papier grâce au placement millimétrique et rotation 90°."
+        },
+        {
+          "question": "Guide d’Impression d’Étiquettes et Stickers (A4/PDF) — Quelles sorties sont fournies ?",
+          "answer": "Efficacité (%) = Surface étiquettes ÷ Surface feuille × 100 | Échelle réelle : 1 unité SVG = 1 millimètre physique"
+        }
+      ]
+    },
+    "list-deduplicator": {
+      "guideTitle": "Guide Déduplication CSV & Distance de Levenshtein",
+      "guideDesc": "La distance de Levenshtein normalisée repère les fautes de frappe et doublons en local.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Similarité (%) = (1 − Distance ÷ Longueur Max) × 100",
+        "Normalisation Unicode supprimant accents et signes diacritiques"
+      ],
+      "faq": [
+        {
+          "question": "Guide Déduplication CSV & Distance de Levenshtein — Fonctionne-t-il hors ligne ?",
+          "answer": "La distance de Levenshtein normalisée repère les fautes de frappe et doublons en local."
+        },
+        {
+          "question": "Guide Déduplication CSV & Distance de Levenshtein — Quelles sorties sont fournies ?",
+          "answer": "Similarité (%) = (1 − Distance ÷ Longueur Max) × 100 | Normalisation Unicode supprimant accents et signes diacritiques"
+        }
+      ]
+    },
+    "text-diff-tool": {
+      "guideTitle": "Guide Comparateur Diff LCS Local",
+      "guideDesc": "L’algorithme LCS repère précisément ajouts et suppressions dans vos fichiers sans transfert cloud.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Récurrence LCS : dp[i][j] = dp[i+1][j+1] + 1 si égalité",
+        "Options pour ignorer espaces et casse"
+      ],
+      "faq": [
+        {
+          "question": "Guide Comparateur Diff LCS Local — Fonctionne-t-il hors ligne ?",
+          "answer": "L’algorithme LCS repère précisément ajouts et suppressions dans vos fichiers sans transfert cloud."
+        },
+        {
+          "question": "Guide Comparateur Diff LCS Local — Quelles sorties sont fournies ?",
+          "answer": "Récurrence LCS : dp[i][j] = dp[i+1][j+1] + 1 si égalité | Options pour ignorer espaces et casse"
+        }
+      ]
+    },
+    "textrank-summarizer": {
+      "guideTitle": "Guide du Résumé Extractif TextRank & TF-IDF",
+      "guideDesc": "TextRank évalue chaque phrase dans un graphe de similarité cosinus TF-IDF 100 % hors ligne.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Score TF-IDF = TF × log(1 + N ÷ (1 + DF))",
+        "Itérations PageRank avec facteur d’amortissement d = 0,85"
+      ],
+      "faq": [
+        {
+          "question": "Guide du Résumé Extractif TextRank & TF-IDF — Fonctionne-t-il hors ligne ?",
+          "answer": "TextRank évalue chaque phrase dans un graphe de similarité cosinus TF-IDF 100 % hors ligne."
+        },
+        {
+          "question": "Guide du Résumé Extractif TextRank & TF-IDF — Quelles sorties sont fournies ?",
+          "answer": "Score TF-IDF = TF × log(1 + N ÷ (1 + DF)) | Itérations PageRank avec facteur d’amortissement d = 0,85"
+        }
+      ]
+    },
+    "multi-stop-route-planner": {
+      "guideTitle": "Guide Optimisation de Tournée (TSP + 2-Opt)",
+      "guideDesc": "L’approche Plus Proche Voisin suivie de 2-Opt élimine les détours sur la distance Haversine.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Distance Haversine sur sphère terrestre R = 6 371 km",
+        "Gain (%) = (Distance initiale − Optimisée) ÷ Initiale × 100"
+      ],
+      "faq": [
+        {
+          "question": "Guide Optimisation de Tournée (TSP + 2-Opt) — Fonctionne-t-il hors ligne ?",
+          "answer": "L’approche Plus Proche Voisin suivie de 2-Opt élimine les détours sur la distance Haversine."
+        },
+        {
+          "question": "Guide Optimisation de Tournée (TSP + 2-Opt) — Quelles sorties sont fournies ?",
+          "answer": "Distance Haversine sur sphère terrestre R = 6 371 km | Gain (%) = (Distance initiale − Optimisée) ÷ Initiale × 100"
+        }
+      ]
+    },
+    "dependency-topo-planner": {
+      "guideTitle": "Guide Tri Topologique de Kahn & Chemin Critique (CPM)",
+      "guideDesc": "Le tri topologique organise les vagues parallèles et CPM isole les tâches sans marge.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Début au plus tôt = max(Fin au plus tôt des prérequis)",
+        "Marge = Début au plus tard − Début au plus tôt"
+      ],
+      "faq": [
+        {
+          "question": "Guide Tri Topologique de Kahn & Chemin Critique (CPM) — Fonctionne-t-il hors ligne ?",
+          "answer": "Le tri topologique organise les vagues parallèles et CPM isole les tâches sans marge."
+        },
+        {
+          "question": "Guide Tri Topologique de Kahn & Chemin Critique (CPM) — Quelles sorties sont fournies ?",
+          "answer": "Début au plus tôt = max(Fin au plus tôt des prérequis) | Marge = Début au plus tard − Début au plus tôt"
+        }
+      ]
+    },
+    "image-palette-extractor": {
+      "guideTitle": "Guide Extraction K-Means++ et Accessibilité WCAG",
+      "guideDesc": "La quantification vectorielle RGB isole les K nuances dominantes et vérifie leur contraste WCAG.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Distance RGB² = ΔR² + ΔG² + ΔB²",
+        "Contraste WCAG = (L_clair + 0,05) ÷ (L_sombre + 0,05)"
+      ],
+      "faq": [
+        {
+          "question": "Guide Extraction K-Means++ et Accessibilité WCAG — Fonctionne-t-il hors ligne ?",
+          "answer": "La quantification vectorielle RGB isole les K nuances dominantes et vérifie leur contraste WCAG."
+        },
+        {
+          "question": "Guide Extraction K-Means++ et Accessibilité WCAG — Quelles sorties sont fournies ?",
+          "answer": "Distance RGB² = ΔR² + ΔG² + ΔB² | Contraste WCAG = (L_clair + 0,05) ÷ (L_sombre + 0,05)"
+        }
+      ]
+    },
+    "image-compressor-resizer": {
+      "guideTitle": "Guide Compression Image Hors Ligne (WebP/JPEG & Safari)",
+      "guideDesc": "Le rééchantillonnage Canvas préserve la confidentialité et vérifie le type MIME retourné par Safari.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Mise à l’échelle = min(1, LargeurMax ÷ LargeurSource)",
+        "Sécurité Safari : Repli automatique JPEG si blob.type ≠ image/webp"
+      ],
+      "faq": [
+        {
+          "question": "Guide Compression Image Hors Ligne (WebP/JPEG & Safari) — Fonctionne-t-il hors ligne ?",
+          "answer": "Le rééchantillonnage Canvas préserve la confidentialité et vérifie le type MIME retourné par Safari."
+        },
+        {
+          "question": "Guide Compression Image Hors Ligne (WebP/JPEG & Safari) — Quelles sorties sont fournies ?",
+          "answer": "Mise à l’échelle = min(1, LargeurMax ÷ LargeurSource) | Sécurité Safari : Repli automatique JPEG si blob.type ≠ image/webp"
+        }
+      ]
+    },
+    "fft-instrument-tuner": {
+      "guideTitle": "Guide Accordeur FFT & Mesure en Cents",
+      "guideDesc": "L’autocorrélation Web Audio isole la fréquence fondamentale et calcule l’écart logarithmique en cents.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Note MIDI = 69 + 12 × log₂(f ÷ A4)",
+        "Écart (cents) = 1200 × log₂(f_mesurée ÷ f_cible)"
+      ],
+      "faq": [
+        {
+          "question": "Guide Accordeur FFT & Mesure en Cents — Fonctionne-t-il hors ligne ?",
+          "answer": "L’autocorrélation Web Audio isole la fréquence fondamentale et calcule l’écart logarithmique en cents."
+        },
+        {
+          "question": "Guide Accordeur FFT & Mesure en Cents — Quelles sorties sont fournies ?",
+          "answer": "Note MIDI = 69 + 12 × log₂(f ÷ A4) | Écart (cents) = 1200 × log₂(f_mesurée ÷ f_cible)"
+        }
+      ]
+    },
+    "shift-roster-scheduler": {
+      "guideTitle": "Guide Planification sous Contraintes (CSP & MRV)",
+      "guideDesc": "Traiter d’abord les créneaux contraints et rééquilibrer les charges garantit un planning juste.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Contraintes : Libre ∧ < Plafond ∧ 1 garde par jour max",
+        "Écart équité = MaxGardes − MinGardes"
+      ],
+      "faq": [
+        {
+          "question": "Guide Planification sous Contraintes (CSP & MRV) — Fonctionne-t-il hors ligne ?",
+          "answer": "Traiter d’abord les créneaux contraints et rééquilibrer les charges garantit un planning juste."
+        },
+        {
+          "question": "Guide Planification sous Contraintes (CSP & MRV) — Quelles sorties sont fournies ?",
+          "answer": "Contraintes : Libre ∧ < Plafond ∧ 1 garde par jour max | Écart équité = MaxGardes − MinGardes"
+        }
+      ]
+    },
+    "puzzle-worksheet-generator": {
+      "guideTitle": "Guide Sudoku Backtracking & Mots Mêlés Multilingues",
+      "guideDesc": "Le backtracking garantit une grille 9×9 complète avant masquage calibré selon le niveau.",
+      "formulaHeading": "Formules et Logique Algorithmique",
+      "formulaLines": [
+        "Invariant Sudoku : Chiffres 1–9 uniques par ligne, colonne et carré 3×3",
+        "Détection d’alphabet automatique pour hébreu, arabe, cyrillique ou latin"
+      ],
+      "faq": [
+        {
+          "question": "Guide Sudoku Backtracking & Mots Mêlés Multilingues — Fonctionne-t-il hors ligne ?",
+          "answer": "Le backtracking garantit une grille 9×9 complète avant masquage calibré selon le niveau."
+        },
+        {
+          "question": "Guide Sudoku Backtracking & Mots Mêlés Multilingues — Quelles sorties sont fournies ?",
+          "answer": "Invariant Sudoku : Chiffres 1–9 uniques par ligne, colonne et carré 3×3 | Détection d’alphabet automatique pour hébreu, arabe, cyrillique ou latin"
+        }
+      ]
     }
   },
   "assistant": {

@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { calculators, getCalculatorTitle } from '../data/calculators';
 import ExpertReviewBox from './ExpertReviewBox';
 import CalculatorCapabilities from './CalculatorCapabilities';
+import CalculatorComparison from './CalculatorComparison';
 import { GuideOverrideContext } from '../contexts/SeoOverrideContext';
 import { resolveGuideKey } from '../lib/seo/calculatorFallbackGuide';
 
@@ -228,7 +229,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
                 {benchmark.rows.map((row, rIdx) => (
                   <tr key={rIdx} className="hover:bg-stone-50/80 transition-colors">
                     <th scope="row" className="px-4 py-3 font-semibold text-stone-900 whitespace-nowrap">
-                      {row.label}
+                      {row.localizedLabel?.[lang] || row.label}
                     </th>
                     <td className="px-4 py-3 text-stone-700 whitespace-nowrap">{row.col1}</td>
                     <td className="px-4 py-3 text-stone-700 whitespace-nowrap">{row.col2}</td>
@@ -366,6 +367,9 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
           </div>
         </div>
       )}
+
+      {/* Cross-Calculator Decision Matrix */}
+      {matchedCalc && <CalculatorComparison calcId={matchedCalc.id} variant="embedded" />}
 
       {/* Contextual In-Content Links for SEO & Crawl Depth */}
       {relatedCalcs.length > 0 && (

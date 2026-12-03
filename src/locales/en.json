@@ -1290,6 +1290,263 @@
           "answer": "Remote professionals earning in a strong currency and living in a lower-cost hub capture higher real savings by comparing local rent plus core living costs against net pay."
         }
       ]
+    },
+    "material-cutting-optimizer": {
+      "guideTitle": "1D & 2D Cutting Stock Optimization Guide (Wood, Glass & Metal)",
+      "guideDesc": "Minimizing waste during material cutting requires sorting largest pieces first (First-Fit Decreasing / BSSF guillotine splits) while subtracting exact saw kerf width and edge trims on every pass.",
+      "formulaHeading": "Core Cutting Stock Formulas",
+      "formulaLines": [
+        "Usable Sheet Width = Sheet Width − (2 × Edge Trim Margin)",
+        "Effective Cut Footprint = Part Dimension + Saw Kerf Thickness (mm)",
+        "Material Waste (%) = (Total Stock Consumed − Sum of Net Part Areas) ÷ Total Stock Consumed × 100"
+      ],
+      "faq": [
+        {
+          "question": "Why must saw kerf be added to every interior cut?",
+          "answer": "Every saw blade turns a strip of 2–4 mm into sawdust. Omitting kerf accumulates a multi-centimeter error across a row of cabinet panels."
+        },
+        {
+          "question": "When should grain rotation be locked?",
+          "answer": "Keep 'Can Rotate' unchecked on wood veneer doors or patterned upholstery fabrics so every board aligns along the same visual direction."
+        },
+        {
+          "question": "Does calculation leave my computer?",
+          "answer": "No. Both 1D and 2D guillotine nesting execute locally in browser memory and can export directly to Excel offline."
+        }
+      ]
+    },
+    "packing-3d-planner": {
+      "guideTitle": "3D Bin Packing & Volumetric Container Loading Guide",
+      "guideDesc": "Three-dimensional Extreme-Points heuristics test valid bottom-up placements while honoring container weight caps and upright constraints for fragile items.",
+      "formulaHeading": "3D Volume & Weight Utilization Metrics",
+      "formulaLines": [
+        "Volume Utilization (%) = Sum(Placed dx × dy × dz) ÷ (L × W × H) × 100",
+        "Upright-Only Constraint: Tests 2 base rotations (L×W×H and W×L×H) instead of 6 axes",
+        "Cumulative Load Rule: Next Placed Weight ≤ Max Container Weight − Current Loaded Weight"
+      ],
+      "faq": [
+        {
+          "question": "What does 'Upright Only' enforce?",
+          "answer": "It restricts boxes containing liquids or delicate gear to rotate only horizontally, never tipping sideways."
+        },
+        {
+          "question": "Why are heavier or larger boxes packed first?",
+          "answer": "Sorting largest volume first locks big boxes near floor z=0 and lets smaller bags fill remaining corner pockets."
+        },
+        {
+          "question": "Does the weight cap override available space?",
+          "answer": "Yes, any item exceeding remaining weight headroom is flagged cleanly as 'weight_limit'."
+        }
+      ]
+    },
+    "print-label-layout": {
+      "guideTitle": "Printable A4 / A3 Sticker & Label Sheet Guide",
+      "guideDesc": "Auto-nesting labels on standard sheets saves paper by testing rotation and subtracting millimeter gaps cleanly.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Sheet Efficiency = Sum(Label Areas) ÷ (Page Width × Page Height) × 100",
+        "Print Scale: 1 SVG user unit = 1 physical millimeter (100% browser print scale)"
+      ],
+      "faq": [
+        {
+          "question": "Printable A4 / A3 Sticker & Label Sheet Guide — Does it run offline in the browser?",
+          "answer": "Auto-nesting labels on standard sheets saves paper by testing rotation and subtracting millimeter gaps cleanly."
+        },
+        {
+          "question": "Printable A4 / A3 Sticker & Label Sheet Guide — What outputs and exports are supported?",
+          "answer": "Sheet Efficiency = Sum(Label Areas) ÷ (Page Width × Page Height) × 100 | Print Scale: 1 SVG user unit = 1 physical millimeter (100% browser print scale)"
+        }
+      ]
+    },
+    "list-deduplicator": {
+      "guideTitle": "Fuzzy CSV Cleaning & Levenshtein Distance Guide",
+      "guideDesc": "Normalized Levenshtein distance measures minimum single-character edits needed to align typos, spacing, and diacritics.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Similarity (%) = (1 − EditDistance(A, B) ÷ max(|A|, |B|)) × 100",
+        "Unicode NFD normalization strips Hebrew niqqud and Arabic diacritics before comparison"
+      ],
+      "faq": [
+        {
+          "question": "Fuzzy CSV Cleaning & Levenshtein Distance Guide — Does it run offline in the browser?",
+          "answer": "Normalized Levenshtein distance measures minimum single-character edits needed to align typos, spacing, and diacritics."
+        },
+        {
+          "question": "Fuzzy CSV Cleaning & Levenshtein Distance Guide — What outputs and exports are supported?",
+          "answer": "Similarity (%) = (1 − EditDistance(A, B) ÷ max(|A|, |B|)) × 100 | Unicode NFD normalization strips Hebrew niqqud and Arabic diacritics before comparison"
+        }
+      ]
+    },
+    "text-diff-tool": {
+      "guideTitle": "Client-Side Text & Code Diff Comparison Guide",
+      "guideDesc": "Longest Common Subsequence (LCS) dynamic programming pinpoints exact inserted and deleted lines with full privacy.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "LCS DP Recurrence: dp[i][j] = dp[i+1][j+1] + 1 if LineA[i] == LineB[j]",
+        "Normalization Options: Optional whitespace trimming and case folding before diff matrix"
+      ],
+      "faq": [
+        {
+          "question": "Client-Side Text & Code Diff Comparison Guide — Does it run offline in the browser?",
+          "answer": "Longest Common Subsequence (LCS) dynamic programming pinpoints exact inserted and deleted lines with full privacy."
+        },
+        {
+          "question": "Client-Side Text & Code Diff Comparison Guide — What outputs and exports are supported?",
+          "answer": "LCS DP Recurrence: dp[i][j] = dp[i+1][j+1] + 1 if LineA[i] == LineB[j] | Normalization Options: Optional whitespace trimming and case folding before diff matrix"
+        }
+      ]
+    },
+    "textrank-summarizer": {
+      "guideTitle": "Mathematical TextRank & TF-IDF Summarization Guide",
+      "guideDesc": "TextRank scores each sentence as a node in a cosine similarity graph powered by TF-IDF term weights, producing faithful extractive summaries offline.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "TF-IDF Weight = (TermFreq ÷ SentenceLen) × log(1 + N ÷ (1 + DocFreq))",
+        "TextRank Update: S(j) = (1 − d)/N + d × Σ S(i) × Sim(i,j) ÷ OutWeight(i)"
+      ],
+      "faq": [
+        {
+          "question": "Mathematical TextRank & TF-IDF Summarization Guide — Does it run offline in the browser?",
+          "answer": "TextRank scores each sentence as a node in a cosine similarity graph powered by TF-IDF term weights, producing faithful extractive summaries offline."
+        },
+        {
+          "question": "Mathematical TextRank & TF-IDF Summarization Guide — What outputs and exports are supported?",
+          "answer": "TF-IDF Weight = (TermFreq ÷ SentenceLen) × log(1 + N ÷ (1 + DocFreq)) | TextRank Update: S(j) = (1 − d)/N + d × Σ S(i) × Sim(i,j) ÷ OutWeight(i)"
+        }
+      ]
+    },
+    "multi-stop-route-planner": {
+      "guideTitle": "Multi-Stop Routing (TSP + 2-Opt) & Haversine Guide",
+      "guideDesc": "Nearest-Neighbor builds a fast initial stop tour, then 2-Opt uncrosses intersecting segments to minimize total Haversine distance.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Haversine Distance = 2R × arcsin(√(sin²(Δφ/2) + cos φ₁ cos φ₂ sin²(Δλ/2)))",
+        "Savings (%) = (Original Route km − 2-Opt Route km) ÷ Original km × 100"
+      ],
+      "faq": [
+        {
+          "question": "Multi-Stop Routing (TSP + 2-Opt) & Haversine Guide — Does it run offline in the browser?",
+          "answer": "Nearest-Neighbor builds a fast initial stop tour, then 2-Opt uncrosses intersecting segments to minimize total Haversine distance."
+        },
+        {
+          "question": "Multi-Stop Routing (TSP + 2-Opt) & Haversine Guide — What outputs and exports are supported?",
+          "answer": "Haversine Distance = 2R × arcsin(√(sin²(Δφ/2) + cos φ₁ cos φ₂ sin²(Δλ/2))) | Savings (%) = (Original Route km − 2-Opt Route km) ÷ Original km × 100"
+        }
+      ]
+    },
+    "dependency-topo-planner": {
+      "guideTitle": "Topological Sort (Kahn) & Critical Path (CPM) Guide",
+      "guideDesc": "Kahn’s algorithm orders tasks into dependency waves while Critical Path forward/backward passes expose zero-slack bottlenecks and cycles.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Earliest Start(u) = max(Earliest Finish of all prerequisites of u)",
+        "Float / Slack = Latest Start − Earliest Start (Critical when Slack = 0)"
+      ],
+      "faq": [
+        {
+          "question": "Topological Sort (Kahn) & Critical Path (CPM) Guide — Does it run offline in the browser?",
+          "answer": "Kahn’s algorithm orders tasks into dependency waves while Critical Path forward/backward passes expose zero-slack bottlenecks and cycles."
+        },
+        {
+          "question": "Topological Sort (Kahn) & Critical Path (CPM) Guide — What outputs and exports are supported?",
+          "answer": "Earliest Start(u) = max(Earliest Finish of all prerequisites of u) | Float / Slack = Latest Start − Earliest Start (Critical when Slack = 0)"
+        }
+      ]
+    },
+    "image-palette-extractor": {
+      "guideTitle": "K-Means++ Color Extraction & WCAG Contrast Guide",
+      "guideDesc": "Sampling Canvas pixel RGB vectors into K clusters extracts dominant brand hues along with WCAG 2.1 luminance contrast ratios.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Euclidean RGB Distance² = (R₁−R₂)² + (G₁−G₂)² + (B₁−B₂)²",
+        "WCAG Contrast Ratio = (L_lighter + 0.05) ÷ (L_darker + 0.05)"
+      ],
+      "faq": [
+        {
+          "question": "K-Means++ Color Extraction & WCAG Contrast Guide — Does it run offline in the browser?",
+          "answer": "Sampling Canvas pixel RGB vectors into K clusters extracts dominant brand hues along with WCAG 2.1 luminance contrast ratios."
+        },
+        {
+          "question": "K-Means++ Color Extraction & WCAG Contrast Guide — What outputs and exports are supported?",
+          "answer": "Euclidean RGB Distance² = (R₁−R₂)² + (G₁−G₂)² + (B₁−B₂)² | WCAG Contrast Ratio = (L_lighter + 0.05) ÷ (L_darker + 0.05)"
+        }
+      ]
+    },
+    "image-compressor-resizer": {
+      "guideTitle": "Client-Side Canvas Image Compression & WebP Guide",
+      "guideDesc": "Downsampling high-resolution photos inside Canvas before encoding WebP or JPEG cuts payload bytes dramatically with zero cloud privacy risk.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Scaled Dimensions = Original Width × min(1, MaxWidth ÷ OriginalWidth)",
+        "Safari WebP Guard: Checks blob.type === \"image/webp\" and auto-falls back to \"image/jpeg\""
+      ],
+      "faq": [
+        {
+          "question": "Client-Side Canvas Image Compression & WebP Guide — Does it run offline in the browser?",
+          "answer": "Downsampling high-resolution photos inside Canvas before encoding WebP or JPEG cuts payload bytes dramatically with zero cloud privacy risk."
+        },
+        {
+          "question": "Client-Side Canvas Image Compression & WebP Guide — What outputs and exports are supported?",
+          "answer": "Scaled Dimensions = Original Width × min(1, MaxWidth ÷ OriginalWidth) | Safari WebP Guard: Checks blob.type === \"image/webp\" and auto-falls back to \"image/jpeg\""
+        }
+      ]
+    },
+    "fft-instrument-tuner": {
+      "guideTitle": "Autocorrelation Pitch Detection & Cents Deviation Guide",
+      "guideDesc": "Web Audio AnalyserNode samples microphone waveforms so autocorrelation locks onto fundamental frequencies and computes logarithmic cents deviation.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "MIDI Note Index = round(69 + 12 × log₂(f ÷ A4_Hz))",
+        "Cents Deviation = 1200 × log₂(MeasuredHz ÷ TargetNoteHz)"
+      ],
+      "faq": [
+        {
+          "question": "Autocorrelation Pitch Detection & Cents Deviation Guide — Does it run offline in the browser?",
+          "answer": "Web Audio AnalyserNode samples microphone waveforms so autocorrelation locks onto fundamental frequencies and computes logarithmic cents deviation."
+        },
+        {
+          "question": "Autocorrelation Pitch Detection & Cents Deviation Guide — What outputs and exports are supported?",
+          "answer": "MIDI Note Index = round(69 + 12 × log₂(f ÷ A4_Hz)) | Cents Deviation = 1200 × log₂(MeasuredHz ÷ TargetNoteHz)"
+        }
+      ]
+    },
+    "shift-roster-scheduler": {
+      "guideTitle": "Constraint Satisfaction (CSP) Shift Scheduling Guide",
+      "guideDesc": "Ordering tightest shifts first (MRV heuristic) and greedily trying least-loaded eligible staff guarantees fast, balanced rosters.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Constraint Check: !blocked(emp, shift) && shifts(emp) < maxShifts && !busyOnDay(emp, day)",
+        "Fairness Spread = MaxAssignedShifts − MinAssignedShifts"
+      ],
+      "faq": [
+        {
+          "question": "Constraint Satisfaction (CSP) Shift Scheduling Guide — Does it run offline in the browser?",
+          "answer": "Ordering tightest shifts first (MRV heuristic) and greedily trying least-loaded eligible staff guarantees fast, balanced rosters."
+        },
+        {
+          "question": "Constraint Satisfaction (CSP) Shift Scheduling Guide — What outputs and exports are supported?",
+          "answer": "Constraint Check: !blocked(emp, shift) && shifts(emp) < maxShifts && !busyOnDay(emp, day) | Fairness Spread = MaxAssignedShifts − MinAssignedShifts"
+        }
+      ]
+    },
+    "puzzle-worksheet-generator": {
+      "guideTitle": "Backtracking Sudoku & Multilingual Word Search Guide",
+      "guideDesc": "Shuffled backtracking constructs valid 9×9 Latin-square Sudoku solutions before punching seeded clue masks matching target difficulty.",
+      "formulaHeading": "Algorithm Logic & Formulas",
+      "formulaLines": [
+        "Sudoku Invariant: Every row, column, and 3×3 subgrid contains digits 1–9 uniquely",
+        "Word Search Filler Detection: Auto-selects Hebrew, Arabic, Cyrillic, or English alphabet sets"
+      ],
+      "faq": [
+        {
+          "question": "Backtracking Sudoku & Multilingual Word Search Guide — Does it run offline in the browser?",
+          "answer": "Shuffled backtracking constructs valid 9×9 Latin-square Sudoku solutions before punching seeded clue masks matching target difficulty."
+        },
+        {
+          "question": "Backtracking Sudoku & Multilingual Word Search Guide — What outputs and exports are supported?",
+          "answer": "Sudoku Invariant: Every row, column, and 3×3 subgrid contains digits 1–9 uniquely | Word Search Filler Detection: Auto-selects Hebrew, Arabic, Cyrillic, or English alphabet sets"
+        }
+      ]
     }
   },
   "assistant": {

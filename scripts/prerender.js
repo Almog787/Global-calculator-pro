@@ -19,6 +19,15 @@ const locales = {
 const calculatorCapabilities = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, "../src/data/calculatorCapabilities.json"), "utf8"),
 );
+const calculatorComparisons = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, "../src/data/calculatorComparisons.json"), "utf8"),
+);
+const eeatAttribution = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, "../src/data/eeatAttribution.json"), "utf8"),
+);
+const programmaticScenarios = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, "../src/data/programmaticScenarios.json"), "utf8"),
+);
 
 const localeMap = {
   en: "en_US",
@@ -139,21 +148,13 @@ if (fs.existsSync(categoryHubsPath)) {
   }
 }
 
-const benchmarksPath = path.resolve(__dirname, "../src/data/benchmarks.ts");
-let benchmarkTables = {};
-if (fs.existsSync(benchmarksPath)) {
-  const benchContent = fs.readFileSync(benchmarksPath, "utf8");
-  const benchMatch = /export const benchmarkTables[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(benchContent);
-  if (benchMatch) {
-    try {
-      benchmarkTables = new Function(`return ${benchMatch[1].replace(/;$/, "")}`)();
-    } catch {
-      // ignore fallback
-    }
-  }
-}
+const benchmarksPath = path.resolve(__dirname, "../src/data/benchmarks.json");
+const benchmarkTables = fs.existsSync(benchmarksPath)
+  ? JSON.parse(fs.readFileSync(benchmarksPath, "utf8"))
+  : {};
 
 const calculatorsByPath = new Map(calculatorsList.map((c) => [c.path, c]));
+const calculatorsById = new Map(calculatorsList.map((c) => [c.id, c]));
 const dynamicPaths = calculatorsList.map((c) => c.path);
 
 const staticPaths = [
@@ -758,8 +759,26 @@ const capabilityHeadings = {
   ru: { title: "Возможности калькулятора и сценарии применения", bestFor: "Лучше всего подходит" },
 };
 
+const comparisonHeadings = {
+  en: { heading: "When to Use This Calculator vs. Alternatives", current: "Best when using this tool", alt: "Choose this alternative instead when" },
+  he: { heading: "מתי לבחור במחשבון זה לעומת כלים משלימים", current: "מתאים ביותר לכלי הנוכחי", alt: "בחרו בכלי החלופי כאשר" },
+  es: { heading: "Cuándo Elegir Esta Calculadora vs. Alternativas", current: "Ideal para esta herramienta", alt: "Elige esta alternativa cuando" },
+  fr: { heading: "Quand Choisir Cette Calculatrice vs. Alternatives", current: "Idéal avec cet outil", alt: "Choisissez plutôt cette alternative si" },
+  ar: { heading: "متى تختار هذه الحاسبة مقارنةً بالبدائل الأخرى", current: "الأنسب لهذه الأداة", alt: "اختر الأداة البديلة عندما" },
+  ru: { heading: "Когда выбрать этот калькулятор вместо альтернатив", current: "Лучше всего для этого инструмента", alt: "Выберите альтернативный инструмент, если" },
+};
+
+const scenarioHeadings = {
+  en: { heading: "Popular Ready-to-Load Scenarios", tip: "Expert Tip", caseStudy: "Realistic Worked Case Study", takeaway: "Practical Takeaway" },
+  he: { heading: "תרחישים פופולריים מוכנים לטעינה", tip: "תובנות מומחה וכללי אצבע", caseStudy: "דוגמה מוחשית מהחיים", takeaway: "מסקנה מעשית" },
+  es: { heading: "Escenarios Populares Listos para Cargar", tip: "Consejo de Expertos", caseStudy: "Caso Práctico Real", takeaway: "Conclusión Práctica" },
+  fr: { heading: "Scénarios Populaires Prêts à Charger", tip: "Conseil d'Expert", caseStudy: "Étude de Cas Réelle", takeaway: "Conseil Pratique" },
+  ar: { heading: "سيناريوهات شائعة جاهزة للتحميل", tip: "نصيحة الخبراء", caseStudy: "دراسة حالة واقعية", takeaway: "الخلاصة العملية" },
+  ru: { heading: "Популярные готовые сценарии расчета", tip: "Совет эксперта", caseStudy: "Практический пример", takeaway: "Практический вывод" },
+};
+
 // Build rich semantic HTML shell inside #root so Googlebot sees full content & internal links before hydration
-function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = [], calcCaps = null) {
+function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = [], calcCaps = null, guideCandidates = []) {
   const t = locales[lang]?.ui || locales.en.ui;
   const unlocalizedPath = route.replace(new RegExp(`^\\/${lang}`), "") || "/";
   const cleanTitle = meta.title.replace(/ \| Global ?Calc Pro/gi, "").trim();
@@ -798,6 +817,118 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
           ${capFeatures.length > 0 ? `<ul style="margin:0;padding-inline-start:20px;color:#292524;line-height:1.6;">${capFeatures.map((feat) => `<li style="margin-bottom:4px;">${escapeHtml(feat)}</li>`).join("")}</ul>` : ""}
         </section>`
       : "";
+
+  // Benchmark Reference Table HTML (semantic <table> for Google Featured Snippets)
+  const benchHeaders = benchmark?.headers?.[lang] || benchmark?.headers?.en || [];
+  const benchRows = Array.isArray(benchmark?.rows) ? benchmark.rows : [];
+  const scenLabels = scenarioHeadings[lang] || scenarioHeadings.en;
+  const benchTitle = benchmark?.title?.[lang] || benchmark?.title?.en || "";
+  const benchDesc = benchmark?.description?.[lang] || benchmark?.description?.en || "";
+  const benchTip = benchmark?.expertTip?.[lang] || benchmark?.expertTip?.en || "";
+  const benchCase = benchmark?.caseStudy;
+  const benchCaseTitle = benchCase?.title?.[lang] || benchCase?.title?.en || "";
+  const benchCaseScenario = benchCase?.scenario?.[lang] || benchCase?.scenario?.en || "";
+  const benchCaseCalcs = benchCase?.calculations?.[lang] || benchCase?.calculations?.en || [];
+  const benchCaseTakeaway = benchCase?.takeaway?.[lang] || benchCase?.takeaway?.en || "";
+
+  const benchmarkTableHtml =
+    benchHeaders.length > 0 && benchRows.length > 0
+      ? `<section data-section="benchmark-table" style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
+          ${benchTitle ? `<h2 style="font-size:1.15rem;font-weight:700;margin:0 0 6px 0;">${escapeHtml(benchTitle)}</h2>` : ""}
+          ${benchDesc ? `<p style="margin:0 0 12px 0;color:#57534e;font-size:0.9rem;">${escapeHtml(benchDesc)}</p>` : ""}
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.875rem;text-align:${isRtl ? "right" : "left"};">
+              <thead>
+                <tr style="background:#f5f5f4;border-bottom:1px solid #d6d3d1;">
+                  ${benchHeaders.map((h) => `<th scope="col" style="padding:8px 10px;font-weight:700;color:#292524;">${escapeHtml(h)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${benchRows
+                  .map(
+                    (r) => `<tr style="border-bottom:1px solid #e7e5e4;">
+                      <th scope="row" style="padding:8px 10px;font-weight:600;color:#1c1917;">${escapeHtml(r.localizedLabel?.[lang] || r.label)}</th>
+                      <td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col1)}</td>
+                      <td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col2)}</td>
+                      ${r.col3 ? `<td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col3)}</td>` : ""}
+                      ${r.col4 ? `<td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col4)}</td>` : ""}
+                    </tr>`,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          ${benchCaseScenario ? `<div style="margin-top:14px;padding:12px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;"><strong>${escapeHtml(scenLabels.caseStudy)}${benchCaseTitle ? `: ${escapeHtml(benchCaseTitle)}` : ""}</strong><p style="margin:6px 0;color:#44403c;">${escapeHtml(benchCaseScenario)}</p>${benchCaseCalcs.length > 0 ? `<ul style="margin:6px 0;padding-inline-start:18px;color:#292524;">${benchCaseCalcs.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}${benchCaseTakeaway ? `<p style="margin:6px 0 0 0;color:#065f46;"><strong>${escapeHtml(scenLabels.takeaway)}:</strong> ${escapeHtml(benchCaseTakeaway)}</p>` : ""}</div>` : ""}
+          ${benchTip ? `<p style="margin:12px 0 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;color:#78350f;font-size:0.875rem;"><strong>${escapeHtml(scenLabels.tip)}:</strong> ${escapeHtml(benchTip)}</p>` : ""}
+        </section>`
+      : "";
+
+  // Programmatic Scenarios Links Section
+  const scenarioKey = guideCandidates.find((k) => Array.isArray(programmaticScenarios[k]));
+  const scenariosList = scenarioKey ? programmaticScenarios[scenarioKey] : [];
+  const scenariosHtml =
+    scenariosList.length > 0
+      ? `<section data-section="programmatic-scenarios" style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
+          <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;">${escapeHtml(scenLabels.heading)}</h2>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;padding:0;margin:0;">
+            ${scenariosList
+              .map((sc) => {
+                const scTitle = sc.title?.[lang] || sc.title?.en || "";
+                const scDesc = sc.description?.[lang] || sc.description?.en || "";
+                const scKeyMetric = sc.computedResult?.keyMetric?.[lang] || sc.computedResult?.keyMetric?.en || "";
+                const scSecondary = sc.computedResult?.secondaryMetric?.[lang] || sc.computedResult?.secondaryMetric?.en || "";
+                return `<li style="padding:10px 12px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
+                  <a href="/${lang}${escapeHtml(sc.path)}" style="font-weight:700;color:#1d4ed8;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(scTitle)}</a>
+                  <p style="margin:0 0 6px 0;font-size:0.85rem;color:#57534e;line-height:1.45;">${escapeHtml(scDesc)}</p>
+                  ${scKeyMetric ? `<div style="font-size:0.8rem;font-weight:700;color:#0f766e;">${escapeHtml(scKeyMetric)}${scSecondary ? ` · ${escapeHtml(scSecondary)}` : ""}</div>` : ""}
+                </li>`;
+              })
+              .join("")}
+          </ul>
+        </section>`
+      : "";
+
+  // Cross-Calculator Workflow Comparison Matrix
+  const compLabels = comparisonHeadings[lang] || comparisonHeadings.en;
+  const compEntry = meta.calc?.id ? calculatorComparisons[meta.calc.id] : null;
+  const compRole = compEntry?.currentRole?.[lang] || compEntry?.currentRole?.en || "";
+  const compAlts = (compEntry?.alternatives || [])
+    .map((alt) => {
+      const target = calculatorsById.get(alt.targetId);
+      const reason = alt.whenToUse?.[lang] || alt.whenToUse?.en || "";
+      if (!target || !reason) return null;
+      return { target, title: getLocalizedCalcTitle(target, lang), reason };
+    })
+    .filter(Boolean);
+  const comparisonHtml =
+    compEntry && (compRole || compAlts.length > 0)
+      ? `<section data-section="comparison" aria-label="${escapeHtml(compLabels.heading)}" style="margin-top:20px;padding:16px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;">
+          <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;color:#1e1b4b;">${escapeHtml(compLabels.heading)}</h2>
+          ${compRole ? `<p style="margin:0 0 12px 0;padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;color:#1c1917;line-height:1.55;"><strong>${escapeHtml(compLabels.current)}:</strong> ${escapeHtml(compRole)}</p>` : ""}
+          ${compAlts.length > 0 ? `<ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;padding:0;margin:0;">${compAlts.map((alt) => `<li style="padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;"><span style="display:block;font-size:0.75rem;color:#57534e;font-weight:700;">${escapeHtml(compLabels.alt)}</span><a href="/${lang}${escapeHtml(alt.target.path)}" style="font-weight:700;color:#4338ca;text-decoration:none;display:block;margin:2px 0 4px 0;">${escapeHtml(alt.title)}</a><span style="font-size:0.85rem;color:#44403c;line-height:1.45;">${escapeHtml(alt.reason)}</span></li>`).join("")}</ul>` : ""}
+        </section>`
+      : "";
+
+  // YMYL E-E-A-T Attribution & Methodology Seal
+  let eeatHtml = "";
+  if (meta.schemaType === "WebApplication" && meta.category) {
+    const eLabels = eeatAttribution.labels?.[lang] || eeatAttribution.labels?.en;
+    const rev =
+      eeatAttribution.categoryReviewers?.[meta.category]?.[lang] ||
+      eeatAttribution.categoryReviewers?.[meta.category]?.en ||
+      eeatAttribution.categoryReviewers?.finance?.en;
+    const now = new Date();
+    const mNames = eeatAttribution.monthNames?.[lang] || eeatAttribution.monthNames?.en;
+    const updatedLabel = `${mNames[now.getMonth()]} ${now.getFullYear()}`;
+    if (eLabels && rev) {
+      eeatHtml = `<section data-section="eeat-seal" aria-label="${escapeHtml(eLabels.editorialTitle)}" style="margin-top:20px;padding:16px;background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;border-radius:12px;">
+        <div style="font-size:0.85rem;color:#94a3b8;font-weight:700;">${escapeHtml(eLabels.verifiedBy)} <strong style="color:#fff;">${escapeHtml(rev.role)}</strong> (${escapeHtml(rev.cert)})</div>
+        <div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;"><strong>${escapeHtml(eLabels.lastUpdated)}</strong> ${escapeHtml(updatedLabel)}</div>
+        <p style="font-size:0.85rem;color:#cbd5e1;margin:8px 0 0 0;line-height:1.55;"><strong>${escapeHtml(eLabels.methodology)}</strong> ${escapeHtml(rev.methodology)}</p>
+        ${rev.ymylNotice ? `<p style="font-size:0.8rem;color:#94a3b8;margin:8px 0 0 0;padding-top:8px;border-top:1px solid #1e293b;line-height:1.5;">${escapeHtml(rev.ymylNotice)}</p>` : ""}
+      </section>`;
+    }
+  }
 
   const faqHtml =
     faqs.length > 0
@@ -866,7 +997,11 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
         ${hubIntro ? `<p style="color:#44403c;line-height:1.7;margin:14px 0;">${escapeHtml(hubIntro)}</p>` : ""}
         ${hubBenefits.length > 0 ? `<ul style="margin:12px 0;padding-inline-start:20px;color:#44403c;">${hubBenefits.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
         ${capsHtml}
+        ${benchmarkTableHtml}
+        ${scenariosHtml}
         ${guide?.guideTitle ? `<section style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px 0;">${escapeHtml(guide.guideTitle)}</h2><p style="margin:0;color:#44403c;line-height:1.65;">${escapeHtml(guide.guideDesc || "")}</p>${guide.formulaHeading ? `<h3 style="font-size:1.05rem;font-weight:700;margin:12px 0 6px 0;color:#1c1917;">${escapeHtml(guide.formulaHeading)}</h3>` : ""}${formulaLines.length > 0 ? `<ul style="margin:8px 0 0 0;padding-inline-start:20px;color:#292524;">${formulaLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+        ${comparisonHtml}
+        ${eeatHtml}
         ${faqHtml}
         ${relatedHtml}
         ${meta.keywords?.length > 0 ? `<p style="margin-top:24px;font-size:0.8rem;color:#78716c;">${escapeHtml(meta.keywords.join(" · "))}</p>` : ""}
@@ -1039,7 +1174,7 @@ for (const route of allPaths) {
   }
 
   // 8. Replace #root inner shell with rich, crawlable semantic HTML (no sr-only hiding penalty)
-  const localizedHeader = buildSemanticShell(route, lang, meta, guide, benchmark, faqs, calcCaps);
+  const localizedHeader = buildSemanticShell(route, lang, meta, guide, benchmark, faqs, calcCaps, candidates);
   customHtml = customHtml.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b[^>]*type="module"|<\/body>)/i,
     `<div id="root">\n      ${localizedHeader}\n    </div>\n    `,

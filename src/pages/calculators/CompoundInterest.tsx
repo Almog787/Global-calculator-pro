@@ -16,6 +16,8 @@ import { exportCompoundToExcel } from '../../lib/export/excelExport';
 import AnimatedNumber from '../../components/AnimatedNumber';
 import { trackCalculation, trackExcelExport, trackScenarioComparison } from '../../lib/analytics';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
+import PopularScenarios from '../../components/PopularScenarios';
+import { POPULAR_COMPOUND_SCENARIOS } from '../../lib/seo/programmaticScenarios';
 
 
 export default function CompoundInterest() {
@@ -759,6 +761,20 @@ ${lang === 'he' ? 'הפרש ורווח עודף' : 'Difference & Extra Returns'}
           </table>
         </div>
       </section>
+
+      <PopularScenarios
+        scenarios={POPULAR_COMPOUND_SCENARIOS}
+        currentPrincipal={principal}
+        onSelectScenario={(params) => {
+          setMode('growth');
+          updateState({
+            ...(params.principal !== undefined ? { principal: Number(params.principal) } : {}),
+            ...(params.contribution !== undefined ? { contribution: Number(params.contribution) } : {}),
+            ...(params.rate !== undefined ? { rate: Number(params.rate) } : {}),
+            ...(params.years !== undefined ? { years: Number(params.years) } : {}),
+          });
+        }}
+      />
 
       {/* Disclaimer Notice */}
       <DisclaimerNotice type="financial" className="mt-8 mb-6" />

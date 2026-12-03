@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (61 Calculators)](#-full-seo-sitemap-catalog-61-calculators)
+- [🔗 Full SEO Sitemap Catalog (74 Calculators)](#-full-seo-sitemap-catalog-74-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -171,10 +171,26 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Age & Birthday Milestone Calculator](https://globalcalcpro.com/age-calculator)** - Exact chronological age in years, months, days, hours, and birthday countdown.
 - **[Download & Upload Time Calculator](https://globalcalcpro.com/calculators/download-time)** - Transfer duration for files, videos, and backups given network bandwidth.
 
+### 🧠 Client-Side Algorithmic & Engineering Tools
+- **[2D Material Cutting Optimizer](https://globalcalcpro.com/calculators/material-cutting-optimizer)** - Guillotine sheet cutting optimization with kerf width, trim margins, grain direction, and SVG cut plan.
+- **[3D Packing & Container Planner](https://globalcalcpro.com/calculators/packing-3d-planner)** - Interactive 3D Three.js First-Fit Decreasing packing for suitcases, trunks, and containers.
+- **[Print Sheet & Label Layout](https://globalcalcpro.com/calculators/print-label-layout)** - Automated A4/Letter label and card imposition generator with crisp print preview.
+- **[CSV & List Deduplicator](https://globalcalcpro.com/calculators/list-deduplicator)** - Fuzzy duplicate detection using Levenshtein edit distance with Excel export.
+- **[Private Text & Code Diff](https://globalcalcpro.com/calculators/text-diff-tool)** - Client-side Myers LCS side-by-side and inline word diff viewer.
+- **[TextRank & TF-IDF Summarizer](https://globalcalcpro.com/calculators/textrank-summarizer)** - Graph-based extractive article summarizer across 6 languages.
+- **[Multi-Stop Route Planner (TSP)](https://globalcalcpro.com/calculators/multi-stop-route-planner)** - Nearest-Neighbor + 2-Opt delivery/travel route optimization.
+- **[Project Dependency & Critical Path](https://globalcalcpro.com/calculators/dependency-topo-planner)** - Kahn topological sorting, cycle detection, and CPM slack calculation.
+- **[Image Color Palette Extractor](https://globalcalcpro.com/calculators/image-palette-extractor)** - K-Means pixel quantization for dominant HEX, RGB, HSL, and CSS palettes.
+- **[Private Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer)** - Local HTML5 Canvas optimization to WebP/JPEG/PNG with zero cloud uploads.
+- **[Real-Time FFT Instrument Tuner](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Live Web Audio API microphone pitch detection and FFT frequency spectrum analyzer.
+- **[Fair Shift Roster Scheduler](https://globalcalcpro.com/calculators/shift-roster-scheduler)** - CSP backtracking shift scheduling with unavailability constraints and Excel export.
+- **[Sudoku & Word Search Studio](https://globalcalcpro.com/calculators/puzzle-worksheet-generator)** - Printable unique-solution Sudoku and multilingual Word Search worksheets.
+
 ---
 
-## 🔗 Full SEO Sitemap Catalog (61 Calculators)
+## 🔗 Full SEO Sitemap Catalog (74 Calculators)
 
+- **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
 - **[Age Calculator Calculator](https://globalcalcpro.com/calculators/age-calculator)** - Free online age calculator calculator for precise calculations.
 - **[Auto Loan Calculator](https://globalcalcpro.com/calculators/auto-loan)** - Calculate your monthly car loan payment, total interest, and total cost precisely.
@@ -188,6 +204,8 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Capital Gains Tax Calculator](https://globalcalcpro.com/calculators/capital-gains-tax)** - Calculate real and nominal capital gains tax on stocks, crypto, real estate, and investments with inflation indexation adjustment and tax loss carryforward.
 - **[Car Finance vs Lease vs Cash Calculator](https://globalcalcpro.com/calculators/car-finance-lease)** - Compare financing a car loan, leasing, or paying in full cash. Evaluate monthly payments, retained equity, depreciation, and net lifetime costs.
 - **[Circle Sector & Arc Length Calculator](https://globalcalcpro.com/calculators/circle-sector)** - Free online circle sector calculator. Compute arc length, sector area, chord length, and segment area from radius and central angle in degrees or radians with interactive SVG diagram.
+- **[Client-Side Text & Code Diff Checker](https://globalcalcpro.com/calculators/text-diff-tool)** - Free online client-side text & code diff checker for precise calculations.
+- **[Color Palette Extractor from Image (K-Means++)](https://globalcalcpro.com/calculators/image-palette-extractor)** - Free online color palette extractor from image (k-means++) for precise calculations.
 - **[Complex Numbers Calculator](https://globalcalcpro.com/calculators/complex-numbers)** - Comprehensive complex numbers calculator. Convert between rectangular, polar, and exponential Euler forms. Calculate modulus, argument, conjugate, square roots, powers, addition, subtraction, multiplication, and division with step-by-step solutions.
 - **[Compound Interest & Wealth Planner](https://globalcalcpro.com/compound-interest)** - Forecast investment growth, monthly DCA compounding, and retirement targets.
 - **[Compound Interest Calculator](https://globalcalcpro.com/calculators/compound-interest)** - Free online compound interest calculator for precise calculations.
@@ -198,22 +216,31 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Debt Snowball & Avalanche Calculator](https://globalcalcpro.com/calculators/debt-snowball)** - Compare Debt Snowball (lowest balance first) and Debt Avalanche (highest APR first). See how fast you become debt-free and calculate total interest savings.
 - **[Download & Upload Time Calculator](https://globalcalcpro.com/calculators/download-time)** - Calculate how long it takes to download or upload files, games, 4K movies, or backups based on internet connection speed and network overhead.
 - **[Employer Cost vs Employee Net Salary Calculator](https://globalcalcpro.com/calculators/employer-cost)** - Calculate total cost of employment for Israeli employers alongside employee net take-home salary, national insurance, income tax brackets, pension, and study fund contributions.
+- **[Extractive Article Summarizer (TextRank & TF-IDF)](https://globalcalcpro.com/calculators/textrank-summarizer)** - Free online extractive article summarizer (textrank & tf-idf) for precise calculations.
+- **[Fair Shift & Duty Roster Scheduler (Backtracking CSP)](https://globalcalcpro.com/calculators/shift-roster-scheduler)** - Free online fair shift & duty roster scheduler (backtracking csp) for precise calculations.
 - **[Freelance Net Income Calculator](https://globalcalcpro.com/calculators/freelance-net-income)** - Calculate your actual take-home pay after business expenses and estimated taxes.
 - **[Fuel Split Calculator](https://globalcalcpro.com/calculators/fuel-split)** - Calculate and split travel costs fairly among passengers.
 - **[Goal Savings Calculator](https://globalcalcpro.com/calculators/goal-savings)** - Calculate your required monthly savings contribution to reach your financial goal on time. Model compound interest, starting balance, and growth timelines.
 - **[Inflation & Purchasing Power Calculator](https://globalcalcpro.com/calculators/inflation)** - Calculate how inflation erodes your money’s buying power over time. Compare future costs, real value vs nominal value, and historical inflation curves.
+- **[Instrument Tuner & Audio Frequency Spectrum (FFT)](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Free online instrument tuner & audio frequency spectrum (fft) for precise calculations.
 - **[Linear Regression & Correlation Calculator](https://globalcalcpro.com/calculators/linear-regression)** - Free online linear regression calculator. Enter bivariate data points (X, Y) to find the best fit line equation y = mx + b, Pearson correlation coefficient (r), coefficient of determination (R²), and scatter plot graph.
 - **[Margin & Markup Calculator](https://globalcalcpro.com/calculators/margin)** - Quickly calculate your gross profit margin and markup from cost and revenue. Or calculate target selling price based on your desired profit margin.
+- **[Material Cutting Stock & Panel Optimizer](https://globalcalcpro.com/calculators/material-cutting-optimizer)** - Free online material cutting stock & panel optimizer for precise calculations.
 - **[Matrix Calculator & Linear Algebra](https://globalcalcpro.com/calculators/matrix-calculator)** - Solve 2x2 and 3x3 matrices with step-by-step solutions. Calculate determinant, inverse, transpose, rank, trace, matrix addition, subtraction, and multiplication.
 - **[Meat Roasting & Cooking Timer](https://globalcalcpro.com/calculators/cooking-timer)** - Free online meat roasting & cooking timer for precise calculations.
 - **[Mortgage & Loan Amortization Calculator](https://globalcalcpro.com/mortgage-calculator)** - Calculate home loan payments, interest breakdowns, and amortization schedules.
 - **[Mortgage Affordability Calculator](https://globalcalcpro.com/calculators/mortgage-affordability)** - Free online mortgage affordability calculator for precise calculations.
 - **[Mortgage Calculator Calculator](https://globalcalcpro.com/calculators/mortgage-calculator)** - Free online mortgage calculator calculator for precise calculations.
 - **[Mortgage Refinance Calculator](https://globalcalcpro.com/calculators/refinance)** - Free online mortgage refinance calculator for precise calculations.
+- **[Multi-Stop Route & TSP Courier Optimizer](https://globalcalcpro.com/calculators/multi-stop-route-planner)** - Free online multi-stop route & tsp courier optimizer for precise calculations.
 - **[Peltier Cooling & TEC Calculator](https://globalcalcpro.com/calculators/peltier-cooling)** - Calculate the expected heat pumping capacity, power consumption, and Coefficient of Performance (COP) of a Peltier module (TEC1-12706, TEC1-12710, etc.) under real temperature differentials.
 - **[Percentage & Discount Calculator](https://globalcalcpro.com/percentage-finder)** - Solve complex percentage calculations, discounts, price markups, and differences.
 - **[Percentage Finder Calculator](https://globalcalcpro.com/calculators/percentage-finder)** - Free online percentage finder calculator for precise calculations.
 - **[Pregnancy Calculator Calculator](https://globalcalcpro.com/calculators/pregnancy-calculator)** - Free online pregnancy calculator calculator for precise calculations.
+- **[Print Label, Sticker & Card Sheet Layout Generator](https://globalcalcpro.com/calculators/print-label-layout)** - Free online print label, sticker & card sheet layout generator for precise calculations.
+- **[Printable Sudoku & Multilingual Word Search Generator](https://globalcalcpro.com/calculators/puzzle-worksheet-generator)** - Free online printable sudoku & multilingual word search generator for precise calculations.
+- **[Private Browser Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer)** - Free online private browser image compressor & resizer for precise calculations.
+- **[Project & Course Dependency Planner (Topological Sort + CPM)](https://globalcalcpro.com/calculators/dependency-topo-planner)** - Free online project & course dependency planner (topological sort + cpm) for precise calculations.
 - **[Purchasing Power Calculator](https://globalcalcpro.com/calculators/purchasing-power)** - Free online purchasing power calculator for precise calculations.
 - **[Quadratic Equation Solver (ax² + bx + c = 0)](https://globalcalcpro.com/calculators/quadratic-equation)** - Free quadratic formula calculator. Solves quadratic equations step-by-step with real or complex numbers, discriminant analysis, factored form, and interactive parabola curve graph.
 - **[Real Estate Purchase & Appreciation Tax Calculator](https://globalcalcpro.com/calculators/purchase-appreciation-tax)** - Calculate official Israel real estate purchase tax brackets (single home vs additional investor home) and linear property appreciation tax with deductible expenses and exemptions.
@@ -226,6 +253,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Scientific & Engineering Unit Converter](https://globalcalcpro.com/calculators/scientific-unit-engine)** - Convert complex engineering and scientific units including Pressure (Pa, Bar, PSI), Energy (Joules, kWh, BTU), Power, Data Storage, Force, and Thermodynamics with high numerical precision.
 - **[Severance Pay & Section 14 Calculator](https://globalcalcpro.com/calculators/severance-pay)** - Calculate employee severance pay based on tenure and last salary, Section 14 pension deposits, statutory tax-exempt severance limits (13,750 NIS/year), taxable portion, and employer completion payments.
 - **[Sleep Cycle Calculator](https://globalcalcpro.com/calculators/sleep-calculator)** - Free online sleep cycle calculator for precise calculations.
+- **[Smart List Cleaner & Fuzzy Deduplicator](https://globalcalcpro.com/calculators/list-deduplicator)** - Free online smart list cleaner & fuzzy deduplicator for precise calculations.
 - **[Stock Options & RSU Calculator](https://globalcalcpro.com/calculators/stock-options-rsu)** - Calculate net proceeds, 4-year vesting schedule, capital gains tax under Section 102, dilution impact, and exit scenarios for startup equity and tech compensation.
 - **[System of Linear Equations Solver (2x2)](https://globalcalcpro.com/calculators/linear-system)** - Solve 2x2 systems of simultaneous linear equations step-by-step using Cramer’s rule (D, Dx, Dy). Visualizes both linear equations and their intersection point.
 - **[Tip & Fair Bill Splitter](https://globalcalcpro.com/tip-calculator)** - Calculate restaurant gratuity and split bills equally among diners.

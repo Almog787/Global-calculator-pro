@@ -596,6 +596,305 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
     category: 'Finance / Budgeting',
     icon: 'account_balance_wallet',
     defaultHeight: 740
+  },
+  {
+    id: 'material-cutting-optimizer',
+    slug: 'calculators/material-cutting-optimizer',
+    name: {
+      en: '2D Material Cutting Optimizer',
+      he: 'מחשבון חיתוך חומרים (עץ/זכוכית)',
+      es: 'Optimizador de Corte de Tableros 2D',
+      fr: 'Optimiseur de Découpe de Panneaux 2D',
+      ar: 'محسن قص الألواح والمواد 2D',
+      ru: 'Оптимизатор раскроя листов 2D'
+    },
+    description: {
+      en: 'Optimize 2D rectangular panel cutting with blade kerf, trim margins, grain lock, and interactive cut diagrams.',
+      he: 'תכנון פריסת חיתוך לוחות עם מרווח להב, שולי ניקוי, כיוון סיבים ושרטוט חיתוך וקטורי.',
+      es: 'Optimiza cortes en tableros considerando grosor de sierra, márgenes y dirección de veta.',
+      fr: 'Optimisez vos plans de découpe de panneaux avec trait de scie, marges et sens du fil.',
+      ar: 'تحسين تخطيط قص الألواح مع سمك الشفرة والهوامش واتجاه الألياف ومخطط القص.',
+      ru: 'Оптимизация карт раскроя листов с учетом толщины пропила, отступов и направления волокон.'
+    },
+    category: 'Engineering & CAD',
+    icon: 'content_cut',
+    defaultHeight: 760
+  },
+  {
+    id: 'packing-3d-planner',
+    slug: 'calculators/packing-3d-planner',
+    name: {
+      en: '3D Suitcase, Trunk & Container Planner',
+      he: 'מתכנן אריזה תלת־ממדי (מזוודה ומכולה)',
+      es: 'Planificador de Carga y Equipaje 3D',
+      fr: 'Planificateur de Colisage & Coffre 3D',
+      ar: 'مخطط التعبئة ثلاثي الأبعاد للحقائب والحاويات',
+      ru: '3D-планировщик упаковки багажа и коробок'
+    },
+    description: {
+      en: 'Simulate 3D bin packing with interactive visualization, item rotations, volume utilization, and payload weight.',
+      he: 'הדמיית אריזה תלת־ממדית בזמן אמת עם סיבוב פריטים, ניצולת נפח ומשקל כולל.',
+      es: 'Simula el empaquetado 3D interactivo con rotaciones, ocupación de volumen y límite de peso.',
+      fr: 'Simulez le chargement 3D interactif avec rotations d’articles, volume utile et charge maximale.',
+      ar: 'محاكاة التعبئة ثلاثية الأبعاد مع التدوير وحساب نسبة استغلال الحجم والوزن الإجمالي.',
+      ru: 'Интерактивная 3D-упаковка с вращением предметов, расчетом полезного объема и веса груза.'
+    },
+    category: 'Logistics & 3D',
+    icon: 'view_in_ar',
+    defaultHeight: 760
+  },
+  {
+    id: 'print-label-layout',
+    slug: 'calculators/print-label-layout',
+    name: {
+      en: 'Print Sheet & Label Imposition Generator',
+      he: 'מחולל פריסת מדבקות וכרטיסים להדפסה',
+      es: 'Generador de Hojas de Etiquetas para Impresión',
+      fr: 'Générateur de Planches d’Étiquettes A4',
+      ar: 'منشئ صفحات الملصقات والبطاقات للطباعة',
+      ru: 'Генератор листов наклеек и этикеток A4'
+    },
+    description: {
+      en: 'Arrange stickers, shipping labels, and business cards on A4 or Letter sheets to minimize paper waste.',
+      he: 'סידור מדבקות, תוויות משלוח וכרטיסי ביקור על דפי A4 או Letter בחיסכון מרבי של נייר.',
+      es: 'Distribuye etiquetas y tarjetas en hojas A4 o Carta optimizando el aprovechamiento del papel.',
+      fr: 'Disposez étiquettes et cartes sur feuilles A4 ou Letter avec aperçu et impression directe.',
+      ar: 'تنسيق الملصقات والبطاقات على ورق A4 أو Letter لتقليل الفاقد مع معاينة جاهزة للطباعة.',
+      ru: 'Автоматическая раскладка наклеек и визиток на листах A4 и Letter с выводом на печать.'
+    },
+    category: 'Print & Productivity',
+    icon: 'print',
+    defaultHeight: 720
+  },
+  {
+    id: 'list-deduplicator',
+    slug: 'calculators/list-deduplicator',
+    name: {
+      en: 'Smart CSV & List Deduplicator',
+      he: 'כלי ניקוי ואיחוד רשימות (לוינשטיין)',
+      es: 'Limpiador Inteligente de Duplicados CSV',
+      fr: 'Déduplicateur Intelligent de Listes CSV',
+      ar: 'منظف ودامج القوائم المكررة الذكي',
+      ru: 'Умный поиск дубликатов в списках и CSV'
+    },
+    description: {
+      en: 'Detect exact and near-duplicate names, emails, or SKUs locally using Levenshtein fuzzy matching and Excel export.',
+      he: 'זיהוי כפילויות זהות וכמעט־זהות ברשימות שמות ולקוחות באמצעות מרחק לוינשטיין וייצוא לאקסל.',
+      es: 'Detecta duplicados exactos y aproximados con distancia de Levenshtein y exporta a Excel.',
+      fr: 'Repérez doublons exacts et proches (distance de Levenshtein) avec export CSV/Excel local.',
+      ar: 'اكتشف التكرارات المتطابقة والمتقاربة محلياً باستخدام خوارزمية ليفنشتاين مع التصدير.',
+      ru: 'Поиск точных и нечетких дубликатов по расстоянию Левенштейна с выгрузкой в Excel и CSV.'
+    },
+    category: 'Data & Text',
+    icon: 'filter_alt',
+    defaultHeight: 740
+  },
+  {
+    id: 'text-diff-tool',
+    slug: 'calculators/text-diff-tool',
+    name: {
+      en: 'Private Client-Side Text & Code Diff',
+      he: 'כלי השוואת גרסאות טקסט וקוד (Diff)',
+      es: 'Comparador Privado de Texto y Código',
+      fr: 'Comparateur Privé de Texte et Code',
+      ar: 'أداة مقارنة النصوص والأكواد بخصوصية تامة',
+      ru: 'Приватное сравнение текстов и кода (Diff)'
+    },
+    description: {
+      en: 'Compare two text or code drafts side-by-side or unified with line and inline word highlighting privately.',
+      he: 'השוואת מסמכים וקוד ברמת השורה והמילה זה לצד זה במכשיר המשתמש ללא העלאת מידע לשרת.',
+      es: 'Compara versiones de texto o código en vista paralela o unificada sin subir datos a servidores.',
+      fr: 'Comparez deux versions de texte ou code côte à côte avec surlignage mot à mot local.',
+      ar: 'قارن بين نسختين من النصوص أو الأكواد جنباً إلى جنب محلياً دون إرسال أي بيانات للخادم.',
+      ru: 'Построчное и пословное сравнение текстов и кода рядом или единым блоком локально в браузере.'
+    },
+    category: 'Developer & Text',
+    icon: 'difference',
+    defaultHeight: 740
+  },
+  {
+    id: 'textrank-summarizer',
+    slug: 'calculators/textrank-summarizer',
+    name: {
+      en: 'TextRank & TF-IDF Article Summarizer',
+      he: 'מנוע סיכום מאמרים מתמטי (TextRank)',
+      es: 'Resumidor de Artículos TextRank y TF-IDF',
+      fr: 'Résumeur d’Articles TextRank & TF-IDF',
+      ar: 'محرك تلخيص المقالات (TextRank & TF-IDF)',
+      ru: 'Суммаризатор статей (TextRank и TF-IDF)'
+    },
+    description: {
+      en: 'Extract top key sentences and keywords from long articles locally across 6 languages using graph centrality.',
+      he: 'חילוץ משפטי מפתח ומילות נושא ממאמרים ארוכים ב־6 שפות בעזרת גרף דמיון ו־TF-IDF.',
+      es: 'Extrae oraciones clave y palabras relevantes de artículos largos localmente en 6 idiomas.',
+      fr: 'Extrayez les phrases essentielles et mots-clés d’un texte dans 6 langues sans IA distante.',
+      ar: 'استخرج أهم الجمل والكلمات المفتاحية من المقالات الطويلة محلياً عبر 6 لغات.',
+      ru: 'Извлечение ключевых предложений и терминов из длинных текстов на 6 языках без нейросетей.'
+    },
+    category: 'NLP & Text',
+    icon: 'summarize',
+    defaultHeight: 740
+  },
+  {
+    id: 'multi-stop-route-planner',
+    slug: 'calculators/multi-stop-route-planner',
+    name: {
+      en: 'Multi-Stop Route Optimizer (TSP)',
+      he: 'מתכנן מסלול מרובה עצירות (TSP)',
+      es: 'Optimizador de Rutas Multi-Parada (TSP)',
+      fr: 'Optimiseur de Tournée Multi-Arrêts (TSP)',
+      ar: 'مخطط ومُحسن المسارات متعدد التوقفات',
+      ru: 'Оптимизатор маршрута по точкам (TSP)'
+    },
+    description: {
+      en: 'Find the shortest multi-stop delivery or travel sequence using Nearest-Neighbor and 2-Opt optimization.',
+      he: 'מציאת סדר העצירות הקצר ביותר לשליחים, טכנאים וטיולים עם השוואת חיסכון בקילומטרים.',
+      es: 'Encuentra la secuencia más corta entre paradas con heurística 2-Opt y cálculo de ahorro.',
+      fr: 'Calculez l’ordre de passage optimal pour livraisons et tournées avec l’algorithme 2-Opt.',
+      ar: 'ابحث عن أقصر تسلسل للتوقفات للتوصيل والرحلات مع حساب المسافة الموفرة.',
+      ru: 'Поиск кратчайшего порядка объезда точек доставки с алгоритмом 2-Opt и оценкой экономии.'
+    },
+    category: 'Logistics & Graphs',
+    icon: 'route',
+    defaultHeight: 760
+  },
+  {
+    id: 'dependency-topo-planner',
+    slug: 'calculators/dependency-topo-planner',
+    name: {
+      en: 'Project Dependency & Critical Path Planner',
+      he: 'מנהל תלויות משימות ונתיב קריטי (DAG)',
+      es: 'Planificador de Dependencias y Ruta Crítica',
+      fr: 'Ordonnanceur de Dépendances & Chemin Critique',
+      ar: 'مخطط تبعيات المهام والمسار الحرج',
+      ru: 'Планировщик зависимостей и критического пути'
+    },
+    description: {
+      en: 'Compute topological execution order, cycle detection, and critical-path bottlenecks for projects or courses.',
+      he: 'חישוב סדר ביצוע חוקי (מיון טופולוגי), זיהוי מעגלים ונתיב קריטי לצווארי בקבוק.',
+      es: 'Calcula orden topológico, detecta ciclos y ubica la ruta crítica de proyectos o estudios.',
+      fr: 'Calculez l’ordre topologique d’exécution, détectez les cycles et identifiez le chemin critique.',
+      ar: 'احسب الترتيب الطوبولوجي للمهام واكتشف الدورات والمسار الحرج لاختناقات المشاريع.',
+      ru: 'Топологическая сортировка задач, поиск циклов и расчет критического пути проекта.'
+    },
+    category: 'Project Management',
+    icon: 'account_tree',
+    defaultHeight: 760
+  },
+  {
+    id: 'image-palette-extractor',
+    slug: 'calculators/image-palette-extractor',
+    name: {
+      en: 'Image Color Palette Extractor (K-Means)',
+      he: 'מחולל פלטת צבעים מתמונה (K-Means)',
+      es: 'Extractor de Paleta de Colores (K-Means)',
+      fr: 'Extracteur de Palette Couleurs (K-Means)',
+      ar: 'مستخرج لوحة ألوان الصور (K-Means)',
+      ru: 'Генератор цветовой палитры из фото'
+    },
+    description: {
+      en: 'Extract dominant color swatches, HEX/RGB/HSL codes, and ready CSS variables from any image locally.',
+      he: 'חילוץ צבעים דומיננטיים מכל תמונה עם קודי HEX/RGB/HSL וייצוא משתני CSS ו־JSON.',
+      es: 'Extrae colores dominantes, códigos HEX/RGB/HSL y variables CSS desde cualquier imagen local.',
+      fr: 'Extrayez les couleurs dominantes, codes HEX/RGB/HSL et variables CSS localement.',
+      ar: 'استخرج الألوان الأساسية وأكواد HEX/RGB/HSL ومتغيرات CSS من أي صورة محلياً.',
+      ru: 'Извлечение доминирующих цветов из изображения в форматах HEX, RGB, HSL и CSS-переменных.'
+    },
+    category: 'Design & Media',
+    icon: 'palette',
+    defaultHeight: 740
+  },
+  {
+    id: 'image-compressor-resizer',
+    slug: 'calculators/image-compressor-resizer',
+    name: {
+      en: 'Private Client-Side Image Compressor & Resizer',
+      he: 'כיווץ ושינוי גודל תמונות בפרטיות מלאה',
+      es: 'Compresor y Redimensionador Privado de Imágenes',
+      fr: 'Compresseur et Redimensionneur d’Images Privé',
+      ar: 'ضاغط ومغير أبعاد الصور محلياً',
+      ru: 'Приватное сжатие и ресайз изображений'
+    },
+    description: {
+      en: 'Compress and resize photos to WebP, JPEG, or PNG directly on Canvas with zero cloud uploads.',
+      he: 'אופטימיזציה של תמונות ל־WebP, JPEG ו־PNG ישירות בדפדפן בלי להעלות תמונות לשרת.',
+      es: 'Comprime y redimensiona fotos a WebP, JPEG o PNG localmente mediante Canvas HTML5.',
+      fr: 'Compressez et redimensionnez vos images en WebP, JPEG ou PNG sans aucun envoi serveur.',
+      ar: 'اضغط الصور وغير أبعادها إلى WebP أو JPEG أو PNG مباشرة عبر المتصفح دون رفع.',
+      ru: 'Сжатие и изменение размера фото в WebP, JPEG и PNG на клиенте без загрузки на сервер.'
+    },
+    category: 'Media Optimization',
+    icon: 'compress',
+    defaultHeight: 740
+  },
+  {
+    id: 'fft-instrument-tuner',
+    slug: 'calculators/fft-instrument-tuner',
+    name: {
+      en: 'Real-Time FFT Instrument & Pitch Tuner',
+      he: 'טיונר ומנתח תדרים לכלי נגינה (FFT)',
+      es: 'Afinador Cromático y Analizador FFT',
+      fr: 'Accordeur Chromatique & Analyseur FFT',
+      ar: 'موالف الآلات ومحلل الترددات الصوتي (FFT)',
+      ru: 'Хроматический БПФ-тюнер и анализатор частоты'
+    },
+    description: {
+      en: 'Detect musical pitch, cents offset, and live FFT frequency spectrum from your microphone or test tones.',
+      he: 'זיהוי תווים מדויק, סטייה בסנטים וספקטרום תדרים חי מהמיקרופון או מטון בדיקה.',
+      es: 'Detecta notas musicales, desviación en cents y espectro FFT en vivo desde micrófono o tono.',
+      fr: 'Détectez la note musicale, l’écart en cents et le spectre FFT en temps réel via micro.',
+      ar: 'اكشف النغمة الموسيقية والانحراف بالسنت وطيف الترددات الحي عبر الميكروفون.',
+      ru: 'Точное определение нот, отклонения в центах и спектра частот в реальном времени по БПФ.'
+    },
+    category: 'Audio & Music',
+    icon: 'graphic_eq',
+    defaultHeight: 720
+  },
+  {
+    id: 'shift-roster-scheduler',
+    slug: 'calculators/shift-roster-scheduler',
+    name: {
+      en: 'Fair Shift Roster & Constraint Scheduler',
+      he: 'משבץ משמרות ואילוצים הוגן (Backtracking)',
+      es: 'Planificador Justo de Turnos y Restricciones',
+      fr: 'Générateur Équitable de Planning de Gardes',
+      ar: 'مجدول المناوبات والقيود العادل',
+      ru: 'Планировщик справедливого графика смен'
+    },
+    description: {
+      en: 'Generate balanced shift schedules honoring unavailable days, consecutive shift limits, and Excel export.',
+      he: 'בניית סידור עבודה אוטומטי והוגן עם התחשבות באילוצי חופש, מנוחה וייצוא לאקסל.',
+      es: 'Crea cuadrantes equilibrados respetando días libres, descansos y exportación a Excel.',
+      fr: 'Générez des plannings équilibrés respectant indisponibilités, repos et export Excel.',
+      ar: 'أنشئ جداول مناوبات متوازنة تراعي أيام الإجازة وحدود التعاقب مع تصدير Excel.',
+      ru: 'Составление сбалансированного графика смен с учетом выходных и выгрузкой в Excel.'
+    },
+    category: 'Operations & Scheduling',
+    icon: 'calendar_month',
+    defaultHeight: 760
+  },
+  {
+    id: 'puzzle-worksheet-generator',
+    slug: 'calculators/puzzle-worksheet-generator',
+    name: {
+      en: 'Printable Sudoku & Word Search Generator',
+      he: 'מחולל דפי סודוקו ותפזורת להדפסה',
+      es: 'Generador de Sudoku y Sopas de Letras',
+      fr: 'Générateur de Fiches Sudoku & Mots Mêlés',
+      ar: 'منشئ أوراق السودوكو والبحث عن الكلمات للطباعة',
+      ru: 'Генератор судоку и филвордов для печати'
+    },
+    description: {
+      en: 'Create unique-solution Sudoku boards and multilingual word search sheets with printable A4 answer keys.',
+      he: 'יצירת לוחות סודוקו בעלי פתרון יחיד ותפזורות מילים בעברית ובאנגלית מוכנות להדפסת A4.',
+      es: 'Crea tableros de Sudoku con solución única y sopas de letras listas para imprimir en A4.',
+      fr: 'Créez des grilles de Sudoku à solution unique et mots mêlés prêts à imprimer en A4.',
+      ar: 'أنشئ ألغاز سودوكو بحل فريد وأوراق بحث كلمات متعددة اللغات جاهزة لطباعة A4.',
+      ru: 'Создание судоку с единственным решением и сетки филвордов с готовыми листами A4 для печати.'
+    },
+    category: 'Education & Puzzles',
+    icon: 'extension',
+    defaultHeight: 760
   }
 ];
 

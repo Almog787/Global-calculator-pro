@@ -199,6 +199,22 @@
   - Width: Responsive 100%, Standard 600px, Sidebar 380px, Custom slider.
   - Height: Adjustable (typically 520px - 740px).
   - Themes: Light and Dark.
+  - Total Supported Widgets: 37 tools (24 classic financial/math/health calculators + 13 algorithmic browser tools).
+
+### 15. Client-Side Algorithmic Engines (5 Families, 13 Tools)
+- **Material Cutting Optimizer (`/{lang}/calculators/material-cutting-optimizer`)**: Inputs `sheetWidth`, `sheetHeight`, `kerf`, `trimMargin`, and `parts[]` (`width`, `height`, `qty`, `allowRotate`). Outputs sheet placements, efficiency %, total waste, and cut-list CSV/Excel export.
+- **3D Packing Planner (`/{lang}/calculators/packing-3d-planner`)**: Inputs container dimensions (`length`, `width`, `height`, `maxWeight`) and `items[]`. Runs First-Fit Decreasing 3D heuristic; outputs placements, packed volume %, total weight, and interactive Three.js 3D view.
+- **Print Sheet & Label Layout (`/{lang}/calculators/print-label-layout`)**: Inputs paper size (`A4` | `Letter`), margins, label dimensions, gutters, and quantity. Outputs per-sheet capacity, grid arrangement, and clean A4 print layout.
+- **CSV & List Deduplicator (`/{lang}/calculators/list-deduplicator`)**: Inputs raw CSV/line rows and similarity threshold (`0-1`). Computes normalized Levenshtein edit similarity, groups duplicates, and exports cleaned Excel (.xlsx) / CSV.
+- **Private Text & Code Diff (`/{lang}/calculators/text-diff-tool`)**: Inputs `originalText` and `modifiedText`. Computes Myers LCS line & word inline diffs locally in browser.
+- **TextRank & TF-IDF Summarizer (`/{lang}/calculators/textrank-summarizer`)**: Inputs article text, sentence count, and language stopwords (`en`, `he`, `es`, `fr`, `ar`, `ru`). Extracts ranked sentences and TF-IDF keywords.
+- **Multi-Stop Route Planner (`/{lang}/calculators/multi-stop-route-planner`)**: Inputs stops (`name`, `lat`, `lng`), distance metric (`haversine` | `manhattan`), and `returnToStart`. Runs Nearest-Neighbor + 2-Opt TSP refinement and reports km saved.
+- **Project Dependency & Critical Path (`/{lang}/calculators/dependency-topo-planner`)**: Inputs task nodes (`id`, `duration`, `dependencies[]`). Runs Kahn topological sort, cycle detection, and CPM forward/backward slack pass.
+- **Image Color Palette Extractor (`/{lang}/calculators/image-palette-extractor`)**: Inputs uploaded image and color count `k`. Runs K-Means clustering on Canvas pixel samples to extract HEX/RGB/HSL and CSS variables.
+- **Private Image Compressor & Resizer (`/{lang}/calculators/image-compressor-resizer`)**: Inputs local image, max width/height, quality, and output format (`webp` | `jpeg` | `png`, with Safari WebP fallback handling). Outputs compressed blob & size savings.
+- **FFT Instrument & Pitch Tuner (`/{lang}/calculators/fft-instrument-tuner`)**: Uses Web Audio API `AnalyserNode` (`fftSize` 4096) and autocorrelation to measure pitch Hz, musical note, cents deviation, and A4 reference calibration.
+- **Fair Shift Roster Scheduler (`/{lang}/calculators/shift-roster-scheduler`)**: Inputs workers, horizon days, shifts/day, unavailability constraints, and consecutive limits. Solves fair schedule via CSP backtracking and exports to Excel (.xlsx).
+- **Sudoku & Word Search Generator (`/{lang}/calculators/puzzle-worksheet-generator`)**: Generates unique-solution 9x9 Sudoku boards (unique-check backtracking) or multilingual word search grids (`he`, `en`, `es`, `fr`, `ar`, `ru`) with printable A4 answer keys.
 
 ---
 
