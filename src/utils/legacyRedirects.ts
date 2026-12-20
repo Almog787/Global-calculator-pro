@@ -138,8 +138,8 @@ export function getCanonicalRedirect(pathname: string, currentLang: string = 'en
 
   // 5. Handle unlocalized direct calculator routes (e.g. /compound-interest -> /en/compound-interest)
   if (parts.length > 0 && !VALID_LANGS.includes(parts[0] as ValidLang)) {
-    // If it's a known route like "compound-interest", "calculators/xyz", "category/abc"
-    if (KNOWN_BASE_ROUTES.includes(parts[0]) || parts[0] === 'calculators' || parts[0] === 'category') {
+    // If it's a known route like "compound-interest", "calculators/xyz", "category/abc", "guides/slug"
+    if (KNOWN_BASE_ROUTES.includes(parts[0]) || parts[0] === 'calculators' || parts[0] === 'category' || parts[0] === 'guides') {
       return `/${lang}/${subPath}`;
     }
   }

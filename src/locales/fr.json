@@ -1513,6 +1513,142 @@
           "answer": "Invariant Sudoku : Chiffres 1–9 uniques par ligne, colonne et carré 3×3 | Détection d’alphabet automatique pour hébreu, arabe, cyrillique ou latin"
         }
       ]
+    },
+    "qr-poster-studio": {
+      "guideTitle": "Fonctionnement du studio d'affiches QR hors ligne",
+      "guideDesc": "Générez vos QR codes Wi-Fi, WhatsApp et vCard directement dans votre navigateur sans jamais transmettre vos identifiants à un serveur tiers.",
+      "formulaHeading": "Normes d'encodage",
+      "formulaLines": [
+        "Syntaxe Wi-Fi : WIFI:T:WPA;S:<SSID>;P:<PASSWORD>;;",
+        "Marge blanche minimale autour du QR code pour une lecture rapide"
+      ],
+      "faq": [
+        {
+          "question": "Mon mot de passe Wi-Fi est-il stocké en ligne ?",
+          "answer": "Non, l'encodage s'exécute à 100% localement dans votre navigateur."
+        }
+      ]
+    },
+    "tire-size-comparator": {
+      "guideTitle": "Calcul du diamètre de pneu et de l'écart compteur",
+      "guideDesc": "Comparer deux dimensions permet de vérifier la garde au sol, l'encombrement et le respect de la tolérance constructeur de ±3%.",
+      "formulaHeading": "Formules de calcul",
+      "formulaLines": [
+        "Flanc (mm) = Largeur (mm) × (Série / 100)",
+        "Diamètre total (mm) = (Jante × 25,4) + (2 × Flanc)"
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi respecter la règle des ±3% ?",
+          "answer": "Elle garantit le bon fonctionnement de l'ABS et évite une erreur importante de vitesse."
+        }
+      ]
+    },
+    "air-fryer-converter": {
+      "guideTitle": "Règles de conversion Air Fryer et taille de moules",
+      "guideDesc": "La convection rapide d'un Air Fryer cuit plus vite qu'un four traditionnel. Réduire chaleur et minuteur évite de dessécher les plats.",
+      "formulaHeading": "Formules culinaires",
+      "formulaLines": [
+        "Température Air Fryer = Four - 15°C (ou -25°F)",
+        "Durée Air Fryer = Four × 0,80 · Ratio moule = (D2 / D1)²"
+      ],
+      "faq": [
+        {
+          "question": "Comment adapter un moule rond ?",
+          "answer": "Multipliez les ingrédients par le rapport des carrés des diamètres : (D2 / D1)²."
+        }
+      ]
+    },
+    "ac-btu-estimator": {
+      "guideTitle": "Comment bien dimensionner sa climatisation en BTU et kW",
+      "guideDesc": "Adapter les BTU/h au volume réel et à l'ensoleillement garantit un rafraîchissement rapide et une facture électrique maîtrisée.",
+      "formulaHeading": "Formule thermique",
+      "formulaLines": [
+        "Puissance de base = Surface (m²) × 650 BTU/h × (Hauteur / 2,7)",
+        "Ajoutez +15% en plein soleil et +4 000 BTU pour une cuisine ouverte"
+      ],
+      "faq": [
+        {
+          "question": "Que vaut 12 000 BTU/h en kW ?",
+          "answer": "12 000 BTU/h correspondent à environ 3,52 kW frigorifiques (1 tonne)."
+        }
+      ]
+    },
+    "sqlite-csv-explorer": {
+      "guideTitle": "Comment fonctionne l’explorateur SQLite & CSV local",
+      "guideDesc": "Exécute sql.js (SQLite WebAssembly) dans un Web Worker dédié afin d’interroger vos fichiers CSV, JSON, Excel et .sqlite sans transfert serveur.",
+      "formulaHeading": "Confidentialité & Pont Datasette Lite",
+      "formulaLines": [
+        "Les fichiers locaux restent exclusivement dans la mémoire du navigateur",
+        "Les liens Datasette Lite ajoutent analytics=off pour les jeux de données publics"
+      ],
+      "faq": [
+        {
+          "question": "Mes fichiers CSV ou Excel sont-ils téléversés ?",
+          "answer": "Non. Toute l’analyse SQL s’effectue localement dans votre navigateur."
+        },
+        {
+          "question": "Quels formats puis-je exporter ?",
+          "answer": "Vous pouvez exporter vos résultats en CSV, Excel (.xlsx), JSON ou base .sqlite."
+        }
+      ]
+    },
+    "data-recipe-studio": {
+      "guideTitle": "Comment fonctionne le Studio de Recettes de Données",
+      "guideDesc": "Inspiré de CyberChef, il enchaîne 39 opérations TypeScript légères avec Auto-Bake, traçage des erreurs par étape et détection intelligente.",
+      "formulaHeading": "Partage sécurisé des liens",
+      "formulaLines": [
+        "Les étapes sont stockées dans ?recipe=... pour un partage facile",
+        "Les entrées sensibles restent dans le fragment #hash, jamais envoyées au serveur"
+      ],
+      "faq": [
+        {
+          "question": "Combien d’opérations sont disponibles ?",
+          "answer": "39 opérations couvrant encodage, formats, texte, hachage et inspection."
+        },
+        {
+          "question": "Le studio utilise-t-il une API IA ?",
+          "answer": "Non, 100 % du traitement est déterministe et local."
+        }
+      ]
+    },
+    "jwt-decoder": {
+      "guideTitle": "Comment fonctionne le décodage JWT hors ligne",
+      "guideDesc": "Sépare le jeton en en-tête, payload et signature, décode Base64URL en UTF-8 et formate les dates iat/nbf/exp.",
+      "formulaHeading": "Rappel de sécurité",
+      "formulaLines": [
+        "Format : BASE64URL(Header).BASE64URL(Payload).Signature",
+        "Le décodage ne vérifie pas la signature cryptographique"
+      ],
+      "faq": [
+        {
+          "question": "L’outil vérifie-t-il la signature ?",
+          "answer": "Non, il inspecte uniquement la structure et les dates hors ligne."
+        },
+        {
+          "question": "Le jeton quitte-t-il mon appareil ?",
+          "answer": "Non, tout reste strictement dans le navigateur."
+        }
+      ]
+    },
+    "hash-encoding-lab": {
+      "guideTitle": "Comment fonctionne le Laboratoire Hash, HMAC & Encodage",
+      "guideDesc": "Associe Web Crypto API (SHA-1/256/512, HMAC-SHA256) à MD5, CRC-32, Base64/Base64URL, Hex et entropie de Shannon en local.",
+      "formulaHeading": "Bonnes pratiques",
+      "formulaLines": [
+        "Utilisez SHA-256, SHA-512 et HMAC-SHA256 pour la sécurité",
+        "L’entropie de Shannon mesure les bits moyens par caractère"
+      ],
+      "faq": [
+        {
+          "question": "Ma clé HMAC est-elle envoyée ?",
+          "answer": "Non, le calcul reste exclusivement dans votre navigateur."
+        },
+        {
+          "question": "MD5 est-il sûr ?",
+          "answer": "Non, réservez-le aux sommes de contrôle non cryptographiques."
+        }
+      ]
     }
   },
   "assistant": {

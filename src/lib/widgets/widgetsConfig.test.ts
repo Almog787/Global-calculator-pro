@@ -14,7 +14,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
   const languages = ['en', 'he', 'es', 'fr', 'ar', 'ru'] as const;
 
   it('should provide a complete catalog of supported widgets', () => {
-    expect(AVAILABLE_WIDGETS.length).toBe(66);
+    expect(AVAILABLE_WIDGETS.length).toBe(74);
 
     const expectedIds = [
       'mortgage',
@@ -82,7 +82,15 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
       'stock-options-rsu',
       'purchase-appreciation-tax',
       'employer-cost',
-      'pregnancy-calculator'
+      'pregnancy-calculator',
+      'qr-poster-studio',
+      'tire-size-comparator',
+      'air-fryer-converter',
+      'ac-btu-estimator',
+      'sqlite-csv-explorer',
+      'data-recipe-studio',
+      'jwt-decoder',
+      'hash-encoding-lab'
     ];
     const actualIds = AVAILABLE_WIDGETS.map(w => w.id);
     expect(actualIds).toEqual(expectedIds);

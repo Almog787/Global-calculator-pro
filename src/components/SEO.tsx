@@ -114,9 +114,10 @@ const SEO: React.FC<SEOProps> = ({
   };
   const currentLocale = localeMap[currentLang] || 'en_US';
 
-  // Calculate canonical URL
+  // Calculate canonical URL (preserve root "/" without forcing "/en/" prefix)
+  const isExplicitRoot = canonicalUrl === '/';
   let resolvedCanonicalPath = canonicalUrl || currentPath;
-  if (!resolvedCanonicalPath.startsWith('http')) {
+  if (!isExplicitRoot && !resolvedCanonicalPath.startsWith('http')) {
     if (!resolvedCanonicalPath.startsWith('/')) {
       resolvedCanonicalPath = `/${resolvedCanonicalPath}`;
     }
@@ -127,14 +128,17 @@ const SEO: React.FC<SEOProps> = ({
     }
   }
 
-  const finalCanonicalUrl = resolvedCanonicalPath.startsWith('http') 
-    ? resolvedCanonicalPath 
-    : `${baseUrl}${resolvedCanonicalPath}`;
+  const finalCanonicalUrl = isExplicitRoot
+    ? `${baseUrl}/`
+    : resolvedCanonicalPath.startsWith('http')
+      ? resolvedCanonicalPath
+      : `${baseUrl}${resolvedCanonicalPath}`;
 
-  const rawPath = finalCanonicalUrl.replace(baseUrl, '');
+  const rawPath = isExplicitRoot ? '/all' : finalCanonicalUrl.replace(baseUrl, '');
   const pathWithoutLang = rawPath.replace(/^\/(en|he|es|fr|ar|ru)(\/|$)/, '$2');
   const normalizedPath = pathWithoutLang.startsWith('/') ? pathWithoutLang : `/${pathWithoutLang}`;
   const subPath = normalizedPath === '/' ? '' : normalizedPath;
+  const hreflangSubPath = isExplicitRoot ? '/all' : subPath;
 
   // Resolve matched calculator from registry for automatic keywords, localized fallback & category metadata
   const matchedCalc = calculators.find(
@@ -233,7 +237,10 @@ const SEO: React.FC<SEOProps> = ({
   };
 
   // Determine if this route is an interactive calculator / software tool
-  const isStaticInfoPage = ['/all', '/contact', '/privacy-policy', '/terms-of-service', '/about', '/suggest', '/widgets'].includes(normalizedPath);
+  const isStaticInfoPage =
+    isExplicitRoot ||
+    normalizedPath.startsWith('/guides/') ||
+    ['/all', '/contact', '/privacy-policy', '/terms-of-service', '/about', '/suggest', '/widgets'].includes(normalizedPath);
   const isCalculatorApp = (type === 'SoftwareApplication' || Boolean(applicationCategory) || Boolean(matchedCalc)) && !isStaticInfoPage;
   const resolvedAppCategory =
     applicationCategory &&
@@ -508,13 +515,13 @@ const SEO: React.FC<SEOProps> = ({
       </script>
     
       {/* hreflang tags for i18n */}
-      <link rel="alternate" hrefLang="en" href={`${baseUrl}/en${subPath}`} />
-      <link rel="alternate" hrefLang="he" href={`${baseUrl}/he${subPath}`} />
-      <link rel="alternate" hrefLang="es" href={`${baseUrl}/es${subPath}`} />
-      <link rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${subPath}`} />
-      <link rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${subPath}`} />
-      <link rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${subPath}`} />
-      <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en${subPath}`} />
+      <link rel="alternate" hrefLang="en" href={`${baseUrl}/en${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="he" href={`${baseUrl}/he${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="es" href={`${baseUrl}/es${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="x-default" href={isExplicitRoot ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
     </Helmet>
   );
 };

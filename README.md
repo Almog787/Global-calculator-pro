@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (74 Calculators)](#-full-seo-sitemap-catalog-74-calculators)
+- [🔗 Full SEO Sitemap Catalog (82 Calculators)](#-full-seo-sitemap-catalog-82-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -188,11 +188,12 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 
 ---
 
-## 🔗 Full SEO Sitemap Catalog (74 Calculators)
+## 🔗 Full SEO Sitemap Catalog (82 Calculators)
 
 - **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
 - **[Age Calculator Calculator](https://globalcalcpro.com/calculators/age-calculator)** - Free online age calculator calculator for precise calculations.
+- **[Air Fryer ↔ Oven Converter & Baking Pan Scaler](https://globalcalcpro.com/calculators/air-fryer-converter)** - Free online air fryer ↔ oven converter & baking pan scaler for precise calculations.
 - **[Auto Loan Calculator](https://globalcalcpro.com/calculators/auto-loan)** - Calculate your monthly car loan payment, total interest, and total cost precisely.
 - **[Binary, Hex, Octal & Base Converter](https://globalcalcpro.com/calculators/base-converter)** - Free number system converter. Easily convert between Binary, Hexadecimal, Octal, and Decimal integers with bit length representations and step-by-step conversion.
 - **[Bitwise Calculator & Binary Logic Operators](https://globalcalcpro.com/calculators/bitwise-calculator)** - Free online bitwise calculator. Perform AND (&), OR (|), XOR (^), NOT (~), Left Shift (<<), and Right Shift (>>) on 8-bit, 16-bit, or 32-bit integers with binary visualizer.
@@ -203,6 +204,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Cap Rate Calculator](https://globalcalcpro.com/calculators/cap-rate)** - Calculate the Capitalization Rate and Net Operating Income (NOI) for real estate investments.
 - **[Capital Gains Tax Calculator](https://globalcalcpro.com/calculators/capital-gains-tax)** - Calculate real and nominal capital gains tax on stocks, crypto, real estate, and investments with inflation indexation adjustment and tax loss carryforward.
 - **[Car Finance vs Lease vs Cash Calculator](https://globalcalcpro.com/calculators/car-finance-lease)** - Compare financing a car loan, leasing, or paying in full cash. Evaluate monthly payments, retained equity, depreciation, and net lifetime costs.
+- **[Chain encoding, decoding, Regex, JSON/CSV, hashing, and timestamp steps in real time.](https://globalcalcpro.com/calculators/data-recipe-studio)** - Free online chain encoding, decoding, regex, json/csv, hashing, and timestamp steps in real time. for precise calculations.
 - **[Circle Sector & Arc Length Calculator](https://globalcalcpro.com/calculators/circle-sector)** - Free online circle sector calculator. Compute arc length, sector area, chord length, and segment area from radius and central angle in degrees or radians with interactive SVG diagram.
 - **[Client-Side Text & Code Diff Checker](https://globalcalcpro.com/calculators/text-diff-tool)** - Free online client-side text & code diff checker for precise calculations.
 - **[Color Palette Extractor from Image (K-Means++)](https://globalcalcpro.com/calculators/image-palette-extractor)** - Free online color palette extractor from image (k-means++) for precise calculations.
@@ -214,12 +216,15 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Daily Water Intake Calculator](https://globalcalcpro.com/calculators/water-intake)** - Free online daily water intake calculator for precise calculations.
 - **[Date Difference Calculator](https://globalcalcpro.com/calculators/date-difference)** - Free online date difference calculator for precise calculations.
 - **[Debt Snowball & Avalanche Calculator](https://globalcalcpro.com/calculators/debt-snowball)** - Compare Debt Snowball (lowest balance first) and Debt Avalanche (highest APR first). See how fast you become debt-free and calculate total interest savings.
+- **[Decode JSON Web Token headers, claims, and expiration timestamps locally without uploading secrets.](https://globalcalcpro.com/calculators/jwt-decoder)** - Free online decode json web token headers, claims, and expiration timestamps locally without uploading secrets. for precise calculations.
 - **[Download & Upload Time Calculator](https://globalcalcpro.com/calculators/download-time)** - Calculate how long it takes to download or upload files, games, 4K movies, or backups based on internet connection speed and network overhead.
+- **[Drop CSV, Excel, JSON, or SQLite files to run fast SQL queries locally in WebAssembly.](https://globalcalcpro.com/calculators/sqlite-csv-explorer)** - Free online drop csv, excel, json, or sqlite files to run fast sql queries locally in webassembly. for precise calculations.
 - **[Employer Cost vs Employee Net Salary Calculator](https://globalcalcpro.com/calculators/employer-cost)** - Calculate total cost of employment for Israeli employers alongside employee net take-home salary, national insurance, income tax brackets, pension, and study fund contributions.
 - **[Extractive Article Summarizer (TextRank & TF-IDF)](https://globalcalcpro.com/calculators/textrank-summarizer)** - Free online extractive article summarizer (textrank & tf-idf) for precise calculations.
 - **[Fair Shift & Duty Roster Scheduler (Backtracking CSP)](https://globalcalcpro.com/calculators/shift-roster-scheduler)** - Free online fair shift & duty roster scheduler (backtracking csp) for precise calculations.
 - **[Freelance Net Income Calculator](https://globalcalcpro.com/calculators/freelance-net-income)** - Calculate your actual take-home pay after business expenses and estimated taxes.
 - **[Fuel Split Calculator](https://globalcalcpro.com/calculators/fuel-split)** - Calculate and split travel costs fairly among passengers.
+- **[Generate SHA-256, SHA-512, MD5, CRC32, HMAC, Base64, Base64URL, Hex, and URL encodings instantly.](https://globalcalcpro.com/calculators/hash-encoding-lab)** - Free online generate sha-256, sha-512, md5, crc32, hmac, base64, base64url, hex, and url encodings instantly. for precise calculations.
 - **[Goal Savings Calculator](https://globalcalcpro.com/calculators/goal-savings)** - Calculate your required monthly savings contribution to reach your financial goal on time. Model compound interest, starting balance, and growth timelines.
 - **[Inflation & Purchasing Power Calculator](https://globalcalcpro.com/calculators/inflation)** - Calculate how inflation erodes your money’s buying power over time. Compare future costs, real value vs nominal value, and historical inflation curves.
 - **[Instrument Tuner & Audio Frequency Spectrum (FFT)](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Free online instrument tuner & audio frequency spectrum (fft) for precise calculations.
@@ -242,12 +247,14 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Private Browser Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer)** - Free online private browser image compressor & resizer for precise calculations.
 - **[Project & Course Dependency Planner (Topological Sort + CPM)](https://globalcalcpro.com/calculators/dependency-topo-planner)** - Free online project & course dependency planner (topological sort + cpm) for precise calculations.
 - **[Purchasing Power Calculator](https://globalcalcpro.com/calculators/purchasing-power)** - Free online purchasing power calculator for precise calculations.
+- **[QR Poster, Wi-Fi Sign & vCard Print Studio](https://globalcalcpro.com/calculators/qr-poster-studio)** - Free online qr poster, wi-fi sign & vcard print studio for precise calculations.
 - **[Quadratic Equation Solver (ax² + bx + c = 0)](https://globalcalcpro.com/calculators/quadratic-equation)** - Free quadratic formula calculator. Solves quadratic equations step-by-step with real or complex numbers, discriminant analysis, factored form, and interactive parabola curve graph.
 - **[Real Estate Purchase & Appreciation Tax Calculator](https://globalcalcpro.com/calculators/purchase-appreciation-tax)** - Calculate official Israel real estate purchase tax brackets (single home vs additional investor home) and linear property appreciation tax with deductible expenses and exemptions.
 - **[Rent vs Buy Calculator](https://globalcalcpro.com/calculators/rent-vs-buy)** - Compare the financial costs of renting versus buying a home over 10 years.
 - **[Restaurant Bill & Tip Splitter](https://globalcalcpro.com/calculators/bill-splitter)** - Free online restaurant bill & tip splitter for precise calculations.
 - **[Retirement & Pension Planner](https://globalcalcpro.com/calculators/retirement-planner)** - Calculate your retirement nest egg and estimated monthly pension benefit based on current age, salary contributions, expected market return, and annuity conversion factors.
 - **[ROI (Return on Investment) Calculator](https://globalcalcpro.com/calculators/roi)** - Calculate your exact return on investment (ROI) and annualized growth rate (CAGR). Compare real estate, stocks, venture capital, and business investments.
+- **[Room AC BTU, Tonnage & Inverter kW Sizing Estimator](https://globalcalcpro.com/calculators/ac-btu-estimator)** - Free online room ac btu, tonnage & inverter kw sizing estimator for precise calculations.
 - **[Salary Calculator Calculator](https://globalcalcpro.com/calculators/salary-calculator)** - Free online salary calculator calculator for precise calculations.
 - **[Salary Gross-to-Net Take-Home Calculator](https://globalcalcpro.com/salary-calculator)** - Convert gross salary to net pay with income tax, social security, and health deductions.
 - **[Scientific & Engineering Unit Converter](https://globalcalcpro.com/calculators/scientific-unit-engine)** - Convert complex engineering and scientific units including Pressure (Pa, Bar, PSI), Energy (Joules, kWh, BTU), Power, Data Storage, Force, and Thermodynamics with high numerical precision.
@@ -258,6 +265,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[System of Linear Equations Solver (2x2)](https://globalcalcpro.com/calculators/linear-system)** - Solve 2x2 systems of simultaneous linear equations step-by-step using Cramer’s rule (D, Dx, Dy). Visualizes both linear equations and their intersection point.
 - **[Tip & Fair Bill Splitter](https://globalcalcpro.com/tip-calculator)** - Calculate restaurant gratuity and split bills equally among diners.
 - **[Tip Calculator Calculator](https://globalcalcpro.com/calculators/tip-calculator)** - Free online tip calculator calculator for precise calculations.
+- **[Tire Size Comparator & Speedometer Error Calculator](https://globalcalcpro.com/calculators/tire-size-comparator)** - Free online tire size comparator & speedometer error calculator for precise calculations.
 - **[Triangle Solver & Trigonometry Calculator](https://globalcalcpro.com/calculators/triangle-solver)** - Comprehensive triangle calculator. Solve triangles using SSS (3 sides) or SAS (2 sides & angle), finding all angles, area, heights, and inscribed/circumscribed circle radii.
 - **[Unit Converter Calculator](https://globalcalcpro.com/calculators/unit-converter)** - Free online unit converter calculator for precise calculations.
 - **[Universal Unit Converter](https://globalcalcpro.com/unit-converter)** - High-precision conversion across length, weight, volume, temperature, and speed.

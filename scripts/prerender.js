@@ -28,6 +28,12 @@ const eeatAttribution = JSON.parse(
 const programmaticScenarios = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, "../src/data/programmaticScenarios.json"), "utf8"),
 );
+const nichePagesPath = path.resolve(__dirname, "../src/data/programmaticNichePages.json");
+const programmaticNichePages = fs.existsSync(nichePagesPath)
+  ? JSON.parse(fs.readFileSync(nichePagesPath, "utf8"))
+  : [];
+const nichePagesBySlug = new Map(programmaticNichePages.map((p) => [p.slug, p]));
+const nichePaths = programmaticNichePages.map((p) => `/guides/${p.slug}`);
 
 const localeMap = {
   en: "en_US",
@@ -174,7 +180,7 @@ const staticPaths = [
   "/suggest",
 ];
 
-const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths]));
+const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths, ...nichePaths]));
 const languages = ["en", "he", "es", "fr", "ar", "ru"];
 
 const allPaths = [];
@@ -427,6 +433,26 @@ function getRouteMetadata(route, lang) {
       calc: null,
       isCategoryHub: true,
     };
+  }
+
+  // Programmatic Micro-Niche Guides: /guides/:slug
+  const guideMatch = unlocalizedPath.match(/^\/guides\/([a-zA-Z0-9-]+)$/);
+  if (guideMatch) {
+    const niche = nichePagesBySlug.get(guideMatch[1]);
+    if (niche) {
+      const gTitle = niche.title?.[lang] || niche.title?.en || niche.slug;
+      const gDesc = niche.description?.[lang] || niche.description?.en || "";
+      const cat = niche.category || null;
+      return {
+        title: `${gTitle} | ${siteName}`,
+        description: gDesc,
+        keywords: [gTitle, cat, niche.parentCalcId].filter(Boolean),
+        schemaType: "WebPage",
+        category: cat,
+        calc: null,
+        nicheGuide: niche,
+      };
+    }
   }
 
   // Informational pages
@@ -803,9 +829,70 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
   const hubIntro = hub?.introText?.[lang] || hub?.introText?.en || "";
   const hubBenefits = hub?.keyBenefits?.[lang] || hub?.keyBenefits?.en || [];
 
-  const directAnswer = benchmark?.directAnswer?.[lang] || benchmark?.directAnswer?.en || "";
+  const directAnswer =
+    meta.nicheGuide?.directAnswer?.[lang] ||
+    meta.nicheGuide?.directAnswer?.en ||
+    benchmark?.directAnswer?.[lang] ||
+    benchmark?.directAnswer?.en ||
+    "";
   const formulaLines = guide?.formulaLines || benchmark?.formulaBreakdown?.variables?.[lang] || benchmark?.formulaBreakdown?.variables?.en || [];
   const faqs = Array.isArray(resolvedFaqs) ? resolvedFaqs : [];
+  const nicheHeaders = meta.nicheGuide?.headers?.[lang] || meta.nicheGuide?.headers?.en || [];
+  const nicheRows = Array.isArray(meta.nicheGuide?.rows) ? meta.nicheGuide.rows : [];
+  const openCalcLabels = {
+    en: "Open in Interactive Calculator",
+    he: "פתח במחשבון האינטראקטיבי עם הנתונים",
+    es: "Abrir en Calculadora Interactiva",
+    fr: "Ouvrir dans la Calculatrice Interactive",
+    ar: "فتح في الحاسبة التفاعلية",
+    ru: "Открыть в интерактивном калькуляторе",
+  };
+  const nicheSectionHtml =
+    meta.nicheGuide
+      ? `<div style="margin:14px 0;"><a href="/${lang}${escapeHtml(meta.nicheGuide.parentCalcPath)}" style="display:inline-block;padding:10px 16px;background:#0f766e;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;">${escapeHtml(openCalcLabels[lang] || openCalcLabels.en)}</a></div>` +
+        (nicheHeaders.length > 0 && nicheRows.length > 0
+          ? `<section data-section="niche-table" style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:0.875rem;text-align:${isRtl ? "right" : "left"};">
+                  <thead>
+                    <tr style="background:#f5f5f4;border-bottom:1px solid #d6d3d1;">
+                      ${nicheHeaders.map((h) => `<th scope="col" style="padding:8px 10px;font-weight:700;color:#292524;">${escapeHtml(h)}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${nicheRows
+                      .map(
+                        (r) => `<tr style="border-bottom:1px solid #e7e5e4;">
+                          <th scope="row" style="padding:8px 10px;font-weight:600;color:#1c1917;">${escapeHtml(r.label)}</th>
+                          <td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col1)}</td>
+                          <td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col2)}</td>
+                          <td style="padding:8px 10px;font-weight:700;color:#0f766e;">${escapeHtml(r.col3)}</td>
+                          ${r.col4 ? `<td style="padding:8px 10px;color:#44403c;">${escapeHtml(r.col4)}</td>` : ""}
+                        </tr>`,
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </section>`
+          : "")
+      : "";
+  const featuredGuidesHtml =
+    unlocalizedPath === "/" || unlocalizedPath === "/all"
+      ? `<section data-section="niche-guides-hub" style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
+          <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;">${escapeHtml(lang === "he" ? "מדריכים והשוואות מהירות" : "Popular Reference Charts & Comparisons")}</h2>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;list-style:none;padding:0;margin:0;">
+            ${programmaticNichePages
+              .slice(0, 12)
+              .map(
+                (ng) => `<li style="padding:8px 10px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
+                  <a href="/${lang}/guides/${escapeHtml(ng.slug)}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;">${escapeHtml(ng.title?.[lang] || ng.title?.en || ng.slug)}</a>
+                </li>`,
+              )
+              .join("")}
+          </ul>
+        </section>`
+      : "";
   const capLabels = capabilityHeadings[lang] || capabilityHeadings.en;
   const capBestFor = calcCaps?.bestFor?.[lang] || calcCaps?.bestFor?.en || "";
   const capFeatures = calcCaps?.features?.[lang] || calcCaps?.features?.en || [];
@@ -996,6 +1083,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
         ${directAnswer ? `<p style="padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e3a8a;line-height:1.6;">${escapeHtml(directAnswer)}</p>` : ""}
         ${hubIntro ? `<p style="color:#44403c;line-height:1.7;margin:14px 0;">${escapeHtml(hubIntro)}</p>` : ""}
         ${hubBenefits.length > 0 ? `<ul style="margin:12px 0;padding-inline-start:20px;color:#44403c;">${hubBenefits.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
+        ${nicheSectionHtml}
         ${capsHtml}
         ${benchmarkTableHtml}
         ${scenariosHtml}
@@ -1003,6 +1091,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
         ${comparisonHtml}
         ${eeatHtml}
         ${faqHtml}
+        ${featuredGuidesHtml}
         ${relatedHtml}
         ${meta.keywords?.length > 0 ? `<p style="margin-top:24px;font-size:0.8rem;color:#78716c;">${escapeHtml(meta.keywords.join(" · "))}</p>` : ""}
       </main>
@@ -1026,9 +1115,11 @@ for (const route of allPaths) {
   const langGuides = locales[lang]?.guides || {};
   let guide = null;
   let benchmark = null;
-  for (const key of candidates) {
-    if (!guide && langGuides[key]) guide = langGuides[key];
-    if (!benchmark && benchmarkTables[key]) benchmark = benchmarkTables[key];
+  if (!meta.nicheGuide) {
+    for (const key of candidates) {
+      if (!guide && langGuides[key]) guide = langGuides[key];
+      if (!benchmark && benchmarkTables[key]) benchmark = benchmarkTables[key];
+    }
   }
 
   const safeTitle = escapeHtml(meta.title);
@@ -1036,11 +1127,21 @@ for (const route of allPaths) {
   const safeKeywords = escapeHtml((meta.keywords || []).join(", "));
   const ogLocale = localeMap[lang] || "en_US";
   const cleanTitleForFaq = meta.title.replace(/ \| Global ?Calc Pro/gi, "").trim();
+  const nicheFaqs = Array.isArray(meta.nicheGuide?.faq)
+    ? meta.nicheGuide.faq
+        .map((f) => ({
+          question: f.question?.[lang] || f.question?.en || "",
+          answer: f.answer?.[lang] || f.answer?.en || "",
+        }))
+        .filter((f) => f.question && f.answer)
+    : [];
   const guideFaqs = Array.isArray(guide?.faq) ? guide.faq : [];
   const faqs =
-    guideFaqs.length > 0
-      ? guideFaqs
-      : buildCalculatorFallbackFaqs(meta, lang, cleanTitleForFaq);
+    nicheFaqs.length > 0
+      ? nicheFaqs
+      : guideFaqs.length > 0
+        ? guideFaqs
+        : buildCalculatorFallbackFaqs(meta, lang, cleanTitleForFaq);
 
   let customHtml = baseHtml;
 
@@ -1194,28 +1295,42 @@ for (const route of allPaths) {
   }
 }
 
-// Ensure the root dist/index.html also has clean canonical pointing to https://globalcalcpro.com/en/all
+// Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
 const rootTitle = "Global Calculator Pro – Free Financial, Mortgage & Math Suite";
 const rootDesc =
-  "Multi-lingual financial, mortgage, compound interest, health, and math online calculators with high-precision Decimal math, Excel export, offline PWA, and embeddable widgets.";
+  "Multi-lingual financial, mortgage, QR poster, tire size, air fryer, health, and math calculators running 100% locally in your browser with Decimal.js precision and offline PWA.";
 const rootJsonLd = createSchemaJsonLd(
   rootTitle,
   rootDesc,
-  "https://globalcalcpro.com/en/all",
+  "https://globalcalcpro.com/",
   "en",
   "CollectionPage",
   "/all",
   null,
-  ["Global Calculator Pro", "calculators", "mortgage calculator", "compound interest", "finance", "math"],
+  ["Global Calculator Pro", "calculators", "qr poster studio", "tire size comparator", "air fryer converter", "mortgage calculator", "math"],
   [],
 );
 
+const rootShellMeta = {
+  title: rootTitle,
+  description: rootDesc,
+  keywords: ["QR Poster Studio", "Tire Size Comparator", "Air Fryer Converter", "AC BTU Estimator", "Print Label Layout", "Mortgage Calculator", "Decimal.js"],
+  schemaType: "CollectionPage",
+  category: null,
+  calc: null,
+};
+const rootSemanticShell = buildSemanticShell("/en/all", "en", rootShellMeta, null, null, [], null, []);
+
 let rootHtml = baseHtml;
-rootHtml = rootHtml.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="https://globalcalcpro.com/en/all" />`);
+rootHtml = rootHtml.replace(/<html[^>]*>/i, `<html lang="en" dir="ltr">`);
+rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(rootTitle)}</title>`);
+rootHtml = rootHtml.replace(/<meta name="description" content="[^"]*"/i, `<meta name="description" content="${escapeHtml(rootDesc)}"`);
+rootHtml = rootHtml.replace(/<meta property="og:url" content="[^"]*"/i, `<meta property="og:url" content="https://globalcalcpro.com/"`);
+rootHtml = rootHtml.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="https://globalcalcpro.com/" />`);
 rootHtml = rootHtml.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/gi, "");
 const rootHreflangs = languages
   .map((l) => `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com/${l}/all" />`)
-  .concat(`  <link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/en/all" />`)
+  .concat(`  <link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/" />`)
   .join("\n");
 rootHtml = rootHtml.replace("</head>", `${rootHreflangs}\n</head>`);
 if (rootHtml.includes("application/ld+json")) {
@@ -1226,6 +1341,10 @@ if (rootHtml.includes("application/ld+json")) {
 } else {
   rootHtml = rootHtml.replace("</head>", `  <script id="prerender-ld-json" type="application/ld+json">\n${rootJsonLd}\n  </script>\n</head>`);
 }
+rootHtml = rootHtml.replace(
+  /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b[^>]*type="module"|<\/body>)/i,
+  `<div id="root">\n      ${rootSemanticShell}\n    </div>\n    `,
+);
 fs.writeFileSync(baseHtmlPath, rootHtml);
 
 // Generate clean dist/404.html (strictly noindex, nofollow, no canonical/hreflang) for GitHub Pages SPA fallback

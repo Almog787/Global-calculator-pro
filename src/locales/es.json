@@ -1517,6 +1517,142 @@
           "answer": "Invariante Sudoku: Dígitos 1–9 únicos por fila, columna y bloque 3×3 | Autodetección alfabética para hebreo, árabe, cirílico o latino"
         }
       ]
+    },
+    "qr-poster-studio": {
+      "guideTitle": "Cómo funciona el estudio local de carteles QR y Wi-Fi",
+      "guideDesc": "Genera matrices QR estándar para Wi-Fi, WhatsApp y tarjetas vCard localmente en tu navegador sin enviar contraseñas ni datos personales a servidores externos.",
+      "formulaHeading": "Reglas de formato",
+      "formulaLines": [
+        "Formato Wi-Fi: WIFI:T:WPA;S:<SSID>;P:<PASSWORD>;;",
+        "Margen blanco mínimo de 4 módulos alrededor del código"
+      ],
+      "faq": [
+        {
+          "question": "¿Se envían mis contraseñas de Wi-Fi a algún servidor?",
+          "answer": "No. Toda la generación del código ocurre 100% de forma local en tu dispositivo."
+        }
+      ]
+    },
+    "tire-size-comparator": {
+      "guideTitle": "Cómo se calcula el diámetro del neumático y el error del velocímetro",
+      "guideDesc": "Comparar el diámetro exterior permite verificar si la nueva medida cumple la tolerancia ±3% sin rozar pasos de rueda ni alterar el ABS.",
+      "formulaHeading": "Fórmulas geométricas",
+      "formulaLines": [
+        "Altura de perfil (mm) = Ancho (mm) × (Perfil / 100)",
+        "Diámetro total (mm) = (Llanta × 25.4) + (2 × Perfil)"
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué importa el margen de ±3%?",
+          "answer": "Mantiene la precisión del velocímetro, evita errores de ABS y suele ser el límite en inspecciones vehiculares."
+        }
+      ]
+    },
+    "air-fryer-converter": {
+      "guideTitle": "Reglas de conversión para Air Fryer y escalado de moldes",
+      "guideDesc": "La freidora de aire concentra la convección en menos volumen. Bajar temperatura y tiempo logra cocción uniforme sin quemar.",
+      "formulaHeading": "Fórmulas culinarias",
+      "formulaLines": [
+        "Temperatura Air Fryer = Horno - 15°C (o -25°F)",
+        "Tiempo Air Fryer = Horno × 0.80 · Factor molde = (D2 / D1)²"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuándo conviene revisar la comida?",
+          "answer": "Comprueba la cocción al 80% del tiempo calculado en la primera prueba con tu aparato."
+        }
+      ]
+    },
+    "ac-btu-estimator": {
+      "guideTitle": "Cómo calcular la potencia de aire acondicionado adecuada",
+      "guideDesc": "Elegir los BTU o frigorías exactos según m², altura y exposición solar evita equipos ineficientes o ruidosos.",
+      "formulaHeading": "Fórmula térmica",
+      "formulaLines": [
+        "Carga base = Superficie (m²) × 650 BTU/h × (Altura / 2.7)",
+        "Suma +15% por sol directo y +4,000 BTU si incluye cocina abierta"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuántas frigorías o kW son 12,000 BTU?",
+          "answer": "12,000 BTU/h equivalen a 1 tonelada de refrigeración o unos 3.52 kW (≈ 3,000 frigorías)."
+        }
+      ]
+    },
+    "sqlite-csv-explorer": {
+      "guideTitle": "Cómo funciona el explorador SQLite y CSV en el navegador",
+      "guideDesc": "Ejecuta sql.js (SQLite WebAssembly) dentro de un Web Worker para consultar archivos CSV, JSON, Excel y SQLite sin salir del navegador.",
+      "formulaHeading": "Privacidad y puente Datasette Lite",
+      "formulaLines": [
+        "Tus archivos locales nunca se suben a servidores externos",
+        "Los enlaces opcionales a Datasette Lite añaden analytics=off y solo aplican a URLs públicas"
+      ],
+      "faq": [
+        {
+          "question": "¿Mis archivos CSV o Excel se suben a la nube?",
+          "answer": "No. Todo el procesamiento ocurre en la memoria local de tu navegador."
+        },
+        {
+          "question": "¿Puedo exportar los resultados de mi consulta?",
+          "answer": "Sí, a CSV, Excel (.xlsx), JSON o base de datos .sqlite."
+        }
+      ]
+    },
+    "data-recipe-studio": {
+      "guideTitle": "Cómo funciona el Estudio de Recetas de Datos",
+      "guideDesc": "Inspirado en CyberChef, encadena 39 transformaciones ligeras en TypeScript con Auto-Bake, traza por paso y detección automática de formato.",
+      "formulaHeading": "Compartir enlaces de forma segura",
+      "formulaLines": [
+        "Los pasos se serializan en ?recipe=... para reutilización en equipo",
+        "Los datos sensibles se guardan únicamente tras #hash para no enviarse a servidores"
+      ],
+      "faq": [
+        {
+          "question": "¿Se procesa algo en servidores externos?",
+          "answer": "No. Todas las transformaciones se ejecutan localmente en tu navegador."
+        },
+        {
+          "question": "¿Cuántas operaciones incluye?",
+          "answer": "39 operaciones de codificación, formato, texto, hash e inspección."
+        }
+      ]
+    },
+    "jwt-decoder": {
+      "guideTitle": "Cómo funciona la decodificación JWT local",
+      "guideDesc": "Divide el token en cabecera, payload y firma, decodifica Base64URL con UTF-8 y convierte fechas Unix iat/nbf/exp.",
+      "formulaHeading": "Aviso de seguridad",
+      "formulaLines": [
+        "Formato: BASE64URL(Header).BASE64URL(Payload).Signature",
+        "Decodificar no valida la firma criptográfica"
+      ],
+      "faq": [
+        {
+          "question": "¿Verifica la firma del JWT?",
+          "answer": "No. Solo decodifica y muestra marcas de tiempo localmente."
+        },
+        {
+          "question": "¿Se envía mi token a algún servidor?",
+          "answer": "No, todo ocurre en el navegador."
+        }
+      ]
+    },
+    "hash-encoding-lab": {
+      "guideTitle": "Cómo funciona el Laboratorio Hash, HMAC y Codificación",
+      "guideDesc": "Combina Web Crypto API (SHA-1/256/512 y HMAC-SHA256) con MD5, CRC-32, Base64/URL/Hex y entropía de Shannon localmente.",
+      "formulaHeading": "Recomendaciones clave",
+      "formulaLines": [
+        "Usa SHA-256, SHA-512 y HMAC-SHA256 para seguridad e integridad",
+        "La entropía de Shannon mide bits promedio por carácter"
+      ],
+      "faq": [
+        {
+          "question": "¿Mi clave HMAC sale del navegador?",
+          "answer": "No, todo se calcula localmente en memoria."
+        },
+        {
+          "question": "¿Sirve MD5 para contraseñas?",
+          "answer": "No. Usa MD5 solo para sumas de verificación heredadas."
+        }
+      ]
     }
   },
   "assistant": {

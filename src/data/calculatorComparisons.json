@@ -2275,5 +2275,277 @@
         }
       }
     ]
+  },
+  "qr-poster-studio": {
+    "currentRole": {
+      "en": "Choose this tool when you want instant scannable Wi-Fi join signs, WhatsApp links, digital vCards, or custom A4 QR posters.",
+      "he": "בחרו בסטודיו זה כשאתם רוצים להפיק שלט QR לסריקה של Wi-Fi, וואטסאפ, כרטיס ביקור או פוסטר A4 להדפסה.",
+      "es": "Úsalo para crear carteles QR escaneables de Wi-Fi, enlaces WhatsApp, vCards o pósters A4 al instante.",
+      "fr": "Utilisez cet outil pour créer des affiches QR Wi-Fi, liens WhatsApp ou fiches vCard prêtes à imprimer.",
+      "ar": "استخدم هذا الاستوديو لإنشاء لافتات Wi-Fi أو روابط واتساب أو بطاقات vCard وملصقات A4 للطباعة فوراً.",
+      "ru": "Выберите этот конструктор для создания QR-постеров Wi-Fi, ссылок WhatsApp и визиток vCard."
+    },
+    "alternatives": [
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You need multiple small sticker or barcode labels tightly nested across one A4 or Letter sheet.",
+          "he": "אתם רוצים לסדר עשרות מדבקות או תוויות קטנות בצפיפות על דף A4 אחד להדפסה.",
+          "es": "Necesitas agrupar muchas etiquetas adhesivas pequeñas en una sola hoja A4 o Carta.",
+          "fr": "Vous souhaitez optimiser plusieurs petites étiquettes sur une même planche A4.",
+          "ar": "تريد ترتيب عشرات الملصقات الصغيرة بكثافة على ورقة A4 واحدة.",
+          "ru": "Нужно компактно разложить множество мелких этикеток или наклеек на одном листе А4."
+        }
+      },
+      {
+        "targetId": "image-palette-extractor",
+        "whenToUse": {
+          "en": "You want to pull exact brand HEX colors from a logo before styling your printed QR poster.",
+          "he": "אתם רוצים לחלץ קוד HEX מדויק מלוגו העסק לפני בחירת צבע המסגרת של השלט.",
+          "es": "Quieres extraer el código HEX exacto de tu logotipo antes de diseñar el cartel.",
+          "fr": "Vous voulez extraire la couleur HEX exacte d'un logo avant de personnaliser l'affiche.",
+          "ar": "تريد استخراج رمز اللون الدقيق من شعارك قبل تصميم الملصق.",
+          "ru": "Хотите получить точный HEX-цвет бренда из логотипа перед оформлением постера."
+        }
+      }
+    ]
+  },
+  "tire-size-comparator": {
+    "currentRole": {
+      "en": "Choose this tool when comparing two tire dimensions (e.g., 205/55R16 vs 225/45R17) for outer diameter fitment and speedometer error.",
+      "he": "בחרו במחשבון זה להשוואת שתי מידות צמיגים (למשל 205/55R16 מול 225/45R17), שינוי קוטר וסטיית ספידומטר.",
+      "es": "Úsala al comparar dos medidas de neumáticos para comprobar diámetro exterior y error real de velocímetro.",
+      "fr": "Utilisez cet outil pour comparer deux tailles de pneus et vérifier la tolérance de ±3%.",
+      "ar": "اختر هذه الحاسبة لمقارنة مقاسين للإطارات وفحص القطر الخارجي وفرق سرعة العداد.",
+      "ru": "Используйте этот калькулятор при сравнении двух типоразмеров шин, клиренса и точности спидометра."
+    },
+    "alternatives": [
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "You want to split trip fuel costs among passengers or calculate fuel expense per kilometer.",
+          "he": "אתם מחשבים את עלות הדלק לנסיעה וחלוקה בין נוסעים במקום מידות צמיגים.",
+          "es": "Quieres repartir el costo de combustible de un viaje entre los pasajeros.",
+          "fr": "Vous calculez et partagez les frais de carburant d'un trajet entre passagers.",
+          "ar": "تريد تقسيم تكلفة الوقود في رحلة بين الركاب بدلاً من مقارنة الإطارات.",
+          "ru": "Нужно разделить стоимость топлива в поездке между пассажирами."
+        }
+      },
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You need PSI to Bar tire pressure conversions or torque (N·m to lb·ft) lug nut conversions.",
+          "he": "אתם צריכים להמיר לחץ אוויר בצמיגים מ-PSI ל-Bar או מומנט סגירה ב-N·m.",
+          "es": "Necesitas convertir presión de aire de PSI a Bar o par de apriete en N·m.",
+          "fr": "Vous convertissez des pressions PSI en Bar ou des couples de serrage en N·m.",
+          "ar": "تحتاج إلى تحويل ضغط الإطارات بين PSI وBar أو عزم الشد.",
+          "ru": "Нужно перевести давление в шинах из PSI в Бар или момент затяжки в Н·м."
+        }
+      }
+    ]
+  },
+  "air-fryer-converter": {
+    "currentRole": {
+      "en": "Choose this converter to adapt oven temperatures and bake times for an Air Fryer (or scale round cake pans cleanly).",
+      "he": "בחרו במחשבון זה להתאמת מעלות וזמנים בין תנור רגיל ל-Air Fryer ולהכפלת כמויות לפי קוטר תבנית.",
+      "es": "Úsala para convertir temperatura y tiempos de horno tradicional a Air Fryer y escalar moldes.",
+      "fr": "Utilisez cet outil pour adapter vos recettes de four en Air Fryer et ajuster vos moules.",
+      "ar": "اختر هذا المحول لتحويل حرارة ووقت الفرن إلى القلاية الهوائية ومضاعفة حجم الصواني.",
+      "ru": "Выберите этот инструмент для адаптации рецептов духовки под аэрогриль и пересчета диаметра форм."
+    },
+    "alternatives": [
+      {
+        "targetId": "cooking-timer",
+        "whenToUse": {
+          "en": "You are calculating meat roasting schedules by cut type and weight per kilogram/pound.",
+          "he": "אתם מחשבים זמן צליית בשר מדויק לפי נתח ומשקל בק״ג.",
+          "es": "Calculas el tiempo de asado de carnes según el corte y el peso.",
+          "fr": "Vous calculez la durée de cuisson d'un rôti selon son poids exact.",
+          "ar": "تحسب مدة شواء اللحوم حسب القطعية والوزن الدقيق.",
+          "ru": "Вы рассчитываете время запекания мяса по весу и виду отруба."
+        }
+      },
+      {
+        "targetId": "unit",
+        "whenToUse": {
+          "en": "You need pure weight or liquid conversions such as grams to ounces or cups to milliliters.",
+          "he": "אתם ממירים משקל או נפח של מרכיבים כמו גרם לאונקיות או מ״ל.",
+          "es": "Necesitas convertir gramos a onzas o mililitros a tazas.",
+          "fr": "Vous convertissez des grammes, onces ou millilitres uniquement.",
+          "ar": "تحتاج إلى تحويل المقادير بين الجرام والأونصة والمليلتر فقط.",
+          "ru": "Нужен перевод граммов в унции или миллилитров в чашки."
+        }
+      }
+    ]
+  },
+  "ac-btu-estimator": {
+    "currentRole": {
+      "en": "Choose this tool to size a room air conditioner in BTU/h, kW, and Tons while estimating monthly electricity expenses.",
+      "he": "בחרו בכלי זה לחישוב תפוקת המזגן הנדרשת לחדר (BTU, כ״ס ו-kW) והערכת חשבון החשמל החודשי.",
+      "es": "Úsala para calcular las frigorías y BTU necesarios en una habitación y su gasto eléctrico mensual.",
+      "fr": "Utilisez cet outil pour calculer la puissance BTU/kW d'un climatiseur et son coût sur facture.",
+      "ar": "اختر هذه الحاسبة لتحديد سعة المكيف بالوحدة الحرارية والطن وتقدير فاتورة الكهرباء الشهرية.",
+      "ru": "Используйте этот калькулятор для подбора кондиционера в BTU/кВт и оценки расхода электроэнергии."
+    },
+    "alternatives": [
+      {
+        "targetId": "peltier-cooling",
+        "whenToUse": {
+          "en": "You are designing small electronics TEC thermoelectric enclosures rather than residential HVAC rooms.",
+          "he": "אתם מתכננים קירור תרמואלקטרי לרכיבי אלקטרוניקה (Peltier) ולא מיזוג חדר מגורים.",
+          "es": "Diseñas refrigeración termoeléctrica electrónica (Peltier) en lugar de climatización de salas.",
+          "fr": "Vous dimensionnez un module Peltier électronique plutôt qu'un climatiseur de pièce.",
+          "ar": "تصمم تبريداً إلكترونياً بوحدات بلتيير بدلاً من تكييف الغرف.",
+          "ru": "Вы рассчитываете термоэлектрический модуль Пельтье для электроники, а не сплит-систему."
+        }
+      },
+      {
+        "targetId": "scientific-unit-engine",
+        "whenToUse": {
+          "en": "You already know the output and just need exact BTU/h to Watts, Joules, or Kilowatts conversion.",
+          "he": "כבר ידוע לכם ה-BTU ואתם רוצים המרה טהורה לוואטים, קילוואט או ג׳אול.",
+          "es": "Ya conoces los BTU y solo quieres convertir entre vatios, kilovatios y julios.",
+          "fr": "Vous connaissez déjà les BTU/h et voulez les convertir en watts ou kW.",
+          "ar": "تعرف القيمة وتريد فقط التحويل المباشر بين BTU والواط والكيلوواط.",
+          "ru": "Мощность уже известна, нужен только перевод BTU/ч в ватты или киловатты."
+        }
+      }
+    ]
+  },
+  "sqlite-csv-explorer": {
+    "currentRole": {
+      "en": "Choose this explorer when you need to inspect, filter, join, or aggregate CSV, JSON, Excel, or SQLite files using full SQLite SQL in your browser.",
+      "he": "בחרו בסייר זה כשצריך לתשאל, לסנן, לחבר (JOIN) או לסכם קבצי CSV, JSON, אקסל או SQLite באמצעות SQL מלא בדפדפן.",
+      "es": "Elige este explorador para inspeccionar, filtrar, unir o agrupar archivos CSV, JSON, Excel o SQLite con SQL completo en tu navegador.",
+      "fr": "Utilisez cet explorateur pour filtrer, joindre ou agréger des fichiers CSV, JSON, Excel ou SQLite en SQL dans le navigateur.",
+      "ar": "اختر هذا المستكشف لتصفية ودمج وتجميع ملفات CSV وJSON وExcel وSQLite باستخدام SQL كامل داخل المتصفح.",
+      "ru": "Выберите этот обозреватель для фильтрации, JOIN и агрегации CSV, JSON, Excel и SQLite через SQL в браузере."
+    },
+    "alternatives": [
+      {
+        "targetId": "list-deduplicator",
+        "whenToUse": {
+          "en": "You want fuzzy name or email deduplication using Levenshtein similarity before running SQL.",
+          "he": "אתם רוצים לאחד רשומות ושמות כמעט-זהים באמצעות מרחק לוינשטיין לפני הרצת שאילתות SQL.",
+          "es": "Quieres eliminar duplicados aproximados de nombres o correos con Levenshtein antes de consultar.",
+          "fr": "Vous voulez dédupliquer des noms ou emails similaires (Levenshtein) avant vos requêtes SQL.",
+          "ar": "تريد إزالة الأسماء والبريد الإلكتروني المتشابهة تقريبياً قبل تنفيذ الاستعلامات.",
+          "ru": "Нужно нечётко объединить похожие имена или email перед выполнением SQL-запросов."
+        }
+      },
+      {
+        "targetId": "data-recipe-studio",
+        "whenToUse": {
+          "en": "You need to decode Base64, unescape JSON, clean delimiters, or inspect hashes inside individual cell values.",
+          "he": "אתם צריכים לפענח Base64, לנקות JSON או לחשב Hash על ערכי תאים בודדים.",
+          "es": "Necesitas decodificar Base64, formatear JSON o calcular hashes en cadenas de texto.",
+          "fr": "Vous devez décoder du Base64, formater du JSON ou calculer des empreintes sur un texte.",
+          "ar": "تحتاج إلى فك Base64 أو تنسيق JSON أو حساب تجزئة لنصوص منفردة.",
+          "ru": "Нужно декодировать Base64, отформатировать JSON или посчитать хэш отдельной строки."
+        }
+      }
+    ]
+  },
+  "data-recipe-studio": {
+    "currentRole": {
+      "en": "Choose Data Recipe Studio when you need to combine multiple encoding, formatting, Regex, or hashing operations into a single reusable pipeline.",
+      "he": "בחרו בסטודיו צינור ההמרות כשצריך לשרשר מספר פעולות קידוד, עיצוב, Regex או Hash בתוך מתכון אחד הניתן לשיתוף.",
+      "es": "Elige este estudio cuando necesites encadenar varias operaciones de codificación, formato, Regex o hash en un solo flujo.",
+      "fr": "Utilisez ce studio pour enchaîner plusieurs opérations d’encodage, formatage, Regex ou hash en un pipeline réutilisable.",
+      "ar": "اختر هذا الاستوديو عندما تحتاج إلى دمج عدة عمليات ترميز وتنسيق وRegex وتجزئة في مسار واحد.",
+      "ru": "Выберите студию, когда нужно объединить несколько операций кодирования, формата, Regex или хэширования в цепочку."
+    },
+    "alternatives": [
+      {
+        "targetId": "jwt-decoder",
+        "whenToUse": {
+          "en": "You only want a focused single-screen JWT header, payload, and expiration timestamp check.",
+          "he": "אתם צריכים רק בדיקה מהירה וממוקדת של כותרת, תוכן ותאריך תפוגה של טוקן JWT.",
+          "es": "Solo necesitas inspeccionar rápidamente la cabecera, payload y vencimiento de un JWT.",
+          "fr": "Vous voulez uniquement inspecter rapidement l’en-tête, le payload et l’expiration d’un JWT.",
+          "ar": "تريد فقط فحصاً سريعاً ومباشراً لرأس ومحتوى وصلاحية رمز JWT.",
+          "ru": "Нужна только быстрая проверка заголовка, payload и срока действия одного JWT."
+        }
+      },
+      {
+        "targetId": "hash-encoding-lab",
+        "whenToUse": {
+          "en": "You want side-by-side SHA-256, SHA-512, MD5, CRC-32, HMAC-SHA256, Base64, and entropy readouts at once.",
+          "he": "אתם רוצים לראות במקביל SHA-256, SHA-512, MD5, CRC-32, HMAC, Base64 ואנטרופיה במסך אחד.",
+          "es": "Quieres ver simultáneamente SHA-256, SHA-512, MD5, CRC-32, HMAC, Base64 y entropía.",
+          "fr": "Vous voulez afficher simultanément SHA-256, SHA-512, MD5, CRC-32, HMAC, Base64 et entropie.",
+          "ar": "تريد رؤية نتائج SHA-256 وMD5 وCRC-32 وHMAC وBase64 والإنتروبيا معاً.",
+          "ru": "Нужны одновременные расчёты SHA-256, SHA-512, MD5, CRC-32, HMAC, Base64 и энтропии."
+        }
+      }
+    ]
+  },
+  "jwt-decoder": {
+    "currentRole": {
+      "en": "Choose this focused decoder when you want instant offline inspection of JWT headers, JSON claims, and iat/nbf/exp expiration dates.",
+      "he": "בחרו במפענח ממוקד זה לבדיקה מיידית ומקומית של כותרת JWT, שדות JSON ותאריכי תפוגה iat/nbf/exp.",
+      "es": "Elige este decodificador específico para inspeccionar al instante cabeceras JWT, claims JSON y fechas iat/nbf/exp.",
+      "fr": "Choisissez ce décodeur ciblé pour inspecter hors ligne en-tête JWT, claims JSON et dates iat/nbf/exp.",
+      "ar": "اختر هذا المفكك لفحص رأس JWT وحقول JSON وتواريخ iat/nbf/exp محلياً وفورياً.",
+      "ru": "Выберите этот декодер для мгновенного офлайн-разбора заголовка JWT, claims и дат iat/nbf/exp."
+    },
+    "alternatives": [
+      {
+        "targetId": "data-recipe-studio",
+        "whenToUse": {
+          "en": "You need to transform extracted JWT claims further using Base64, JSON path, Regex, or URL tools.",
+          "he": "אתם רוצים להמשיך לעבד את שדות ה-JWT עם פעולות Base64, JSON, Regex או URL.",
+          "es": "Necesitas transformar claims extraídos mediante Base64, JSON, Regex o codificación URL.",
+          "fr": "Vous souhaitez retraiter les champs du JWT avec Base64, JSON, Regex ou URL.",
+          "ar": "تحتاج إلى معالجة إضافية لحقول JWT باستخدام Base64 أو JSON أو Regex.",
+          "ru": "Нужна дальнейшая обработка полей JWT через Base64, JSON, Regex или URL."
+        }
+      },
+      {
+        "targetId": "hash-encoding-lab",
+        "whenToUse": {
+          "en": "You want to compute HMAC-SHA256 digests or compare raw Base64URL encoding and entropy.",
+          "he": "אתם רוצים לחשב חתימות HMAC-SHA256 או לבדוק קידוד Base64URL ואנטרופיה.",
+          "es": "Quieres calcular firmas HMAC-SHA256 o comparar Base64URL y entropía.",
+          "fr": "Vous voulez calculer un HMAC-SHA256 ou comparer Base64URL et l’entropie.",
+          "ar": "تريد حساب توقيع HMAC-SHA256 أو مقارنة Base64URL والإنتروبيا.",
+          "ru": "Нужно посчитать HMAC-SHA256 или проверить Base64URL и энтропию."
+        }
+      }
+    ]
+  },
+  "hash-encoding-lab": {
+    "currentRole": {
+      "en": "Choose this lab when you want instant simultaneous hashes (SHA-256/512/1, MD5, CRC-32), HMAC-SHA256 signatures, Base64/Hex/URL views, and entropy metrics.",
+      "he": "בחרו במעבדה זו כדי לקבל במקביל SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, קידודי Base64/Hex/URL ומדד אנטרופיה.",
+      "es": "Elige este laboratorio para obtener a la vez SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL y entropía.",
+      "fr": "Utilisez ce laboratoire pour obtenir simultanément SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL et entropie.",
+      "ar": "اختر هذا المختبر للحصول على SHA-256/512/1 وMD5 وCRC-32 وHMAC-SHA256 وBase64/Hex/URL والإنتروبيا معاً.",
+      "ru": "Выберите лабораторию для одновременного получения SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL и энтропии."
+    },
+    "alternatives": [
+      {
+        "targetId": "data-recipe-studio",
+        "whenToUse": {
+          "en": "You need a multi-step transform pipeline such as Hex → Gzip → Base64 or URL Decode → JSON Format.",
+          "he": "אתם צריכים שרשרת המרות מרובת שלבים כמו Hex → Base64 או URL Decode → JSON Format.",
+          "es": "Necesitas una cadena multipaso como Hex → Base64 o URL Decode → JSON Format.",
+          "fr": "Vous avez besoin d’une chaîne multi-étapes comme Hex → Base64 ou URL Decode → JSON Format.",
+          "ar": "تحتاج إلى مسار تحويل متعدد الخطوات مثل فك URL ثم تنسيق JSON.",
+          "ru": "Нужен многошаговый конвейер вроде Hex → Base64 или URL Decode → JSON Format."
+        }
+      },
+      {
+        "targetId": "base-converter",
+        "whenToUse": {
+          "en": "You want to convert numeric integers across binary, octal, decimal, hex, and arbitrary bases 2–36.",
+          "he": "אתם רוצים להמיר מספרים שלמים בין בינארי, אוקטלי, עשרוני, הקסדצימלי ובסיסים 2–36.",
+          "es": "Quieres convertir enteros entre binario, octal, decimal, hex y bases 2–36.",
+          "fr": "Vous voulez convertir des entiers entre binaire, octal, décimal, hex et bases 2–36.",
+          "ar": "تريد تحويل الأعداد الصحيحة بين الثنائي والثماني والعشري والسداسي عشر والأسس 2–36.",
+          "ru": "Нужен перевод целых чисел между двоичной, восьмеричной, десятичной и hex-системами."
+        }
+      }
+    ]
   }
 }

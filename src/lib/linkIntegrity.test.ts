@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculators } from '../data/calculators';
 import { AVAILABLE_WIDGETS } from '../lib/widgets/widgetsConfig';
+import programmaticNichePages from '../data/programmaticNichePages.json';
 
 /**
  * Route & Link Integrity Test Suite
@@ -75,6 +76,12 @@ function isValidRoute(path: string): boolean {
   // 2. Category routes (e.g. /category/finance)
   if (cleanPath.startsWith('/category/')) {
     return true;
+  }
+
+  // 2b. Programmatic guide routes (e.g. /guides/205-55r16-vs-225-45r17)
+  if (cleanPath.startsWith('/guides/')) {
+    const guideSlug = cleanPath.replace('/guides/', '');
+    return (programmaticNichePages as Array<{ slug: string }>).some((g) => g.slug === guideSlug);
   }
 
   // 3. Dynamic calculator routes (e.g. /calculators/stock-options-rsu or /stock-options-rsu)

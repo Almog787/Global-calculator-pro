@@ -39,17 +39,18 @@ const expectedHreflangs = ["en", "he", "es", "fr", "ar", "ru", "x-default"];
 for (const m of locMatches) {
   const fullUrl = m[1];
   const relPath = m[2].replace(/^\//, "");
+  const isRootHome = relPath === "";
   const langMatch = relPath.match(/^([a-z]{2})\//);
   const lang = langMatch ? langMatch[1] : "en";
   const expectedDir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
-  const htmlFile = path.join(distDir, `${relPath}.html`);
-  const indexFile = path.join(distDir, relPath, "index.html");
+  const htmlFile = isRootHome ? path.join(distDir, "index.html") : path.join(distDir, `${relPath}.html`);
+  const indexFile = isRootHome ? null : path.join(distDir, relPath, "index.html");
 
   if (!fs.existsSync(htmlFile)) {
-    errors.push(`Missing prerendered HTML for sitemap URL: ${relPath}.html`);
+    errors.push(`Missing prerendered HTML for sitemap URL: ${htmlFile}`);
     continue;
   }
-  if (fs.existsSync(indexFile)) {
+  if (indexFile && fs.existsSync(indexFile)) {
     errors.push(`Trailing-slash directory conflict exists for sitemap URL: ${relPath}/index.html`);
   }
 
@@ -120,7 +121,10 @@ for (const m of locMatches) {
     try {
       const json = JSON.parse(ldMatches[0][1]);
       const types = (json["@graph"] || []).map((x) => x["@type"]);
+      const isGuide = relPath.includes("/guides/");
       const isCalc =
+        !isRootHome &&
+        !isGuide &&
         !relPath.endsWith("/all") &&
         !relPath.includes("/category/") &&
         !relPath.endsWith("/widgets") &&
@@ -129,8 +133,8 @@ for (const m of locMatches) {
         !relPath.endsWith("/privacy-policy") &&
         !relPath.endsWith("/terms-of-service") &&
         !relPath.endsWith("/suggest");
-      if (isCalc && !types.includes("FAQPage")) {
-        errors.push(`Calculator route missing FAQPage JSON-LD: ${relPath}`);
+      if ((isCalc || isGuide) && !types.includes("FAQPage")) {
+        errors.push(`Route missing FAQPage JSON-LD: ${relPath}`);
       }
       if ((relPath.endsWith("/privacy-policy") || relPath.endsWith("/terms-of-service")) && types.includes("WebApplication")) {
         errors.push(`Legal page should not emit WebApplication schema: ${relPath}`);

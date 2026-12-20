@@ -16,6 +16,7 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const AboutUs = lazy(() => import('./pages/AboutUs'));
 const SuggestFeature = lazy(() => import('./pages/SuggestFeature'));
 const WidgetsHub = lazy(() => import('./pages/WidgetsHub'));
+const NicheGuidePage = lazy(() => import('./pages/NicheGuidePage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 import { useI18n } from './contexts/i18n';
@@ -51,8 +52,8 @@ function App() {
 
     // Scroll to relevant section logic
     const isCategoryView = currentPath.includes('/category/');
-    const isAllView = currentPath.endsWith('/all');
-    const wasCategoryOrAll = prevPath.current.includes('/category/') || prevPath.current.endsWith('/all');
+    const isAllView = currentPath === '/' || currentPath.endsWith('/all');
+    const wasCategoryOrAll = prevPath.current === '/' || prevPath.current.includes('/category/') || prevPath.current.endsWith('/all');
 
     if (prevPath.current !== currentPath) {
       if ((isCategoryView || isAllView) && wasCategoryOrAll) {
@@ -304,10 +305,11 @@ function App() {
       <main id="main-content" className={`flex-grow w-full max-w-container-max mx-auto px-4 sm:px-margin-desktop py-6 sm:py-8 md:py-12 ${isEmbed ? 'pb-16' : ''}`}>
         <Suspense fallback={<SkeletonLoader />}>
           <Routes>
-            <Route path="/" element={<Navigate to={`/${lang}/all`} replace />} />
+            <Route path="/" element={<AllCalculators />} />
 
             {/* Direct unlocalized root redirects to language prefix */}
             <Route path="/all" element={<Navigate to={`/${lang}/all`} replace />} />
+            <Route path="/guides/:slug" element={<GuideRootRedirect lang={lang} />} />
             <Route path="/percentage" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
             <Route path="/percent" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
             <Route path="/percentage-calculator" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
@@ -428,10 +430,17 @@ function LocalizedRoutes() {
       <Route path="about-us" element={<Navigate to="../about" replace />} />
       <Route path="suggest" element={<SuggestFeature />} />
       <Route path="widgets" element={<WidgetsHub />} />
+      <Route path="guides/:slug" element={<NicheGuidePage />} />
       <Route path=":slug" element={<SlugCanonicalOrNotFound />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
+}
+
+function GuideRootRedirect({ lang }: { lang: string }) {
+  const { slug } = useParams<{ slug: string }>();
+  const location = useLocation();
+  return <Navigate to={`/${lang}/guides/${slug || ''}${location.search}`} replace />;
 }
 
 function SlugCanonicalOrNotFound() {
@@ -452,7 +461,9 @@ function SlugCanonicalOrNotFound() {
     'list-deduplicator', 'text-diff-tool', 'textrank-summarizer',
     'multi-stop-route-planner', 'dependency-topo-planner', 'image-palette-extractor',
     'image-compressor-resizer', 'fft-instrument-tuner', 'shift-roster-scheduler',
-    'puzzle-worksheet-generator',
+    'puzzle-worksheet-generator', 'qr-poster-studio', 'tire-size-comparator',
+    'air-fryer-converter', 'ac-btu-estimator',
+    'sqlite-csv-explorer', 'data-recipe-studio', 'jwt-decoder', 'hash-encoding-lab',
   ];
   if (knownDynamic.includes(clean)) {
     return <Navigate to={`../calculators/${clean}`} replace />;

@@ -1562,6 +1562,190 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
     category: 'Health & Fitness',
     icon: 'pregnant_woman',
     defaultHeight: 700
+  },
+  {
+    id: 'qr-poster-studio',
+    slug: 'calculators/qr-poster-studio',
+    name: {
+      en: 'QR Poster & Wi-Fi Sign Studio',
+      he: 'מחולל שלטי QR ו-Wi-Fi להדפסה',
+      es: 'Estudio de Póster QR y Wi-Fi',
+      fr: 'Studio Affiches QR & Wi-Fi',
+      ar: 'استوديو ملصقات QR و Wi-Fi',
+      ru: 'Конструктор QR-постеров и Wi-Fi'
+    },
+    description: {
+      en: 'Create scannable Wi-Fi join signs, WhatsApp links, vCards, and A4 printable posters 100% locally.',
+      he: 'יצירת שלט סריקה ל-Wi-Fi, קישורי וואטסאפ, כרטיסי ביקור ושלטים להדפסה בדפדפן.',
+      es: 'Crea carteles Wi-Fi escaneables, enlaces WhatsApp, vCards y pósters A4 para imprimir.',
+      fr: 'Générez affiches Wi-Fi scannables, liens WhatsApp, fiches vCard et posters A4.',
+      ar: 'أنشئ لافتات Wi-Fi وروابط واتساب وبطاقات vCard وملصقات A4 للطباعة محلياً.',
+      ru: 'Создавайте таблички Wi-Fi, ссылки WhatsApp, визитки vCard и плакаты A4 локально.'
+    },
+    category: 'Tech & Design',
+    icon: 'qr_code_2',
+    defaultHeight: 720
+  },
+  {
+    id: 'tire-size-comparator',
+    slug: 'calculators/tire-size-comparator',
+    name: {
+      en: 'Tire Size & Speedometer Comparator',
+      he: 'מחשבון השוואת מידות צמיגים',
+      es: 'Comparador de Neumáticos',
+      fr: 'Comparateur de Pneus',
+      ar: 'مقارن مقاسات الإطارات',
+      ru: 'Шинный калькулятор'
+    },
+    description: {
+      en: 'Compare outer tire diameter, sidewall, ground clearance, and actual speedometer error (±3% rule).',
+      he: 'השוואת קוטר גלגל, גובה דופן, מרווח גחון וסטיית מד מהירות בין מידות צמיגים.',
+      es: 'Compara diámetro total, perfil, altura al suelo y error de velocímetro con control ±3%.',
+      fr: 'Comparez diamètre total, flanc, garde au sol et écart compteur avec tolérance ±3%.',
+      ar: 'قارن القطر الخارجي للإطار والخلوص الأرضي وفرق قراءة عداد السرعة بدقة.',
+      ru: 'Сравнение диаметра шин, профиля, клиренса и погрешности спидометра (±3%).'
+    },
+    category: 'Automotive & Everyday',
+    icon: 'tire_repair',
+    defaultHeight: 680
+  },
+  {
+    id: 'air-fryer-converter',
+    slug: 'calculators/air-fryer-converter',
+    name: {
+      en: 'Air Fryer ↔ Oven & Pan Converter',
+      he: 'ממיר מתכונים לאייר פריי ותנור',
+      es: 'Conversor Air Fryer ↔ Horno',
+      fr: 'Convertisseur Air Fryer ↔ Four',
+      ar: 'محول القلاية الهوائية والفرن',
+      ru: 'Конвертер для аэрогриля и духовки'
+    },
+    description: {
+      en: 'Convert oven recipes to Air Fryer temperatures and times instantly plus scale round cake pans.',
+      he: 'המרת זמנים וטמפרטורות בין תנור ל-Air Fryer והכפלת תבניות אפייה לפי שטח.',
+      es: 'Convierte temperatura y minutos entre horno y freidora de aire y escala moldes.',
+      fr: 'Convertissez température et durée entre four et Air Fryer et adaptez vos moules.',
+      ar: 'تحويل فوري لحرارة ووقت الوصفات بين الفرن والقلاية الهوائية وتكبير الصواني.',
+      ru: 'Пересчет градусов и времени между духовкой и аэрогрилем и пересчет форм.'
+    },
+    category: 'Kitchen & Lifestyle',
+    icon: 'cooking',
+    defaultHeight: 620
+  },
+  {
+    id: 'ac-btu-estimator',
+    slug: 'calculators/ac-btu-estimator',
+    name: {
+      en: 'Room AC BTU & kWh Estimator',
+      he: 'מחשבון תפוקת מזגן (BTU) לחדר',
+      es: 'Calculadora BTU Aire Acondicionado',
+      fr: 'Calculateur BTU Climatiseur',
+      ar: 'حاسبة قدرة المكيف (BTU)',
+      ru: 'Калькулятор мощности кондиционера BTU'
+    },
+    description: {
+      en: 'Calculate optimal air conditioner BTU/h, tonnage, kW, and estimated monthly electricity bill.',
+      he: 'חישוב תפוקת מיזוג מומלצת (BTU, כוח סוס וקילוואט) ועלות חשמל חודשית לחדר.',
+      es: 'Estima frigorías, BTU/h, toneladas y gasto eléctrico mensual según el tamaño de la sala.',
+      fr: 'Estimez la puissance de climatisation requise en BTU/h, kW et le coût mensuel.',
+      ar: 'احسب سعة التبريد المطلوبة للغرفة بالـ BTU والطن والكيلوواط وتكلفة الكهرباء.',
+      ru: 'Подбор мощности сплит-системы (BTU/кВт) и расчет ежемесячного расхода энергии.'
+    },
+    category: 'Home & Energy',
+    icon: 'ac_unit',
+    defaultHeight: 640
+  },
+  {
+    id: 'sqlite-csv-explorer',
+    slug: 'calculators/sqlite-csv-explorer',
+    name: {
+      en: 'Browser SQLite & CSV SQL Explorer',
+      he: 'סייר SQLite וקבצי CSV בדפדפן',
+      es: 'Explorador SQLite y CSV Local',
+      fr: 'Explorateur SQLite & CSV Local',
+      ar: 'مستكشف SQLite وملفات CSV',
+      ru: 'SQLite и CSV-обозреватель'
+    },
+    description: {
+      en: 'Query CSV, TSV, JSON, Excel, and SQLite databases directly in your browser with sql.js and safe exports.',
+      he: 'הרצת שאילתות SQL על קבצי CSV, JSON, אקסל ו-SQLite ישירות בדפדפן בפרטיות מלאה.',
+      es: 'Consulta archivos CSV, JSON, Excel y SQLite localmente en tu navegador con sql.js.',
+      fr: 'Interrogez vos fichiers CSV, JSON, Excel et SQLite localement dans le navigateur.',
+      ar: 'نفّذ استعلامات SQL على ملفات CSV وJSON وExcel وSQLite محلياً داخل المتصفح.',
+      ru: 'SQL-запросы к CSV, TSV, JSON, Excel и SQLite прямо в браузере без отправки файлов.'
+    },
+    category: 'Tech & Data',
+    icon: 'database',
+    defaultHeight: 720
+  },
+  {
+    id: 'data-recipe-studio',
+    slug: 'calculators/data-recipe-studio',
+    name: {
+      en: 'Data Recipe Pipeline Studio',
+      he: 'סטודיו צינור המרות מידע',
+      es: 'Estudio de Recetas de Datos',
+      fr: 'Studio de Recettes de Données',
+      ar: 'استوديو وصفات البيانات',
+      ru: 'Студия цепочек данных'
+    },
+    description: {
+      en: 'Chain 39 encoding, format, text, hash, and inspection transforms with Auto-Bake and shareable links.',
+      he: 'שרשרת מודולרית של 39 פעולות קידוד, פורמט, טקסט, Hash ובדיקה בדפדפן.',
+      es: 'Encadena 39 operaciones de codificación, formato, texto, hash e inspección.',
+      fr: 'Enchaînez 39 opérations d’encodage, format, texte, hash et inspection en local.',
+      ar: 'اربط 39 عملية ترميز وتنسيق ونصوص وتجزئة وفحص داخل المتصفح.',
+      ru: 'Цепочка из 39 локальных операций кодирования, форматов, текста и хэшей.'
+    },
+    category: 'Tech & Data',
+    icon: 'tune',
+    defaultHeight: 720
+  },
+  {
+    id: 'jwt-decoder',
+    slug: 'calculators/jwt-decoder',
+    name: {
+      en: 'JWT Token Decoder & Inspector',
+      he: 'מפענח טוקן JWT מקומי',
+      es: 'Decodificador JWT Local',
+      fr: 'Décodeur JWT Hors Ligne',
+      ar: 'مفكك رموز JWT المحلي',
+      ru: 'Декодер JWT-токенов'
+    },
+    description: {
+      en: 'Decode JWT headers, payloads, and iat/nbf/exp timestamps privately inside your browser.',
+      he: 'פענוח כותרת ותוכן JWT ובדיקת תאריכי iat/nbf/exp בדפדפן ללא שליחה לשרת.',
+      es: 'Decodifica cabeceras, payloads y marcas de tiempo JWT localmente en tu navegador.',
+      fr: 'Décodez localement les en-têtes, payloads et dates d’expiration de vos jetons JWT.',
+      ar: 'فك تشفير رأس ومحتوى JWT وفحص الصلاحية داخل المتصفح بأمان.',
+      ru: 'Локальная расшифровка заголовка, payload и сроков действия токенов JWT.'
+    },
+    category: 'Tech & Data',
+    icon: 'key',
+    defaultHeight: 620
+  },
+  {
+    id: 'hash-encoding-lab',
+    slug: 'calculators/hash-encoding-lab',
+    name: {
+      en: 'Hash, HMAC & Encoding Lab',
+      he: 'מעבדת Hash, HMAC וקידודים',
+      es: 'Laboratorio Hash y Codificación',
+      fr: 'Laboratoire Hash & Encodage',
+      ar: 'مختبر Hash وHMAC والترميز',
+      ru: 'Лаборатория хэшей и кодировок'
+    },
+    description: {
+      en: 'Compute SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL, and Shannon entropy offline.',
+      he: 'חישוב מיידי של SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL ואנטרופיה.',
+      es: 'Calcula SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL y entropía.',
+      fr: 'Calculez SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL et entropie.',
+      ar: 'احسب SHA-256/512/1 وMD5 وCRC-32 وHMAC-SHA256 وBase64 وHex وURL محلياً.',
+      ru: 'Вычисление SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/Hex/URL и энтропии.'
+    },
+    category: 'Tech & Data',
+    icon: 'fingerprint',
+    defaultHeight: 640
   }
 ];
 

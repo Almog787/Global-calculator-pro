@@ -3166,5 +3166,389 @@
         "Чистая печатная вёрстка скрывает интерфейс управления при печати в PDF"
       ]
     }
+  },
+  "qr-poster-studio": {
+    "bestFor": {
+      "en": "Best for cafes, hosts, event organizers, and small businesses printing instant Wi-Fi join signs, WhatsApp links, and vCard contact posters.",
+      "he": "מתאים למסעדות, מארחים, בעלי עסקים ומארגני אירועים היוצרים שלטי סריקה ל-Wi-Fi, וואטסאפ וכרטיסי ביקור להדפסה.",
+      "es": "Ideal para cafeterías, anfitriones y comercios que imprimen carteles Wi-Fi, enlaces WhatsApp y tarjetas vCard.",
+      "fr": "Idéal pour cafés, hôtes et commerces imprimant panneaux Wi-Fi, liens WhatsApp et fiches vCard en A4.",
+      "ar": "مثالي للمقاهي والمضيفين وأصحاب الأعمال لطباعة لافتات Wi-Fi وروابط واتساب وبطاقات العمل A4.",
+      "ru": "Подходит для кафе, арендодателей и бизнеса для печати табличек Wi-Fi, ссылок WhatsApp и визиток vCard."
+    },
+    "features": {
+      "en": [
+        "Encodes standard Wi-Fi WPA/WEP auto-connect QR strings locally",
+        "Generates clickable wa.me WhatsApp chat codes and vCard 3.0 badges",
+        "Exports crisp lossless PNG (560px) and scalable SVG vector files",
+        "Formats clean print-ready A4 border posters with customizable colors"
+      ],
+      "he": [
+        "מקודד תקן WIFI:T:WPA לחיבור אוטומטי מרשת אורחים ללא הקלדת סיסמה",
+        "יוצר קודי WhatsApp ישירים וכרטיסי ביקור vCard 3.0 בדפדפן",
+        "מייצא קובצי PNG חדים ווקטורים מסוג SVG ללא שליחת מידע לענן",
+        "כולל תצוגת שלט A4 מוכנה להדפסה או לשמירת PDF בצבע מותאם"
+      ],
+      "es": [
+        "Codifica cadenas Wi-Fi WPA/WEP estándar en el navegador",
+        "Genera códigos wa.me de WhatsApp y tarjetas digitales vCard 3.0",
+        "Descarga archivos PNG de alta resolución y gráficos vectoriales SVG",
+        "Prepara carteles imprimibles en tamaño A4 con marco personalizable"
+      ],
+      "fr": [
+        "Encode localement les identifiants Wi-Fi WPA/WEP prêts au scan",
+        "Crée des QR codes WhatsApp directs et fiches contact vCard 3.0",
+        "Exporte en PNG haute définition et format vectoriel SVG",
+        "Génère des affiches A4 prêtes à imprimer avec titre personnalisé"
+      ],
+      "ar": [
+        "يشفّر بيانات شبكة Wi-Fi WPA/WEP محلياً دون أي خوادم خارجية",
+        "يولّد رموز واتساب مباشرة وبطاقات اتصال vCard 3.0",
+        "يصدر ملفات PNG عالية الدقة وملفات SVG متجهة قابلة للتكبير",
+        "يهيئ ملصقات A4 للطباعة المباشرة مع ألوان وعناوين مخصصة"
+      ],
+      "ru": [
+        "Кодирует строки автоподключения Wi-Fi WPA/WEP прямо в браузере",
+        "Создаёт прямые QR-коды WhatsApp и цифровые визитки vCard 3.0",
+        "Выгружает чёткий PNG и векторный файл SVG без потерь качества",
+        "Оформляет готовый плакат формата А4 для печати и PDF"
+      ]
+    }
+  },
+  "tire-size-comparator": {
+    "bestFor": {
+      "en": "Best for drivers checking rim upgrades or winter/all-terrain tires to verify ±3% outer diameter safety and actual speedometer accuracy.",
+      "he": "מתאים לנהגים ומתעניינים בהגדלת ג׳אנטים או החלפת מידת צמיג לבדיקת תקן קוטר (±3%) וסטיית ספידומטר.",
+      "es": "Ideal para conductores que cambian llantas o perfil y desean verificar el margen legal ±3% y error de velocímetro.",
+      "fr": "Idéal pour vérifier l'équivalence dimensionnelle des pneus, la garde au sol et l'écart de vitesse sous ±3%.",
+      "ar": "مثالي للسائقين قبل تغيير مقاس الإطار أو الجنط للتحقق من فرق السرعة وحد ±3% الموصى به.",
+      "ru": "Подходит водителям при подборе дисков или шин для проверки допуска ±3% и погрешности спидометра."
+    },
+    "features": {
+      "en": [
+        "Computes exact millimeter diameter, sidewall height, and wheel circumference",
+        "Checks ±3% legal & ABS/brake fitment diameter tolerance threshold",
+        "Shows real vehicle speed when dashboard reads 100 km/h or 60 mph",
+        "Renders scaled SVG side-by-side rim and tire sidewall proportions"
+      ],
+      "he": [
+        "מחשב קוטר חיצוני מדויק במילימטרים, גובה דופן והיקף גלגל",
+        "מציג התראת תקינות לטווח המומלץ של ±3% בקוטר הכולל",
+        "מחשב מהירות נסיעה בפועל כאשר מד המהירות מראה 100 קמ״ש",
+        "מציג שרטוט SVG השוואתי של חישוק ודופן הצמיג זה לצד זה"
+      ],
+      "es": [
+        "Calcula diámetro total en mm, altura de perfil y circunferencia",
+        "Verifica la tolerancia recomendada de ±3% en diámetro exterior",
+        "Indica la velocidad real cuando el marcador señala 100 km/h",
+        "Dibuja siluetas SVG proporcionales de llanta y neumático"
+      ],
+      "fr": [
+        "Calcule diamètre exact en millimètres, flanc et circonférence",
+        "Contrôle la tolérance constructeur recommandée de ±3%",
+        "Affiche la vitesse réelle à 100 km/h au compteur",
+        "Compare visuellement jante et pneu par schéma SVG"
+      ],
+      "ar": [
+        "يحسب القطر الخارجي بالمليمتر وارتفاع الجدار الجانبي ومحيط العجلة",
+        "يتحقق من بقاء الفارق ضمن نطاق الأمان الموصى به ±3%",
+        "يوضح السرعة الحقيقية للسيارة عند قراءة 100 كم/ساعة على العداد",
+        "يعرض رسماً تخطيطياً متناسباً للمقارنة بين الإطارين"
+      ],
+      "ru": [
+        "Рассчитывает точный диаметр в мм, высоту профиля и длину окружности",
+        "Проверяет безопасный допуск изменения диаметра колеса ±3%",
+        "Показывает реальную скорость при показании 100 км/ч на спидометре",
+        "Строит наглядную SVG-схему сравнения шины и диска"
+      ]
+    }
+  },
+  "air-fryer-converter": {
+    "bestFor": {
+      "en": "Best for converting classic oven recipes to Air Fryer settings (or back) and scaling cake recipes between pan diameters accurately.",
+      "he": "מתאים להמרת מתכוני תנור קלאסיים ל-Air Fryer ללא ייבוש המנה, ולהתאמת כמויות לתבניות בקוטר שונה.",
+      "es": "Ideal para adaptar recetas de horno a freidora de aire en °C/°F y recalcular ingredientes entre moldes redondos.",
+      "fr": "Idéal pour adapter recettes de four en mode Air Fryer (°C/°F) et ajuster les proportions selon le moule.",
+      "ar": "مثالي لتحويل وصفات الفرن إلى القلاية الهوائية بدقة وتعديل مقادير الكيك حسب قطر الصينية.",
+      "ru": "Подходит для точного пересчета рецептов духовки в аэрогриль и подгонки ингредиентов под другой диаметр формы."
+    },
+    "features": {
+      "en": [
+        "Applies bidirectional Air Fryer (-25°F / -15°C, -20% time) thermal rules",
+        "Displays cross-unit °C and °F temperature equivalents side-by-side",
+        "Suggests an 80%-elapsed check point to prevent over-browning",
+        "Includes quadratic area scaling factor for round baking pans"
+      ],
+      "he": [
+        "מיישם נוסחת המרה דו־כיוונית של טמפרטורה וזמן בין תנור ל-Air Fryer",
+        "מציג המרה מקבילה של מעלות צלזיוס ופרנהייט לכל מתכון",
+        "מציע נקודת בדיקה ב־80% מהזמן למניעת חריכת יתר",
+        "כולל מחשבון פקטור שטח לתבניות עגולות להכפלת כמויות בצורה מדויקת"
+      ],
+      "es": [
+        "Aplica conversión bidireccional de grados y minutos para freidora de aire",
+        "Muestra equivalencia simultánea en °C y °F para recetas internacionales",
+        "Calcula el punto de revisión al 80% del tiempo total",
+        "Incluye multiplicador cuadrático por área para moldes redondos"
+      ],
+      "fr": [
+        "Applique la règle thermique bidirectionnelle four ↔ Air Fryer",
+        "Affiche simultanément les équivalents °C et °F",
+        "Indique le moment optimal de contrôle à 80% de cuisson",
+        "Intègre le calcul de ratio de surface pour moules ronds"
+      ],
+      "ar": [
+        "يطبق قاعدة تحويل الحرارة والزمن بالاتجاهين بين الفرن والقلاية الهوائية",
+        "يعرض الدرجة المكافئة بالمئوي والفهرنهايت معاً",
+        "يقترح نقطة فحص النضج عند 80% من الوقت المحسوب",
+        "يتضمن معامل قياس المساحة لمضاعفة مقادير صواني الخبز الدائرية"
+      ],
+      "ru": [
+        "Пересчитывает температуру и время в обе стороны (Духовка ↔ Аэрогриль)",
+        "Сразу показывает значения в градусах Цельсия (°C) и Фаренгейта (°F)",
+        "Подсказывает время первой проверки готовности на 80% цикла",
+        "Рассчитывает коэффициент пересчета продуктов для круглых форм"
+      ]
+    }
+  },
+  "ac-btu-estimator": {
+    "bestFor": {
+      "en": "Best for homeowners and renters choosing the right BTU air conditioner size for a room and estimating monthly inverter electricity costs.",
+      "he": "מתאים לרוכשי מזגנים ושוכרים הבוחרים תפוקת BTU / כוח סוס מתאימה לחדר ומחשבים עלות חשמל חודשית.",
+      "es": "Ideal para elegir las frigorías o BTU exactos de un aire acondicionado según los m², altura y sol del cuarto.",
+      "fr": "Idéal pour dimensionner la puissance BTU/kW d'un climatiseur selon surface, hauteur sous plafond et soleil.",
+      "ar": "مثالي لاختيار سعة المكيف الصحيحة بالوحدة الحرارية والطن وتقدير استهلاك الكهرباء الشهري للغرفة.",
+      "ru": "Подходит для выбора мощности кондиционера (BTU/кВт) под комнату и оценки счета за электричество в месяц."
+    },
+    "features": {
+      "en": [
+        "Factors room area (m²), ceiling height, sun exposure, occupants, and kitchen heat",
+        "Converts required BTU/h into Cooling Tons, Metric kW, and approximate HP",
+        "Models Inverter monthly kWh and electricity cost at custom tariffs",
+        "Persists room sizing configuration cleanly via shareable URL parameters"
+      ],
+      "he": [
+        "משקלל שטח חדר במ״ר, גובה תקרה, כיוון שמש, מספר נפשות ועומס מטבח",
+        "ממיר תפוקת BTU/שעה לטון קירור, קילוואט (kW) וכוח סוס משוער",
+        "מעריך צריכת קוט״ש ועלות חשמל חודשית לפי תעריף ושעות שימוש",
+        "שומר את נתוני החדר בכתובת ה-URL לשיתוף מהיר עם מתקין או שותפים"
+      ],
+      "es": [
+        "Integra superficie (m²), altura de techo, orientación solar, personas y cocina",
+        "Convierte BTU/h a toneladas de refrigeración, kW térmicos y CV",
+        "Estima consumo mensual en kWh y factura según tarifa eléctrica",
+        "Permite compartir la configuración exacta mediante URL"
+      ],
+      "fr": [
+        "Prend en compte surface (m²), hauteur, ensoleillement, occupants et cuisine",
+        "Convertit les BTU/h en tonnes frigorifiques, kW thermiques et chevaux",
+        "Estime les kWh mensuels et le coût sur facture en mode Inverter",
+        "Partage instantanément le dimensionnement via paramètres URL"
+      ],
+      "ar": [
+        "يحتسب المساحة وارتفاع السقف واتجاه الشمس وعدد الأفراد وحرارة المطبخ",
+        "يحوّل الناتج بين BTU/ساعة والطن والكيلوواط التبريدي والحصان",
+        "يقدّر الاستهلاك الشهري بالكيلوواط ساعة وتكلفة الفاتورة المتوقعة",
+        "يحفظ مقاسات الغرفة داخل رابط مباشر للمشاركة مع الفني"
+      ],
+      "ru": [
+        "Учитывает площадь (м²), высоту потолка, солнечную сторону, людей и кухню",
+        "Переводит BTU/ч в тепловые киловатты (кВт), тонны охлаждения и условные л.с.",
+        "Рассчитывает расход кВт·ч в месяц и стоимость электроэнергии",
+        "Сохраняет конфигурацию комнаты в ссылке для отправки монтажнику"
+      ]
+    }
+  },
+  "sqlite-csv-explorer": {
+    "bestFor": {
+      "en": "Best for analysts, accountants, and developers inspecting CSV, JSON, Excel, or SQLite files privately in the browser with real SQLite SQL.",
+      "he": "מתאים לאנליסטים, רואי חשבון ומפתחים המעוניינים לתשאל קבצי CSV, JSON, אקסל או SQLite ישירות בדפדפן בפרטיות מלאה.",
+      "es": "Ideal para analistas y desarrolladores que consultan archivos CSV, JSON, Excel o SQLite localmente con SQL real.",
+      "fr": "Idéal pour les analystes et développeurs souhaitant interroger des fichiers CSV, JSON, Excel ou SQLite en local avec SQL.",
+      "ar": "مثالي للمحللين والمطورين لفحص ملفات CSV وJSON وExcel وSQLite محلياً باستخدام استعلامات SQL حقيقية.",
+      "ru": "Подходит аналитикам и разработчикам для локального анализа CSV, JSON, Excel и SQLite с настоящим SQL."
+    },
+    "features": {
+      "en": [
+        "Executes real SQLite WebAssembly queries inside an isolated Web Worker",
+        "Imports CSV, TSV, JSON arrays, Excel workbooks (.xlsx/.xls), and .db/.sqlite files",
+        "Includes sortable pagination, schema inspection, and formula-safe Excel/CSV export",
+        "Builds optional analytics=off Datasette Lite links for public remote datasets"
+      ],
+      "he": [
+        "מריץ מנוע SQLite WebAssembly אמיתי בתוך Web Worker מבודד בדפדפן",
+        "תומך בייבוא CSV, TSV, מערכי JSON, קבצי Excel (.xlsx/.xls) ומסדי .db/.sqlite",
+        "כולל תצוגה מחולקת לעמודים, מיון, סרגל סכמה וייצוא בטוח לאקסל ו-CSV",
+        "כולל גשר אופציונלי לפתיחת כתובות ציבוריות ב-Datasette Lite עם analytics=off"
+      ],
+      "es": [
+        "Ejecuta SQLite WebAssembly real dentro de un Web Worker aislado del navegador",
+        "Importa CSV, TSV, arrays JSON, libros Excel (.xlsx/.xls) y archivos .db/.sqlite",
+        "Ofrece paginación ordenable, inspección de esquema y exportación segura a Excel/CSV",
+        "Genera enlaces opcionales analytics=off a Datasette Lite para datos públicos"
+      ],
+      "fr": [
+        "Exécute SQLite WebAssembly dans un Web Worker isolé côté navigateur",
+        "Importe CSV, TSV, tableaux JSON, classeurs Excel (.xlsx/.xls) et bases .db/.sqlite",
+        "Intègre pagination triable, inspection de schéma et export Excel/CSV sécurisé",
+        "Propose un pont Datasette Lite (analytics=off) pour les jeux de données publics"
+      ],
+      "ar": [
+        "يشغّل محرك SQLite WebAssembly حقيقياً داخل Web Worker معزول في المتصفح",
+        "يدعم استيراد CSV وTSV وJSON وملفات Excel (.xlsx/.xls) وقواعد .db/.sqlite",
+        "يوفر تقسيم صفحات قابل للفرز وفحص المخطط وتصديراً آمناً لـ Excel وCSV",
+        "ينشئ روابط Datasette Lite اختيارية مع analytics=off للبيانات العامة"
+      ],
+      "ru": [
+        "Запускает настоящий SQLite WebAssembly внутри изолированного Web Worker",
+        "Поддерживает импорт CSV, TSV, JSON, книг Excel (.xlsx/.xls) и баз .db/.sqlite",
+        "Обеспечивает пагинацию с сортировкой, схему таблиц и безопасный экспорт Excel/CSV",
+        "Формирует ссылки Datasette Lite (analytics=off) для открытых удалённых данных"
+      ]
+    }
+  },
+  "data-recipe-studio": {
+    "bestFor": {
+      "en": "Best for developers, security engineers, and ops teams chaining multi-step Base64, Hex, URL, JSON, Regex, and hash transformations offline.",
+      "he": "מתאים למפתחים, אנשי אבטחת מידע ו-DevOps הבונים שרשרת המרות מידע של Base64, Hex, URL, JSON, Regex ו-Hash בדפדפן.",
+      "es": "Ideal para desarrolladores e ingenieros de seguridad que encadenan transformaciones Base64, Hex, URL, JSON, Regex y hash en local.",
+      "fr": "Idéal pour les développeurs et équipes sécurité enchaînant des transformations Base64, Hex, URL, JSON, Regex et hash hors ligne.",
+      "ar": "مثالي للمطورين ومهندسي الأمن لربط تحويلات Base64 وHex وURL وJSON وRegex والتجزئة محلياً.",
+      "ru": "Подходит разработчикам и ИБ-специалистам для цепочек преобразований Base64, Hex, URL, JSON, Regex и хэшей."
+    },
+    "features": {
+      "en": [
+        "Provides 39 pure TypeScript operations across encoding, format, text, crypto, and inspect categories",
+        "Features debounced Auto-Bake, step enable/disable toggles, reordering, and Reverse Recipe",
+        "Runs Smart Detect heuristics for JWT, Base64, Hex, URL, JSON, and Unix timestamps",
+        "Shares recipe steps in query strings while keeping sensitive inputs solely in #hash"
+      ],
+      "he": [
+        "כולל 39 פעולות TypeScript נקיות בקטגוריות קידוד, פורמט, טקסט, קריפטו ובדיקה",
+        "מציע Auto-Bake אוטומטי, הפעלה/כיבוי שלבים, שינוי סדר והיפוך מתכון (Reverse)",
+        "כולל Smart Detect לזיהוי JWT, Base64, Hex, URL, JSON וחותמות זמן Unix",
+        "משתף רק את שלבי המתכון ב-query בעוד קלט רגיש נשמר מקומית ב-#hash בלבד"
+      ],
+      "es": [
+        "Incluye 39 operaciones puras de TypeScript en codificación, formato, texto, cripto e inspección",
+        "Ofrece Auto-Bake, activación/desactivación de pasos, reordenación e inversión de receta",
+        "Ejecuta Smart Detect para JWT, Base64, Hex, URL, JSON y marcas de tiempo Unix",
+        "Comparte pasos de receta por query manteniendo los datos sensibles sólo en #hash"
+      ],
+      "fr": [
+        "Réunit 39 opérations TypeScript pures (encodage, format, texte, crypto, inspection)",
+        "Intègre Auto-Bake, activation/désactivation par étape, réorganisation et inversion",
+        "Détecte automatiquement JWT, Base64, Hex, URL, JSON et timestamps Unix",
+        "Partage la recette en query string tout en gardant les données sensibles dans #hash"
+      ],
+      "ar": [
+        "يوفر 39 عملية TypeScript نقية للترميز والتنسيق والنصوص والتجزئة والفحص",
+        "يدعم Auto-Bake وتعطيل أو إعادة ترتيب الخطوات وعكس الوصفة بضغطة واحدة",
+        "يضم كاشف Smart Detect لتحديد JWT وBase64 وHex وURL وJSON وأوقات Unix",
+        "يشارك خطوات الوصفة في الرابط مع إبقاء البيانات الحساسة داخل #hash فقط"
+      ],
+      "ru": [
+        "Содержит 39 чистых TypeScript-операций: кодирование, форматы, текст, хэши и анализ",
+        "Поддерживает Auto-Bake, отключение и перестановку шагов, а также Reverse Recipe",
+        "Выполняет Smart Detect для JWT, Base64, Hex, URL, JSON и меток Unix",
+        "Передаёт шаги в query-параметре, сохраняя чувствительные данные только в #hash"
+      ]
+    }
+  },
+  "jwt-decoder": {
+    "bestFor": {
+      "en": "Best for backend, mobile, and IAM engineers debugging OAuth/OIDC Bearer tokens and checking iat/nbf/exp claims without uploading secrets.",
+      "he": "מתאים למפתחי Backend, מובייל ו-IAM הבודקים טוקנים מסוג Bearer/OAuth/OIDC ותאריכי תפוגה iat/nbf/exp ללא שליחת הטוקן לשרת.",
+      "es": "Ideal para ingenieros backend y de identidad que depuran tokens Bearer OAuth/OIDC y revisan iat/nbf/exp sin subir secretos.",
+      "fr": "Idéal pour les ingénieurs backend et IAM analysant des jetons OAuth/OIDC et les claims iat/nbf/exp sans fuite serveur.",
+      "ar": "مثالي لمهندسي الخلفية والهوية لفحص رموز Bearer OAuth/OIDC وقيم iat/nbf/exp دون إرسال أي أسرار.",
+      "ru": "Подходит backend- и IAM-инженерам для отладки токенов Bearer OAuth/OIDC и проверки iat/nbf/exp локально."
+    },
+    "features": {
+      "en": [
+        "Decodes Base64URL JWT header, JSON payload, and raw signature segment offline",
+        "Converts Unix numeric claims (iat, nbf, exp) into readable UTC and local timestamps",
+        "Highlights expired or not-yet-valid tokens with clear non-verification notices",
+        "Opens the exact token directly inside Data Recipe Studio via private #input= hash"
+      ],
+      "he": [
+        "מפענח כותרת Base64URL, תוכן JSON וחלק חתימה של טוקן JWT ללא חיבור לשרת",
+        "ממיר אוטומטית חותמות זמן iat, nbf ו-exp לתאריכי UTC ושעון מקומי קריאים",
+        "מסמן בבירור טוקן שפג תוקפו או טרם נכנס לתוקף כולל אזהרת אי-אימות חתימה",
+        "מעביר את הטוקן ישירות לסטודיו המרות המידע דרך #input= פרטי"
+      ],
+      "es": [
+        "Decodifica cabecera Base64URL, payload JSON y firma de tokens JWT sin conexión",
+        "Convierte marcas Unix (iat, nbf, exp) en fechas UTC y locales legibles",
+        "Marca tokens caducados o aún no válidos con aviso claro de no verificación criptográfica",
+        "Envía el token a Data Recipe Studio mediante fragmento privado #input="
+      ],
+      "fr": [
+        "Décode localement l’en-tête Base64URL, le payload JSON et la signature d’un JWT",
+        "Convertit les claims Unix (iat, nbf, exp) en dates UTC et locales lisibles",
+        "Signale les jetons expirés ou pas encore valides avec avertissement de signature",
+        "Transfère le jeton dans Data Recipe Studio via le fragment privé #input="
+      ],
+      "ar": [
+        "يفكك رأس Base64URL ومحتوى JSON وجزء التوقيع لرموز JWT دون اتصال",
+        "يحوّل قيم Unix الزمنية (iat, nbf, exp) إلى تواريخ UTC ومحلية واضحة",
+        "ينبه لانتهاء صلاحية الرمز مع توضيح عدم التحقق التشفيري من التوقيع",
+        "يرسل الرمز مباشرة إلى استوديو وصفات البيانات عبر #input= الخاص"
+      ],
+      "ru": [
+        "Декодирует Base64URL-заголовок, JSON payload и подпись JWT полностью офлайн",
+        "Переводит Unix-метки (iat, nbf, exp) в понятные даты UTC и местного времени",
+        "Подсвечивает истёкшие токены и предупреждает об отсутствии проверки подписи",
+        "Передаёт токен в студию цепочек данных через приватный фрагмент #input="
+      ]
+    }
+  },
+  "hash-encoding-lab": {
+    "bestFor": {
+      "en": "Best for developers verifying file/text checksums, testing HMAC-SHA256 webhook signatures, and converting Base64, Base64URL, Hex, and URL strings.",
+      "he": "מתאים למפתחים הבודקים חתימות checksum, חתימות webhook של HMAC-SHA256 והמרות Base64, Base64URL, Hex ו-URL.",
+      "es": "Ideal para desarrolladores que verifican sumas de comprobación, firmas HMAC-SHA256 y codificaciones Base64, Hex y URL.",
+      "fr": "Idéal pour vérifier des sommes de contrôle, tester des signatures HMAC-SHA256 et convertir Base64, Base64URL, Hex et URL.",
+      "ar": "مثالي للمطورين للتحقق من بصمات checksum وتوقيعات HMAC-SHA256 وتحويل Base64 وHex وURL.",
+      "ru": "Подходит для проверки контрольных сумм, подписей HMAC-SHA256 и конвертации Base64, Base64URL, Hex и URL."
+    },
+    "features": {
+      "en": [
+        "Computes SHA-256, SHA-512, SHA-1 via Web Crypto API plus pure TS MD5 and CRC-32",
+        "Signs messages using HMAC-SHA256 with any secret key directly in browser memory",
+        "Displays live Base64, Base64URL, Hex bytes, and URL-encoded string representations",
+        "Measures exact UTF-8 byte length and Shannon entropy bits per character"
+      ],
+      "he": [
+        "מחשב SHA-256, SHA-512 ו-SHA-1 באמצעות Web Crypto API לצד MD5 ו-CRC-32 נקיים",
+        "מאפשר חתימת HMAC-SHA256 עם מפתח סודי ישירות בזיכרון הדפדפן בלבד",
+        "מציג בזמן אמת ייצוגי Base64, Base64URL, בתי Hex וקידוד URL",
+        "מודד אורך מדויק בבתי UTF-8 ואנטרופיית Shannon בסיביות לתו"
+      ],
+      "es": [
+        "Calcula SHA-256, SHA-512 y SHA-1 con Web Crypto API además de MD5 y CRC-32 en TS puro",
+        "Genera firmas HMAC-SHA256 con clave secreta exclusivamente en memoria local",
+        "Muestra al instante salidas en Base64, Base64URL, bytes Hex y codificación URL",
+        "Mide el tamaño exacto en bytes UTF-8 y la entropía de Shannon por carácter"
+      ],
+      "fr": [
+        "Calcule SHA-256, SHA-512 et SHA-1 via Web Crypto API ainsi que MD5 et CRC-32",
+        "Génère des signatures HMAC-SHA256 avec clé secrète uniquement en mémoire locale",
+        "Affiche simultanément les encodages Base64, Base64URL, Hex et URL",
+        "Mesure la taille exacte en octets UTF-8 et l’entropie de Shannon par caractère"
+      ],
+      "ar": [
+        "يحسب SHA-256 وSHA-512 وSHA-1 عبر Web Crypto API مع MD5 وCRC-32 محلياً",
+        "يولّد توقيعات HMAC-SHA256 بمفتاح سري داخل ذاكرة المتصفح دون إرساله",
+        "يعرض فوراً ترميزات Base64 وBase64URL وHex وURL لنفس النص",
+        "يقيس الحجم الدقيق ببايتات UTF-8 وإنتروبيا شانون لكل حرف"
+      ],
+      "ru": [
+        "Вычисляет SHA-256, SHA-512 и SHA-1 через Web Crypto API, а также MD5 и CRC-32",
+        "Строит подписи HMAC-SHA256 с секретным ключом исключительно в памяти браузера",
+        "Мгновенно отображает строки Base64, Base64URL, Hex и URL-кодирование",
+        "Оценивает точный размер в байтах UTF-8 и энтропию Шеннона на символ"
+      ]
+    }
   }
 }

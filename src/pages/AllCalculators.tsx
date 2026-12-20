@@ -20,11 +20,22 @@ import {
   AudioWaveform,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Box,
   CalendarCheck2,
+  Car,
+  Database,
   FileSearch,
+  Flame,
+  KeyRound,
+  Printer,
+  QrCode,
   Route as RouteIcon,
+  ShieldCheck,
+  Snowflake,
+  Terminal,
 } from "lucide-react";
+import programmaticNichePages from "../data/programmaticNichePages.json";
 
 export default function AllCalculators() {
   const { t, lang } = useI18n();
@@ -359,10 +370,15 @@ export default function AllCalculators() {
   const seoDesc = activeHub
     ? (activeHub.subtitle[lang] || activeHub.subtitle.en || t.librarySubtitle)
     : t.librarySubtitle;
-  const seoCanonical = activeHub ? `/${lang}/category/${activeCategory}` : `/${lang}/all`;
+  const isRootHome = location.pathname === '/' && !activeHub;
+  const seoCanonical = isRootHome
+    ? '/'
+    : activeHub
+      ? `/${lang}/category/${activeCategory}`
+      : `/${lang}/all`;
   const seoKeywords = activeHub
     ? Array.from(new Set([seoTitle, ...filtered.map((c) => getCalculatorTitle(c, t, lang))].filter(Boolean))).slice(0, 15)
-    : ['calculators', 'finance', 'mortgage', 'health', 'math', 'tools'];
+    : ['calculators', 'qr poster generator', 'tire size comparison', 'air fryer converter', 'ac btu calculator', 'finance', 'math'];
 
   const hubUiLabels: Record<string, { workflow: string; insight: string; toolsCount: string }> = {
     en: { workflow: 'Recommended Calculation Workflow:', insight: 'Expert Insight:', toolsCount: 'Tools in this category' },
@@ -377,7 +393,7 @@ export default function AllCalculators() {
   return (
     <div className="w-full">
       <SEO
-        title={seoTitle}
+        title={isRootHome ? 'Free Smart Calculators & Everyday Micro-Tools' : seoTitle}
         description={seoDesc}
         keywords={seoKeywords}
         canonicalUrl={seoCanonical}
@@ -500,33 +516,34 @@ export default function AllCalculators() {
                 <span className="font-bold text-secondary text-xs me-1">{isRtl ? 'חיפושים נפוצים:' : 'Popular:'}</span>
                 {[
                   {
-                    label: isRtl ? 'אופציות ו-RSU' : 'Stock Options & RSU',
-                    path: `/${lang}/calculators/stock-options-rsu`,
+                    label: isRtl ? 'סטודיו שלטי QR' : 'QR Poster Studio',
+                    path: `/${lang}/calculators/qr-poster-studio`,
                     featured: true,
                   },
                   {
-                    label: isRtl ? 'שכר נטו' : 'Net Salary',
-                    path: `/${lang}/salary-calculator`,
+                    label: isRtl ? 'השוואת צמיגים' : 'Tire Size Comparator',
+                    path: `/${lang}/calculators/tire-size-comparator`,
+                    featured: true,
+                  },
+                  {
+                    label: isRtl ? 'המרת אייר פרייר' : 'Air Fryer Converter',
+                    path: `/${lang}/calculators/air-fryer-converter`,
+                  },
+                  {
+                    label: isRtl ? 'מזגן לפי חדר BTU' : 'AC BTU Estimator',
+                    path: `/${lang}/calculators/ac-btu-estimator`,
+                  },
+                  {
+                    label: isRtl ? 'מדבקות A4 להדפסה' : 'Print Label Layout',
+                    path: `/${lang}/calculators/print-label-layout`,
                   },
                   {
                     label: isRtl ? 'משכנתא' : 'Mortgage',
                     path: `/${lang}/mortgage-calculator`,
                   },
                   {
-                    label: isRtl ? 'ריבית דריבית' : 'Compound Interest',
-                    path: `/${lang}/compound-interest`,
-                  },
-                  {
-                    label: isRtl ? 'פיצויי פיטורין' : 'Severance Pay',
-                    path: `/${lang}/calculators/severance-pay`,
-                  },
-                  {
-                    label: isRtl ? 'תקציב משק בית' : 'Household Budget',
-                    path: `/${lang}/calculators/household-budget`,
-                  },
-                  {
-                    label: isRtl ? 'מס רכישה ושבח' : 'Purchase Tax',
-                    path: `/${lang}/calculators/purchase-appreciation-tax`,
+                    label: isRtl ? 'שכר נטו' : 'Net Salary',
+                    path: `/${lang}/salary-calculator`,
                   },
                 ].map((chip) => (
                   <Link
@@ -615,6 +632,261 @@ export default function AllCalculators() {
           </div>
         </section>
       )}
+
+      {/* Layer 0: Visual Print, QR & Everyday Micro-Niche Spotlight */}
+      {activeCategory === "all" && !activeHub && (() => {
+        const spotlightCopy: Record<string, { eyebrow: string; heading: string; subheading: string; guidesHeading: string }> = {
+          en: {
+            eyebrow: "Instant Visual & Utility Tools · 100% Client-Side",
+            heading: "Print, QR & Everyday Micro-Tools",
+            subheading: "Zero-AI, instant browser utilities built to save money, eliminate guesswork, and export shareable links or print-ready posters.",
+            guidesHeading: "Popular Quick-Reference Comparisons & Charts",
+          },
+          he: {
+            eyebrow: "כלים ויזואליים להדפסה ושיתוף · 100% בדפדפן",
+            heading: "שלטי QR, תוויות A4 וכלים יומיומיים מדויקים",
+            subheading: "כלי חישוב וייצוא מהירים ללא הרשמה וללא AI — להדפסה ביתית, רכב, מטבח ותשתיות, עם קישורים לשיתוף מיידי.",
+            guidesHeading: "טבלאות והשוואות מוכנות (ללא חיפוש)",
+          },
+          es: {
+            eyebrow: "Herramientas Visuales y Cotidianas · 100% Local",
+            heading: "Carteles QR, Impresión y Micro-Herramientas",
+            subheading: "Utilidades instantáneas sin IA ni registro: códigos QR imprimibles, comparador de neumáticos, freidora de aire y cálculo BTU.",
+            guidesHeading: "Tablas y Comparativas Rápidas",
+          },
+          fr: {
+            eyebrow: "Outils Visuels & Quotidiens · 100% Client-Side",
+            heading: "Affiches QR, Impression & Micro-Outils",
+            subheading: "Utilitaires instantanés sans IA ni inscription : codes QR prêts à imprimer, comparateur de pneus, Air Fryer et climatisation BTU.",
+            guidesHeading: "Tableaux et Comparatifs Rapides",
+          },
+          ar: {
+            eyebrow: "أدوات بصرية وطباعة فورية · 100% محلياً",
+            heading: "استوديو ملصقات QR وأدوات الحياة اليومية",
+            subheading: "أدوات فورية بدون ذكاء اصطناعي أو تسجيل: رموز QR للطباعة، مقارنة الإطارات، القلاية الهوائية، وحساب تكييف BTU.",
+            guidesHeading: "جداول ومقارنات مرجعية جاهزة",
+          },
+          ru: {
+            eyebrow: "Визуальные инструменты и микро-сервисы · 100% в браузере",
+            heading: "QR-постеры, печать и точные бытовые расчеты",
+            subheading: "Мгновенные утилиты без ИИ и регистрации: QR-плакаты, шинный калькулятор, аэрогриль и подбор кондиционера BTU.",
+            guidesHeading: "Готовые справочные таблицы и сравнения",
+          },
+        };
+        const sc = spotlightCopy[lang] || spotlightCopy.en;
+        const spotlightTools = [
+          { id: "qr-poster-studio", icon: <QrCode className="w-5 h-5" />, badge: "A4 / SVG / PNG" },
+          { id: "tire-size-comparator", icon: <Car className="w-5 h-5" />, badge: "±3% Fitment" },
+          { id: "air-fryer-converter", icon: <Flame className="w-5 h-5" />, badge: "Oven ↔ AF" },
+          { id: "ac-btu-estimator", icon: <Snowflake className="w-5 h-5" />, badge: "BTU / kW / Tons" },
+          { id: "print-label-layout", icon: <Printer className="w-5 h-5" />, badge: "A4 / PDF" },
+          { id: "material-cutting-optimizer", icon: <Box className="w-5 h-5" />, badge: "2D Cut" },
+        ];
+        const featuredGuides = (programmaticNichePages as Array<{
+          slug: string;
+          title: Record<string, string>;
+          directAnswer: Record<string, string>;
+        }>).filter((_, idx) => idx % 4 === 0 || idx === 1).slice(0, 6);
+
+        return (
+          <section
+            aria-labelledby="micro-tools-spotlight-heading"
+            className="mb-12 sm:mb-16 rounded-3xl bg-gradient-to-br from-surface-container-lowest via-surface-container-lowest to-secondary/5 border border-secondary/25 p-6 sm:p-8 lg:p-10 shadow-sm"
+          >
+            <div className="mb-6 max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary mb-1.5">{sc.eyebrow}</p>
+              <h2 id="micro-tools-spotlight-heading" className="font-display-xl text-2xl sm:text-3xl font-extrabold text-primary-container tracking-tight mb-2">
+                {sc.heading}
+              </h2>
+              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">{sc.subheading}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+              {spotlightTools.map((item) => {
+                const calcObj = calculators.find((c) => c.id === item.id);
+                if (!calcObj) return null;
+                return (
+                  <Link
+                    key={calcObj.id}
+                    to={`/${lang}${calcObj.path}`}
+                    className="group rounded-2xl bg-surface border border-border-subtle hover:border-secondary p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary border border-secondary/20 flex items-center justify-center shrink-0">
+                        {item.icon}
+                      </div>
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-surface-container-low text-text-muted border border-border-subtle/60">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base text-on-surface group-hover:text-secondary transition-colors mb-1">
+                        {getCalculatorTitle(calcObj, t, lang)}
+                      </h3>
+                      <p className="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
+                        {getCalculatorDescription(calcObj, t, lang)}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="pt-5 border-t border-border-subtle/70">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-text-muted mb-3">
+                <BookOpen className="w-4 h-4 text-secondary" />
+                <span>{sc.guidesHeading}</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {featuredGuides.map((g) => (
+                  <Link
+                    key={g.slug}
+                    to={`/${lang}/guides/${g.slug}`}
+                    className="group px-3.5 py-2.5 rounded-xl bg-surface-container-low/70 hover:bg-surface border border-border-subtle/70 hover:border-secondary/50 transition-all flex items-center justify-between gap-2"
+                  >
+                    <span className="text-xs font-bold text-on-surface group-hover:text-secondary truncate">
+                      {g.title[lang] || g.title.en}
+                    </span>
+                    <span className="shrink-0 text-text-muted group-hover:text-secondary">
+                      {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Layer 0.5: Data & Cyber Labs (sql.js SQLite + 39-Op Recipe Pipeline) */}
+      {activeCategory === "all" && !activeHub && (() => {
+        const labCopy: Record<string, { eyebrow: string; heading: string; subheading: string; guidesHeading: string }> = {
+          en: {
+            eyebrow: "SQLite WebAssembly & 39-Op Recipe Pipeline · 100% Local",
+            heading: "Data, SQL & Cyber Encoding Labs",
+            subheading: "Query CSV, Excel, JSON, and SQLite databases directly in browser RAM, decode JWTs, inspect SHA-256/HMAC hashes, and chain 39 reversible transforms with zero uploads.",
+            guidesHeading: "SQL, JWT, Base64 & Hash Cheat Sheets",
+          },
+          he: {
+            eyebrow: "מנוע SQLite WebAssembly וצינור 39 המרות · 100% מקומי",
+            heading: "מעבדות SQLite, SQL, JWT וקידוד מידע",
+            subheading: "הריצו שאילתות SQL על קבצי CSV, אקסל, JSON ו-SQLite בזיכרון הדפדפן, פענחו טוקני JWT, חשבו SHA-256/HMAC ובנו שרשרת המרות מ-39 פעולות ללא העלאה לשרת.",
+            guidesHeading: "מדריכים ושליפים: SQL, JWT, Base64 ו-Hash",
+          },
+          es: {
+            eyebrow: "SQLite WebAssembly y 39 Operaciones · 100% Local",
+            heading: "Laboratorios de Datos, SQL y Codificación",
+            subheading: "Consulta archivos CSV, Excel, JSON y SQLite localmente, decodifica JWTs, calcula SHA-256/HMAC y encadena 39 transformaciones sin subir archivos.",
+            guidesHeading: "Guías Rápidas de SQL, JWT, Base64 y Hash",
+          },
+          fr: {
+            eyebrow: "SQLite WebAssembly & 39 Opérations · 100% Local",
+            heading: "Laboratoires Données, SQL & Encodage",
+            subheading: "Interrogez CSV, Excel, JSON et SQLite en mémoire locale, décodez des JWT, calculez SHA-256/HMAC et enchaînez 39 transformations sans serveur.",
+            guidesHeading: "Aide-Mémoires SQL, JWT, Base64 & Hash",
+          },
+          ar: {
+            eyebrow: "SQLite WebAssembly و39 عملية تحويل · 100% محلياً",
+            heading: "مختبرات البيانات وSQL وJWT والترميز",
+            subheading: "استعلم عن ملفات CSV وExcel وJSON وSQLite في ذاكرة المتصفح، فك رموز JWT، احسب SHA-256 وHMAC واربط 39 تحويلاً بدون رفع الملفات.",
+            guidesHeading: "مراجع سريعة: SQL وJWT وBase64 وHash",
+          },
+          ru: {
+            eyebrow: "SQLite WebAssembly и 39 операций · 100% локально",
+            heading: "Лаборатории данных, SQL и кодирования",
+            subheading: "Анализируйте CSV, Excel, JSON и SQLite в памяти браузера, декодируйте JWT, считайте SHA-256/HMAC и комбинируйте 39 операций без отправки файлов.",
+            guidesHeading: "Шпаргалки по SQL, JWT, Base64 и Hash",
+          },
+        };
+        const lc = labCopy[lang] || labCopy.en;
+        const labTools = [
+          { id: "sqlite-csv-explorer", icon: <Database className="w-5 h-5" />, badge: "sql.js WASM" },
+          { id: "data-recipe-studio", icon: <Terminal className="w-5 h-5" />, badge: "39 Ops" },
+          { id: "jwt-decoder", icon: <KeyRound className="w-5 h-5" />, badge: "RFC 7519" },
+          { id: "hash-encoding-lab", icon: <ShieldCheck className="w-5 h-5" />, badge: "SHA / HMAC" },
+        ];
+        const featuredLabSlugs = [
+          "base64-vs-base64url-guide",
+          "sha256-vs-sha512-vs-md5-crc32",
+          "jwt-claims-iat-nbf-exp-reference",
+          "sqlite-group-by-having-cheat-sheet",
+          "sqlite-join-types-explained",
+          "utf8-bom-excel-csv-guide",
+        ];
+        const featuredLabGuides = (programmaticNichePages as Array<{
+          slug: string;
+          title: Record<string, string>;
+        }>).filter((g) => featuredLabSlugs.includes(g.slug));
+
+        return (
+          <section
+            aria-labelledby="data-cyber-labs-heading"
+            className="mb-12 sm:mb-16 rounded-3xl bg-surface-container-lowest border border-border-subtle p-6 sm:p-8 lg:p-10 shadow-sm"
+          >
+            <div className="mb-6 max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-secondary mb-1.5">{lc.eyebrow}</p>
+              <h2 id="data-cyber-labs-heading" className="font-display-xl text-2xl sm:text-3xl font-extrabold text-primary-container tracking-tight mb-2">
+                {lc.heading}
+              </h2>
+              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">{lc.subheading}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              {labTools.map((item) => {
+                const calcObj = calculators.find((c) => c.id === item.id);
+                if (!calcObj) return null;
+                return (
+                  <Link
+                    key={calcObj.id}
+                    to={`/${lang}${calcObj.path}`}
+                    className="group rounded-2xl bg-surface border border-border-subtle hover:border-secondary p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-primary-container/10 text-primary-container border border-primary-container/20 flex items-center justify-center shrink-0">
+                        {item.icon}
+                      </div>
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-surface-container-low text-text-muted border border-border-subtle/60">
+                        {item.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-base text-on-surface group-hover:text-secondary transition-colors mb-1">
+                        {getCalculatorTitle(calcObj, t, lang)}
+                      </h3>
+                      <p className="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
+                        {getCalculatorDescription(calcObj, t, lang)}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="pt-5 border-t border-border-subtle/70">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-text-muted mb-3">
+                <BookOpen className="w-4 h-4 text-secondary" />
+                <span>{lc.guidesHeading}</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {featuredLabGuides.map((g) => (
+                  <Link
+                    key={g.slug}
+                    to={`/${lang}/guides/${g.slug}`}
+                    className="group px-3.5 py-2.5 rounded-xl bg-surface-container-low/70 hover:bg-surface border border-border-subtle/70 hover:border-secondary/50 transition-all flex items-center justify-between gap-2"
+                  >
+                    <span className="text-xs font-bold text-on-surface group-hover:text-secondary truncate">
+                      {g.title[lang] || g.title.en}
+                    </span>
+                    <span className="shrink-0 text-text-muted group-hover:text-secondary">
+                      {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Layer 1: Featured Algorithmic Suite (5 Engine Families, 13 Client-Side Tools) */}
       {activeCategory === "all" && (() => {

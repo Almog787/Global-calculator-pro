@@ -1547,6 +1547,158 @@
           "answer": "Sudoku Invariant: Every row, column, and 3×3 subgrid contains digits 1–9 uniquely | Word Search Filler Detection: Auto-selects Hebrew, Arabic, Cyrillic, or English alphabet sets"
         }
       ]
+    },
+    "qr-poster-studio": {
+      "guideTitle": "How Client-Side QR Posters & Wi-Fi Signs Work",
+      "guideDesc": "This tool generates valid IEEE/vCard/URL QR matrices directly in your browser Canvas and SVG DOM without sending private Wi-Fi passwords or phone numbers to any server.",
+      "formulaHeading": "Key Payload Rules",
+      "formulaLines": [
+        "Wi-Fi Format: WIFI:T:WPA;S:<SSID>;P:<PASSWORD>;;",
+        "Quiet Zone: Keep at least 4 modules of white border around every QR code"
+      ],
+      "faq": [
+        {
+          "question": "Are my Wi-Fi passwords uploaded to any server?",
+          "answer": "No. QR code matrices are generated 100% locally in your browser using deterministic encoding."
+        },
+        {
+          "question": "Can I print an A4 poster or export SVG for Canva/Illustrator?",
+          "answer": "Yes. Download lossless vector SVG, high-resolution PNG, or click Print A4 Poster to print directly to paper or PDF."
+        }
+      ]
+    },
+    "tire-size-comparator": {
+      "guideTitle": "How Tire Diameter & Speedometer Error Are Calculated",
+      "guideDesc": "Comparing outer wheel diameter reveals how much higher your car sits, whether brake/fender clearance is safe within ±3%, and how fast you actually drive relative to the dashboard needle.",
+      "formulaHeading": "Tire Geometry Formulas",
+      "formulaLines": [
+        "Sidewall Height (mm) = Width (mm) × (Aspect Ratio / 100)",
+        "Overall Diameter (mm) = (Rim Inches × 25.4) + (2 × Sidewall Height)"
+      ],
+      "faq": [
+        {
+          "question": "What is the ±3% tire diameter rule?",
+          "answer": "Automotive engineers recommend keeping new tire overall diameter within ±3% of factory stock so ABS, stability control, and speedometer stay accurate."
+        },
+        {
+          "question": "What happens if my new tire has a larger diameter?",
+          "answer": "Your actual road speed will be slightly higher than shown on the speedometer and ground clearance increases by half the diameter difference."
+        }
+      ]
+    },
+    "air-fryer-converter": {
+      "guideTitle": "Air Fryer Thermal & Baking Pan Conversion Rules",
+      "guideDesc": "Air fryers concentrate intense convection airflow inside a compact chamber, cooking food significantly faster than standard ovens. Adjust temperatures down and check early.",
+      "formulaHeading": "Standard Conversion Formulas",
+      "formulaLines": [
+        "Air Fryer Temp = Oven Temp - 25°F (or -15°C)",
+        "Air Fryer Time = Oven Time × 0.80 (-20%) · Pan Scale = (NewD / OldD)²"
+      ],
+      "faq": [
+        {
+          "question": "Why do I lower temperature by 25°F / 15°C in an Air Fryer?",
+          "answer": "Rapid top-down fan circulation transfers heat faster than static oven air, preventing burned exteriors with raw centers."
+        },
+        {
+          "question": "How does cake pan scaling work?",
+          "answer": "Since circular area scales with radius squared, moving from an 8-inch (20 cm) to a 9-inch (23 cm) pan requires roughly 1.27× more batter."
+        }
+      ]
+    },
+    "ac-btu-estimator": {
+      "guideTitle": "How to Size a Room Air Conditioner Correctly",
+      "guideDesc": "Proper HVAC sizing ensures cool comfort and dehumidification without wasting electricity on an oversized compressor.",
+      "formulaHeading": "BTU Thermal Sizing Formula",
+      "formulaLines": [
+        "Base Cooling Load = Area (m²) × 650 BTU/h × (Ceiling Height / 2.7m)",
+        "Add +15% for direct sunlight, +600 BTU per extra person, +4,000 BTU for kitchens"
+      ],
+      "faq": [
+        {
+          "question": "How many BTU is a 1 Ton or 1 kW air conditioner?",
+          "answer": "1 Cooling Ton equals 12,000 BTU/h (approximately 3.517 kW of thermal cooling capacity)."
+        },
+        {
+          "question": "How is Inverter monthly electricity cost estimated?",
+          "answer": "Cooling kW divided by seasonal COP (~3.6) times typical 65% inverter load factor times daily operating hours."
+        }
+      ]
+    },
+    "sqlite-csv-explorer": {
+      "guideTitle": "How the Browser SQLite & CSV Explorer Works",
+      "guideDesc": "Runs sql.js (SQLite compiled to WebAssembly) inside a dedicated Web Worker so CSV, TSV, JSON, Excel, and .sqlite databases stay 100% private in your browser memory.",
+      "formulaHeading": "Privacy & Bridge Rules",
+      "formulaLines": [
+        "Local files never leave your browser tab; SQL executes in RAM via WebAssembly",
+        "Optional Datasette Lite bridge links append analytics=off and only work for public URLs"
+      ],
+      "faq": [
+        {
+          "question": "Are my CSV, Excel, or SQLite files uploaded anywhere?",
+          "answer": "No. Every table import, SQL query, and export runs locally inside your browser Web Worker."
+        },
+        {
+          "question": "How large of a CSV or SQLite file can I open?",
+          "answer": "Most browsers comfortably handle 20–50 MB files in memory depending on available RAM."
+        }
+      ]
+    },
+    "data-recipe-studio": {
+      "guideTitle": "How the Data Recipe Pipeline Studio Works",
+      "guideDesc": "Inspired by CyberChef, this lightweight TypeScript studio chains 39 pure browser transforms with step-by-step error tracing, timing, and Smart Detect suggestions.",
+      "formulaHeading": "Safe Link Sharing",
+      "formulaLines": [
+        "Recipe steps serialize into ?recipe=... query strings for reusable sharing",
+        "Input payloads stay inside the URL #hash fragment so browsers never transmit them to servers"
+      ],
+      "faq": [
+        {
+          "question": "How many operations are included?",
+          "answer": "39 modular operations covering Encoding, Formats, Text, Hashing/Crypto, and Inspection."
+        },
+        {
+          "question": "Does it load the heavy CyberChef bundle?",
+          "answer": "No. Every transform is implemented in lightweight TypeScript with zero bloated bundles."
+        }
+      ]
+    },
+    "jwt-decoder": {
+      "guideTitle": "How Offline JWT Decoding Works",
+      "guideDesc": "Splits the token into Header, Payload, and Signature, decodes Base64URL safely with UTF-8 support, and renders numeric Unix timestamps clearly.",
+      "formulaHeading": "Security Reminder",
+      "formulaLines": [
+        "Format: BASE64URL(Header).BASE64URL(Payload).Signature",
+        "Decoding does NOT verify the cryptographic signature — verify server-side with your secret or JWKS"
+      ],
+      "faq": [
+        {
+          "question": "Does this tool verify JWT signatures?",
+          "answer": "No. It strictly decodes structure and checks timestamps offline; signature verification requires your key or JWKS."
+        },
+        {
+          "question": "Is my token uploaded anywhere?",
+          "answer": "No. All decoding runs locally inside your browser tab."
+        }
+      ]
+    },
+    "hash-encoding-lab": {
+      "guideTitle": "How the Hash, HMAC & Encoding Lab Works",
+      "guideDesc": "Combines the browser native Web Crypto API for SHA-1/256/512 and HMAC-SHA256 with pure TypeScript MD5, CRC-32, Base64/Base64URL, Hex, URL encoding, and Shannon entropy.",
+      "formulaHeading": "Key Recommendations",
+      "formulaLines": [
+        "Use SHA-256 / SHA-512 / HMAC-SHA256 for security and webhook integrity",
+        "Shannon entropy measures average information bits per character"
+      ],
+      "faq": [
+        {
+          "question": "Is my HMAC secret sent to a server?",
+          "answer": "No. Web Crypto signs your input entirely inside browser RAM."
+        },
+        {
+          "question": "Why is MD5 marked legacy?",
+          "answer": "MD5 is vulnerable to hash collisions and should only be used for non-security checksums."
+        }
+      ]
     }
   },
   "assistant": {

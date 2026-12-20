@@ -38,7 +38,13 @@ const staticPaths = [
   "/widgets",
 ];
 
-const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths]));
+const nichePagesPath = path.resolve("src/data/programmaticNichePages.json");
+const nichePages = fs.existsSync(nichePagesPath)
+  ? JSON.parse(fs.readFileSync(nichePagesPath, "utf8"))
+  : [];
+const nichePaths = nichePages.map((p) => `/guides/${p.slug}`);
+
+const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths, ...nichePaths]));
 const languages = ["en", "he", "es", "fr", "ar", "ru"];
 const baseUrl = "https://globalcalcpro.com";
 
@@ -78,6 +84,7 @@ const staticFileMap = {
 function resolveLastModForPath(p) {
   if (staticFileMap[p]) return getGitLastMod(staticFileMap[p]);
   if (p.startsWith("/category/")) return getGitLastMod("src/data/categoryHubs.ts");
+  if (p.startsWith("/guides/")) return getGitLastMod("src/data/programmaticNichePages.json");
   const slug = p.replace(/^\/calculators\//, "").replace(/^\//, "");
   const pascal = slug
     .split("-")
@@ -89,6 +96,18 @@ function resolveLastModForPath(p) {
 }
 
 const urlEntries = [];
+
+// Unified root homepage entry (self-canonical with x-default="/")
+{
+  const rootHreflangs = languages
+    .map((altLang) => `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${baseUrl}/${altLang}/all"/>`)
+    .concat(`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/"/>`)
+    .join("");
+  urlEntries.push(`  <url>
+    <loc>${baseUrl}/</loc>${rootHreflangs}
+    <lastmod>${getGitLastMod("src/pages/AllCalculators.tsx")}</lastmod>
+  </url>`);
+}
 
 for (const lang of languages) {
   for (const p of rawPaths) {
