@@ -33,6 +33,7 @@ concurrency:
 jobs:
   build-repomix:
     name: Pack codebase with Repomix
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

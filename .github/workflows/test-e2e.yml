@@ -1,0 +1,114 @@
+name: "Test Branch: E2E Playwright Tests"
+
+on:
+  push:
+    branches: ['test']
+    paths-ignore:
+      - 'repomix-output/**'
+      - 'playwright-report/**'
+      - 'lychee/**'
+  pull_request:
+    branches: ['test']
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Playwright browser project'
+        required: true
+        default: 'Desktop-Chrome'
+        type: choice
+        options:
+          - 'Desktop-Chrome'
+          - 'Mobile-Chrome'
+          - 'Mobile-Safari'
+          - 'all'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "test-branch-e2e-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  test-e2e:
+    name: Run Playwright E2E Suite on test branch
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/test')
+      || (github.event_name == 'pull_request' && github.base_ref == 'test')
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --prefer-offline --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Cache Playwright Browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json', 'bun.lock', 'package.json') }}
+
+      - name: Install Playwright Browsers
+        env:
+          PLAYWRIGHT_PROJECT: ${{ github.event.inputs.project || 'Desktop-Chrome' }}
+        run: |
+          case "$PLAYWRIGHT_PROJECT" in
+            all)
+              BROWSERS="chromium webkit"
+              ;;
+            Mobile-Safari)
+              BROWSERS="webkit"
+              ;;
+            Desktop-Chrome|Mobile-Chrome)
+              BROWSERS="chromium"
+              ;;
+            *)
+              echo "Unsupported Playwright project: $PLAYWRIGHT_PROJECT" >&2
+              exit 1
+              ;;
+          esac
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps $BROWSERS
+          else
+            npx playwright install-deps $BROWSERS
+          fi
+
+      - name: Run Playwright E2E Suite
+        env:
+          PLAYWRIGHT_PROJECT: ${{ github.event.inputs.project || 'Desktop-Chrome' }}
+        run: |
+          case "$PLAYWRIGHT_PROJECT" in
+            all)
+              npx playwright test
+              ;;
+            Desktop-Chrome|Mobile-Chrome|Mobile-Safari)
+              npx playwright test --project="$PLAYWRIGHT_PROJECT"
+              ;;
+            *)
+              echo "Unsupported Playwright project: $PLAYWRIGHT_PROJECT" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Upload Playwright HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-branch-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

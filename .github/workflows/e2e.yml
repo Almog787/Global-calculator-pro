@@ -13,6 +13,7 @@ concurrency:
 jobs:
   e2e-testing:
     name: Run Next-Gen E2E Test Suite
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
