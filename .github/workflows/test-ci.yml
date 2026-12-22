@@ -1,0 +1,85 @@
+name: "Test Branch: QA, Build & SEO Check"
+
+on:
+  push:
+    branches: ['test']
+    paths-ignore:
+      - 'repomix-output/**'
+      - 'playwright-report/**'
+      - 'lychee/**'
+  pull_request:
+    branches: ['test']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "test-branch-ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  test-qa-and-build:
+    name: Verify test branch (Typecheck, Lint, Unit Tests, Build & SEO)
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/test')
+      || (github.event_name == 'pull_request' && github.base_ref == 'test')
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --prefer-offline --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm run test:unit
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Verify Sitemap, JSON-LD & Dist Links
+        run: npm run verify:seo
+
+      - name: Check for Broken Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --max-concurrency 16 --timeout 15 --root-dir ./dist --fallback-extensions html --index-files index.html --exclude 'mailto:.*' --exclude 'fonts.googleapis.com' --exclude 'fonts.gstatic.com' --exclude 'https://globalcalcpro.com.*' --exclude 'http://localhost.*' --exclude 'http://127.0.0.1.*' './dist/**/*.html'
+          fail: true
+
+      - name: Upload Test Branch Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-branch-dist
+          path: ./dist
+          retention-days: 7
+
+      - name: Upload Broken Link Check Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-branch-qa-reports
+          path: |
+            lychee/
+          if-no-files-found: ignore
+          retention-days: 7

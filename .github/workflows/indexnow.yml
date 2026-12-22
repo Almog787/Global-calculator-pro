@@ -3,6 +3,7 @@ name: "SEO: IndexNow Streaming (Auto + Manual)"
 on:
   workflow_run:
     workflows: ['Deploy static content to Pages']
+    branches: ['main', 'master']
     types:
       - completed
   workflow_dispatch:
@@ -41,7 +42,12 @@ concurrency:
 jobs:
   indexnow-submission:
     name: Stream Changed URLs to IndexNow API
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'master'))
+      || (github.event_name != 'workflow_run'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

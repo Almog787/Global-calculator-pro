@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   qa:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -63,6 +64,7 @@ jobs:
 
   deploy:
     needs: qa
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     permissions:
       pages: write
       id-token: write
