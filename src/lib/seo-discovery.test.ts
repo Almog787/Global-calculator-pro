@@ -127,7 +127,7 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
   });
 
   describe('IndexNow (Bing, Yandex, Seznam) Configuration', () => {
-    const key = '4d34065b458d434790086c9693b9c095';
+    const key = '291ae546ee464af38e99c3e29a626ab7';
     const keyFilePath = path.join(rootDir, `public/${key}.txt`);
 
     it('should have the IndexNow API key verification file in public folder', () => {

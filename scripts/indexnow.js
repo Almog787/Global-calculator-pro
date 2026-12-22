@@ -1,7 +1,7 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 
-const INDEXNOW_KEY = '4d34065b458d434790086c9693b9c095';
+const INDEXNOW_KEY = '291ae546ee464af38e99c3e29a626ab7';
 const INDEXNOW_KEY_LOCATION = `https://globalcalcpro.com/${INDEXNOW_KEY}.txt`;
 const HOST = 'globalcalcpro.com';
 const BASE_URL = `https://${HOST}`;
