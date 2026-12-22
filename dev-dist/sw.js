@@ -67,10 +67,21 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-69ea122c'], (function (workbox) { 'use strict';
+define(['./workbox-9e01aae0'], (function (workbox) { 'use strict';
 
 	self.skipWaiting();
 	workbox.clientsClaim();
+	workbox.registerRoute(({
+	  url
+	}) => url.pathname.startsWith("/wasm/") && url.pathname.endsWith(".wasm"), new workbox.CacheFirst({
+	  "cacheName": "wasm-engines-cache",
+	  plugins: [new workbox.ExpirationPlugin({
+	    maxEntries: 5,
+	    maxAgeSeconds: 7776000
+	  }), new workbox.CacheableResponsePlugin({
+	    statuses: [200]
+	  })]
+	}), 'GET');
 	workbox.registerRoute(({
 	  request
 	}) => request.mode === "navigate", new workbox.NetworkFirst({
