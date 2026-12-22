@@ -32,7 +32,7 @@ export default function DisclaimerNotice({
         en: 'This tool, its estimations, and developmental milestones are provided strictly for educational and informational purposes. They do not constitute medical advice, diagnosis, or clinical guidance. Always consult a qualified physician, OB/GYN, or healthcare provider for all medical decisions and care.',
         es: 'Esta herramienta y sus resultados se ofrecen exclusivamente con fines educativos e informativos. No constituyen asesoramiento médico, diagnóstico ni criterio clínico. Consulte siempre a un médico o profesional de la salud cualificado.',
         fr: 'Cet outil et ses estimations sont fournis exclusivement à des fins éducatives et informatives. Ils ne constituent pas un avis médical, un diagnostic ou un suivi clinique. Consultez toujours un médecin ou professionnel de santé qualifié.',
-        ar: 'هذه الأداة ونتائجها مقدمة لأغراض تعليمية وإعلامية عامة فقط، ولا تشكل استشارة طبية أو تشخيصاً أو توجيهاً علاجياً. يُرجى دائماً مراجعة طبيב مختص أو جهة رعاية صحية معتمدة.',
+        ar: 'هذه الأداة ونتائجها مقدمة لأغراض تعليمية وإعلامية عامة فقط، ولا تشكل استشارة طبية أو تشخيصاً أو توجيهاً علاجياً. يُرجى دائماً مراجعة طبيب مختص أو جهة رعاية صحية معتمدة.',
         ru: 'Данный калькулятор и его результаты носят исключительно ознакомительный и справочный характер. Они не являются медицинской диагностикой или рекомендацией. При любых вопросах всегда обращайтесь к квалифицированному врачу.',
       },
       icon: ShieldAlert,
@@ -131,9 +131,9 @@ export default function DisclaimerNotice({
     >
       <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${item.iconColor}`} />
       <div className="space-y-1">
-        <h4 className="font-bold tracking-tight text-xs uppercase opacity-90">
+        <p className="font-bold tracking-tight text-xs uppercase opacity-90">
           {titleText}
-        </h4>
+        </p>
         <p className="opacity-95 leading-relaxed text-xs sm:text-xs">
           {bodyText}
         </p>

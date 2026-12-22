@@ -26,7 +26,7 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
       he: 'חישוב החזר חודשי, לוח סילוקין, ריבית מצטברת והשוואת מסלולים.',
       es: 'Calcula pagos mensuales de hipoteca, intereses totales y amortización.',
       fr: 'Calculez vos mensualités, le coût total du crédit et l\'amortissement.',
-      ar: 'حساب الأقساط الشهرية للرهن العقاري، إجمالي الفוائد وجدول السداد.'
+      ar: 'حساب الأقساط الشهرية للرهن العقاري، إجمالي الفوائد وجدول السداد.'
     ,
       ru: 'Расчет ежемесячных платежей по ипотеке, переплаты по процентам и сравнение графиков.'
     },
@@ -467,7 +467,7 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
       he: 'מחשבון פנסיה ותכנון פרישה',
       es: 'Planificador de Jubilación y Pensiones',
       fr: 'Calculateur de Retraite et Pension',
-      ar: 'حاسبة التقاعد والراتب التقاعدי',
+      ar: 'حاسبة التقاعد والراتب التقاعدي',
       ru: 'Пенсионный калькулятор и планирование'
     },
     description: {
@@ -498,7 +498,7 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
       he: 'חישוב מס רווחי הון ריאלי (25%), ניכוי אינפלציה, קיזוז הפסדי עבר ומניות וקריפטו.',
       es: 'Calcula el impuesto sobre plusvalías en acciones, cripto e inversiones con ajuste de inflación.',
       fr: 'Calculez l\'impôt sur les plus-values d\'actions, crypto et investissements.',
-      ar: 'حساب ضريبة أرباح الأسهم والعملات الرقمية والعقارات مع خصم التضخم والخסائر.',
+      ar: 'حساب ضريبة أرباح الأسهم والعملات الرقمية والعقارات مع خصم التضخم والخسائر.',
       ru: 'Расчет налога на прибыль от акций, криптовалюты и недвижимости.'
     },
     category: 'Finance / Taxes',
@@ -513,7 +513,7 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
       he: 'מחשבון ליסינג מול מימון מול רכישה במזומן',
       es: 'Calculadora de Financiamiento vs Leasing vs Contado',
       fr: 'Crédit Auto vs Leasing (LOA/LLD) vs Comptant',
-      ar: 'حاسبة تمويل السيارات مقابل التأجير التمويלי والنقد',
+      ar: 'حاسبة تمويل السيارات مقابل التأجير التمويلي والنقد',
       ru: 'Калькулятор автокредита, лизинга и покупки за наличные'
     },
     description: {
@@ -521,7 +521,7 @@ export const AVAILABLE_WIDGETS: WidgetOption[] = [
       he: 'השוואה מקיפה בין מימון בנקאי, עסקת ליסינג וקנייה במזומן כולל ירידת ערך ועלות נטו.',
       es: 'Compara préstamo de auto, leasing y compra al contado para encontrar la opción más económica.',
       fr: 'Comparez le crédit automobile classique, le leasing (LOA/LLD) et l\'achat au comptant.',
-      ar: 'مقارنة دقيقة بين القرض البنكي، التأجير التمويلي، والدفع نقداً לשراء السيارات.',
+      ar: 'مقارنة دقيقة بين القرض البنكي، التأجير التمويلي، والدفع نقداً لشراء السيارات.',
       ru: 'Сравните автокредит, лизинг и покупку авто за наличные: ежемесячные взносы и чистая стоимость.'
     },
     category: 'Auto / Finance',

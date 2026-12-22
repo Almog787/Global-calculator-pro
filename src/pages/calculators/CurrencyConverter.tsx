@@ -324,10 +324,10 @@ export default function CurrencyConverter() {
 
       {/* Popular Currency Pairs Quick Reference */}
       <div className="bg-surface-container-lowest rounded-3xl p-6 border border-border-subtle">
-        <h3 className="text-lg font-bold text-on-surface mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-on-surface mb-4 flex items-center gap-2">
           <DollarSign className="w-5 h-5 text-primary" />
           <span>{lang === 'he' ? 'צמדי מטבעות נפוצים' : 'Popular Currency Pairs'}</span>
-        </h3>
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {popularPairs.map((pair) => {
             const fInfo = CURRENCY_MAP[pair.from];

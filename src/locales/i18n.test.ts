@@ -87,4 +87,27 @@ describe('i18n & Locales Integrity Suite', () => {
       }
     }
   });
+
+  it('should not contain mixed Hebrew/Arabic/Cyrillic characters within the same word', () => {
+    const heRe = /[\u0590-\u05FF]/;
+    const arRe = /[\u0600-\u06FF]/;
+    const cyRe = /[\u0400-\u04FF]/;
+    const wordRe = /[\u0400-\u06FF]+/g;
+    const filesToCheck = [
+      ...SUPPORTED_LANGUAGES.map((l) => path.join(localesDir, `${l}.json`)),
+      path.resolve(localesDir, '../data/calculators.ts'),
+    ];
+    const offending: string[] = [];
+    for (const file of filesToCheck) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const match of content.matchAll(wordRe)) {
+        const w = match[0];
+        const count = (heRe.test(w) ? 1 : 0) + (arRe.test(w) ? 1 : 0) + (cyRe.test(w) ? 1 : 0);
+        if (count > 1) {
+          offending.push(`${path.basename(file)}: ${w}`);
+        }
+      }
+    }
+    expect(offending).toEqual([]);
+  });
 });

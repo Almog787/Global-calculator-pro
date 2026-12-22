@@ -116,9 +116,9 @@ export interface ReverseMortgageResult {
 
 export function calculateReverseMortgage(targetMonthlyPayment: number, annualRate: number, years: number): ReverseMortgageResult {
   try {
-    const decM = new Decimal(targetMonthlyPayment || 0);
-    const decR = new Decimal(annualRate || 0).div(100).div(12);
-    const decN = new Decimal(years || 0).mul(12);
+    const decM = Decimal.max(0, new Decimal(Number.isFinite(targetMonthlyPayment) ? targetMonthlyPayment : 0));
+    const decR = Decimal.max(0, new Decimal(Number.isFinite(annualRate) ? annualRate : 0).div(100).div(12));
+    const decN = Decimal.max(0, new Decimal(Number.isFinite(years) ? years : 0).mul(12));
 
     if (decM.isZero() || decN.isZero()) {
       return { maxLoanAmount: 0, totalPaid: 0, totalInterest: 0 };
@@ -135,12 +135,12 @@ export function calculateReverseMortgage(targetMonthlyPayment: number, annualRat
     }
 
     const totalPaid = decM.mul(decN);
-    const totalInterest = totalPaid.sub(principal);
+    const totalInterest = Decimal.max(0, totalPaid.sub(principal));
 
     return {
-      maxLoanAmount: principal.isFinite() ? Math.round(principal.toNumber()) : 0,
-      totalPaid: totalPaid.isFinite() ? Math.round(totalPaid.toNumber()) : 0,
-      totalInterest: totalInterest.isFinite() ? Math.round(totalInterest.toNumber()) : 0
+      maxLoanAmount: principal.isFinite() ? Math.max(0, Math.round(principal.toNumber())) : 0,
+      totalPaid: totalPaid.isFinite() ? Math.max(0, Math.round(totalPaid.toNumber())) : 0,
+      totalInterest: totalInterest.isFinite() ? Math.max(0, Math.round(totalInterest.toNumber())) : 0
     };
   } catch {
     return { maxLoanAmount: 0, totalPaid: 0, totalInterest: 0 };
@@ -156,10 +156,10 @@ export interface TargetSavingsResult {
 
 export function calculateTargetSavings(targetGoal: number, annualRate: number, years: number, initialDeposit: number = 0): TargetSavingsResult {
   try {
-    const decFV = new Decimal(targetGoal || 0);
-    const decR = new Decimal(annualRate || 0).div(100).div(12);
-    const decN = new Decimal(years || 0).mul(12);
-    const decP = new Decimal(initialDeposit || 0);
+    const decFV = Decimal.max(0, new Decimal(Number.isFinite(targetGoal) ? targetGoal : 0));
+    const decR = Decimal.max(0, new Decimal(Number.isFinite(annualRate) ? annualRate : 0).div(100).div(12));
+    const decN = Decimal.max(0, new Decimal(Number.isFinite(years) ? years : 0).mul(12));
+    const decP = Decimal.max(0, new Decimal(Number.isFinite(initialDeposit) ? initialDeposit : 0));
 
     if (decFV.isZero() || decN.isZero()) {
       return { requiredMonthlyContribution: 0, totalSaved: 0, totalContributions: 0, totalInterest: 0 };
@@ -188,9 +188,9 @@ export function calculateTargetSavings(targetGoal: number, annualRate: number, y
 
     return {
       requiredMonthlyContribution: pmt.isFinite() ? Math.max(0, Math.round(pmt.toNumber())) : 0,
-      totalSaved: decFV.toNumber(),
-      totalContributions: totalContributions.isFinite() ? Math.round(totalContributions.toNumber()) : 0,
-      totalInterest: totalInterest.isFinite() ? Math.round(totalInterest.toNumber()) : 0
+      totalSaved: decFV.isFinite() ? decFV.toNumber() : 0,
+      totalContributions: totalContributions.isFinite() ? Math.max(0, Math.round(totalContributions.toNumber())) : 0,
+      totalInterest: totalInterest.isFinite() ? Math.max(0, Math.round(totalInterest.toNumber())) : 0
     };
   } catch {
     return { requiredMonthlyContribution: 0, totalSaved: 0, totalContributions: 0, totalInterest: 0 };
@@ -210,8 +210,11 @@ export interface GrossNetResult {
 
 export function calculateGrossFromNet(targetNetMonthly: number, taxRate: number = 22, pensionRate: number = 6, socialSecurityRate: number = 5): GrossNetResult {
   try {
-    const decNet = new Decimal(targetNetMonthly || 0);
-    const totalDeductionPercent = new Decimal(taxRate + pensionRate + socialSecurityRate).div(100);
+    const safeTax = Number.isFinite(taxRate) ? Math.max(0, taxRate) : 0;
+    const safePension = Number.isFinite(pensionRate) ? Math.max(0, pensionRate) : 0;
+    const safeSS = Number.isFinite(socialSecurityRate) ? Math.max(0, socialSecurityRate) : 0;
+    const decNet = Decimal.max(0, new Decimal(Number.isFinite(targetNetMonthly) ? targetNetMonthly : 0));
+    const totalDeductionPercent = new Decimal(safeTax + safePension + safeSS).div(100);
     const retentionRate = new Decimal(1).sub(totalDeductionPercent);
 
     if (decNet.isZero() || retentionRate.lte(0)) {
@@ -221,9 +224,9 @@ export function calculateGrossFromNet(targetNetMonthly: number, taxRate: number 
     const grossMonthly = decNet.div(retentionRate);
     const grossYearly = grossMonthly.mul(12);
     const netYearly = decNet.mul(12);
-    const estimatedTax = grossMonthly.mul(taxRate).div(100);
-    const estimatedPension = grossMonthly.mul(pensionRate).div(100);
-    const estimatedSocialSecurity = grossMonthly.mul(socialSecurityRate).div(100);
+    const estimatedTax = grossMonthly.mul(safeTax).div(100);
+    const estimatedPension = grossMonthly.mul(safePension).div(100);
+    const estimatedSocialSecurity = grossMonthly.mul(safeSS).div(100);
 
     return {
       grossMonthly: Math.round(grossMonthly.toNumber()),
@@ -403,7 +406,13 @@ export interface DebtSnowballResult {
 export function calculateDebtSnowball(debts: DebtItem[], extraPayment: number): DebtSnowballResult {
   const simulatePayoff = (isSnowball: boolean) => {
     // deep copy and prep rates
-    const simDebts: DebtItem[] = debts.map(d => ({ ...d, bal: d.bal || 0, rate: (d.rate || 0)/100/12, min: d.min || 0 }))
+    const safeExtra = Number.isFinite(extraPayment) ? Math.max(0, extraPayment) : 0;
+    const simDebts: DebtItem[] = debts.map(d => ({
+      ...d,
+      bal: Number.isFinite(d.bal) ? Math.max(0, d.bal) : 0,
+      rate: Number.isFinite(d.rate) ? Math.max(0, d.rate) / 100 / 12 : 0,
+      min: Number.isFinite(d.min) ? Math.max(0, d.min) : 0
+    }))
                         .filter(d => d.bal > 0);
     
     simDebts.sort((a, b) => a.bal - b.bal);
@@ -413,7 +422,7 @@ export function calculateDebtSnowball(debts: DebtItem[], extraPayment: number): 
     
     while (simDebts.some(d => d.bal > 0) && months < 1200) {
       months++;
-      let currentExtra = isSnowball ? (extraPayment || 0) : 0;
+      let currentExtra = isSnowball ? safeExtra : 0;
       
       // Add interest
       simDebts.forEach(d => {
@@ -560,7 +569,8 @@ export function calculateStockOptionsRsu(params: OptionsRsuParams): OptionsRsuRe
   // Tax Rate Determination (Section 102 Israel: 25% capital gains track vs marginal income)
   let effectiveTaxRate = 0.25; // default 25% capital gains
   if (taxRoute === 'section102_income') {
-    effectiveTaxRate = (marginalTaxRate || 47) / 100;
+    const safeMarginal = Number.isFinite(marginalTaxRate) ? Math.max(0, Math.min(100, marginalTaxRate)) : 47;
+    effectiveTaxRate = safeMarginal / 100;
   } else if (taxRoute === 'standard_capital') {
     effectiveTaxRate = 0.25;
   }
@@ -911,7 +921,8 @@ export function calculateEmployerCost(params: EmployerCostParams): EmployerCostR
   }
 
   // Credit Points deduction: 242 NIS per credit point monthly
-  const creditDiscount = (creditPoints || 2.25) * 242;
+  const safeCreditPoints = Number.isFinite(creditPoints) ? Math.max(0, creditPoints) : 2.25;
+  const creditDiscount = safeCreditPoints * 242;
   const incomeTax = Math.max(0, calculatedTax - creditDiscount);
 
   // Employee National Insurance & Health Tax:
@@ -921,9 +932,10 @@ export function calculateEmployerCost(params: EmployerCostParams): EmployerCostR
     ? niSubjectGross * 0.035
     : niThreshold * 0.035 + (niSubjectGross - niThreshold) * 0.12;
 
-  // Employee Pension (6%) & Study Fund (2.5%)
+  // Employee Pension (6%) & Study Fund (default 2.5%, allows 0%)
   const employeePension = (gross * 0.06);
-  const employeeStudyFund = (studyFundCappedGross * (studyFundEmployeePercent || 2.5)) / 100;
+  const safeStudyFundEmp = Number.isFinite(studyFundEmployeePercent) ? Math.max(0, studyFundEmployeePercent) : 2.5;
+  const employeeStudyFund = (studyFundCappedGross * safeStudyFundEmp) / 100;
 
   const totalEmployeeDeductions = incomeTax + employeeNationalInsurance + employeePension + employeeStudyFund;
   const netSalary = Math.max(0, gross - totalEmployeeDeductions);

@@ -496,6 +496,9 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={defaultTitle} />
       <meta property="og:description" content={effectiveDescription} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={cleanPageTitle || siteName} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content={currentLocale} />
       {validLangs.filter(l => l !== currentLang).map(l => (
@@ -521,7 +524,7 @@ const SEO: React.FC<SEOProps> = ({
       <link rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
       <link rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
       <link rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="x-default" href={isExplicitRoot ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
+      <link rel="alternate" hrefLang="x-default" href={isExplicitRoot || hreflangSubPath === '/all' ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
     </Helmet>
   );
 };

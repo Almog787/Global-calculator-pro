@@ -594,7 +594,7 @@ export default function AllCalculators() {
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-border-subtle/50 shadow-inner">
                 <img 
                   src="/images/hero-proposal-1.jpg" 
-                  alt="GlobalCalc Pro Smart Calculators" 
+                  alt={isRtl ? (lang === 'ar' ? 'GlobalCalc Pro - حاسبات ذكية مجانية' : 'GlobalCalc Pro - מחשבונים חכמים חינמיים') : 'GlobalCalc Pro Smart Calculators'} 
                   className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105" 
                 />
                 
@@ -608,7 +608,7 @@ export default function AllCalculators() {
                 className="absolute -bottom-4 ltr:-left-4 rtl:-right-4 z-30 flex items-center gap-3 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-white dark:border-neutral-700 p-3 px-4 rounded-xl shadow-2xl pointer-events-none"
               >
                 <div className="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 font-bold text-lg shadow-inner">
-                  ₪
+                  {lang === 'he' ? '₪' : lang === 'es' || lang === 'fr' ? '€' : lang === 'ru' ? '₽' : '$'}
                 </div>
                 <div>
                   <div className="text-[10px] text-text-muted font-bold uppercase tracking-wider">{isRtl ? 'חישובים שבוצעו' : 'Total Calculated'}</div>

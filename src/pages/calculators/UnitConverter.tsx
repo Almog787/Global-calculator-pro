@@ -65,7 +65,15 @@ export default function UnitConverter() {
     temp: t.temp
   };
 
-  const formattedResult = !isNaN(res) ? numFormat.format(res) : '0';
+  const formattedResult = Number.isFinite(res) ? numFormat.format(res) : '0';
+  const uiLabels = {
+    en: { conversionType: 'Conversion Type', valueToConvert: 'Value to Convert', convertedValue: 'Converted Value' },
+    he: { conversionType: 'סוג המרה', valueToConvert: 'ערך להמרה', convertedValue: 'תוצאה מומרת' },
+    es: { conversionType: 'Tipo de conversión', valueToConvert: 'Valor a convertir', convertedValue: 'Valor convertido' },
+    fr: { conversionType: 'Type de conversion', valueToConvert: 'Valeur à convertir', convertedValue: 'Valeur convertie' },
+    ar: { conversionType: 'نوع التحويل', valueToConvert: 'القيمة المطلوب تحويلها', convertedValue: 'القيمة المحولة' },
+    ru: { conversionType: 'Тип конвертации', valueToConvert: 'Значение для перевода', convertedValue: 'Результат' },
+  }[lang] || { conversionType: 'Conversion Type', valueToConvert: 'Value to Convert', convertedValue: 'Converted Value' };
   const unitLabels = type.replace('-', ' → ').toUpperCase();
   const historyEntry = {
     calculatorId: 'unit',
@@ -143,8 +151,9 @@ export default function UnitConverter() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div className="space-y-5 bg-stone-50/60 p-5 rounded-2xl border border-stone-200/60">
               <div>
-                <label className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">Conversion Type</label>
+                <label htmlFor="unit-type-select" className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{uiLabels.conversionType}</label>
                 <select
+                  id="unit-type-select"
                   value={type}
                   onChange={e => setType(e.target.value)}
                   className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-stone-900 font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all cursor-pointer"
@@ -158,9 +167,12 @@ export default function UnitConverter() {
               </div>
 
               <div>
-                <label className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">Value to Convert</label>
+                <label htmlFor="unit-value-input" className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{uiLabels.valueToConvert}</label>
                 <input
+                  id="unit-value-input"
                   type="number"
+                  step="any"
+                  dir="ltr"
                   value={val}
                   onChange={e => setVal(e.target.value === '' ? '' : Number(e.target.value))}
                   className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xl font-bold text-stone-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all shadow-2xs"
@@ -171,19 +183,19 @@ export default function UnitConverter() {
             <div className="bg-stone-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-xs border border-stone-800 h-full">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs tracking-wider uppercase font-bold text-stone-600">Converted Value</span>
-                  <CopyButton textToCopy={numFormat.format(res)} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
+                  <span className="text-xs tracking-wider uppercase font-bold text-stone-300">{uiLabels.convertedValue}</span>
+                  <CopyButton textToCopy={formattedResult} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
                 </div>
                 <div className="text-3xl md:text-5xl font-headline font-bold text-blue-400 tracking-tight my-2 truncate" dir="ltr">
-                  {!isNaN(res) ? numFormat.format(res) : '0'}
+                  {formattedResult}
                 </div>
               </div>
-              <div className="text-xs text-stone-600 border-t border-stone-800 pt-3 font-mono">
+              <div className="text-xs text-stone-300 border-t border-stone-800 pt-3 font-mono" dir="ltr">
                 {type.replace('-', ' ➝ ').toUpperCase()}
               </div>
             </div>
 
-            <div className="border-t border-stone-800 pt-4 mt-4">
+            <div className="border-t border-stone-200 pt-4 mt-4 md:col-span-2">
               <ShareActions
                 calculatorTitle={t.unitConvTitle}
                 calculatorPath="/unit-converter"

@@ -100,7 +100,7 @@ const copyMap: Record<
     entropyTitle: 'الإنتروبيا وحجم البايتات',
     copy: 'نسخ',
     copied: 'تم النسخ',
-    openStudio: 'ربط في استودיו الوصفات',
+    openStudio: 'ربط في استوديو الوصفات',
   },
   ru: {
     subtitle: 'Мгновенный расчет SHA-256, SHA-512, MD5, CRC32, HMAC, Base64, Base64URL, Hex и URL.',

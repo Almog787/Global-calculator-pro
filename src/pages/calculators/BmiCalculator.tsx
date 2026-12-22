@@ -24,31 +24,34 @@ export default function BmiCalculator() {
   const [height, setHeight] = useUrlState('height', 175); // Always in cm
   const [weight, setWeight] = useUrlState('weight', 70);  // Always in kg
   const [targetBmi, setTargetBmi] = useState<number>(22.0);
-  const [bmi, setBmi] = useUrlState('bmi', 0);
 
   // Conversion helpers for inputs
   const displayHeight = system === 'metric' ? height : (height / 2.54); // cm to inches
   const displayWeight = system === 'metric' ? weight : (weight * 2.20462); // kg to lbs
 
   const handleHeightChange = (val: number) => {
-    setHeight(system === 'metric' ? val : (val * 2.54));
+    const safeVal = Number.isFinite(val) ? Math.max(0, val) : 0;
+    setHeight(system === 'metric' ? safeVal : (safeVal * 2.54));
   };
 
   const handleWeightChange = (val: number) => {
-    setWeight(system === 'metric' ? val : (val / 2.20462));
+    const safeVal = Number.isFinite(val) ? Math.max(0, val) : 0;
+    setWeight(system === 'metric' ? safeVal : (safeVal / 2.20462));
   };
 
-  // Standard BMI
-  useEffect(() => {
-    if (height > 0 && weight > 0) {
+  // Standard BMI (reset to 0 cleanly when inputs are cleared or invalid)
+  const bmi = useMemo(() => {
+    if (Number.isFinite(height) && Number.isFinite(weight) && height > 0 && weight > 0) {
       const heightInMeters = height / 100;
-      setBmi(weight / (heightInMeters * heightInMeters));
+      const val = weight / (heightInMeters * heightInMeters);
+      return Number.isFinite(val) ? val : 0;
     }
+    return 0;
   }, [height, weight]);
 
   // Reverse Target Weight: Ideal weight for target BMI
   const targetIdealWeightKg = useMemo(() => {
-    if (height > 0 && targetBmi > 0) {
+    if (Number.isFinite(height) && Number.isFinite(targetBmi) && height > 0 && targetBmi > 0) {
       const heightInMeters = height / 100;
       return targetBmi * (heightInMeters * heightInMeters);
     }
@@ -119,26 +122,26 @@ export default function BmiCalculator() {
 
   const presets = [
     {
-      label: { en: 'Optimal Baseline (175cm / 70kg)', he: 'משקל תקין ממוצע (175 ס"מ / 70 ק"ג)', es: 'Línea Base Óptima (175cm / 70kg)', fr: 'Référence Optimale (175cm / 70kg)', ar: 'الوزن المثالي (175 سم / 70 كجم)' },
-      description: { en: 'BMI 22.9 • Healthy range', he: 'BMI 22.9 • טווח בריא מומלץ', es: 'IMC 22.9 • Rango saludable', fr: 'IMC 22.9 • Poids santé', ar: 'مؤشر 22.9 • نطاق صحي' },
+      label: { en: 'Optimal Baseline (175cm / 70kg)', he: 'משקל תקין ממוצע (175 ס"מ / 70 ק"ג)', es: 'Línea Base Óptima (175cm / 70kg)', fr: 'Référence Optimale (175cm / 70kg)', ar: 'الوزن المثالي (175 سم / 70 كجم)', ru: 'Оптимальная норма (175 см / 70 кг)' },
+      description: { en: 'BMI 22.9 • Healthy range', he: 'BMI 22.9 • טווח בריא מומלץ', es: 'IMC 22.9 • Rango saludable', fr: 'IMC 22.9 • Poids santé', ar: 'مؤشر 22.9 • نطاق صحي', ru: 'ИМТ 22.9 • Здоровый диапазон' },
       values: { mode: 'standard', height: 175, weight: 70 },
       badge: 'HEALTHY'
     },
     {
-      label: { en: 'Reverse Target: Ideal Weight', he: 'חישוב הפוך: יעד משקל אידיאלי', es: 'Meta Inversa: Peso Ideal', fr: 'Calcul Inverse : Poids Idéal', ar: 'حساب عكسي: الوزن المثالي' },
-      description: { en: 'Find target weight for BMI 21.5', he: 'גלה מהו המשקל הדרוש ל-BMI 21.5', es: 'Descubrir peso para IMC 21.5', fr: 'Poids cible pour IMC 21.5', ar: 'الوزن المطلوب لمؤشر 21.5' },
+      label: { en: 'Reverse Target: Ideal Weight', he: 'חישוב הפוך: יעד משקל אידיאלי', es: 'Meta Inversa: Peso Ideal', fr: 'Calcul Inverse : Poids Idéal', ar: 'حساب عكسي: الوزن المثالي', ru: 'Обратный расчет: идеальный вес' },
+      description: { en: 'Find target weight for BMI 21.5', he: 'גלה מהו המשקל הדרוש ל-BMI 21.5', es: 'Descubrir peso para IMC 21.5', fr: 'Poids cible pour IMC 21.5', ar: 'الوزن المطلوب لمؤشر 21.5', ru: 'Целевой вес для ИМТ 21.5' },
       values: { mode: 'reverse', height: 175, targetBmi: 21.5 },
       badge: 'REVERSE'
     },
     {
-      label: { en: 'Athletic / Tall (185cm / 80kg)', he: 'גבוה / ספורטיבי (185 ס"מ / 80 ק"ג)', es: 'Atlético (185cm / 80kg)', fr: 'Grand / Sportif (185cm / 80kg)', ar: 'طويل / رياضي (185 سم / 80 كجم)' },
-      description: { en: 'BMI 23.4 • Balanced physique', he: 'BMI 23.4 • מבנה גוף מאוזן', es: 'IMC 23.4 • Físico balanceado', fr: 'IMC 23.4 • Physique équilibré', ar: 'مؤشر 23.4 • بنية متوازنة' },
+      label: { en: 'Athletic / Tall (185cm / 80kg)', he: 'גבוה / ספורטיבי (185 ס"מ / 80 ק"ג)', es: 'Atlético (185cm / 80kg)', fr: 'Grand / Sportif (185cm / 80kg)', ar: 'طويل / رياضي (185 سم / 80 كجم)', ru: 'Высокий / спортивный (185 см / 80 кг)' },
+      description: { en: 'BMI 23.4 • Balanced physique', he: 'BMI 23.4 • מבנה גוף מאוזן', es: 'IMC 23.4 • Físico balanceado', fr: 'IMC 23.4 • Physique équilibré', ar: 'مؤشر 23.4 • بنية متوازنة', ru: 'ИМТ 23.4 • Сбалансированный вес' },
       values: { mode: 'standard', height: 185, weight: 80 },
       badge: 'ATHLETIC'
     },
     {
-      label: { en: 'Petite Healthy (160cm / 54kg)', he: 'גובה 160 ס"מ / 54 ק"ג', es: 'Estatura Media (160cm / 54kg)', fr: 'Petite Taille (160cm / 54kg)', ar: 'قامة متوسطة (160 سم / 54 كجم)' },
-      description: { en: 'BMI 21.1 • Perfect center', he: 'BMI 21.1 • מרכז הטווח התקין', es: 'IMC 21.1 • Rango óptimo', fr: 'IMC 21.1 • Parfaitement sain', ar: 'مؤشر 21.1 • مثالي' },
+      label: { en: 'Petite Healthy (160cm / 54kg)', he: 'גובה 160 ס"מ / 54 ק"ג', es: 'Estatura Media (160cm / 54kg)', fr: 'Petite Taille (160cm / 54kg)', ar: 'قامة متوسطة (160 سم / 54 كجم)', ru: 'Невысокий рост (160 см / 54 кг)' },
+      description: { en: 'BMI 21.1 • Perfect center', he: 'BMI 21.1 • מרכז הטווח התקין', es: 'IMC 21.1 • Rango óptimo', fr: 'IMC 21.1 • Parfaitement sain', ar: 'مؤشر 21.1 • مثالي', ru: 'ИМТ 21.1 • Центр нормы' },
       values: { mode: 'standard', height: 160, weight: 54 },
       badge: 'HEALTHY'
     }

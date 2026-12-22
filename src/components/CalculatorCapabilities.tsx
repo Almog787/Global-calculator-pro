@@ -65,9 +65,9 @@ export default function CalculatorCapabilities({ calcId, variant = 'standalone' 
         <span className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 border border-teal-200/70 flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-[19px]">auto_awesome</span>
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-stone-900">
+        <h2 className="text-base sm:text-lg font-bold text-stone-900">
           {labels.heading}
-        </h3>
+        </h2>
       </div>
 
       {bestFor && (

@@ -116,7 +116,7 @@ const COPY = {
 };
 
 const QUICK_FOODS = [
-  { label: 'Salmon (180°C · 15m)', temp: 200, mins: 20, unit: 'C' as const, mode: 'oven-to-af' as const },
+  { label: 'Salmon (180°C · 15m)', temp: 180, mins: 15, unit: 'C' as const, mode: 'oven-to-af' as const },
   { label: 'Chicken Breast (400°F · 25m)', temp: 400, mins: 25, unit: 'F' as const, mode: 'oven-to-af' as const },
   { label: 'Crispy Fries (220°C · 30m)', temp: 220, mins: 30, unit: 'C' as const, mode: 'oven-to-af' as const },
   { label: 'Oven Cake 350°F (30m)', temp: 350, mins: 30, unit: 'F' as const, mode: 'oven-to-af' as const },
@@ -133,17 +133,22 @@ export default function AirFryerConverter() {
   const [panFrom, setPanFrom] = useUrlState('panFrom', 22);
   const [panTo, setPanTo] = useUrlState('panTo', 26);
 
+  const safeTemp = Number.isFinite(temp) ? temp : 0;
+  const safeMins = Number.isFinite(mins) ? Math.max(0, mins) : 0;
+  const safePanFrom = Number.isFinite(panFrom) ? Math.max(0, panFrom) : 0;
+  const safePanTo = Number.isFinite(panTo) ? Math.max(0, panTo) : 0;
+
   const deltaTemp = unit === 'F' ? 25 : 15;
   const targetTemp =
     mode === 'oven-to-af'
-      ? Math.max(unit === 'F' ? 180 : 80, temp - deltaTemp)
-      : temp + deltaTemp;
+      ? Math.max(unit === 'F' ? 180 : 80, safeTemp - deltaTemp)
+      : Math.max(unit === 'F' ? 180 : 80, safeTemp + deltaTemp);
   const targetMins =
-    mode === 'oven-to-af' ? Math.max(1, Math.round(mins * 0.8)) : Math.max(1, Math.round(mins * 1.25));
+    mode === 'oven-to-af' ? Math.max(1, Math.round(safeMins * 0.8)) : Math.max(1, Math.round(safeMins * 1.25));
   const checkMins = Math.max(1, Math.round(targetMins * 0.8));
   const otherTemp = unit === 'F' ? Math.round(((targetTemp - 32) * 5) / 9) : Math.round((targetTemp * 9) / 5 + 32);
 
-  const panFactor = panFrom > 0 ? Math.pow(panTo / panFrom, 2) : 1;
+  const panFactor = safePanFrom > 0 ? Math.pow(safePanTo / safePanFrom, 2) : 1;
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 space-y-6">

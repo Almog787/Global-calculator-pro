@@ -175,7 +175,8 @@ export function convertScientificUnit(
   const fromUnit = catConfig.units.find((u) => u.id === fromUnitId) || catConfig.units[0];
   const toUnit = catConfig.units.find((u) => u.id === toUnitId) || catConfig.units[1] || catConfig.units[0];
 
-  const valDecimal = new Decimal(value || 0);
+  const numericValue = Number(value);
+  const valDecimal = new Decimal(Number.isFinite(numericValue) ? numericValue : 0);
 
   // Convert fromUnit to Base
   let baseVal: Decimal;

@@ -23,36 +23,45 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
 
   return (
     <nav
-      className="flex items-center text-xs font-semibold text-stone-500 mb-6 flex-wrap gap-1.5"
+      className="mb-6"
       aria-label="Breadcrumb"
     >
-        <Link
-          to={`/${lang}/all`}
-          className="hover:text-primary transition-colors inline-flex items-center gap-1 text-stone-600 hover:underline"
-        >
-          <span className="material-symbols-outlined text-[15px]">home</span>
-          <span>{homeLabel}</span>
-        </Link>
-        {items.map((item, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-1.5 text-stone-400"
+      <ol className="flex items-center text-xs font-semibold text-stone-500 flex-wrap gap-1.5 list-none p-0 m-0">
+        <li>
+          <Link
+            to={`/${lang}/all`}
+            className="hover:text-primary transition-colors inline-flex items-center gap-1 text-stone-600 hover:underline"
           >
-            <span className="material-symbols-outlined text-[13px] text-stone-400 rtl:rotate-180 select-none">
-              chevron_right
-            </span>
-            {item.path ? (
-              <Link
-                to={item.path}
-                className="hover:text-primary transition-colors text-stone-600 hover:underline"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <span className="text-stone-900 font-bold">{item.label}</span>
-            )}
-          </div>
-        ))}
-      </nav>
+            <span className="material-symbols-outlined text-[15px]" aria-hidden="true">home</span>
+            <span>{homeLabel}</span>
+          </Link>
+        </li>
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+          return (
+            <li
+              key={index}
+              className="flex items-center gap-1.5 text-stone-400"
+            >
+              <span className="material-symbols-outlined text-[13px] text-stone-400 rtl:rotate-180 select-none" aria-hidden="true">
+                chevron_right
+              </span>
+              {item.path && !isLast ? (
+                <Link
+                  to={item.path}
+                  className="hover:text-primary transition-colors text-stone-600 hover:underline"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span className="text-stone-900 font-bold" aria-current={isLast ? 'page' : undefined}>
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

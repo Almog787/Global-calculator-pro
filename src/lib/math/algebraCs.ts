@@ -23,9 +23,12 @@ export interface QuadraticResult {
 }
 
 export function solveQuadratic(a: number, b: number, c: number): QuadraticResult | null {
-  if (a === 0) {
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) || a === 0) {
     return null; // Degenerate: not a quadratic equation (linear: bx + c = 0)
   }
+
+  const formatRootFactor = (r: number) =>
+    r >= 0 ? `(x - ${r.toFixed(2)})` : `(x + ${Math.abs(r).toFixed(2)})`;
 
   const discriminant = b * b - 4 * a * c;
   const vertexX = -b / (2 * a);
@@ -64,7 +67,7 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticResult
       axisOfSymmetry: Number(axisOfSymmetry.toFixed(4)),
       yIntercept,
       opensDirection,
-      factoredForm: a === 1 ? `(x - ${r1.toFixed(2)})(x - ${r2.toFixed(2)})` : `${a}(x - ${r1.toFixed(2)})(x - ${r2.toFixed(2)})`,
+      factoredForm: a === 1 ? `${formatRootFactor(r1)}${formatRootFactor(r2)}` : `${a}${formatRootFactor(r1)}${formatRootFactor(r2)}`,
       steps
     };
   } else if (discriminant === 0) {
@@ -86,7 +89,7 @@ export function solveQuadratic(a: number, b: number, c: number): QuadraticResult
       axisOfSymmetry: Number(axisOfSymmetry.toFixed(4)),
       yIntercept,
       opensDirection,
-      factoredForm: a === 1 ? `(x - ${r.toFixed(2)})²` : `${a}(x - ${r.toFixed(2)})²`,
+      factoredForm: a === 1 ? `${formatRootFactor(r)}²` : `${a}${formatRootFactor(r)}²`,
       steps
     };
   } else {
@@ -139,6 +142,15 @@ export function solveSystem2x2(
   a1: number, b1: number, c1: number,
   a2: number, b2: number, c2: number
 ): LinearSystem2x2Result {
+  if (![a1, b1, c1, a2, b2, c2].every(Number.isFinite)) {
+    return {
+      determinantD: 0,
+      determinantDx: 0,
+      determinantDy: 0,
+      solutionType: 'inconsistent',
+      steps: ['Invalid non-finite coefficient provided.']
+    };
+  }
   const D = a1 * b2 - a2 * b1;
   const Dx = c1 * b2 - c2 * b1;
   const Dy = a1 * c2 - a2 * c1;
@@ -210,6 +222,15 @@ export function convertNumberBase(
 ): BaseConversionResult | null {
   const cleanStr = inputValue.trim();
   if (!cleanStr) return null;
+  if (!Number.isInteger(fromBase) || fromBase < 2 || fromBase > 36) return null;
+  if (targetCustomBase !== undefined && (!Number.isInteger(targetCustomBase) || targetCustomBase < 2 || targetCustomBase > 36)) {
+    return null;
+  }
+
+  // Strictly validate every digit belongs to the source radix (prevents parseInt silently truncating "102" in base 2)
+  const validDigits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0, fromBase);
+  const pattern = new RegExp(`^[+-]?[${validDigits}]+$`, 'i');
+  if (!pattern.test(cleanStr)) return null;
 
   try {
     const dec = parseInt(cleanStr, fromBase);
@@ -266,18 +287,19 @@ export interface BitwiseResult {
 
 export function calculateBitwise(a: number, b: number, bitLength: 8 | 16 | 32 = 8): BitwiseResult {
   const mask = bitLength === 8 ? 0xFF : bitLength === 16 ? 0xFFFF : 0xFFFFFFFF;
+  const toUnsignedMasked = (val: number) => (val & mask) >>> 0;
 
-  const resAnd = (a & b) & mask;
-  const resOr = (a | b) & mask;
-  const resXor = (a ^ b) & mask;
-  const resNotA = (~a) & mask;
-  const resNotB = (~b) & mask;
-  const shiftLeftA = (a << 1) & mask;
-  const shiftRightA = (a >> 1) & mask;
+  const resAnd = toUnsignedMasked(a & b);
+  const resOr = toUnsignedMasked(a | b);
+  const resXor = toUnsignedMasked(a ^ b);
+  const resNotA = toUnsignedMasked(~a);
+  const resNotB = toUnsignedMasked(~b);
+  const shiftLeftA = toUnsignedMasked(a << 1);
+  const shiftRightA = toUnsignedMasked((a & mask) >>> 1);
 
   const toBin = (val: number) => {
     const positiveVal = val >>> 0;
-    return (positiveVal & mask).toString(2).padStart(bitLength, '0');
+    return ((positiveVal & mask) >>> 0).toString(2).padStart(bitLength, '0');
   };
 
   return {

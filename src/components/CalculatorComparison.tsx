@@ -100,7 +100,7 @@ export default function CalculatorComparison({
         <span className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
           <GitCompare className="w-4 h-4" />
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-stone-900">{ui.heading}</h3>
+        <h2 className="text-base sm:text-lg font-bold text-stone-900">{ui.heading}</h2>
       </div>
 
       {currentRole && (

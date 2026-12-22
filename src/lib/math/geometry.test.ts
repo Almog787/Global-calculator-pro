@@ -63,6 +63,15 @@ describe('Geometry & Trigonometry Utilities Suite', () => {
       expect(calculateCircleSector(-5, 90)).toBeNull();
       expect(calculateCircleSector(10, 0)).toBeNull();
       expect(calculateCircleSector(10, 400)).toBeNull();
+      expect(calculateCircleSector(NaN, 90)).toBeNull();
+      expect(calculateCircleSector(10, Infinity)).toBeNull();
+    });
+
+    it('should reject NaN/Infinity triangle inputs cleanly', () => {
+      expect(solveTriangleSSS(NaN, 4, 5)).toBeNull();
+      expect(solveTriangleSSS(3, Infinity, 5)).toBeNull();
+      expect(solveTriangleSAS(NaN, 4, 90)).toBeNull();
+      expect(solveTriangleSAS(3, 4, NaN)).toBeNull();
     });
   });
 });

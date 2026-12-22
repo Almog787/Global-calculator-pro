@@ -135,7 +135,7 @@ const copyMap: Record<
     sigWarning: 'تعرض الأداة محتوى الرمز فقط ولا تتحقق تشفيرياً من صحة التوقيع.',
     expired: 'منتهي الصلاحية',
     validExp: 'ساري المفعول',
-    openStudio: 'فتح في استودיו الوصفات',
+    openStudio: 'فتح في استوديو الوصفات',
     copy: 'نسخ JSON',
     copied: 'تم النسخ!',
   },

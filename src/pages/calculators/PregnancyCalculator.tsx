@@ -495,7 +495,7 @@ export default function PregnancyCalculator() {
         en: 'Clinical Prenatal Screenings & Milestones Schedule',
         es: 'Calendario de Pruebas Prenatales y Controles Médicos',
         fr: 'Calendrier des Examens Médicaux et Échographies',
-        ar: 'جدול الفحوصات الطبية ومواعيد المتابعة الدورية',
+        ar: 'جدول الفحوصات الطبية ومواعيد المتابعة الدورية',
       },
       milestonesSubtitle: {
         he: 'תאריכים מותאמים אישית לשבועות ההריון שלך לפי המלצות משרד הבריאות והאיגוד הגינקולוגי',

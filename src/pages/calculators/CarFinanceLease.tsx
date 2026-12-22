@@ -568,10 +568,10 @@ export default function CarFinanceLease() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 rounded-2xl bg-surface-container-low border border-border-subtle">
         {/* Vehicle & Loan Inputs */}
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+          <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
             <Car className="w-4 h-4 text-primary" />
             <span>Vehicle & Loan Parameters</span>
-          </h3>
+          </h2>
 
           <div>
             <label className="block text-xs font-semibold text-on-surface-variant mb-1">{d.vehiclePrice}</label>
@@ -635,10 +635,10 @@ export default function CarFinanceLease() {
 
         {/* Lease & Market Assumptions */}
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+          <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
             <Percent className="w-4 h-4 text-purple-500" />
             <span>Lease & Market Variables</span>
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -714,10 +714,10 @@ export default function CarFinanceLease() {
 
       {/* Visual Chart Section */}
       <div className="p-6 rounded-2xl bg-surface-container-lowest border border-border-subtle space-y-4">
-        <h3 className="text-base font-extrabold text-on-surface flex items-center gap-2">
+        <h2 className="text-base font-extrabold text-on-surface flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-primary" />
           <span>{d.comparisonChart}</span>
-        </h3>
+        </h2>
         <div className="h-72 w-full">
           <Bar
             data={chartData}

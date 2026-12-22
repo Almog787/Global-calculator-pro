@@ -29,33 +29,44 @@ export default function AgeCalculator() {
 
   useEffect(() => {
     if (!dob) return;
-    
-    const birthDate = new Date(dob);
-    const today = new Date();
-    
-    if (isNaN(birthDate.getTime()) || birthDate > today) {
+
+    const parts = dob.split('-').map(Number);
+    if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) {
       setAge({ years: 0, months: 0, days: 0 });
       return;
     }
-    
+    const [bYear, bMonth, bDay] = parts;
+    const birthDate = new Date(bYear, bMonth - 1, bDay);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    if (
+      isNaN(birthDate.getTime()) ||
+      birthDate.getFullYear() !== bYear ||
+      birthDate.getMonth() !== bMonth - 1 ||
+      birthDate.getDate() !== bDay ||
+      birthDate > today
+    ) {
+      setAge({ years: 0, months: 0, days: 0 });
+      return;
+    }
+
     let years = today.getFullYear() - birthDate.getFullYear();
     let months = today.getMonth() - birthDate.getMonth();
     let days = today.getDate() - birthDate.getDate();
-    
-    if (months < 0 || (months === 0 && days < 0)) {
+
+    if (days < 0) {
+      months--;
+      const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      const clampedBirthDay = Math.min(birthDate.getDate(), daysInPrevMonth);
+      days = daysInPrevMonth - clampedBirthDay + today.getDate();
+    }
+
+    if (months < 0) {
       years--;
       months += 12;
     }
-    
-    if (days < 0) {
-      const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, birthDate.getDate());
-      days = Math.floor((today.getTime() - lastMonth.getTime()) / (1000 * 60 * 60 * 24));
-      months--;
-      if (months < 0) {
-        months += 12;
-      }
-    }
-    
+
     setAge({ years, months, days });
   }, [dob]);
 

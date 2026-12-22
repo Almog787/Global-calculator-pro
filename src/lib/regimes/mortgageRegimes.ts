@@ -386,7 +386,7 @@ export const MORTGAGE_REGIMES: Record<MortgageRegimeId, MortgageRegime> = {
           he: 'עוקב ישירות אחר ריבית הבסיס של בנק אנגליה בתוספת מרווח קבוע (למשל ריבית בסיס + 0.75%).',
           es: 'Sigue directamente el tipo oficial del Banco de Inglaterra más diferencial.',
           fr: 'Suit directement le taux directeur de la Banque d\'Angleterre.',
-          ar: 'يتبع مباشرة الفائدة الأساسية لبنك إنجلترا مع هامש ثابت.',
+          ar: 'يتبع مباشرة الفائدة الأساسية لبنك إنجلترا مع هامش ثابت.',
         },
         defaultRate: 5.25,
         defaultYears: 25,

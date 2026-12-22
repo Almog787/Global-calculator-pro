@@ -151,6 +151,9 @@ export function calculateZScore(x: number, mean: number, stdDev: number): ZScore
  * Inverse Z-score: given probability/percentile, find raw score x = μ + Z*σ
  */
 export function calculateInverseZScore(p: number, mean: number, stdDev: number): { zScore: number; x: number } {
+  if (!Number.isFinite(p) || !Number.isFinite(mean) || !Number.isFinite(stdDev) || stdDev <= 0) {
+    return { zScore: 0, x: Number.isFinite(mean) ? mean : 0 };
+  }
   const prob = Math.max(0.00001, Math.min(0.99999, p));
   const z = inverseNormalCdf(prob);
   const x = mean + z * stdDev;
@@ -211,9 +214,17 @@ export function calculateLinearRegression(points: DataPoint[]): LinearRegression
   const meanX = sumX / n;
   const meanY = sumY / n;
 
-  const ssXX = sumXX - (sumX * sumX) / n;
-  const ssYY = sumYY - (sumY * sumY) / n;
-  const ssXY = sumXY - (sumX * sumY) / n;
+  // Use centered sums to prevent catastrophic cancellation for large offset values
+  let ssXX = 0;
+  let ssYY = 0;
+  let ssXY = 0;
+  for (const p of validPoints) {
+    const dx = p.x - meanX;
+    const dy = p.y - meanY;
+    ssXX += dx * dx;
+    ssYY += dy * dy;
+    ssXY += dx * dy;
+  }
 
   if (Math.abs(ssXX) < 1e-12) {
     // Vertical line (undefined slope)

@@ -1,5 +1,5 @@
 import FAQ from '../../components/FAQ';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useUrlState } from '../../hooks/useUrlState';
 import { useRecordCalculation } from '../../hooks/useRecordCalculation';
 import { useHistory } from '../../contexts/HistoryContext';
@@ -22,22 +22,23 @@ export default function TipCalculator() {
   const [tipPercent, setTipPercent] = useUrlState<number | ''>('tipPercent', 15);
   const [people, setPeople] = useUrlState<number | ''>('people', 1);
 
-  const [tipAmount, setTipAmount] = useUrlState('tipAmount', 0);
-  const [totalPerPerson, setTotalPerPerson] = useUrlState('totalPerPerson', 0);
-
-  useEffect(() => {
+  const { tipAmount, totalPerPerson } = useMemo(() => {
     try {
-      const decBill = new Decimal(bill || 0);
-      const decTipPercent = new Decimal(tipPercent || 0).div(100);
+      const rawBill = Number(bill);
+      const rawTip = Number(tipPercent);
+      const rawPeople = Number(people);
+      const decBill = Decimal.max(0, new Decimal(Number.isFinite(rawBill) ? rawBill : 0));
+      const decTipPercent = Decimal.max(0, new Decimal(Number.isFinite(rawTip) ? rawTip : 0)).div(100);
       const decTip = decBill.mul(decTipPercent);
       const decTotal = decBill.add(decTip);
-      const decPeople = new Decimal(Math.max(1, Number(people) || 1));
+      const decPeople = new Decimal(Number.isFinite(rawPeople) ? Math.max(1, Math.floor(rawPeople)) : 1);
 
-      setTipAmount(decTip.toNumber());
-      setTotalPerPerson(decTotal.div(decPeople).toNumber());
+      return {
+        tipAmount: decTip.isFinite() ? decTip.toNumber() : 0,
+        totalPerPerson: decTotal.div(decPeople).isFinite() ? decTotal.div(decPeople).toNumber() : 0,
+      };
     } catch {
-      setTipAmount(0);
-      setTotalPerPerson(0);
+      return { tipAmount: 0, totalPerPerson: 0 };
     }
   }, [bill, tipPercent, people]);
 
@@ -69,12 +70,12 @@ export default function TipCalculator() {
       ru: 'Калькулятор чаевых',
     },
     summary: {
-      en: `Bill ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} ppl)`,
-      he: `חשבון ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} סועדים)`,
-      es: `Cuenta ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} pers.)`,
-      fr: `Addition ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} pers.)`,
-      ar: `الفاتورة ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} أشخاص)`,
-      ru: `Счет ${currencyFormat.format(Number(bill || 0))} + ${tipPercent || 0}% (${people || 1} чел.)`,
+      en: `Bill ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} ppl)`,
+      he: `חשבון ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} סועדים)`,
+      es: `Cuenta ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} pers.)`,
+      fr: `Addition ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} pers.)`,
+      ar: `الفاتورة ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} أشخاص)`,
+      ru: `Счет ${currencyFormat.format(Math.max(0, Number(bill) || 0))} + ${Math.max(0, Number(tipPercent) || 0)}% (${Math.max(1, Number(people) || 1)} чел.)`,
     },
     result: {
       en: `${currencyFormat.format(totalPerPerson)} / person`,
@@ -84,8 +85,8 @@ export default function TipCalculator() {
       ar: `${currencyFormat.format(totalPerPerson)} للشخص`,
       ru: `${currencyFormat.format(totalPerPerson)} / чел.`,
     },
-    path: `/${lang}/tip-calculator?bill=${Number(bill || 0)}&tipPercent=${Number(tipPercent || 0)}&people=${Number(people || 1)}`,
-    badge: `${tipPercent || 0}% TIP`,
+    path: `/${lang}/tip-calculator?bill=${Math.max(0, Number(bill) || 0)}&tipPercent=${Math.max(0, Number(tipPercent) || 0)}&people=${Math.max(1, Number(people) || 1)}`,
+    badge: `${Math.max(0, Number(tipPercent) || 0)}% TIP`,
   };
 
   useRecordCalculation(historyEntry);
@@ -120,20 +121,28 @@ export default function TipCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           <div className="space-y-6 bg-stone-50/60 p-5 rounded-2xl border border-stone-200/60">
             <div>
-              <label className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.billAmount}</label>
+              <label htmlFor="tip-bill-input" className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.billAmount}</label>
               <input
+                id="tip-bill-input"
                 type="number"
+                min="0"
+                step="any"
+                dir="ltr"
                 value={bill}
-                onChange={e => setBill(e.target.value === '' ? '' : Number(e.target.value))}
+                onChange={e => setBill(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
                 className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xl font-bold text-stone-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
               />
             </div>
             <div>
-              <label className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.tipPercentage}</label>
+              <label htmlFor="tip-percent-input" className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.tipPercentage}</label>
               <input
+                id="tip-percent-input"
                 type="number"
+                min="0"
+                step="any"
+                dir="ltr"
                 value={tipPercent}
-                onChange={e => setTipPercent(e.target.value === '' ? '' : Number(e.target.value))}
+                onChange={e => setTipPercent(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
                 className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xl font-bold text-stone-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
               />
               <PresetChips
@@ -144,11 +153,15 @@ export default function TipCalculator() {
               />
             </div>
             <div>
-              <label className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.numberOfPeople}</label>
+              <label htmlFor="tip-people-input" className="text-xs tracking-wider uppercase font-bold text-stone-500 mb-1.5 block">{t.numberOfPeople}</label>
               <input
+                id="tip-people-input"
                 type="number"
+                min="1"
+                step="1"
+                dir="ltr"
                 value={people}
-                onChange={e => setPeople(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
+                onChange={e => setPeople(e.target.value === '' ? '' : Math.max(1, Math.floor(Number(e.target.value))))}
                 className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xl font-bold text-stone-900 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all"
               />
             </div>
@@ -157,7 +170,7 @@ export default function TipCalculator() {
           <div className="bg-stone-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-xs border border-stone-800 h-full">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs tracking-wider uppercase font-bold text-stone-600 block">{t.totalPerPerson}</span>
+                <span className="text-xs tracking-wider uppercase font-bold text-stone-300 block">{t.totalPerPerson}</span>
                 <CopyButton textToCopy={currencyFormat.format(totalPerPerson)} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
               </div>
               <div className="text-3xl md:text-5xl font-headline font-bold text-emerald-400 tracking-tight my-2" dir="ltr">
@@ -167,7 +180,7 @@ export default function TipCalculator() {
 
             <div className="border-t border-stone-800 pt-4 mt-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs tracking-wider uppercase font-bold text-stone-600 block">{t.tipAmount}</span>
+                <span className="text-xs tracking-wider uppercase font-bold text-stone-300 block">{t.tipAmount}</span>
                 <CopyButton textToCopy={currencyFormat.format(tipAmount)} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
               </div>
               <div className="text-xl md:text-2xl font-headline text-stone-200 mt-1 font-semibold" dir="ltr">

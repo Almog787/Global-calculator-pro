@@ -86,7 +86,8 @@ export function calculateCarFinanceComparison(inputs: CarFinanceInputs): CarFina
   const totalLoanInterest = Decimal.max(0, totalLoanPayments.minus(loanPrincipal));
 
   // Depreciation Curve for owned car
-  const annualDeprec = new Decimal(Math.max(0, inputs.annualDepreciationRate || 15)).dividedBy(100);
+  const rawDeprec = Number.isFinite(inputs.annualDepreciationRate) ? inputs.annualDepreciationRate : 15;
+  const annualDeprec = new Decimal(Math.min(99.99, Math.max(0, rawDeprec))).dividedBy(100);
   const monthlyDeprecRate = new Decimal(1).minus(new Decimal(1).minus(annualDeprec).pow(new Decimal(1).dividedBy(12)));
 
   let currentCarValue = price;
@@ -131,10 +132,11 @@ export function calculateCarFinanceComparison(inputs: CarFinanceInputs): CarFina
   // 2. LEASE OPTION
   // -------------------------------------------------------------
   const leaseDown = new Decimal(Math.max(0, inputs.leaseDownPayment || 0));
-  const leaseResidualPct = new Decimal(Math.max(0, inputs.leaseResidualPercent || 55)).dividedBy(100);
+  const rawLeaseResidual = Number.isFinite(inputs.leaseResidualPercent) ? inputs.leaseResidualPercent : 55;
+  const leaseResidualPct = new Decimal(Math.max(0, Math.min(100, rawLeaseResidual))).dividedBy(100);
   const leaseResidualValue = price.times(leaseResidualPct);
-  const leaseAcqFee = new Decimal(inputs.leaseAcquisitionFee || 0);
-  const leaseDispFee = new Decimal(inputs.leaseDispositionFee || 0);
+  const leaseAcqFee = new Decimal(Math.max(0, inputs.leaseAcquisitionFee || 0));
+  const leaseDispFee = new Decimal(Math.max(0, inputs.leaseDispositionFee || 0));
 
   let leaseMonthly: Decimal;
   if (inputs.leaseMonthlyPaymentCustom && inputs.leaseMonthlyPaymentCustom > 0) {
@@ -146,10 +148,11 @@ export function calculateCarFinanceComparison(inputs: CarFinanceInputs): CarFina
     const adjustedCapCost = Decimal.max(0, grossCapCost.minus(capCostReduction));
     const depreciationCharge = adjustedCapCost.minus(leaseResidualValue).dividedBy(leaseMonths);
     
-    // Money factor is approx APR / 2400
-    let moneyFactor = new Decimal(inputs.leaseMoneyFactorOrApr || 4).dividedBy(2400);
-    if (inputs.leaseMoneyFactorOrApr && inputs.leaseMoneyFactorOrApr < 0.05) {
-      moneyFactor = new Decimal(inputs.leaseMoneyFactorOrApr);
+    // Money factor is approx APR / 2400 (allow explicit 0% promo APR)
+    const rawRate = Number.isFinite(inputs.leaseMoneyFactorOrApr) ? Math.max(0, inputs.leaseMoneyFactorOrApr) : 4;
+    let moneyFactor = new Decimal(rawRate).dividedBy(2400);
+    if (rawRate > 0 && rawRate < 0.05) {
+      moneyFactor = new Decimal(rawRate);
     }
     const financeCharge = adjustedCapCost.plus(leaseResidualValue).times(moneyFactor);
     const baseMonthlyLease = Decimal.max(0, depreciationCharge.plus(financeCharge));

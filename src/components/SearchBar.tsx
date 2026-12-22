@@ -54,7 +54,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
     ar: [
       { label: 'الرهن العقاري', path: '/mortgage-calculator' },
       { label: 'الراتب الصافي', path: '/salary-calculator' },
-      { label: 'تكلفة الموظף', path: '/calculators/employer-cost' },
+      { label: 'تكلفة الموظف', path: '/calculators/employer-cost' },
       { label: 'الفائدة المركبة', path: '/compound-interest' },
       { label: 'مكافأة نهاية الخدمة', path: '/calculators/severance-pay' },
       { label: 'ضريبة القيمة المضافة', path: '/calculators/vat' },

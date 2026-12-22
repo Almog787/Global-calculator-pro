@@ -287,5 +287,42 @@ describe('Financial Math Engine', () => {
       expect(result.netSalary).toBeGreaterThan(13000);
       expect(result.netSalary).toBeLessThan(16000);
     });
+
+    it('should respect explicit 0 creditPoints and 0% employee study fund', () => {
+      const result = calculateEmployerCost({
+        grossSalary: 20000,
+        creditPoints: 0,
+        studyFundEmployeePercent: 0,
+      });
+      const defaultResult = calculateEmployerCost({ grossSalary: 20000 });
+      expect(result.employeeStudyFund).toBe(0);
+      expect(result.incomeTax).toBeGreaterThan(defaultResult.incomeTax);
+    });
+  });
+
+  describe('Edge-case clamping & explicit zero guards', () => {
+    it('should clamp negative inputs to safe non-negative outputs', () => {
+      expect(calculateReverseMortgage(-1000, 4, 30).maxLoanAmount).toBe(0);
+      expect(calculateTargetSavings(-50000, 7, 10, 0).requiredMonthlyContribution).toBe(0);
+      expect(calculateGrossFromNet(-10000, 20, 6, 4).grossMonthly).toBe(0);
+    });
+
+    it('should respect explicit 0% marginal tax rate in Stock Options section102_income mode', () => {
+      const result = calculateStockOptionsRsu({
+        grantType: 'options',
+        quantity: 1000,
+        strikePrice: 1,
+        currentPrice: 11,
+        exitPrice: 11,
+        vestingYears: 4,
+        cliffMonths: 12,
+        monthsElapsed: 48,
+        dilutionPercent: 0,
+        taxRoute: 'section102_income',
+        marginalTaxRate: 0,
+      });
+      expect(result.taxEstimatedCurrent).toBe(0);
+      expect(result.netProceedsCurrent).toBe(result.grossProceedsCurrent);
+    });
   });
 });

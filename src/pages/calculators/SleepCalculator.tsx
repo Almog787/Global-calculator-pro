@@ -197,9 +197,9 @@ export default function SleepCalculator() {
       </div>
 
       <div className="space-y-6">
-        <h3 className="font-bold text-lg text-on-surface text-center">
+        <h2 className="font-bold text-lg text-on-surface text-center">
           {mode === 'wake' ? t.wakeResultTitle : t.sleepResultTitle}
-        </h3>
+        </h2>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {suggestedTimes.map((mins, i) => {

@@ -214,7 +214,7 @@ const copyByLang: Record<
     bridgeOpen: 'فتح في Datasette Lite',
     bridgeWarning: 'يقوم Datasette Lite بتحميل Pyodide (عشرات الميجابايت). استخدم روابط HTTPS عامة فقط.',
     attribution: 'يعمل محلياً عبر sql.js (MIT). جسر اختياري إلى simonw/datasette-lite (Apache-2.0).',
-    toRecipeLink: 'تنظيف وتحويل البيانات في استودיו الوصفات',
+    toRecipeLink: 'تنظيف وتحويل البيانات في استوديو الوصفات',
     modifiedRows: 'الصفوف المعدّلة',
   },
   ru: {

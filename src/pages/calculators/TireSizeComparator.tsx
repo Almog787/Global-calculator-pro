@@ -134,11 +134,14 @@ const COPY = {
 };
 
 function calcTireMetrics(widthMm: number, aspectPct: number, rimIn: number) {
-  const sidewallMm = (widthMm * aspectPct) / 100;
-  const rimMm = rimIn * 25.4;
+  const safeW = Number.isFinite(widthMm) ? Math.max(0, widthMm) : 0;
+  const safeA = Number.isFinite(aspectPct) ? Math.max(0, aspectPct) : 0;
+  const safeR = Number.isFinite(rimIn) ? Math.max(0, rimIn) : 0;
+  const sidewallMm = (safeW * safeA) / 100;
+  const rimMm = safeR * 25.4;
   const diameterMm = rimMm + 2 * sidewallMm;
   const circumferenceMm = Math.PI * diameterMm;
-  const revsPerKm = 1_000_000 / circumferenceMm;
+  const revsPerKm = circumferenceMm > 0 ? 1_000_000 / circumferenceMm : 0;
   return { sidewallMm, rimMm, diameterMm, circumferenceMm, revsPerKm };
 }
 

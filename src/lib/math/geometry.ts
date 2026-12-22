@@ -34,6 +34,7 @@ const degToRad = (deg: number) => (deg * Math.PI) / 180;
  * Solves triangle given 3 sides (SSS)
  */
 export function solveTriangleSSS(a: number, b: number, c: number): TriangleResult | null {
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) return null;
   if (a <= 0 || b <= 0 || c <= 0) return null;
   // Triangle inequality theorem: sum of any 2 sides must be greater than the 3rd
   if (a + b <= c || a + c <= b || b + c <= a) return null;
@@ -55,6 +56,7 @@ export function solveTriangleSSS(a: number, b: number, c: number): TriangleResul
   const perimeter = a + b + c;
   const s = perimeter / 2;
   const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+  if (!Number.isFinite(area) || area <= 0) return null;
 
   const inradius = area / s;
   const circumradius = (a * b * c) / (4 * area);
@@ -117,6 +119,7 @@ export function solveTriangleSSS(a: number, b: number, c: number): TriangleResul
  * Solves triangle given 2 sides and included angle (SAS)
  */
 export function solveTriangleSAS(a: number, b: number, angleC_deg: number): TriangleResult | null {
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(angleC_deg)) return null;
   if (a <= 0 || b <= 0 || angleC_deg <= 0 || angleC_deg >= 180) return null;
 
   const angleC_rad = degToRad(angleC_deg);
@@ -141,6 +144,7 @@ export interface CircleSectorResult {
 }
 
 export function calculateCircleSector(radius: number, angleDeg: number): CircleSectorResult | null {
+  if (!Number.isFinite(radius) || !Number.isFinite(angleDeg)) return null;
   if (radius <= 0 || angleDeg <= 0 || angleDeg > 360) return null;
 
   const angleRad = degToRad(angleDeg);

@@ -172,7 +172,7 @@ export default function Refinance() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl space-y-4">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t.currentLoan}</h3>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{t.currentLoan}</h2>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.loanBalance}</label>
               <input type="number" value={currentBalance || ''} onChange={e => setCurrentBalance(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
@@ -189,7 +189,7 @@ export default function Refinance() {
             </div>
           </div>
           <div className="p-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl space-y-4">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t.newLoan}</h3>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{t.newLoan}</h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.newRatePct}</label>

@@ -29,10 +29,14 @@ export default function ShareActions({
 
   const isRtl = t.dir === 'rtl';
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard?.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable or blocked by browser permissions
+    }
   };
 
   const handleWhatsAppShare = () => {

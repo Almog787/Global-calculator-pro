@@ -121,19 +121,25 @@ export default function AcBtuEstimator() {
   const [hoursDay, setHoursDay] = useUrlState('hours', 8);
 
   // Base engineering rule: ~650 BTU/m² normalized by ceiling height 2.7m + occupant & sun modifiers
-  const volumeScale = heightM / 2.7;
+  const safeArea = Number.isFinite(areaSqm) ? Math.max(0, areaSqm) : 0;
+  const safeHeight = Number.isFinite(heightM) ? Math.max(0, heightM) : 0;
+  const safePeople = Number.isFinite(people) ? Math.max(0, people) : 0;
+  const safeKwhRate = Number.isFinite(kwhRate) ? Math.max(0, kwhRate) : 0;
+  const safeHoursDay = Number.isFinite(hoursDay) ? Math.max(0, Math.min(24, hoursDay)) : 0;
+
+  const volumeScale = safeHeight / 2.7;
   const sunMultiplier = sun === 'shaded' ? 0.9 : sun === 'sunny' ? 1.15 : 1;
-  const extraPeople = Math.max(0, people - 2) * 600;
+  const extraPeople = Math.max(0, safePeople - 2) * 600;
   const kitchenLoad = hasKitchen ? 4000 : 0;
 
-  const rawBtu = Math.round(areaSqm * 650 * volumeScale * sunMultiplier + extraPeople + kitchenLoad);
-  const roundedUnitBtu = Math.max(6000, Math.ceil(rawBtu / 1000) * 1000);
+  const rawBtu = Math.round(safeArea * 650 * volumeScale * sunMultiplier + extraPeople + kitchenLoad);
+  const roundedUnitBtu = safeArea > 0 ? Math.max(6000, Math.ceil(rawBtu / 1000) * 1000) : 0;
   const kwThermal = roundedUnitBtu * 0.000293071;
   const tons = roundedUnitBtu / 12000;
   const hpApprox = roundedUnitBtu / 9000;
   // Inverter average COP ~ 3.6 and 65% duty cycle
-  const monthlyKwh = (kwThermal / 3.6) * 0.65 * hoursDay * 30;
-  const monthlyCost = monthlyKwh * kwhRate;
+  const monthlyKwh = (kwThermal / 3.6) * 0.65 * safeHoursDay * 30;
+  const monthlyCost = monthlyKwh * safeKwhRate;
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 space-y-6">

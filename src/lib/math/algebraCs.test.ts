@@ -71,5 +71,29 @@ describe('Algebra & Computer Science Utilities', () => {
       expect(res.or).toBe(14); // 1110
       expect(res.xor).toBe(6); // 0110
     });
+
+    it('rejects invalid base digits and out-of-range radices', () => {
+      expect(convertNumberBase('102', 2)).toBeNull();
+      expect(convertNumberBase('123xyz', 10)).toBeNull();
+      expect(convertNumberBase('10', 1)).toBeNull();
+      expect(convertNumberBase('10', 37)).toBeNull();
+      expect(convertNumberBase('10', 10, 1)).toBeNull();
+      expect(convertNumberBase('-FF', 16)?.decimal).toBe(-255);
+    });
+
+    it('returns unsigned 32-bit bitwise results consistently', () => {
+      const res = calculateBitwise(0, 0, 32);
+      expect(res.notA).toBe(4294967295);
+      expect(res.binaryNotA).toBe('1'.repeat(32));
+      const shifted = calculateBitwise(0x80000000, 0, 32);
+      expect(shifted.shiftRightA).toBe(0x40000000);
+    });
+
+    it('rejects non-finite quadratic/linear inputs and formats negative roots cleanly', () => {
+      expect(solveQuadratic(NaN, 1, 1)).toBeNull();
+      expect(solveQuadratic(1, Infinity, 1)).toBeNull();
+      expect(solveQuadratic(1, 5, 6)?.factoredForm).toBe('(x + 2.00)(x + 3.00)');
+      expect(solveSystem2x2(NaN, 1, 2, 1, 2, 3).solutionType).toBe('inconsistent');
+    });
   });
 });

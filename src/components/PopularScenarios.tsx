@@ -86,9 +86,9 @@ export default function PopularScenarios({
             <TrendingUp className="w-3.5 h-3.5" />
             <span>{badgeTag}</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-black text-on-surface tracking-tight">
             {title || defaultTitle}
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
             {subtitle || defaultSubtitle}
           </p>
@@ -128,9 +128,9 @@ export default function PopularScenarios({
                   )}
                 </div>
 
-                <h4 className="font-bold text-base text-on-surface mb-1.5 leading-snug">
+                <h3 className="font-bold text-base text-on-surface mb-1.5 leading-snug">
                   {scenarioTitle}
-                </h4>
+                </h3>
 
                 <p className="text-xs text-on-surface-variant font-medium leading-relaxed mb-4">
                   {scenarioDesc}

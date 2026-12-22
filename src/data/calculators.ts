@@ -32,7 +32,7 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     he: { title: "כמה משכנתא אני יכול לקחת?", description: "חשב את תקציב קניית הדירה המדויק שלך, גובה המשכנתא המקסימלי וההחזר החודשי לפי ההכנסה." },
     es: { title: "Calculadora de Asequibilidad de Hipoteca", description: "Calcula exactamente cuánta casa puedes permitirte según tus ingresos y gastos mensuales." },
     fr: { title: "Capacité d'Emprunt Immobilier", description: "Calculez précisément votre capacité d'emprunt et votre budget d'achat immobilier selon vos revenus." },
-    ar: { title: "حاسبة القدرة على تحمل الرهن العقاري", description: "احسب بدقة سعر المنزل الذي يمكنك شراؤه ومبلغ التموיל المناسب لدخلك." },
+    ar: { title: "حاسبة القدرة على تحمل الرهن العقاري", description: "احسب بدقة سعر المنزل الذي يمكنك شراؤه ومبلغ التمويل المناسب لدخلك." },
     ru: { title: "Калькулятор доступности ипотеки", description: "Рассчитайте максимальную стоимость жилья и сумму кредита исходя из ваших доходов и первоначального взноса." },
   },
   "refinance": {
@@ -80,7 +80,7 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     he: { title: "מחשבון קלוריות יומי (BMR / TDEE)", description: "חשב את כמות הקלוריות שהגוף שלך שורף במנוחה ובפעילות, לתכנון חיטוב, דיאטה או עלייה במסה." },
     es: { title: "Calculadora de Calorías y TDEE", description: "Calcula tu Tasa Metabólica Basal (BMR) y gasto calórico diario para adelgazar o ganar masa." },
     fr: { title: "Calculateur de Calories et TDEE", description: "Calculez votre métabolisme de base (MB) et dépense énergétique totale quotidienne." },
-    ar: { title: "حاسبة السعرات الحرارية و TDEE", description: "احسب معدל الأيض الأساسي (BMR) واحتياجك اليومي من السعرات لإنقاص أو زيادة الوزن." },
+    ar: { title: "حاسبة السعرات الحرارية و TDEE", description: "احسب معدل الأيض الأساسي (BMR) واحتياجك اليومي من السعرات لإنقاص أو زيادة الوزن." },
     ru: { title: "Калькулятор базового метаболизма (BMR и TDEE)", description: "Расчет суточной нормы калорий для поддержания, снижения или набора веса с учетом физической активности." },
   },
   "water-intake": {
@@ -128,7 +128,7 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     he: { title: "מחשבון שולי רווח ותוספת מחיר (Markup)", description: "חשב שולי רווח גולמי, אחוז רווח ותוספת מחיר (Markup) לתמחור מוצרים ושירותים בעסק." },
     es: { title: "Calculadora de Margen de Beneficio y Markup", description: "Calcula el margen de ganancia bruto, markup y precio de venta óptimo para tus productos." },
     fr: { title: "Calculateur de Marge et Taux de Marque", description: "Calculez facilement votre marge brute, votre taux de marque et le prix de vente optimal." },
-    ar: { title: "حاسبة هامش الربح ونسبة الزيادة", description: "احسب هامش الربح الإجمالي ونسبة الزيادة على التكلفة لتسعיר المنتجات والخدمات بدقة." },
+    ar: { title: "حاسبة هامش الربح ونسبة الزيادة", description: "احسب هامش الربح الإجمالي ونسبة الزيادة على التكلفة لتسعير المنتجات والخدمات بدقة." },
     ru: { title: "Калькулятор маржи и торговой наценки", description: "Мгновенный расчет валовой маржи, процента наценки и цены реализации товара от себестоимости." },
   },
   "cap-rate": {
@@ -152,7 +152,7 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     he: { title: "מחשבון סילוק חובות בשיטת כדור השלג", description: "תכנן סילוק חובות מהיר בשיטת כדור השלג, צפה בלוח הזמנים המדויק וחסוך אלפי שקלים בריביות." },
     es: { title: "Calculadora de Bola de Nieve de Deudas", description: "Elimina tus deudas más rápido con el método bola de nieve y calcula el interés que ahorrarás." },
     fr: { title: "Calculateur Boule de Neige de Dettes", description: "Remboursez vos dettes plus vite grâce à la méthode de la boule de neige financière." },
-    ar: { title: "حاسبة سداد الديون بطريقة كرة الثلج", description: "تخلص من ديונك بأسرع وقت باستخدام استراتيجية كرة الثلج واحسب التوفير في الفوائد." },
+    ar: { title: "حاسبة سداد الديون بطريقة كرة الثلج", description: "تخلص من ديونك بأسرع وقت باستخدام استراتيجية كرة الثلج واحسب التوفير في الفوائد." },
     ru: { title: "Калькулятор долгового снежного кома", description: "Составьте пошаговый график быстрого погашения кредитов по проверенному методу снежного кома." },
   },
   "fuel-split": {

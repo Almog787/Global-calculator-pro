@@ -1234,7 +1234,7 @@ for (const route of allPaths) {
         `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com/${l}${hreflangSubPath}" />`,
     )
     .concat(
-      `  <link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/en${hreflangSubPath}" />`,
+      `  <link rel="alternate" hreflang="x-default" href="${hreflangSubPath === "/all" ? "https://globalcalcpro.com/" : `https://globalcalcpro.com/en${hreflangSubPath}`}" />`,
     )
     .join("\n");
 

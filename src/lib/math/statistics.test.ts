@@ -61,5 +61,25 @@ describe('Statistics Utilities', () => {
       expect(res?.intercept).toBe(12);
       expect(res?.correlationR).toBe(-1);
     });
+
+    it('stays accurate for large offset x values (avoids catastrophic cancellation)', () => {
+      const offset = 1e8;
+      const points = [
+        { x: offset + 1, y: 3 },
+        { x: offset + 2, y: 5 },
+        { x: offset + 3, y: 7 },
+        { x: offset + 4, y: 9 },
+      ];
+      const res = calculateLinearRegression(points);
+      expect(res).not.toBeNull();
+      expect(res?.slope).toBeCloseTo(2, 4);
+      expect(res?.correlationR).toBeCloseTo(1, 4);
+    });
+
+    it('handles invalid stdDev/NaN safely in calculateInverseZScore', () => {
+      expect(calculateInverseZScore(0.5, 100, 0)).toEqual({ zScore: 0, x: 100 });
+      expect(calculateInverseZScore(0.5, 100, -10)).toEqual({ zScore: 0, x: 100 });
+      expect(calculateInverseZScore(NaN, 100, 15)).toEqual({ zScore: 0, x: 100 });
+    });
   });
 });
