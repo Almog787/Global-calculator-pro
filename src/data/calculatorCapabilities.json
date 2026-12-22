@@ -3550,5 +3550,53 @@
         "Оценивает точный размер в байтах UTF-8 и энтропию Шеннона на символ"
       ]
     }
+  },
+  "car-tco-calculator": {
+    "bestFor": {
+      "en": "Best for drivers comparing total 3–10 year ownership costs across petrol, hybrid, and electric cars before buying or switching.",
+      "he": "מתאים במיוחד לרוכשי רכב המשווים עלות אמיתית של בעלות על רכב בנזין, היברידי או חשמלי כולל ירידת ערך, דלק/חשמל, ביטוח ורישוי.",
+      "es": "Ideal para compradores que comparan el costo real de propiedad entre gasolina, híbrido y eléctrico antes de comprar.",
+      "fr": "Idéal pour comparer le coût total de possession sur 3 à 10 ans entre voiture essence, hybride et électrique.",
+      "ar": "مثالي للسائقين الذين يقارنون التكلفة الكلية الحقيقية بين سيارة بنزين وهجينة وكهربائية قبل الشراء.",
+      "ru": "Подходит водителям, сравнивающим полную стоимость владения бензиновым, гибридным и электромобилем за 3–10 лет."
+    },
+    "features": {
+      "en": [
+        "Side-by-side comparison of Vehicle A vs Vehicle B plus single-vehicle TCO mode",
+        "Supports residual percentage, fixed resale amount, and compound annual depreciation rate",
+        "Calculates energy cost using km/L, L/100km, kWh/100km, or km/kWh with currency switching (₪, $, €)",
+        "Computes monthly average, cost per km, visual stacked cost bar, and break-even payback years"
+      ],
+      "he": [
+        "השוואה צד-בצד בין רכב א׳ לרכב ב׳ (בנזין, היברידי או חשמלי) עם מעבר מהיר למצב רכב בודד",
+        "גמישות מלאה בחישוב ירידת ערך לפי אחוז ערך שיורי, סכום קבוע או שיעור פחת שנתי מורכב",
+        "תמיכה ביחידות צריכה ק״מ/ליטר, ליטר/100 ק״מ, קוט״ש/100 ק״מ וק״מ/קוט״ש ובמטבעות ₪, $, €",
+        "מציג עלות חודשית, עלות לק״מ, התפלגות עלויות חזותית וחישוב נקודת איזון בשנים"
+      ],
+      "es": [
+        "Comparación lado a lado entre Vehículo A y Vehículo B con modo de vehículo único",
+        "Admite valor residual en porcentaje, importe fijo o tasa anual compuesta de depreciación",
+        "Calcula energía en km/L, L/100km, kWh/100km o km/kWh con selector de divisa (₪, $, €)",
+        "Muestra costo mensual, costo por km, barra visual apilada y años hasta el punto de equilibrio"
+      ],
+      "fr": [
+        "Comparaison côte à côte Véhicule A vs Véhicule B et mode véhicule unique",
+        "Gère valeur résiduelle en %, montant fixe ou taux annuel de dépréciation composée",
+        "Calcule l'énergie en km/L, L/100km, kWh/100km ou km/kWh avec devises ₪, $, €",
+        "Affiche coût mensuel, coût par km, barre de répartition empilée et seuil de rentabilité en années"
+      ],
+      "ar": [
+        "مقارنة جنباً إلى جنب بين السيارة أ والسيارة ب مع خيار عرض سيارة واحدة",
+        "يدعم القيمة المتبقية كنسبة مئوية أو مبلغ ثابت أو معدل انخفاض سنوي مركب",
+        "يحسب تكلفة الطاقة بوحدات كم/لتر و لتر/100كم و كيلوواط/100كم و كم/كيلوواط مع عملات ₪ و$ و€",
+        "يعرض التكلفة الشهرية والتكلفة لكل كيلومتر وشريط توزيع مرئي ونقطة التعادل بالسنوات"
+      ],
+      "ru": [
+        "Сравнение Авто А и Авто Б рядом друг с другом и режим одного автомобиля",
+        "Учет остаточной стоимости в процентах, сумме или по сложной годовой ставке амортизации",
+        "Расчет энергии в км/л, л/100 км, кВт·ч/100 км и км/кВт·ч с валютами ₪, $, €",
+        "Показывает расход в месяц, стоимость километра, структуру затрат и срок окупаемости"
+      ]
+    }
   }
 }

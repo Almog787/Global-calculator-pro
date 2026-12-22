@@ -381,6 +381,26 @@ function getRouteMetadata(route, lang) {
     };
   }
 
+  // Root-level registry calculators (e.g. /car-tco-calculator)
+  if (matchedCalc) {
+    const calcMeta = dynamicTranslations[matchedCalc.id]?.[lang] || dynamicTranslations[matchedCalc.id]?.en;
+    const pageH1 = calcMeta?.title || matchedCalc.fallbackTitle || matchedCalc.id;
+    const pageTitle = calcMeta?.seoTitle || `${pageH1} | ${siteName}`;
+    const pageDesc = calcMeta?.description || matchedCalc.description || "";
+    const cat = matchedCalc.category || null;
+    const catName = cat && categoryLabels[cat] ? categoryLabels[cat][lang] || categoryLabels[cat].en : "";
+    const kws = Array.from(new Set([pageH1, catName, ...(matchedCalc.tags || [])].filter(Boolean)));
+    return {
+      title: pageTitle,
+      h1: pageH1,
+      description: pageDesc,
+      keywords: kws,
+      schemaType: "WebApplication",
+      category: cat,
+      calc: matchedCalc,
+    };
+  }
+
   // Categories
   const catMatch = unlocalizedPath.match(/^\/category\/([a-zA-Z0-9-]+)/);
   if (catMatch) {
@@ -548,7 +568,7 @@ function createSchemaJsonLd(
   const isApp = schemaType === "WebApplication" || schemaType === "SoftwareApplication";
   const siteName = "Global Calc Pro";
   const baseUrl = "https://globalcalcpro.com";
-  const cleanTitle = title.replace(/ \| Global ?Calc Pro/gi, "").replace(/ – GlobalCalc Pro.*/g, "").trim();
+  const cleanTitle = title.replace(/ \| Global ?Calc ?Pro/gi, "").replace(/ – GlobalCalc ?Pro.*/g, "").trim();
 
   const breadcrumbList = [
     {
@@ -807,7 +827,7 @@ const scenarioHeadings = {
 function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = [], calcCaps = null, guideCandidates = []) {
   const t = locales[lang]?.ui || locales.en.ui;
   const unlocalizedPath = route.replace(new RegExp(`^\\/${lang}`), "") || "/";
-  const cleanTitle = meta.title.replace(/ \| Global ?Calc Pro/gi, "").trim();
+  const cleanTitle = meta.h1 || meta.title.replace(/ \| Global ?Calc ?Pro/gi, "").trim();
   const isRtl = lang === "he" || lang === "ar";
 
   const relatedCalcs = meta.isCategoryHub
@@ -1126,7 +1146,7 @@ for (const route of allPaths) {
   const safeDesc = escapeHtml(meta.description);
   const safeKeywords = escapeHtml((meta.keywords || []).join(", "));
   const ogLocale = localeMap[lang] || "en_US";
-  const cleanTitleForFaq = meta.title.replace(/ \| Global ?Calc Pro/gi, "").trim();
+  const cleanTitleForFaq = meta.h1 || meta.title.replace(/ \| Global ?Calc ?Pro/gi, "").trim();
   const nicheFaqs = Array.isArray(meta.nicheGuide?.faq)
     ? meta.nicheGuide.faq
         .map((f) => ({

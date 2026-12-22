@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Routes, Route, Link, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 const MortgageCalculator = lazy(() => import('./pages/calculators/MortgageCalculator'));
+const CarTcoCalculator = lazy(() => import('./pages/calculators/CarTcoCalculator'));
 const CompoundInterest = lazy(() => import('./pages/calculators/CompoundInterest'));
 const PercentageFinder = lazy(() => import('./pages/calculators/PercentageFinder'));
 const UnitConverter = lazy(() => import('./pages/calculators/UnitConverter'));
@@ -322,6 +323,10 @@ function App() {
             <Route path="/percentage-finder" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
             <Route path="/compound-interest" element={<Navigate to={`/${lang}/compound-interest`} replace />} />
             <Route path="/mortgage-calculator" element={<Navigate to={`/${lang}/mortgage-calculator`} replace />} />
+            <Route path="/car-tco-calculator" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
+            <Route path="/car-tco" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
+            <Route path="/tco-calculator" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
+            <Route path="/tco" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
             <Route path="/unit-converter" element={<Navigate to={`/${lang}/unit-converter`} replace />} />
             <Route path="/bmi-calculator" element={<Navigate to={`/${lang}/bmi-calculator`} replace />} />
             <Route path="/tip-calculator" element={<Navigate to={`/${lang}/tip-calculator`} replace />} />
@@ -410,6 +415,10 @@ function LocalizedRoutes() {
       <Route path="all" element={<AllCalculators />} />
       <Route path="category/:categoryId" element={<AllCalculators />} />
       <Route path="mortgage-calculator" element={<MortgageCalculator />} />
+      <Route path="car-tco-calculator" element={<CarTcoCalculator />} />
+      <Route path="car-tco" element={<Navigate to="../car-tco-calculator" replace />} />
+      <Route path="tco-calculator" element={<Navigate to="../car-tco-calculator" replace />} />
+      <Route path="tco" element={<Navigate to="../car-tco-calculator" replace />} />
       <Route path="compound-interest" element={<CompoundInterest />} />
       <Route path="percentage-finder" element={<PercentageFinder />} />
 

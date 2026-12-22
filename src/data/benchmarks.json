@@ -7896,5 +7896,122 @@
       "ar": "يتضمن Base64 العادي رمزي + و/، لذا استخدم Base64URL (- و_) للروابط ورموز JWT.",
       "ru": "Обычный Base64 содержит + и /; для URL и JWT применяйте Base64URL (- и _ без =)."
     }
+  },
+  "car-tco-calculator": {
+    "category": "finance",
+    "title": {
+      "en": "5-Year Car Ownership Benchmark: Petrol vs. Hybrid vs. EV (15,000 km/year)",
+      "he": "טבלת השוואת עלות בעלות ל-5 שנים: בנזין מול היברידי מול חשמלי (15,000 ק״מ/שנה)",
+      "es": "Comparativa de Coste Total a 5 Años: Gasolina vs Híbrido vs Eléctrico (15,000 km/año)",
+      "fr": "Comparatif TCO Automobile sur 5 Ans : Essence vs Hybride vs Électrique (15 000 km/an)",
+      "ar": "مقارنة تكلفة ملكية السيارة لمدة 5 سنوات: بنزين مقابل هايبرد وكهربائية (15,000 كم/سنة)",
+      "ru": "Сравнение стоимости владения авто за 5 лет: бензин, гибрид и электромобиль (15 000 км/год)"
+    },
+    "description": {
+      "en": "Reference breakdown showing depreciation, annual energy cost, fixed overhead, and monthly TCO per powertrain.",
+      "he": "פירוט ייחוס הכולל ירידת ערך, עלות אנרגיה שנתית, הוצאות קבועות ועלות חודשית כוללת (TCO) לפי סוג הנעה.",
+      "es": "Desglose de referencia con depreciación, gasto energético anual, costes fijos y TCO mensual por motorización.",
+      "fr": "Référence détaillée incluant dépréciation, énergie annuelle, frais fixes et TCO mensuel par motorisation.",
+      "ar": "تفصيل مرجعي يوضح الاستهلاك وتكلفة الطاقة السنوية والمصاريف الثابتة والتكلفة الشهرية الإجمالية.",
+      "ru": "Справочная разбивка амортизации, годовых расходов на энергию, фиксированных трат и месячного TCO."
+    },
+    "directAnswer": {
+      "en": "Over 5 years at 15,000 km/year, an electric vehicle saves roughly 60%–75% on energy and 35% on routine servicing, typically breaking even on a higher purchase price within 2.5 to 4.5 years depending on local fuel and home-charging rates.",
+      "he": "בנסועה של 15,000 ק\"מ בשנה ל-5 שנים, רכב חשמלי חוסך כ-65%–75% בהוצאות האנרגיה וכ-35% בטיפולים שוטפים, ומחזיר פער רכישה ראשוני של 20,000–35,000 ₪ תוך כ-2.5 עד 4.5 שנים.",
+      "es": "En 5 años a 15,000 km/año, un eléctrico ahorra entre un 60 % y 75 % en energía y un 35 % en mantenimiento, recuperando la diferencia de compra en unos 2.5 a 4.5 años.",
+      "fr": "Sur 5 ans à 15 000 km/an, une voiture électrique réduit la facture énergétique de 60 à 75 % et l'entretien courant de 35 %, atteignant son point d'équilibre en 2,5 à 4,5 ans.",
+      "ar": "خلال 5 سنوات بمعدل 15,000 كم سنوياً، توفر السيارة الكهربائية نحو 65%–75% من الطاقة و35% من الصيانة وتصل لنقطة التعادل خلال 2.5 إلى 4.5 سنوات.",
+      "ru": "За 5 лет при пробеге 15 000 км/год электромобиль экономит около 65–75% на энергии и 35% на ТО, окупая разницу в цене за 2,5–4,5 года."
+    },
+    "headers": {
+      "en": [
+        "Powertrain Type",
+        "5-Yr Depreciation",
+        "Annual Energy Cost",
+        "Typical Monthly TCO"
+      ],
+      "he": [
+        "סוג הנעה",
+        "ירידת ערך (5 שנים)",
+        "עלות אנרגיה שנתית",
+        "עלות חודשית (TCO)"
+      ],
+      "es": [
+        "Motorización",
+        "Depreciación (5 años)",
+        "Energía Anual",
+        "TCO Mensual Estimado"
+      ],
+      "fr": [
+        "Motorisation",
+        "Dépréciation (5 ans)",
+        "Énergie Annuelle",
+        "TCO Mensuel Moyen"
+      ],
+      "ar": [
+        "نوع المحرك",
+        "الاستهلاك (5 سنوات)",
+        "الطاقة السنوية",
+        "التكلفة الشهرية (TCO)"
+      ],
+      "ru": [
+        "Тип двигателя",
+        "Потеря цены (5 лет)",
+        "Энергия в год",
+        "Средний TCO/мес"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Petrol Crossover",
+        "localizedLabel": {
+          "en": "Petrol Crossover",
+          "he": "בנזין משפחתי",
+          "es": "Gasolina Compacto",
+          "fr": "Essence Polyvalente",
+          "ar": "بنزين عائلية",
+          "ru": "Бензиновый кроссовер"
+        },
+        "col1": "45%–52% of price",
+        "col2": "High (fuel pump)",
+        "col3": "Baseline (100%)"
+      },
+      {
+        "label": "Full Hybrid (HEV)",
+        "localizedLabel": {
+          "en": "Full Hybrid (HEV)",
+          "he": "היברידי מלא",
+          "es": "Híbrido (HEV)",
+          "fr": "Hybride (HEV)",
+          "ar": "هايبرد (HEV)",
+          "ru": "Гибрид (HEV)"
+        },
+        "col1": "40%–48% of price",
+        "col2": "~35% lower vs petrol",
+        "col3": "10%–18% lower TCO"
+      },
+      {
+        "label": "Battery Electric (EV)",
+        "localizedLabel": {
+          "en": "Battery Electric (EV)",
+          "he": "חשמלי מלא (EV)",
+          "es": "Eléctrico (BEV)",
+          "fr": "100 % Électrique",
+          "ar": "كهربائي بالكامل (EV)",
+          "ru": "Электромобиль (EV)"
+        },
+        "col1": "42%–50% of price",
+        "col2": "~65%–75% lower (home charge)",
+        "col3": "18%–30% lower TCO"
+      }
+    ],
+    "expertTip": {
+      "en": "Depreciation usually accounts for 40%–55% of total car ownership cost; always compare net resale value and insurance quotes alongside fuel savings.",
+      "he": "ירידת הערך מהווה בדרך כלל 40%–55% מכלל עלות ההחזקה; חשוב לשקלל את מחיר השוק העתידי והביטוח המקיף ולא להסתכל רק על חיסכון בדלק.",
+      "es": "La depreciación representa entre el 40 % y el 55 % del TCO total; evalúa siempre el valor de reventa y la póliza anual junto al ahorro en combustible.",
+      "fr": "La décote pèse souvent 40 % à 55 % du TCO total : comparez systématiquement la valeur de revente et l'assurance en plus des économies d'énergie.",
+      "ar": "يمثل الاستهلاك عادةً 40%–55% من إجمالي تكلفة الملكية؛ قارن دائماً قيمة إعادة البيع والتأمين إلى جانب توفير الوقود.",
+      "ru": "Амортизация обычно составляет 40–55% всех расходов на авто; обязательно учитывайте остаточную стоимость и страховку наравне с экономией на топливе."
+    }
   }
 }

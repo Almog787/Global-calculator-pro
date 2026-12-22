@@ -122,6 +122,35 @@
     "faqTitle": "Foire Aux Questions"
   },
   "guides": {
+    "car-tco-calculator": {
+      "guideTitle": "Comment calculer le Coût Total de Possession (TCO) d'une voiture",
+      "guideDesc": "Le prix catalogue ne reflète pas la dépense réelle. La décote, le carburant ou l'électricité, l'assurance, les taxes et l'entretien déterminent le coût mensuel et kilométrique réel.",
+      "formulaHeading": "Formules complètes du TCO automobile",
+      "formulaLines": [
+        "Dépréciation Totale (D) = Prix d'Achat - Valeur Résiduelle (ou Prix × (1 - r)^Y)",
+        "Coût Énergie Annuel = (km/an ÷ km/L) × Prix  ou  (km/an ÷ 100) × conso/100km × Prix",
+        "TCO Total sur Y ans = D + Y × (Énergie + Assurance + Taxes + Entretien + Financement)",
+        "Coût Mensuel = TCO ÷ (Y × 12) | Coût au km = TCO ÷ (Y × km annuels)"
+      ],
+      "faq": [
+        {
+          "question": "Que comprend le Coût Total de Possession (TCO) d'un véhicule ?",
+          "answer": "Le TCO regroupe la décote entre achat et revente, le budget énergie annuel (carburant ou recharge), l'assurance, les taxes d'immatriculation, l'entretien courant et les intérêts d'emprunt."
+        },
+        {
+          "question": "Comment la décote est-elle calculée ?",
+          "answer": "Vous pouvez saisir une valeur résiduelle en pourcentage, un montant de revente estimé ou un taux annuel composé r selon la formule Valeur Résiduelle = Prix × (1 - r)^Y."
+        },
+        {
+          "question": "Quand la voiture électrique devient-elle plus rentable que l'essence ?",
+          "answer": "Lorsque les économies annuelles d'énergie et d'entretien amortissent le surcoût d'achat avant la revente, indiqué par le seuil de rentabilité en années."
+        },
+        {
+          "question": "Quel est l'impact du kilométrage annuel sur le coût au km ?",
+          "answer": "Plus vous roulez par an, plus les coûts fixes sont lissés par kilomètre et plus l'écart de coût énergétique entre thermique et électrique pèse dans le bilan."
+        }
+      ]
+    },
     "auto-loan": {
       "guideTitle": "Comment fonctionnent les paiements et le financement auto",
       "guideDesc": "Les prêts automobiles utilisent des calculs d'amortissement où chaque mensualité se divise entre le capital et les intérêts.",

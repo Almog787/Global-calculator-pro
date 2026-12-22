@@ -10,6 +10,7 @@ type ValidLang = (typeof VALID_LANGS)[number];
 const KNOWN_BASE_ROUTES = [
   'all',
   'mortgage-calculator',
+  'car-tco-calculator',
   'compound-interest',
   'percentage-finder',
   'unit-converter',
@@ -112,6 +113,10 @@ export function getCanonicalRedirect(pathname: string, currentLang: string = 'en
     'car-finance-lease': 'calculators/car-finance-lease',
     'car-lease-vs-buy': 'calculators/car-finance-lease',
     'lease-vs-buy': 'calculators/car-finance-lease',
+    'car-tco': 'car-tco-calculator',
+    'tco': 'car-tco-calculator',
+    'tco-calculator': 'car-tco-calculator',
+    'car-tco-calculator': 'car-tco-calculator',
     'scientific-units': 'calculators/scientific-unit-engine',
     'scientific-unit-engine': 'calculators/scientific-unit-engine',
     'unit-engine': 'calculators/scientific-unit-engine',

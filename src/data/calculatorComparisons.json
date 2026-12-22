@@ -2547,5 +2547,39 @@
         }
       }
     ]
+  },
+  "car-tco-calculator": {
+    "currentRole": {
+      "en": "Choose Car TCO Calculator to measure full ownership cost—depreciation, fuel or electricity, insurance, licensing, maintenance, and financing—side by side between two vehicles.",
+      "he": "בחרו במחשבון עלות בעלות על רכב (TCO) כשרוצים למדוד את העלות הכוללת האמיתית (ירידת ערך, אנרגיה, ביטוח, רישוי, תחזוקה ומימון) ולהשוות בין שני רכבים.",
+      "es": "Elige la Calculadora TCO para medir el costo integral de propiedad—depreciación, energía, seguro, impuestos y mantenimiento—entre dos vehículos.",
+      "fr": "Choisissez le calculateur TCO pour évaluer le coût complet de détention—décote, énergie, assurance, taxes et entretien—entre deux véhicules.",
+      "ar": "اختر حاسبة TCO لقياس التكلفة الكاملة لامتلاك السيارة من استهلاك ووقود وتأمين وترخيص وصيانة بين سيارتين.",
+      "ru": "Выберите калькулятор TCO для оценки полной стоимости владения—амортизации, энергии, страховки, налога и ТО—сравнением двух авто."
+    },
+    "alternatives": [
+      {
+        "targetId": "car-finance-lease",
+        "whenToUse": {
+          "en": "You are deciding specifically between cash purchase, bank loan financing, and operational leasing terms for one car.",
+          "he": "אתם משווים ספציפית בין רכישה במזומן, הלוואת מימון או ליסינג תפעולי/פרטי לאותו הרכב.",
+          "es": "Decides específicamente entre compra al contado, financiación bancaria o leasing para un mismo coche.",
+          "fr": "Vous arbitrez précisément entre achat comptant, crédit auto et leasing pour un seul véhicule.",
+          "ar": "تقارن تحديداً بين الشراء النقدي والتمويل البنكي والتأجير التمويلي للسيارة نفسها.",
+          "ru": "Нужно сравнить именно покупку за наличные, автокредит и лизинг для одного автомобиля."
+        }
+      },
+      {
+        "targetId": "fuel-split",
+        "whenToUse": {
+          "en": "You only want to calculate fuel expenses and split road-trip costs per passenger.",
+          "he": "רוצים לחשב רק עלות דלק לנסיעה בודדת וחלוקת הוצאות הדרך בין נוסעים.",
+          "es": "Solo necesitas calcular el gasto de gasolina de un viaje y dividirlo entre pasajeros.",
+          "fr": "Vous voulez uniquement calculer le budget carburant d'un trajet et le partager.",
+          "ar": "تريد فقط حساب تكلفة وقود رحلة واحدة وتقسيمها بين الركاب.",
+          "ru": "Нужно рассчитать только стоимость топлива на поездку и разделить ее между пассажирами."
+        }
+      }
+    ]
   }
 }

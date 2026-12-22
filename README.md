@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (82 Calculators)](#-full-seo-sitemap-catalog-82-calculators)
+- [🔗 Full SEO Sitemap Catalog (83 Calculators)](#-full-seo-sitemap-catalog-83-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -188,7 +188,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 
 ---
 
-## 🔗 Full SEO Sitemap Catalog (82 Calculators)
+## 🔗 Full SEO Sitemap Catalog (83 Calculators)
 
 - **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
@@ -271,6 +271,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Universal Unit Converter](https://globalcalcpro.com/unit-converter)** - High-precision conversion across length, weight, volume, temperature, and speed.
 - **[VAT & Sales Tax Calculator](https://globalcalcpro.com/calculators/vat)** - Calculate Value Added Tax (VAT) online: Add VAT to net amount, remove VAT from gross price, batch invoice itemization, and official tax rates for Israel (18%), UK, EU, and US.
 - **[Z-Score & Normal Distribution Calculator](https://globalcalcpro.com/calculators/zscore)** - Free online Z-score calculator. Compute standard scores (Z), cumulative normal probabilities P(Z < z), two-tailed p-values, percentiles, and inverse raw scores with an interactive Gaussian bell curve.
+- **[חישוב שקוף ומדויק 100% בדפדפן של העלות החודשית, העלות לק"מ, ירידת הערך ונקודת האיזון לאורך תקופת ההחזקה.](https://globalcalcpro.com/calculators/car-tco-calculator)** - Free online חישוב שקוף ומדויק 100% בדפדפן של העלות החודשית, העלות לק"מ, ירידת הערך ונקודת האיזון לאורך תקופת ההחזקה. for precise calculations.
 - **[מחשבון תקציב משק בית](https://globalcalcpro.com/calculators/household-budget)** - מחשבון תקציב משק בית פשוט ואינטראקטיבי: הזינו הכנסה חודשית, דיור, מצרכים, שירותים, תחבורה וחסכונות וקבלו מיד את הסכום שנותר לאחר הוצאות עם גרף חלוקה והשוואה לכלל 50/30/20.
 
 ---

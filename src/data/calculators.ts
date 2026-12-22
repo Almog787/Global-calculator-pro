@@ -10,7 +10,39 @@ export type CalculatorMeta = {
   tags: string[];
 };
 
-export const dynamicTranslations: Record<string, Record<string, { title: string; description: string }>> = {
+export const dynamicTranslations: Record<string, Record<string, { title: string; description: string; seoTitle?: string }>> = {
+  "car-tco-calculator": {
+    en: {
+      title: "Car TCO Calculator (Total Cost of Ownership) — Petrol, Hybrid & EV",
+      seoTitle: "Car TCO Calculator | Petrol vs Hybrid vs EV Cost Comparison | GlobalCalcPro",
+      description: "Calculate true monthly and per-km car ownership costs. Compare petrol, hybrid, and electric cars with depreciation, fuel/kWh, insurance, tax, and break-even analysis.",
+    },
+    he: {
+      title: "מחשבון עלות בעלות על רכב (TCO) — השוואת בנזין, היברידי וחשמלי",
+      seoTitle: "מחשבון עלות החזקת רכב (TCO) | השוואת בנזין מול חשמלי | GlobalCalcPro",
+      description: "חשבו כמה באמת עולה להחזיק רכב בחודש ולק\"מ. השוו בין רכב בנזין, היברידי וחשמלי כולל ירידת ערך, דלק/חשמל, ביטוח, רישוי ונקודת איזון.",
+    },
+    es: {
+      title: "Calculadora TCO de Coche (Costo Total de Propiedad) — Gasolina, Híbrido y Eléctrico",
+      seoTitle: "Calculadora TCO de Coche | Comparar Gasolina vs Eléctrico | GlobalCalcPro",
+      description: "Calcula cuánto cuesta realmente mantener un coche al mes y por km. Compara gasolina, híbrido y eléctrico con depreciación, energía, seguro, impuestos y punto de equilibrio.",
+    },
+    fr: {
+      title: "Calculateur TCO Auto (Coût Total de Possession) — Essence, Hybride & Électrique",
+      seoTitle: "Calculateur TCO Voiture | Essence vs Hybride vs Électrique | GlobalCalcPro",
+      description: "Calculez le vrai coût mensuel et au km de votre voiture. Comparez essence, hybride et électrique avec décote, carburant/kWh, assurance, taxe et seuil de rentabilité.",
+    },
+    ar: {
+      title: "حاسبة التكلفة الإجمالية لامتلاك السيارة (TCO) — بنزين وهجين وكهربائي",
+      seoTitle: "حاسبة تكلفة امتلاك السيارة (TCO) | مقارنة البنزين والكهرباء | GlobalCalcPro",
+      description: "احسب التكلفة الحقيقية لامتلاك السيارة شهرياً ولكل كيلومتر. قارن بين البنزين والهجين والكهرباء شاملة الاستهلاك والوقود والتأمين والترخيص ونقطة التعادل.",
+    },
+    ru: {
+      title: "Калькулятор полной стоимости владения авто (TCO) — бензин, гибрид и электро",
+      seoTitle: "Калькулятор стоимости владения авто (TCO) | Бензин или электромобиль | GlobalCalcPro",
+      description: "Рассчитайте реальные расходы на автомобиль в месяц и на километр: амортизация, топливо или электричество, страховка, налог, ТО и точка окупаемости.",
+    },
+  },
   "pregnancy-calculator": {
     en: { title: "Pregnancy & Due Date Calculator", description: "Calculate your exact pregnancy week, estimated due date, current trimester, and fetal development milestones." },
     he: { title: "מחשבון שבועות הריון ותאריך לידה משוער", description: "חישוב שבוע הריון מדויק, תאריך לידה משוער, טרימסטר נוכחי, התפתחות העובר ולוח בדיקות ומעקב שבועי." },
@@ -1151,6 +1183,14 @@ export const calculators: CalculatorMeta[] = [
     tags: ["jwt", "json web token", "decoder", "bearer", "oauth", "exp", "claims", "security", "מפענח jwt", "טוקן"],
   },
   {
+    id: "car-tco-calculator",
+    path: "/car-tco-calculator",
+    fallbackTitle: "Car TCO Calculator (Total Cost of Ownership)",
+    description: "Calculate true monthly and per-km vehicle ownership cost across petrol, hybrid, and EV models including depreciation, energy, insurance, licensing, and break-even.",
+    category: "finance",
+    tags: ["car tco", "total cost of ownership", "ev vs petrol", "car expenses", "depreciation", "cost per km", "עלות החזקת רכב", "רכב חשמלי מול בנזין", "ירידת ערך רכב"],
+  },
+  {
     id: "hash-encoding-lab",
     path: "/calculators/hash-encoding-lab",
     fallbackTitle: "Hash, HMAC & Encoding Lab (SHA-256, MD5, Base64)",
@@ -1245,7 +1285,8 @@ export function getRelatedCalculators(currentId: string, limit: number = 3) {
     'severance-pay': ['salary', 'employer-cost', 'freelance-net-income'],
     'retirement-planner': ['compound-interest', 'goal-savings', 'salary', 'capital-gains-tax', 'stock-options-rsu'],
     'capital-gains-tax': ['stock-options-rsu', 'roi', 'retirement-planner', 'margin', 'purchase-appreciation-tax'],
-    'car-finance-lease': ['auto-loan', 'fuel-split', 'debt-snowball', 'rent-vs-buy', 'credit-card-payoff'],
+    'car-finance-lease': ['car-tco-calculator', 'auto-loan', 'fuel-split', 'debt-snowball', 'rent-vs-buy'],
+    'car-tco-calculator': ['fuel-split', 'auto-loan', 'car-finance-lease', 'percentage-finder'],
     'scientific-unit-engine': ['unit-converter', 'peltier-cooling', 'download-time', 'matrix-calculator', 'base-converter'],
     'material-cutting-optimizer': ['packing-3d-planner', 'print-label-layout', 'triangle-solver'],
     'packing-3d-planner': ['material-cutting-optimizer', 'print-label-layout', 'multi-stop-route-planner'],
@@ -1261,7 +1302,7 @@ export function getRelatedCalculators(currentId: string, limit: number = 3) {
     'shift-roster-scheduler': ['dependency-topo-planner', 'puzzle-worksheet-generator', 'date-difference'],
     'puzzle-worksheet-generator': ['shift-roster-scheduler', 'print-label-layout', 'matrix-calculator'],
     'qr-poster-studio': ['print-label-layout', 'puzzle-worksheet-generator', 'image-palette-extractor'],
-    'tire-size-comparator': ['scientific-unit-engine', 'fuel-split', 'car-finance-lease'],
+    'tire-size-comparator': ['car-tco-calculator', 'scientific-unit-engine', 'fuel-split', 'car-finance-lease'],
     'air-fryer-converter': ['cooking-timer', 'unit-converter', 'percentage-finder'],
     'ac-btu-estimator': ['scientific-unit-engine', 'peltier-cooling', 'household-budget'],
     'sqlite-csv-explorer': ['data-recipe-studio', 'list-deduplicator', 'text-diff-tool'],

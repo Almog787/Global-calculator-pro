@@ -122,6 +122,35 @@
     "librarySubtitle": "Find the perfect tool for your calculations with instant, privacy-focused client-side computing."
   },
   "guides": {
+    "car-tco-calculator": {
+      "guideTitle": "How Total Cost of Ownership (TCO) for a Car Is Calculated",
+      "guideDesc": "Comparing sticker price alone is misleading because depreciation, fuel or electricity, insurance, licensing tax, and routine maintenance drive true monthly ownership costs.",
+      "formulaHeading": "Car TCO & Break-Even Formulas",
+      "formulaLines": [
+        "Total Depreciation (D) = Purchase Price - Residual Value (or Price × (1 - r)^Y)",
+        "Annual Energy Cost = (Annual km ÷ km/L) × Price/L  OR  (Annual km ÷ 100) × L_or_kWh_per_100km × Unit Price",
+        "Total TCO over Y Years = D + Y × (Annual Energy + Insurance + Licensing + Maintenance + Financing)",
+        "Monthly Cost = Total TCO ÷ (Y × 12), Cost per km = Total TCO ÷ (Y × Annual km)"
+      ],
+      "faq": [
+        {
+          "question": "What does Total Cost of Ownership (TCO) for a car include?",
+          "answer": "Car TCO combines upfront depreciation (purchase price minus resale value), annual energy (fuel or electricity charging), insurance, annual licensing/registration fees, scheduled maintenance and tires, and optional financing interest."
+        },
+        {
+          "question": "How is car depreciation calculated in the TCO calculator?",
+          "answer": "You can enter an estimated residual percentage (e.g. 45% after 5 years), a fixed expected resale amount, or a compound annual depreciation rate r where Residual = Purchase Price × (1 - r)^Y."
+        },
+        {
+          "question": "When is an electric vehicle (EV) cheaper than a petrol or hybrid car?",
+          "answer": "An EV typically breaks even when its lower annual energy, licensing, and maintenance costs offset its higher upfront purchase price within your planned ownership years—calculated as Upfront Price Difference ÷ Annual Operating Savings."
+        },
+        {
+          "question": "How does annual mileage impact cost per kilometer?",
+          "answer": "Higher annual mileage spreads fixed costs (depreciation, insurance, licensing) across more kilometers, lowering cost per km, while amplifying fuel vs electricity energy savings."
+        }
+      ]
+    },
     "auto-loan": {
       "guideTitle": "How Auto Loan Financing & Monthly Payments Work",
       "guideDesc": "Auto loans use amortization calculations where every monthly payment is divided between principal reduction and interest charges.",

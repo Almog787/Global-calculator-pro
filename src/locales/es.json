@@ -122,6 +122,35 @@
     "faqTitle": "Preguntas Frecuentes"
   },
   "guides": {
+    "car-tco-calculator": {
+      "guideTitle": "Cómo se calcula el Costo Total de Propiedad (TCO) de un coche",
+      "guideDesc": "El precio de compra es solo una parte del gasto. La depreciación, combustible o electricidad, seguro, impuesto de circulación y mantenimiento determinan el costo real mensual y por kilómetro.",
+      "formulaHeading": "Fórmulas completas de TCO vehicular",
+      "formulaLines": [
+        "Depreciación Total (D) = Precio de Compra - Valor Residual (o Precio × (1 - r)^Y)",
+        "Energía Anual = (km/año ÷ km/L) × Precio  o  (km/año ÷ 100) × consumo/100km × Precio",
+        "TCO Total (Y años) = D + Y × (Energía + Seguro + Impuesto + Mantenimiento + Financiación)",
+        "Costo Mensual = TCO ÷ (Y × 12) | Costo por km = TCO ÷ (Y × km anuales)"
+      ],
+      "faq": [
+        {
+          "question": "¿Qué incluye el Costo Total de Propiedad (TCO) de un vehículo?",
+          "answer": "Incluye la pérdida de valor por depreciación, consumo anual de combustible o carga eléctrica, seguro anual, impuesto de circulación, mantenimiento preventivo y neumáticos, además de intereses de financiación."
+        },
+        {
+          "question": "¿Cómo se calcula la depreciación del coche?",
+          "answer": "Puedes indicar el valor residual como porcentaje del precio inicial, como monto fijo de reventa o mediante una tasa anual compuesta r con la fórmula Valor Residual = Precio × (1 - r)^Y."
+        },
+        {
+          "question": "¿Cuándo conviene más un coche eléctrico que uno de gasolina o híbrido?",
+          "answer": "Cuando el ahorro anual en energía, mantenimiento e impuestos compensa la diferencia de precio inicial antes de vender el coche, medido en años de equilibrio."
+        },
+        {
+          "question": "¿Cómo influye el kilometraje anual en el costo por kilómetro?",
+          "answer": "Un mayor kilometraje reparte los gastos fijos entre más kilómetros recorridos y aumenta el peso del ahorro energético de los coches eléctricos o híbridos."
+        }
+      ]
+    },
     "auto-loan": {
       "guideTitle": "Cómo funcionan los préstamos de autos y pagos mensuales",
       "guideDesc": "Los préstamos de autos utilizan tablas de amortización donde cada pago mensual se divide entre capital e intereses.",

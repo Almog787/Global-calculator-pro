@@ -157,12 +157,12 @@ const SEO: React.FC<SEOProps> = ({
   let effectiveRawTitle = title;
   let effectiveDescription = description;
   if (matchedCalc && currentLang !== 'en') {
-    const dynLoc = (dynamicTranslations as Record<string, Record<string, { title: string; description: string }>>)[matchedCalc.id]?.[currentLang];
-    const dynEn = (dynamicTranslations as Record<string, Record<string, { title: string; description: string }>>)[matchedCalc.id]?.en;
+    const dynLoc = (dynamicTranslations as Record<string, Record<string, { title: string; description: string; seoTitle?: string }>>)[matchedCalc.id]?.[currentLang];
+    const dynEn = (dynamicTranslations as Record<string, Record<string, { title: string; description: string; seoTitle?: string }>>)[matchedCalc.id]?.en;
     const strippedInputTitle = title.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
     const enCandidates = [matchedCalc.fallbackTitle, dynEn?.title].filter(Boolean) as string[];
-    if (dynLoc?.title && enCandidates.some((enT) => strippedInputTitle === enT || strippedInputTitle.startsWith(enT))) {
-      effectiveRawTitle = dynLoc.title;
+    if ((dynLoc?.seoTitle || dynLoc?.title) && enCandidates.some((enT) => strippedInputTitle === enT || strippedInputTitle.startsWith(enT))) {
+      effectiveRawTitle = dynLoc.seoTitle || dynLoc.title;
     }
     const enDescCandidates = [matchedCalc.description, dynEn?.description].filter(Boolean) as string[];
     if (dynLoc?.description && enDescCandidates.includes(description.trim())) {
@@ -170,8 +170,9 @@ const SEO: React.FC<SEOProps> = ({
     }
   }
 
+  const hasExplicitBrand = /\|\s*Global\s*Calc\s*Pro\s*$/i.test(effectiveRawTitle);
   const normalizedTitleBase = effectiveRawTitle.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
-  const defaultTitle = `${normalizedTitleBase} | ${siteName}`;
+  const defaultTitle = hasExplicitBrand ? effectiveRawTitle.trim() : `${normalizedTitleBase} | ${siteName}`;
 
   const googleAppCategoryMap: Record<string, string> = {
     finance: 'FinanceApplication',
