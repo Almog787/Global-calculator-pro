@@ -311,11 +311,11 @@ export default function MaterialCuttingOptimizer() {
       {/* Mode Switch & Presets */}
       <div className="bg-surface-container-lowest border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
-          <div className="inline-flex rounded-xl bg-surface-container-low p-1 border border-border-subtle">
+          <div className="flex flex-wrap sm:inline-flex rounded-xl bg-surface-container-low p-1 border border-border-subtle max-w-full">
             <button
               type="button"
               onClick={() => setMode('2d')}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold sm:whitespace-nowrap transition-colors ${
                 mode === '2d'
                   ? 'bg-blue-600 text-white'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -326,7 +326,7 @@ export default function MaterialCuttingOptimizer() {
             <button
               type="button"
               onClick={() => setMode('1d')}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold sm:whitespace-nowrap transition-colors ${
                 mode === '1d'
                   ? 'bg-blue-600 text-white'
                   : 'text-on-surface-variant hover:text-on-surface'

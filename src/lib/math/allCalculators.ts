@@ -520,6 +520,7 @@ export interface FetalWeekData {
     es: string;
     fr: string;
     ar: string;
+    ru: string;
   };
   highlight: {
     he: string;
@@ -527,6 +528,7 @@ export interface FetalWeekData {
     es: string;
     fr: string;
     ar: string;
+    ru: string;
   };
 }
 
@@ -550,134 +552,134 @@ export const FETAL_DEVELOPMENT_BY_WEEK: Record<number, FetalWeekData> = {
     week: 4,
     lengthCm: 0.1,
     weightGrams: 0.1,
-    fruit: { he: 'זרע פרג', en: 'Poppy seed', es: 'Semilla de amapola', fr: 'Graine de pavot', ar: 'بذرة الخشخاش' },
-    highlight: { he: 'השרשה ברחם והתחלת יצירת השליה', en: 'Uterine implantation and early placenta formation', es: 'Implantación y formación de la placenta', fr: 'Implantation et début du placenta', ar: 'انغراس البويضة وبداية تشكل المشيمة' },
+    fruit: { he: 'זרע פרג', en: 'Poppy seed', es: 'Semilla de amapola', fr: 'Graine de pavot', ar: 'بذرة الخشخاش', ru: 'Маковое зернышко' },
+    highlight: { he: 'השרשה ברחם והתחלת יצירת השליה', en: 'Uterine implantation and early placenta formation', es: 'Implantación y formación de la placenta', fr: 'Implantation et début du placenta', ar: 'انغراس البويضة وبداية تشكل المشيمة', ru: 'Имплантация в матке и начало формирования плаценты' },
   },
   6: {
     week: 6,
     lengthCm: 0.5,
     weightGrams: 0.5,
-    fruit: { he: 'גרגר עדשים', en: 'Lentil / Sweet pea', es: 'Lenteja', fr: 'Lentille', ar: 'حبة عدس' },
-    highlight: { he: 'הלב מתחיל לפעום (נצפה באולטרסאונד)', en: 'Heart begins beating (visible on early ultrasound)', es: 'El corazón comienza a latir', fr: 'Le cœur commence à battre', ar: 'يبدأ القلب بالنبض' },
+    fruit: { he: 'גרגר עדשים', en: 'Lentil / Sweet pea', es: 'Lenteja', fr: 'Lentille', ar: 'حبة عدس', ru: 'Чечевичное зерно' },
+    highlight: { he: 'הלב מתחיל לפעום (נצפה באולטרסאונד)', en: 'Heart begins beating (visible on early ultrasound)', es: 'El corazón comienza a latir', fr: 'Le cœur commence à battre', ar: 'يبدأ القلب بالنبض', ru: 'Начинает биться сердце (видно на УЗИ)' },
   },
   8: {
     week: 8,
     lengthCm: 1.6,
     weightGrams: 1,
-    fruit: { he: 'פטל / פרי יער', en: 'Raspberry', es: 'Frambuesa', fr: 'Framboise', ar: 'توت العليق' },
-    highlight: { he: 'היווצרות אצבעות הידיים והרגליים', en: 'Webbed fingers and toes are forming', es: 'Formación de dedos de manos y pies', fr: 'Formation des doigts et orteils', ar: 'تشكل أصابع اليدين والقدمين' },
+    fruit: { he: 'פטל / פרי יער', en: 'Raspberry', es: 'Frambuesa', fr: 'Framboise', ar: 'توت العليق', ru: 'Малина' },
+    highlight: { he: 'היווצרות אצבעות הידיים והרגליים', en: 'Webbed fingers and toes are forming', es: 'Formación de dedos de manos y pies', fr: 'Formation des doigts et orteils', ar: 'تشكل أصابع اليدين والقدمين', ru: 'Формируются пальцы рук и ног' },
   },
   10: {
     week: 10,
     lengthCm: 3.1,
     weightGrams: 4,
-    fruit: { he: 'תות שדה', en: 'Strawberry', es: 'Fresa', fr: 'Fraise', ar: 'فراولة' },
-    highlight: { he: 'סיום שלב האמבריו ומעבר להגדרה כעובר (פיוטוס)', en: 'Transition from embryo to fetus; vital organs working', es: 'Transición de embrión a feto', fr: 'L\'embryon devient officiellement fœtus', ar: 'الانتقال من مضغة إلى جنين مكتمل الأعضاء' },
+    fruit: { he: 'תות שדה', en: 'Strawberry', es: 'Fresa', fr: 'Fraise', ar: 'فراولة', ru: 'Клубника' },
+    highlight: { he: 'סיום שלב האמבריו ומעבר להגדרה כעובר (פיוטוס)', en: 'Transition from embryo to fetus; vital organs working', es: 'Transición de embrión a feto', fr: 'L\'embryon devient officiellement fœtus', ar: 'الانتقال من مضغة إلى جنين مكتمل الأعضاء', ru: 'Переход от эмбриона к плоду; работают основные органы' },
   },
   12: {
     week: 12,
     lengthCm: 5.4,
     weightGrams: 14,
-    fruit: { he: 'שזיף עסיסי', en: 'Plum', es: 'Ciruela', fr: 'Prune', ar: 'برقوق' },
-    highlight: { he: 'סיום השליש הראשון; רפלקסים פעילים', en: 'End of 1st trimester; reflexes developing', es: 'Fin del primer trimestre; reflejos activos', fr: 'Fin du premier trimestre; réflexes actifs', ar: 'نهاية الثلث الأول وبدء ردود الفعل الحركية' },
+    fruit: { he: 'שזיף עסיסי', en: 'Plum', es: 'Ciruela', fr: 'Prune', ar: 'برقوق', ru: 'Слива' },
+    highlight: { he: 'סיום השליש הראשון; רפלקסים פעילים', en: 'End of 1st trimester; reflexes developing', es: 'Fin del primer trimestre; reflejos activos', fr: 'Fin du premier trimestre; réflexes actifs', ar: 'نهاية الثلث الأول وبدء ردود الفعل الحركية', ru: 'Конец 1-го триместра; развиваются рефлексы' },
   },
   14: {
     week: 14,
     lengthCm: 8.7,
     weightGrams: 43,
-    fruit: { he: 'לימון צהוב', en: 'Lemon', es: 'Limón', fr: 'Citron', ar: 'ليمونة' },
-    highlight: { he: 'תחילת השליש השני; העובר מתרגל בליעה והבעות פנים', en: 'Start of 2nd trimester; facial expressions form', es: 'Inicio del 2º trimestre; expresiones faciales', fr: 'Début du 2e trimestre; expressions faciales', ar: 'بداية الثلث الثاني وملامح الوجه' },
+    fruit: { he: 'לימון צהוב', en: 'Lemon', es: 'Limón', fr: 'Citron', ar: 'ليمونة', ru: 'Лимон' },
+    highlight: { he: 'תחילת השליש השני; העובר מתרגל בליעה והבעות פנים', en: 'Start of 2nd trimester; facial expressions form', es: 'Inicio del 2º trimestre; expresiones faciales', fr: 'Début du 2e trimestre; expressions faciales', ar: 'بداية الثلث الثاني وملامح الوجه', ru: 'Начало 2-го триместра; формируется мимика' },
   },
   16: {
     week: 16,
     lengthCm: 11.6,
     weightGrams: 100,
-    fruit: { he: 'אבוקדו', en: 'Avocado', es: 'Aguacate', fr: 'Avocat', ar: 'أفوكادو' },
-    highlight: { he: 'העיניים רגישות לאור; הלב שואב כ-25 ליטר דם ביממה', en: 'Eyes sensitive to light; heart pumps 25L blood/day', es: 'Ojos sensibles a la luz', fr: 'Les yeux réagissent à la lumière', ar: 'العينان تتأثران بالضوء' },
+    fruit: { he: 'אבוקדו', en: 'Avocado', es: 'Aguacate', fr: 'Avocat', ar: 'أفوكادو', ru: 'Авокадо' },
+    highlight: { he: 'העיניים רגישות לאור; הלב שואב כ-25 ליטר דם ביממה', en: 'Eyes sensitive to light; heart pumps 25L blood/day', es: 'Ojos sensibles a la luz', fr: 'Les yeux réagissent à la lumière', ar: 'العينان تتأثران بالضوء', ru: 'Глаза реагируют на свет; сердце качает кровь' },
   },
   18: {
     week: 18,
     lengthCm: 14.2,
     weightGrams: 190,
-    fruit: { he: 'פלפל מתוק', en: 'Bell pepper', es: 'Pimiento', fr: 'Poivron', ar: 'فلفل حلو' },
-    highlight: { he: 'העובר יכול לשמוע צלילים וקולות חיצוניים', en: 'Baby can hear your voice and external sounds', es: 'El bebé puede escuchar tu voz y sonidos', fr: 'Le bébé perçoit les bruits extérieurs', ar: 'يستطيع الجنين سماع صوت الأم والأصوات' },
+    fruit: { he: 'פלפל מתוק', en: 'Bell pepper', es: 'Pimiento', fr: 'Poivron', ar: 'فلفل حلو', ru: 'Болгарский перец' },
+    highlight: { he: 'העובר יכול לשמוע צלילים וקולות חיצוניים', en: 'Baby can hear your voice and external sounds', es: 'El bebé puede escuchar tu voz y sonidos', fr: 'Le bébé perçoit les bruits extérieurs', ar: 'يستطيع الجنين سماع صوت الأم والأصوات', ru: 'Малыш уже слышит голос и внешние звуки' },
   },
   20: {
     week: 20,
     lengthCm: 25.6,
     weightGrams: 300,
-    fruit: { he: 'בננה', en: 'Banana', es: 'Plátano', fr: 'Banane', ar: 'موزة' },
-    highlight: { he: 'אמצע הדרך בדיוק! מרגישים תנועות בעיטה ראשונות', en: 'Halfway mark! Quickening movements often felt', es: '¡Mitad del camino! Primeras patadas perceptibles', fr: 'La moitié du parcours ! Premiers coups de pied', ar: 'منتصف الطريق تماماً! الشعور بركلات الجنين' },
+    fruit: { he: 'בננה', en: 'Banana', es: 'Plátano', fr: 'Banane', ar: 'موزة', ru: 'Банан' },
+    highlight: { he: 'אמצע הדרך בדיוק! מרגישים תנועות בעיטה ראשונות', en: 'Halfway mark! Quickening movements often felt', es: '¡Mitad del camino! Primeras patadas perceptibles', fr: 'La moitié du parcours ! Premiers coups de pied', ar: 'منتصف الطريق تماماً! الشعور بركلات الجنين', ru: 'Ровно половина пути! Ощущаются первые толчки' },
   },
   22: {
     week: 22,
     lengthCm: 27.8,
     weightGrams: 430,
-    fruit: { he: 'פפאיה', en: 'Papaya', es: 'Papaya', fr: 'Papaye', ar: 'بابايا' },
-    highlight: { he: 'חוש המגע מפותח; העובר ממשש את פניו וחבל הטבור', en: 'Sense of touch developed; baby grasps umbilical cord', es: 'Sentido del tacto muy desarrollado', fr: 'Le sens du toucher se perfectionne', ar: 'تطور حاسة اللمس والإمساك بالحبل السري' },
+    fruit: { he: 'פפאיה', en: 'Papaya', es: 'Papaya', fr: 'Papaye', ar: 'بابايا', ru: 'Папайя' },
+    highlight: { he: 'חוש המגע מפותח; העובר ממשש את פניו וחבל הטבור', en: 'Sense of touch developed; baby grasps umbilical cord', es: 'Sentido del tacto muy desarrollado', fr: 'Le sens du toucher se perfectionne', ar: 'تطور حاسة اللمس والإمساك بالحبل السري', ru: 'Развивается осязание; плод сжимает пуповину' },
   },
   24: {
     week: 24,
     lengthCm: 30.0,
     weightGrams: 600,
-    fruit: { he: 'קלח תירס', en: 'Ear of corn', es: 'Mazorca de maíz', fr: 'Épi de maïs', ar: 'عرنوس ذرة' },
-    highlight: { he: 'סף החיות הרפואי; הריאות מפתחות נאדיות ראשונות', en: 'Viability threshold; lungs develop branches', es: 'Umbral de viabilidad; pulmones madurando', fr: 'Seuil de viabilité; les poumons progressent', ar: 'مرحلة القدرة على الحياة خارج الرحم ونمو الرئتين' },
+    fruit: { he: 'קלח תירס', en: 'Ear of corn', es: 'Mazorca de maíz', fr: 'Épi de maïs', ar: 'عرنوس ذرة', ru: 'Початок кукурузы' },
+    highlight: { he: 'סף החיות הרפואי; הריאות מפתחות נאדיות ראשונות', en: 'Viability threshold; lungs develop branches', es: 'Umbral de viabilidad; pulmones madurando', fr: 'Seuil de viabilité; les poumons progressent', ar: 'مرحلة القدرة على الحياة خارج الرحم ونمو الرئتين', ru: 'Порог жизнеспособности; формируются бронхиолы легких' },
   },
   26: {
     week: 26,
     lengthCm: 35.6,
     weightGrams: 760,
-    fruit: { he: 'ראש חסה', en: 'Head of lettuce', es: 'Lechuga', fr: 'Laitue', ar: 'رأس خس' },
-    highlight: { he: 'העיניים נפקחות לראשונה; תגובה לרעש חזק', en: 'Eyes open for the first time; startle reflex', es: 'Abre los ojos por primera vez', fr: 'Ouvre les yeux pour la première fois', ar: 'فتح العينين لأول مرة والاستجابة للصوت' },
+    fruit: { he: 'ראש חסה', en: 'Head of lettuce', es: 'Lechuga', fr: 'Laitue', ar: 'رأس خس', ru: 'Кочан салата' },
+    highlight: { he: 'העיניים נפקחות לראשונה; תגובה לרעש חזק', en: 'Eyes open for the first time; startle reflex', es: 'Abre los ojos por primera vez', fr: 'Ouvre les yeux pour la première fois', ar: 'فتح العينين لأول مرة والاستجابة للصوت', ru: 'Впервые открываются глаза; реакция на громкий звук' },
   },
   28: {
     week: 28,
     lengthCm: 37.6,
     weightGrams: 1000,
-    fruit: { he: 'חציל גדול', en: 'Eggplant', es: 'Berenjena', fr: 'Aubergine', ar: 'باذنجان' },
-    highlight: { he: 'כניסה לשליש השלישי! המוח רושם גלי שנת חלום (REM)', en: 'Welcome to the 3rd trimester! Baby dreams (REM sleep)', es: '¡Tercer trimestre! Actividad cerebral y sueño REM', fr: 'Bienvenue au 3e trimestre ! Sommeil paradoxal', ar: 'بداية الثلث الثالث ونوم الأحلام (REM)' },
+    fruit: { he: 'חציל גדול', en: 'Eggplant', es: 'Berenjena', fr: 'Aubergine', ar: 'باذنجان', ru: 'Баклажан' },
+    highlight: { he: 'כניסה לשליש השלישי! המוח רושם גלי שנת חלום (REM)', en: 'Welcome to the 3rd trimester! Baby dreams (REM sleep)', es: '¡Tercer trimestre! Actividad cerebral y sueño REM', fr: 'Bienvenue au 3e trimestre ! Sommeil paradoxal', ar: 'بداية الثلث الثالث ونوم الأحلام (REM)', ru: 'Начало 3-го триместра! Фаза быстрого сна (REM)' },
   },
   30: {
     week: 30,
     lengthCm: 39.9,
     weightGrams: 1300,
-    fruit: { he: 'כרוב ירוק', en: 'Cabbage', es: 'Col / Repollo', fr: 'Chou', ar: 'ملفوف' },
-    highlight: { he: 'מח העצם מייצר כדוריות דם אדומות', en: 'Bone marrow takes over red blood cell production', es: 'La médula ósea produce glóbulos rojos', fr: 'La moelle osseuse produit les globules rouges', ar: 'نخاع العظم ينتج خلايا الدم الحمراء' },
+    fruit: { he: 'כרוב ירוק', en: 'Cabbage', es: 'Col / Repollo', fr: 'Chou', ar: 'ملفوف', ru: 'Кочан капусты' },
+    highlight: { he: 'מח העצם מייצר כדוריות דם אדומות', en: 'Bone marrow takes over red blood cell production', es: 'La médula ósea produce glóbulos rojos', fr: 'La moelle osseuse produit les globules rouges', ar: 'نخاع العظم ينتج خلايا الدم الحمراء', ru: 'Костный мозг начинает вырабатывать эритроциты' },
   },
   32: {
     week: 32,
     lengthCm: 42.4,
     weightGrams: 1700,
-    fruit: { he: 'דלורית', en: 'Butternut squash', es: 'Calabaza cacahuete', fr: 'Courge butternut', ar: 'قرع عسلي' },
-    highlight: { he: 'תרגול תנועות נשימה ובליעה; שכבת שומן נבנית', en: 'Practicing breathing motions; layer of body fat accumulates', es: 'Práctica de respiración y grasa corporal', fr: 'Entraînement respiratoire et prise de poids', ar: 'التدرب على التنفس وتراكم الدهون الصحية' },
+    fruit: { he: 'דלורית', en: 'Butternut squash', es: 'Calabaza cacahuete', fr: 'Courge butternut', ar: 'قرع عسلي', ru: 'Мускатная тыква' },
+    highlight: { he: 'תרגול תנועות נשימה ובליעה; שכבת שומן נבנית', en: 'Practicing breathing motions; layer of body fat accumulates', es: 'Práctica de respiración y grasa corporal', fr: 'Entraînement respiratoire et prise de poids', ar: 'التدرب على التنفس وتراكم الدهون الصحية', ru: 'Тренировка дыхательных движений; накопление подкожного жира' },
   },
   34: {
     week: 34,
     lengthCm: 45.0,
     weightGrams: 2100,
-    fruit: { he: 'מלון עסיסי', en: 'Cantaloupe', es: 'Melón', fr: 'Melon', ar: 'شمام' },
-    highlight: { he: 'מערכת החיסון מתחזקת בנוגדנים מהאם', en: 'Immune system strengthens via maternal antibodies', es: 'Sistema inmune absorbe anticuerpos maternos', fr: 'Le système immunitaire reçoit les anticorps', ar: 'انتقال الأجسام المضادة من الأم لتقوية المناعة' },
+    fruit: { he: 'מלון עסיסי', en: 'Cantaloupe', es: 'Melón', fr: 'Melon', ar: 'شمام', ru: 'Дыня' },
+    highlight: { he: 'מערכת החיסון מתחזקת בנוגדנים מהאם', en: 'Immune system strengthens via maternal antibodies', es: 'Sistema inmune absorbe anticuerpos maternos', fr: 'Le système immunitaire reçoit les anticorps', ar: 'انتقال الأجسام المضادة من الأم لتقوية المناعة', ru: 'Иммунитет укрепляется материнскими антителами' },
   },
   36: {
     week: 36,
     lengthCm: 47.4,
     weightGrams: 2600,
-    fruit: { he: 'אננס', en: 'Pineapple', es: 'Piña', fr: 'Ananas', ar: 'أناناس' },
-    highlight: { he: 'התבססות ראש העובר באגן; כמעט במועד', en: 'Head descends into pelvis; almost full term', es: 'El bebé encaja su cabecita en la pelvis', fr: 'La tête s\'engage dans le bassin', ar: 'نزول رأس الجنين في الحوض استعداداً للولادة' },
+    fruit: { he: 'אננס', en: 'Pineapple', es: 'Piña', fr: 'Ananas', ar: 'أناناس', ru: 'Ананас' },
+    highlight: { he: 'התבססות ראש העובר באגן; כמעט במועד', en: 'Head descends into pelvis; almost full term', es: 'El bebé encaja su cabecita en la pelvis', fr: 'La tête s\'engage dans le bassin', ar: 'نزول رأس الجنين في الحوض استعداداً للولادة', ru: 'Головка опускается в таз; почти доношенный срок' },
   },
   38: {
     week: 38,
     lengthCm: 49.8,
     weightGrams: 3100,
-    fruit: { he: 'אבטיח אישי', en: 'Mini watermelon', es: 'Sandía pequeña', fr: 'Petite pastèque', ar: 'بطيخ صغير' },
-    highlight: { he: 'הריון במועד מלא (Full Term)! הריאות בשלות לחלוטין', en: 'Full term pregnancy! Lungs are fully mature', es: '¡Embarazo a término! Pulmones completamente maduros', fr: 'Terme précoce atteint ! Poumons matures', ar: 'حمل مكتمل المدة والرئتان جاهزتان للتنفس' },
+    fruit: { he: 'אבטיח אישי', en: 'Mini watermelon', es: 'Sandía pequeña', fr: 'Petite pastèque', ar: 'بطيخ صغير', ru: 'Мини-арбуз' },
+    highlight: { he: 'הריון במועד מלא (Full Term)! הריאות בשלות לחלוטין', en: 'Full term pregnancy! Lungs are fully mature', es: '¡Embarazo a término! Pulmones completamente maduros', fr: 'Terme précoce atteint ! Poumons matures', ar: 'حمل مكتمل المدة والرئتان جاهزتان للتنفس', ru: 'Доношенная беременность! Легкие полностью зрелые' },
   },
   40: {
     week: 40,
     lengthCm: 51.2,
     weightGrams: 3500,
-    fruit: { he: 'דלעת / אבטיח ענק', en: 'Pumpkin / Watermelon', es: 'Sandía grande', fr: 'Citrouille / Pastèque', ar: 'بطيخة كبيرة' },
-    highlight: { he: 'תאריך הלידה המשוער הגיע! מוכנים לפגישה המרגשת', en: 'Official due date arrived! Ready for birth', es: '¡Llegó la fecha estimada! Listo para nacer', fr: 'La date du terme est arrivée ! Prêt pour la rencontre', ar: 'موعد الولادة الرسمي! استعداد تام للقاء الطفل' },
+    fruit: { he: 'דלעת / אבטיח ענק', en: 'Pumpkin / Watermelon', es: 'Sandía grande', fr: 'Citrouille / Pastèque', ar: 'بطيخة كبيرة', ru: 'Крупный арбуз / Тыква' },
+    highlight: { he: 'תאריך הלידה המשוער הגיע! מוכנים לפגישה המרגשת', en: 'Official due date arrived! Ready for birth', es: '¡Llegó la fecha estimada! Listo para nacer', fr: 'La date du terme est arrivée ! Prêt pour la rencontre', ar: 'موعد الولادة الرسمي! استعداد تام للقاء الطفل', ru: 'Наступила предполагаемая дата родов! Готовность к рождению' },
   },
 };
 

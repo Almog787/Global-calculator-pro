@@ -94,13 +94,15 @@ export default function CalculatorComparison({
       ? 'p-5 rounded-2xl bg-indigo-50/45 border border-indigo-200/80 space-y-4'
       : 'max-w-4xl mx-auto mt-8 p-6 sm:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4';
 
+  const HeadingTag = variant === 'embedded' ? 'h3' : 'h2';
+
   return (
     <section className={containerClass} aria-label={ui.heading}>
       <div className="flex items-center gap-2.5">
         <span className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
           <GitCompare className="w-4 h-4" />
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-stone-900">{ui.heading}</h3>
+        <HeadingTag className="text-base sm:text-lg font-bold text-stone-900">{ui.heading}</HeadingTag>
       </div>
 
       {currentRole && (

@@ -75,9 +75,9 @@ export default function EmbedCtaBanner({ calculatorId, calculatorTitle }: EmbedC
             <Sparkles className="w-3.5 h-3.5" />
             <span>{text.badge}</span>
           </div>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white tracking-tight">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-black text-white tracking-tight">
             {text.title}
-          </h3>
+          </h2>
           <p className="text-emerald-100/80 text-xs sm:text-sm leading-relaxed font-medium">
             {text.desc}
           </p>

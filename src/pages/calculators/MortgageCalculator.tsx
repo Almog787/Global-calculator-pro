@@ -629,12 +629,12 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
                     <div className="w-full h-4 bg-stone-200 rounded-full overflow-hidden flex">
                       <div
                         className="bg-blue-600 h-full"
-                        style={{ width: `${Math.round((principal / comparisonResult.scenarioA.totalPaid) * 100)}%` }}
+                        style={{ width: `${comparisonResult.scenarioA.totalPaid > 0 ? Math.min(100, Math.max(0, Math.round((principal / comparisonResult.scenarioA.totalPaid) * 100))) : 0}%` }}
                         title={`${t.loanAmount}: ${currencyFormat.format(principal)}`}
                       ></div>
                       <div
                         className="bg-amber-500 h-full"
-                        style={{ width: `${Math.round((comparisonResult.scenarioA.totalInterest / comparisonResult.scenarioA.totalPaid) * 100)}%` }}
+                        style={{ width: `${comparisonResult.scenarioA.totalPaid > 0 ? Math.min(100, Math.max(0, Math.round((comparisonResult.scenarioA.totalInterest / comparisonResult.scenarioA.totalPaid) * 100))) : 0}%` }}
                         title={`${t.totalInterest}: ${currencyFormat.format(comparisonResult.scenarioA.totalInterest)}`}
                       ></div>
                     </div>
@@ -649,12 +649,12 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
                     <div className="w-full h-4 bg-stone-200 rounded-full overflow-hidden flex">
                       <div
                         className="bg-emerald-600 h-full"
-                        style={{ width: `${Math.round((principalB / comparisonResult.scenarioB.totalPaid) * 100)}%` }}
+                        style={{ width: `${comparisonResult.scenarioB.totalPaid > 0 ? Math.min(100, Math.max(0, Math.round((principalB / comparisonResult.scenarioB.totalPaid) * 100))) : 0}%` }}
                         title={`${t.loanAmount}: ${currencyFormat.format(principalB)}`}
                       ></div>
                       <div
                         className="bg-amber-500 h-full"
-                        style={{ width: `${Math.round((comparisonResult.scenarioB.totalInterest / comparisonResult.scenarioB.totalPaid) * 100)}%` }}
+                        style={{ width: `${comparisonResult.scenarioB.totalPaid > 0 ? Math.min(100, Math.max(0, Math.round((comparisonResult.scenarioB.totalInterest / comparisonResult.scenarioB.totalPaid) * 100))) : 0}%` }}
                         title={`${t.totalInterest}: ${currencyFormat.format(comparisonResult.scenarioB.totalInterest)}`}
                       ></div>
                     </div>

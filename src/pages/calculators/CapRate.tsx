@@ -54,6 +54,15 @@ const localDict = {
     operatingExpenses: 'المصروفات التشغيلية السنوية',
     noi: 'صافي الدخل التشغيلي (NOI)',
     capRate: 'معدل الرأسمالية (%)',
+  },
+  ru: {
+    title: 'Калькулятор ставки капитализации (Cap Rate)',
+    description: 'Рассчитайте ставку капитализации и чистый операционный доход (NOI) для недвижимости.',
+    propertyValue: 'Стоимость объекта',
+    grossIncome: 'Валовой годовой доход',
+    operatingExpenses: 'Годовые операционные расходы',
+    noi: 'Чистый операционный доход (NOI)',
+    capRate: 'Ставка капитализации (%)',
   }
 };
 
@@ -70,14 +79,14 @@ export default function CapRate() {
 
   useEffect(() => {
     try {
-      const decVal = new Decimal(propertyValue || 0);
-      const decInc = new Decimal(grossIncome || 0);
-      const decExp = new Decimal(operatingExpenses || 0);
+      const decVal = Decimal.max(0, new Decimal(propertyValue || 0));
+      const decInc = Decimal.max(0, new Decimal(grossIncome || 0));
+      const decExp = Decimal.max(0, new Decimal(operatingExpenses || 0));
 
       const noi = decInc.sub(decExp);
       let cap = new Decimal(0);
       
-      if (!decVal.isZero()) {
+      if (decVal.gt(0)) {
         cap = noi.div(decVal).mul(100);
       }
 
@@ -101,7 +110,7 @@ export default function CapRate() {
   const chartData = {
     labels: [t.noi, t.operatingExpenses],
     datasets: [{
-      data: [Math.max(0, results.noi), operatingExpenses],
+      data: [Math.max(0, results.noi), Math.max(0, Number(operatingExpenses) || 0)],
       backgroundColor: ['#10b981', '#ef4444'],
       borderWidth: 0,
     }],
@@ -157,11 +166,11 @@ export default function CapRate() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-8">
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.capRate}</span>
-              <div className="text-3xl md:text-4xl font-headline text-blue-600" dir="ltr">{percentFormat.format(results.capRate)}%</div>
+              <div className="text-3xl md:text-4xl font-headline text-blue-400" dir="ltr">{percentFormat.format(results.capRate)}%</div>
             </div>
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.noi}</span>
-              <div className="text-xl md:text-2xl font-black text-stone-900" dir="ltr">{currencyFormat.format(results.noi)}</div>
+              <div className="text-xl md:text-2xl font-black text-emerald-400" dir="ltr">{currencyFormat.format(results.noi)}</div>
             </div>
           </div>
         </div>

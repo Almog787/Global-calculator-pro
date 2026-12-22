@@ -212,7 +212,6 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Compound Interest & Wealth Planner](https://globalcalcpro.com/compound-interest)** - Forecast investment growth, monthly DCA compounding, and retirement targets.
 - **[Compound Interest Calculator](https://globalcalcpro.com/calculators/compound-interest)** - Free online compound interest calculator for precise calculations.
 - **[Credit Card Payoff Calculator](https://globalcalcpro.com/calculators/credit-card-payoff)** - Calculate your exact credit card payoff timeline, total interest charges, and see how extra monthly payments can save thousands of dollars.
-- **[Currency Converter Calculator](https://globalcalcpro.com/calculators/currency-converter)** - Free online currency converter calculator for precise calculations.
 - **[Daily Water Intake Calculator](https://globalcalcpro.com/calculators/water-intake)** - Free online daily water intake calculator for precise calculations.
 - **[Date Difference Calculator](https://globalcalcpro.com/calculators/date-difference)** - Free online date difference calculator for precise calculations.
 - **[Debt Snowball & Avalanche Calculator](https://globalcalcpro.com/calculators/debt-snowball)** - Compare Debt Snowball (lowest balance first) and Debt Avalanche (highest APR first). See how fast you become debt-free and calculate total interest savings.
@@ -250,6 +249,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[QR Poster, Wi-Fi Sign & vCard Print Studio](https://globalcalcpro.com/calculators/qr-poster-studio)** - Free online qr poster, wi-fi sign & vcard print studio for precise calculations.
 - **[Quadratic Equation Solver (ax² + bx + c = 0)](https://globalcalcpro.com/calculators/quadratic-equation)** - Free quadratic formula calculator. Solves quadratic equations step-by-step with real or complex numbers, discriminant analysis, factored form, and interactive parabola curve graph.
 - **[Real Estate Purchase & Appreciation Tax Calculator](https://globalcalcpro.com/calculators/purchase-appreciation-tax)** - Calculate official Israel real estate purchase tax brackets (single home vs additional investor home) and linear property appreciation tax with deductible expenses and exemptions.
+- **[Real-Time Currency Converter](https://globalcalcpro.com/calculators/currency-converter)** - Free online real-time currency converter for precise calculations.
 - **[Rent vs Buy Calculator](https://globalcalcpro.com/calculators/rent-vs-buy)** - Compare the financial costs of renting versus buying a home over 10 years.
 - **[Restaurant Bill & Tip Splitter](https://globalcalcpro.com/calculators/bill-splitter)** - Free online restaurant bill & tip splitter for precise calculations.
 - **[Retirement & Pension Planner](https://globalcalcpro.com/calculators/retirement-planner)** - Calculate your retirement nest egg and estimated monthly pension benefit based on current age, salary contributions, expected market return, and annuity conversion factors.

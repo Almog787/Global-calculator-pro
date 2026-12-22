@@ -59,15 +59,17 @@ export default function CalculatorCapabilities({ calcId, variant = 'standalone' 
 
   const labels = SECTION_LABELS[lang] || SECTION_LABELS.en;
 
+  const HeadingTag = variant === 'embedded' ? 'h3' : 'h2';
+
   const innerContent = (
     <div className="space-y-4">
       <div className="flex items-center gap-2.5">
         <span className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 border border-teal-200/70 flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-[19px]">auto_awesome</span>
         </span>
-        <h3 className="text-base sm:text-lg font-bold text-stone-900">
+        <HeadingTag className="text-base sm:text-lg font-bold text-stone-900">
           {labels.heading}
-        </h3>
+        </HeadingTag>
       </div>
 
       {bestFor && (

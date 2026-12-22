@@ -1345,6 +1345,13 @@ export default function AllCalculators() {
         </div>
       </section>
 
+      {/* Category Results Heading (ensures H1 -> H2 -> H3 hierarchy when filtered) */}
+      {activeCategory !== "all" && (
+        <h2 className="font-display-xl text-xl sm:text-2xl font-extrabold text-primary-container tracking-tight mb-5">
+          {categoryLabels[activeCategory] || activeCategory} ({filtered.length})
+        </h2>
+      )}
+
       {/* Complete Calculator Cards Grid with Category Visual Separation */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
         {filtered.map((calc) => {

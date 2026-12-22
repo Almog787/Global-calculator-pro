@@ -28,35 +28,45 @@ export default function AgeCalculator() {
   const [age, setAge] = useState({ years: 0, months: 0, days: 0 });
 
   useEffect(() => {
-    if (!dob) return;
-    
-    const birthDate = new Date(dob);
-    const today = new Date();
-    
-    if (isNaN(birthDate.getTime()) || birthDate > today) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((dob || '').trim());
+    if (!m) {
       setAge({ years: 0, months: 0, days: 0 });
       return;
     }
-    
+
+    const by = Number(m[1]);
+    const bm = Number(m[2]) - 1;
+    const bd = Number(m[3]);
+    const birthDate = new Date(by, bm, bd);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    if (
+      birthDate.getFullYear() !== by ||
+      birthDate.getMonth() !== bm ||
+      birthDate.getDate() !== bd ||
+      birthDate > today
+    ) {
+      setAge({ years: 0, months: 0, days: 0 });
+      return;
+    }
+
     let years = today.getFullYear() - birthDate.getFullYear();
     let months = today.getMonth() - birthDate.getMonth();
     let days = today.getDate() - birthDate.getDate();
-    
-    if (months < 0 || (months === 0 && days < 0)) {
+
+    if (days < 0) {
+      months--;
+      const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      days += daysInPrevMonth;
+    }
+
+    if (months < 0) {
       years--;
       months += 12;
     }
-    
-    if (days < 0) {
-      const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, birthDate.getDate());
-      days = Math.floor((today.getTime() - lastMonth.getTime()) / (1000 * 60 * 60 * 24));
-      months--;
-      if (months < 0) {
-        months += 12;
-      }
-    }
-    
-    setAge({ years, months, days });
+
+    setAge({ years: Math.max(0, years), months: Math.max(0, months), days: Math.max(0, days) });
   }, [dob]);
 
   useEffect(() => {

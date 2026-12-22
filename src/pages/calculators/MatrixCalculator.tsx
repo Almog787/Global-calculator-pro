@@ -210,6 +210,44 @@ const localDict = {
     a2: 'عندما يكون محددها غير مساوٍ للصفر (det ≠ 0).',
     q3: 'ما هو الأثر والرتبة؟',
     a3: 'الأثر هو مجموع عناصر القطر الرئيسي. والرتبة هي عدد المتجهات المستقلة خطياً.'
+  },
+  ru: {
+    title: 'Калькулятор матриц и линейной алгебры',
+    subtitle: 'Определитель, обратная матрица, умножение, транспонирование, ранг и след',
+    description: 'Решение матриц 2x2 и 3x3 с пошаговым выводом. Вычисление определителя, обратной и транспонированной матрицы, ранга, следа, сложения и умножения.',
+    tabSingle: 'Анализ матрицы (A)',
+    tabBinary: 'Операции (A и B)',
+    sizeLabel: 'Размерность матрицы',
+    presetLabel: 'Быстрые пресеты',
+    presetIdentity: 'Единичная',
+    presetSymmetric: 'Симметричная',
+    presetSingular: 'Вырожденная (Det = 0)',
+    presetRandom: 'Стандартная',
+    detCard: 'Определитель det(A)',
+    traceCard: 'След tr(A)',
+    rankCard: 'Ранг матрицы',
+    statusCard: 'Обратимость',
+    invertible: 'Обратимая (невырожденная)',
+    singular: 'Вырожденная (нет обратной)',
+    inverseTitle: 'Обратная матрица A⁻¹',
+    transposeTitle: 'Транспонированная матрица Aᵀ',
+    adjugateTitle: 'Союзная матрица adj(A)',
+    cofactorTitle: 'Матрица алгебраических дополнений',
+    matrixA: 'Матрица A',
+    matrixB: 'Матрица B',
+    operation: 'Операция',
+    opAdd: 'A + B (Сложение)',
+    opSub: 'A - B (Вычитание)',
+    opMul: 'A × B (Умножение)',
+    scalarK: 'Умножение на скаляр (k)',
+    stepsTitle: 'Пошаговое математическое решение',
+    faqTitle: 'Частые вопросы: матрицы и линейная алгебра',
+    q1: 'Как вычислить определитель матрицы 2x2 и 3x3?',
+    a1: 'Для 2x2 используется формула ad - bc. Для 3x3 — разложение Лапласа по первой строке или правило Саррюса.',
+    q2: 'Когда у матрицы существует обратная матрица?',
+    a2: 'Квадратная матрица обратима тогда и только тогда, когда её определитель не равен нулю (det(A) ≠ 0).',
+    q3: 'Что такое след и ранг матрицы?',
+    a3: 'След — сумма элементов главной диагонали. Ранг — максимальное число линейно независимых строк или столбцов.'
   }
 };
 
@@ -663,18 +701,18 @@ export default function MatrixCalculator() {
         /* Binary Operation Result */
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-xs space-y-6">
           <div className="flex flex-col items-center justify-center space-y-4">
-            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              {urlState.op === 'add' ? 'A + B' : urlState.op === 'subtract' ? 'A − B' : 'A × B'} Result
-            </h3>
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              {urlState.op === 'add' ? 'A + B' : urlState.op === 'subtract' ? 'A − B' : 'A × B'}
+            </h2>
             {renderMatrixGrid(binaryResult.result)}
           </div>
 
           {/* Steps */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-500" />
               {dict.stepsTitle}
-            </h4>
+            </h3>
             <div className="space-y-1.5 font-mono text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto text-slate-700 dark:text-slate-300">
               {binaryResult.steps.map((step, idx) => (
                 <div key={idx} className="flex items-start gap-2">

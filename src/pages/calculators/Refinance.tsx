@@ -143,20 +143,32 @@ export default function Refinance() {
   const [newYears, setNewYears] = useUrlState<number>('newYears', 25);
   const [closingCosts, setClosingCosts] = useUrlState<number>('closingCosts', 3000);
 
+  const safeBalance = Math.max(0, Number(currentBalance) || 0);
+  const safeCurrentRate = Math.max(0, Number(currentRate) || 0);
+  const safeRemainingYears = Math.max(0, Number(remainingYears) || 0);
+  const safeNewRate = Math.max(0, Number(newRate) || 0);
+  const safeNewYears = Math.max(0, Number(newYears) || 0);
+  const safeClosingCosts = Math.max(0, Number(closingCosts) || 0);
+
   const calcPayment = (principal: number, rate: number, years: number) => {
-    const monthlyRate = rate / 100 / 12;
+    if (principal <= 0 || years <= 0 || !Number.isFinite(principal) || !Number.isFinite(rate) || !Number.isFinite(years)) {
+      return 0;
+    }
+    const monthlyRate = Math.max(0, rate) / 100 / 12;
     const numPayments = years * 12;
     if (monthlyRate === 0) return principal / numPayments;
-    return principal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+    const factor = Math.pow(1 + monthlyRate, numPayments);
+    if (!Number.isFinite(factor) || factor <= 1) return principal / numPayments;
+    return (principal * (monthlyRate * factor)) / (factor - 1);
   };
 
-  const currentPayment = calcPayment(currentBalance, currentRate, remainingYears);
-  const newPayment = calcPayment(currentBalance + closingCosts, newRate, newYears);
+  const currentPayment = calcPayment(safeBalance, safeCurrentRate, safeRemainingYears);
+  const newPayment = safeBalance > 0 ? calcPayment(safeBalance + safeClosingCosts, safeNewRate, safeNewYears) : 0;
   const monthlySavings = currentPayment - newPayment;
-  const breakEvenMonths = monthlySavings > 0 ? closingCosts / monthlySavings : 0;
+  const breakEvenMonths = monthlySavings > 0 && safeClosingCosts > 0 ? safeClosingCosts / monthlySavings : 0;
   
-  const currentTotal = currentPayment * remainingYears * 12;
-  const newTotal = newPayment * newYears * 12;
+  const currentTotal = currentPayment * safeRemainingYears * 12;
+  const newTotal = newPayment * safeNewYears * 12;
   const lifetimeSavings = currentTotal - newTotal;
 
   return (
@@ -172,37 +184,37 @@ export default function Refinance() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl space-y-4">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t.currentLoan}</h3>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{t.currentLoan}</h2>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.loanBalance}</label>
-              <input type="number" value={currentBalance || ''} onChange={e => setCurrentBalance(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+              <input type="number" min="0" value={currentBalance || ''} onChange={e => setCurrentBalance(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.ratePct}</label>
-                <input type="number" step="0.1" value={currentRate || ''} onChange={e => setCurrentRate(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+                <input type="number" min="0" step="0.1" value={currentRate || ''} onChange={e => setCurrentRate(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.remainingYears}</label>
-                <input type="number" value={remainingYears || ''} onChange={e => setRemainingYears(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+                <input type="number" min="0" value={remainingYears || ''} onChange={e => setRemainingYears(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
           </div>
           <div className="p-4 bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl space-y-4">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t.newLoan}</h3>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{t.newLoan}</h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.newRatePct}</label>
-                <input type="number" step="0.1" value={newRate || ''} onChange={e => setNewRate(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+                <input type="number" min="0" step="0.1" value={newRate || ''} onChange={e => setNewRate(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.newTermYears}</label>
-                <input type="number" value={newYears || ''} onChange={e => setNewYears(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+                <input type="number" min="0" value={newYears || ''} onChange={e => setNewYears(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.closingCosts}</label>
-              <input type="number" value={closingCosts || ''} onChange={e => setClosingCosts(Number(e.target.value))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
+              <input type="number" min="0" value={closingCosts || ''} onChange={e => setClosingCosts(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
         </div>

@@ -71,16 +71,24 @@ const SEO: React.FC<SEOProps> = ({
     }
   }, [notifyChildSeo]);
 
-  // Remove static prerendered head tags and JSON-LD script once React Helmet manages them with data-rh="true"
+  // Remove static prerendered head tags and JSON-LD script once React 19 Helmet tags with data-rh="true" are present
   useEffect(() => {
+    const hasManagedCanonical = Boolean(document.head.querySelector('link[rel="canonical"][data-rh="true"]'));
+    if (!hasManagedCanonical) {
+      return;
+    }
+
+    const managedScripts = document.querySelectorAll('script[type="application/ld+json"][data-rh="true"]');
     const prerenderScript = document.getElementById('prerender-ld-json');
-    if (prerenderScript) {
+    if (prerenderScript && managedScripts.length > 0) {
       prerenderScript.remove();
     }
 
     const staticSelectors = [
+      'title:not([data-rh="true"])',
       'link[rel="canonical"]:not([data-rh="true"])',
       'link[rel="alternate"][hreflang]:not([data-rh="true"])',
+      'link[rel="help"]:not([data-rh="true"])',
       'meta[name="title"]:not([data-rh="true"])',
       'meta[name="description"]:not([data-rh="true"])',
       'meta[name="keywords"]:not([data-rh="true"])',
@@ -91,7 +99,7 @@ const SEO: React.FC<SEOProps> = ({
       'meta[name^="twitter:"]:not([data-rh="true"])',
     ];
     document.head.querySelectorAll(staticSelectors.join(',')).forEach((el) => el.remove());
-  }, [location?.pathname, location?.search]);
+  }, [location?.pathname, location?.search, canonicalUrl, title]);
 
   // Determine current pathname safely
   const currentPath = location ? location.pathname : '/en/all';
@@ -467,61 +475,61 @@ const SEO: React.FC<SEOProps> = ({
     <Helmet>
       {isNoIndex && (
         <>
-          <meta name="robots" content="noindex, follow" />
-          <meta name="googlebot" content="noindex, follow" />
-          <meta name="bingbot" content="noindex, follow" />
+          <meta data-rh="true" name="robots" content="noindex, follow" />
+          <meta data-rh="true" name="googlebot" content="noindex, follow" />
+          <meta data-rh="true" name="bingbot" content="noindex, follow" />
         </>
       )}
       {!isNoIndex && (
         <>
-          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-          <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-          <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta data-rh="true" name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta data-rh="true" name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta data-rh="true" name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         </>
       )}
-      <link rel="help" type="text/plain" href="/llms.txt" title="LLM and AI Agent Context" />
+      <link data-rh="true" rel="help" type="text/plain" href="/llms.txt" title="LLM and AI Agent Context" />
 
       {/* Primary Meta Tags */}
-      <title>{defaultTitle}</title>
-      <meta name="title" content={defaultTitle} />
-      <meta name="description" content={effectiveDescription} />
-      {effectiveKeywords.length > 0 && <meta name="keywords" content={effectiveKeywords.join(', ')} />}
+      <title data-rh="true">{defaultTitle}</title>
+      <meta data-rh="true" name="title" content={defaultTitle} />
+      <meta data-rh="true" name="description" content={effectiveDescription} />
+      {effectiveKeywords.length > 0 && <meta data-rh="true" name="keywords" content={effectiveKeywords.join(', ')} />}
 
       {/* Canonical Link */}
-      <link rel="canonical" href={finalCanonicalUrl} />
+      <link data-rh="true" rel="canonical" href={finalCanonicalUrl} />
 
       {/* Open Graph / Facebook */}
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={finalCanonicalUrl} />
-      <meta property="og:title" content={defaultTitle} />
-      <meta property="og:description" content={effectiveDescription} />
-      <meta property="og:image" content={image} />
-      <meta property="og:site_name" content={siteName} />
-      <meta property="og:locale" content={currentLocale} />
+      <meta data-rh="true" property="og:type" content={type} />
+      <meta data-rh="true" property="og:url" content={finalCanonicalUrl} />
+      <meta data-rh="true" property="og:title" content={defaultTitle} />
+      <meta data-rh="true" property="og:description" content={effectiveDescription} />
+      <meta data-rh="true" property="og:image" content={image} />
+      <meta data-rh="true" property="og:site_name" content={siteName} />
+      <meta data-rh="true" property="og:locale" content={currentLocale} />
       {validLangs.filter(l => l !== currentLang).map(l => (
-        <meta key={l} property="og:locale:alternate" content={localeMap[l]} />
+        <meta data-rh="true" key={l} property="og:locale:alternate" content={localeMap[l]} />
       ))}
 
       {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={finalCanonicalUrl} />
-      <meta name="twitter:title" content={defaultTitle} />
-      <meta name="twitter:description" content={effectiveDescription} />
-      <meta name="twitter:image" content={image} />
+      <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+      <meta data-rh="true" name="twitter:url" content={finalCanonicalUrl} />
+      <meta data-rh="true" name="twitter:title" content={defaultTitle} />
+      <meta data-rh="true" name="twitter:description" content={effectiveDescription} />
+      <meta data-rh="true" name="twitter:image" content={image} />
 
       {/* Structured Data Graph */}
-      <script type="application/ld+json">
+      <script data-rh="true" type="application/ld+json">
         {JSON.stringify(consolidatedSchema)}
       </script>
     
       {/* hreflang tags for i18n */}
-      <link rel="alternate" hrefLang="en" href={`${baseUrl}/en${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="he" href={`${baseUrl}/he${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="es" href={`${baseUrl}/es${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
-      <link rel="alternate" hrefLang="x-default" href={isExplicitRoot ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="en" href={`${baseUrl}/en${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="he" href={`${baseUrl}/he${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="es" href={`${baseUrl}/es${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="x-default" href={isExplicitRoot ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
     </Helmet>
   );
 };

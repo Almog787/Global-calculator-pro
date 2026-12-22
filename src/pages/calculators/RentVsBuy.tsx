@@ -21,6 +21,8 @@ const localDict = {
     buyCost: '10-Year Cost of Buying',
     rentCost: '10-Year Cost of Renting',
     winner: 'Financial Winner',
+    buying: 'Buying',
+    renting: 'Renting',
   },
   he: {
     title: 'מחשבון קנייה או שכירות',
@@ -32,6 +34,8 @@ const localDict = {
     buyCost: 'עלות קנייה (10 שנים)',
     rentCost: 'עלות שכירות (10 שנים)',
     winner: 'משתלם יותר',
+    buying: 'קנייה',
+    renting: 'שכירות',
   },
   es: {
     title: 'Calculadora de Alquilar vs Comprar',
@@ -43,6 +47,8 @@ const localDict = {
     buyCost: 'Costo de Comprar (10 años)',
     rentCost: 'Costo de Alquilar (10 años)',
     winner: 'Opción Más Ventajosa',
+    buying: 'Comprar',
+    renting: 'Alquilar',
   },
   fr: {
     title: 'Calculatrice Louer vs Acheter',
@@ -54,6 +60,8 @@ const localDict = {
     buyCost: 'Coût de l\'Achat (10 ans)',
     rentCost: 'Coût de la Location (10 ans)',
     winner: 'Choix Le Plus Avantageux',
+    buying: 'Acheter',
+    renting: 'Louer',
   },
   ar: {
     title: 'حاسبة الإيجار مقابل الشراء',
@@ -65,6 +73,21 @@ const localDict = {
     buyCost: 'تكلفة الشراء (10 سنوات)',
     rentCost: 'تكلفة الإيجار (10 سنوات)',
     winner: 'الخيار الأكثر فائدة مالية',
+    buying: 'الشراء',
+    renting: 'الإيجار',
+  },
+  ru: {
+    title: 'Калькулятор аренды или покупки жилья',
+    description: 'Сравните финансовые затраты на аренду и покупку недвижимости за 10 лет.',
+    homePrice: 'Стоимость жилья',
+    monthlyRent: 'Аренда в месяц',
+    downPayment: 'Первоначальный взнос (%)',
+    interestRate: 'Ставка по ипотеке (%)',
+    buyCost: 'Стоимость покупки (10 лет)',
+    rentCost: 'Стоимость аренды (10 лет)',
+    winner: 'Выгоднее финансово',
+    buying: 'Покупка',
+    renting: 'Аренда',
   }
 };
 
@@ -82,10 +105,10 @@ export default function RentVsBuy() {
 
   useEffect(() => {
     try {
-      const decPrice = new Decimal(homePrice || 0);
-      const decRent = new Decimal(rent || 0);
-      const decRate = new Decimal(rate || 0).div(100).div(12);
-      const decDownPercent = new Decimal(downPercent || 0).div(100);
+      const decPrice = Decimal.max(0, new Decimal(homePrice || 0));
+      const decRent = Decimal.max(0, new Decimal(rent || 0));
+      const decRate = Decimal.max(0, new Decimal(rate || 0)).div(100).div(12);
+      const decDownPercent = Decimal.min(1, Decimal.max(0, new Decimal(downPercent || 0).div(100)));
       
       const downPayment = decPrice.mul(decDownPercent);
       const principal = decPrice.sub(downPayment);
@@ -211,16 +234,16 @@ export default function RentVsBuy() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-8">
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.buyCost}</span>
-              <div className="text-3xl md:text-4xl font-headline text-blue-600" dir="ltr">{currencyFormat.format(results.buyTotal)}</div>
+              <div className="text-3xl md:text-4xl font-headline text-blue-400" dir="ltr">{currencyFormat.format(results.buyTotal)}</div>
             </div>
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.rentCost}</span>
-              <div className="text-3xl md:text-4xl font-headline text-rose-500" dir="ltr">{currencyFormat.format(results.rentTotal)}</div>
+              <div className="text-3xl md:text-4xl font-headline text-rose-400" dir="ltr">{currencyFormat.format(results.rentTotal)}</div>
             </div>
           </div>
           <div className="mt-6">
             <span className="inline-block px-4 py-2 rounded-full bg-stone-100 text-stone-800 text-sm font-bold tracking-wide">
-              {t.winner}: <span className={results.isBuyBetter ? 'text-blue-600' : 'text-rose-500'}>{results.isBuyBetter ? 'Buying' : 'Renting'}</span>
+              {t.winner}: <span className={results.isBuyBetter ? 'text-blue-700' : 'text-rose-600'}>{results.isBuyBetter ? t.buying : t.renting}</span>
             </span>
           </div>
         </div>

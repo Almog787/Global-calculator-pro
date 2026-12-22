@@ -158,6 +158,32 @@ const localDict = {
     chartBalance: 'الرصيد المتبقي',
     chartInterestPaid: 'الفوائد التراكمية',
     faqTitle: 'الأسئلة الشائعة حول سداد البطاقات الائتمانية',
+  },
+  ru: {
+    title: 'Калькулятор погашения кредитной карты',
+    subtitle: 'Узнайте, как быстро погасить долг по карте и снизить переплату по процентам',
+    description: 'Рассчитайте точный график погашения долга по кредитной карте, общую сумму процентов и экономию при досрочных платежах.',
+    modeFixedPayment: 'Фиксированный платеж',
+    modeTargetMonths: 'Целевой срок (месяцы)',
+    balance: 'Текущий долг по карте',
+    balanceDesc: 'Общая сумма задолженности по кредитной карте',
+    rate: 'Годовая ставка (APR %)',
+    rateDesc: 'Годовая процентная ставка по вашей кредитной карте',
+    payment: 'Ежемесячный платеж',
+    paymentDesc: 'Сумма, которую вы готовы вносить каждый месяц',
+    targetMonths: 'Желаемый срок погашения (мес.)',
+    targetMonthsDesc: 'За сколько месяцев вы хотите полностью закрыть долг',
+    extraPaymentOption: 'Ускоренное погашение (+50 в мес.)',
+    timeToPayoff: 'Срок до закрытия долга',
+    totalInterest: 'Итого процентов',
+    totalPayment: 'Общая сумма выплат',
+    monthlyRequired: 'Необходимый ежемесячный платеж',
+    interestSavingsWithExtra: 'Потенциальная экономия на процентах',
+    warningPaymentTooLow: 'Ежемесячный платеж слишком мал и не покрывает начисленные проценты. Долг будет расти.',
+    chartTitle: 'Остаток долга и накопленные проценты',
+    chartBalance: 'Остаток долга',
+    chartInterestPaid: 'Выплаченные проценты',
+    faqTitle: 'Частые вопросы о погашении кредитных карт',
   }
 };
 
@@ -186,8 +212,8 @@ export default function CreditCardPayoff() {
 
   const results = useMemo(() => {
     try {
-      const decBal = new Decimal(balance || 0);
-      const decRate = new Decimal(rate || 0).div(100).div(12);
+      const decBal = Decimal.max(0, new Decimal(balance || 0));
+      const decRate = Decimal.max(0, new Decimal(rate || 0)).div(100).div(12);
 
       if (decBal.isZero()) {
         return {
@@ -228,10 +254,10 @@ export default function CreditCardPayoff() {
       }
 
       // Fixed Monthly Payment mode
-      const decPay = new Decimal(payment || 0);
+      const decPay = Decimal.max(0, new Decimal(payment || 0));
       const monthlyInterest = decBal.mul(decRate);
 
-      if (decPay.lte(monthlyInterest) && !decRate.isZero()) {
+      if (decPay.lte(0) || decPay.lte(monthlyInterest)) {
         return {
           isValid: false,
           months: Infinity,
@@ -525,7 +551,7 @@ export default function CreditCardPayoff() {
                       <>
                         <CountUp to={results.months} duration={0.6} />
                         <span className="text-lg font-bold text-stone-400">
-                          {lang === 'he' ? 'חודשים' : 'Months'} ({Math.round((results.months / 12) * 10) / 10} yrs)
+                          {lang === 'he' ? 'חודשים' : lang === 'ru' ? 'мес.' : lang === 'es' ? 'meses' : lang === 'fr' ? 'mois' : lang === 'ar' ? 'شهر' : 'Months'} ({Math.round((results.months / 12) * 10) / 10} {lang === 'he' ? 'שנים' : lang === 'ru' ? 'л.' : 'yrs'})
                         </span>
                       </>
                     ) : (

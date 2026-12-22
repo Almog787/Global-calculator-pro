@@ -131,9 +131,9 @@ export default function DisclaimerNotice({
     >
       <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${item.iconColor}`} />
       <div className="space-y-1">
-        <h4 className="font-bold tracking-tight text-xs uppercase opacity-90">
+        <p className="font-bold tracking-tight text-xs uppercase opacity-90">
           {titleText}
-        </h4>
+        </p>
         <p className="opacity-95 leading-relaxed text-xs sm:text-xs">
           {bodyText}
         </p>

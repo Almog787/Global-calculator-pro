@@ -100,20 +100,37 @@ export default function DateDifference() {
   const [date1, setDate1] = useUrlState<string>('from', defaultDates.from);
   const [date2, setDate2] = useUrlState<string>('to', defaultDates.to);
 
-  const d1 = new Date(date1);
-  const d2 = new Date(date2);
-  
-  const diffTime = Math.abs(d2.getTime() - d1.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  
+  const parseUtcDate = (str: string): Date | null => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((str || '').trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]) - 1;
+    const d = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo || dt.getUTCDate() !== d) {
+      return null;
+    }
+    return dt;
+  };
+
+  const d1 = parseUtcDate(date1);
+  const d2 = parseUtcDate(date2);
+
+  let diffDays = 0;
   let businessDays = 0;
-  const curDate = new Date(Math.min(d1.getTime(), d2.getTime()));
-  const endDate = new Date(Math.max(d1.getTime(), d2.getTime()));
-  
-  while (curDate < endDate) {
-    const dayOfWeek = curDate.getDay();
-    if (dayOfWeek !== 0 && dayOfWeek !== 6) businessDays++;
-    curDate.setDate(curDate.getDate() + 1);
+
+  if (d1 && d2) {
+    const diffTime = Math.abs(d2.getTime() - d1.getTime());
+    diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+    const curDate = new Date(Math.min(d1.getTime(), d2.getTime()));
+    const endDate = new Date(Math.max(d1.getTime(), d2.getTime()));
+
+    while (curDate < endDate) {
+      const dayOfWeek = curDate.getUTCDay();
+      if (dayOfWeek !== 0 && dayOfWeek !== 6) businessDays++;
+      curDate.setUTCDate(curDate.getUTCDate() + 1);
+    }
   }
 
   return (

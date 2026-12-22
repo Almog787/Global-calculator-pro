@@ -66,6 +66,17 @@ const localDict = {
     tolls: 'رسوم المرور / تكاليف إضافية',
     totalCost: 'إجمالي تكلفة الرحلة',
     costPerPerson: 'التكلفة لكل شخص',
+  },
+  ru: {
+    title: 'Калькулятор разделения стоимости топлива',
+    description: 'Рассчитайте и разделите расходы на поездку поровну между всеми пассажирами.',
+    distance: 'Дистанция поездки',
+    fuelEfficiency: 'Расход топлива',
+    fuelPrice: 'Цена топлива',
+    passengers: 'Количество человек',
+    tolls: 'Платные дороги / доп. расходы',
+    totalCost: 'Общая стоимость поездки',
+    costPerPerson: 'Стоимость на человека',
   }
 };
 
@@ -85,11 +96,11 @@ export default function FuelSplit() {
 
   useEffect(() => {
     try {
-      const decDist = new Decimal(distance || 0);
-      const decEff = new Decimal(fuelEfficiency || 0);
-      const decPrice = new Decimal(fuelPrice || 0);
-      const decTolls = new Decimal(tolls || 0);
-      const decPass = new Decimal(Math.max(1, passengers || 1));
+      const decDist = Decimal.max(0, new Decimal(distance || 0));
+      const decEff = Decimal.max(0, new Decimal(fuelEfficiency || 0));
+      const decPrice = Decimal.max(0, new Decimal(fuelPrice || 0));
+      const decTolls = Decimal.max(0, new Decimal(tolls || 0));
+      const decPass = new Decimal(Math.max(1, Number(passengers) || 1));
 
       let fuelCost;
       if (system === 'metric') {
@@ -97,7 +108,7 @@ export default function FuelSplit() {
         fuelCost = decDist.div(100).mul(decEff).mul(decPrice);
       } else {
         // Distance(miles) / Efficiency(MPG) * Price(per Gallon)
-        if (decEff.isZero()) {
+        if (decEff.lte(0)) {
           fuelCost = new Decimal(0);
         } else {
           fuelCost = decDist.div(decEff).mul(decPrice);
@@ -125,7 +136,7 @@ export default function FuelSplit() {
   const chartData = {
     labels: ['Fuel Cost', t.tolls],
     datasets: [{
-      data: [results.fuelCost, tolls],
+      data: [results.fuelCost, Math.max(0, Number(tolls) || 0)],
       backgroundColor: ['#3b82f6', '#8b5cf6'],
       borderWidth: 0,
     }],
@@ -192,11 +203,11 @@ export default function FuelSplit() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-8">
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.costPerPerson}</span>
-              <div className="text-3xl md:text-4xl font-headline text-blue-600" dir="ltr">{currencyFormat.format(results.costPerPerson)}</div>
+              <div className="text-3xl md:text-4xl font-headline text-blue-400" dir="ltr">{currencyFormat.format(results.costPerPerson)}</div>
             </div>
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.totalCost}</span>
-              <div className="text-xl md:text-2xl font-black text-stone-900" dir="ltr">{currencyFormat.format(results.totalCost)}</div>
+              <div className="text-xl md:text-2xl font-black text-white" dir="ltr">{currencyFormat.format(results.totalCost)}</div>
             </div>
           </div>
         </div>

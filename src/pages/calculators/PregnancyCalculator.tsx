@@ -46,6 +46,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Primera Ecografía (Latido y Viabilidad)',
       fr: 'Première Échographie (Battement & Viabilité)',
       ar: 'أول فحص بالموجات فوق الصوتية (النبض والتأكد من الحمل)',
+      ru: 'Первое УЗИ (сердцебиение и локализация)',
     },
     desc: {
       he: 'בדיקת אולטרסאונד ראשונית לווידוא שק הריון תוך-רחמי, קיום דופק עוברי וקביעת גיל הריון מדויק.',
@@ -53,6 +54,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Ecografía para confirmar implantación intrauterina, latido cardíaco y fecha probable de parto.',
       fr: 'Échographie pour confirmer l\'implantation utérine, l\'activité cardiaque et la datation précise.',
       ar: 'فحص بالسونار للتأكد من وجود كيس الحمل داخل الرحم وسماع نبض الجنين وتحديد العمر بدقة.',
+      ru: 'Первичное УЗИ для подтверждения маточной беременности, сердцебиения плода и точного срока.',
     },
     category: 'ultrasound',
   },
@@ -66,6 +68,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Translucencia Nucal y Cribado del 1er Trimestre',
       fr: 'Clarté Nucale et Dépistage du 1er Trimestre',
       ar: 'فحص قياس شفافية عظم الرقبة ومسح الثلث الأول',
+      ru: 'Скрининг 1-го триместра и ТВП',
     },
     desc: {
       he: 'מדידת עובי הנוזל בעורף העובר ושילוב בדיקת דם (PAPP-A ו-HCG) להערכת סיכון לתסמונת דאון ומומים כרומוזומליים.',
@@ -73,6 +76,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Medición ecográfica del pliegue nucal junto a análisis de sangre para evaluar riesgos cromosómicos.',
       fr: 'Mesure de l\'épaisseur de la clarté nucale combinée à une prise de sang pour évaluer le risque de trisomie.',
       ar: 'قياس سمك السائل خلف رقبة الجنين مع فحص دم لتحديد احتمالية وجود متلازمة داون واضطرابات الكروموسومات.',
+      ru: 'Измерение воротникового пространства на УЗИ в сочетании с анализом крови для оценки хромосомных рисков.',
     },
     category: 'screening',
   },
@@ -86,6 +90,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Ecografía Morfológica Temprana',
       fr: 'Échographie Morphologique Précoce',
       ar: 'المسح التشريحي المبكر للأعضاء',
+      ru: 'Ранний анатомический скрининг (УЗИ)',
     },
     desc: {
       he: 'בדיקת אולטרסאונד מפורטת לבדיקת התפתחות ראשונית של איברי העובר (מוח, לב, כליות, גפיים ועמוד שדרה).',
@@ -93,6 +98,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Evaluación ecográfica detallada para comprobar la formación de órganos principales y extremidades.',
       fr: 'Examen morphologique approfondi pour vérifier la formation des organes vitaux et des membres.',
       ar: 'فحص تفصيلي بالسونار للتحقق من التطور الأولي لأعضاء الجنين الحيوية والأطراف.',
+      ru: 'Подробное УЗИ для оценки раннего формирования жизненно важных органов и конечностей плода.',
     },
     category: 'ultrasound',
   },
@@ -106,6 +112,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Cribado Cuádruple / Alfa-fetoproteína',
       fr: 'Marqueurs Sériques du 2e Trimestre (AFP)',
       ar: 'فحص ألفا فيتو بروتين (المسح الرباعي)',
+      ru: 'Биохимический скрининг (АФП / 2-й триместр)',
     },
     desc: {
       he: 'בדיקת דם סטטיסטית הבודקת סיכון למומים במערכת העצבים המרכזית (מוח ועמוד שדרה) ותסמונת דאון.',
@@ -113,6 +120,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Análisis de sangre para evaluar el riesgo de anomalías cromosómicas y defectos del tubo neural.',
       fr: 'Prise de sang mesurant les protéines placentaires pour évaluer les risques d\'anomalies génétiques.',
       ar: 'فحص دم لقياس بروتينات الأم لتقييم احتمالية عيوب الأنبوب العصبي واضطرابات الجينات.',
+      ru: 'Анализ крови на белки плаценты для оценки риска дефектов нервной трубки и генетических аномалий.',
     },
     category: 'screening',
   },
@@ -126,6 +134,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Ecografía Morfológica de la Semana 20',
       fr: 'Échographie Morphologique du 2e Trimestre',
       ar: 'المسح التفصيلي لأعضاء الجنين في منتصف الحمل',
+      ru: 'Детальное УЗИ анатомии плода (20–24 нед.)',
     },
     desc: {
       he: 'סקירה יסודית ומעמיקה של כל איברי ומערכות העובר, מיקום השליה וכמות מי השפיר. שיא ההתרגשות לצפייה בתווי הפנים.',
@@ -133,6 +142,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Estudio exhaustivo de todos los órganos internos, corazón, cerebro, columna vertebral y placenta.',
       fr: 'Examen morphologique complet des organes, des cavités cardiaques, du cerveau et du placenta.',
       ar: 'فحص شامل ودقيق لكافة أعضاء الجنين، حجرات القلب، الدماغ، العمود الفقري وموقع المشيمة.',
+      ru: 'Углубленное исследование внутренних органов, структур мозга, камер сердца, позвоночника и плаценты.',
     },
     category: 'ultrasound',
   },
@@ -146,6 +156,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Prueba de Tolerancia a la Glucosa (O\'Sullivan)',
       fr: 'Test de Dépistage du Diabète Gestationnel',
       ar: 'فحص سكر الحمل (تحمل الجلوكوز 50 جم)',
+      ru: 'Глюкозотолерантный тест (ГТТ) и общий анализ крови',
     },
     desc: {
       he: 'בדיקת סקירה לאיתור סוכרת הריון וספירת דם לבדיקת המוגלובין ורמות ברזל אצל האם.',
@@ -153,6 +164,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Prueba para detectar diabetes gestacional y análisis de sangre para prevenir la anemia.',
       fr: 'Dépistage systématique du diabète gestationnel et contrôle de la numération sanguine (fer/hémoglobine).',
       ar: 'فحص روتيني للكشف عن سكري الحمل وفحص دم للكشف عن فقر الدم ونقص الحديد.',
+      ru: 'Скрининг на гестационный диабет и контроль уровня гемоглобина и железа у матери.',
     },
     category: 'routine',
   },
@@ -166,6 +178,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Control de Crecimiento Fetal y Revisión Prenatal',
       fr: 'Échographie du 3e Trimestre et Suivi de Routine',
       ar: 'متابعة نمو ووزن الجنين والفحص الدوري',
+      ru: 'УЗИ роста плода (3-й триместр) и плановый осмотр',
     },
     desc: {
       he: 'אולטרסאונד שגרתי להערכת משקל, קצב גדילה וזרימות דם, לצד מידע כללי על מעקבים מומלצים בהריון לפי הנחיות הרופא המטפל.',
@@ -173,6 +186,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Ecografía de rutina para evaluar percentil de peso y líquido amniótico junto al control prenatal con su médico.',
       fr: 'Échographie de contrôle de croissance et consultation prénatale de routine avec votre praticien.',
       ar: 'فحص بالسونار لتقدير وزن الجنين ونموه ومراجعة الفحوصات الروتينية مع الطبيب المعالج.',
+      ru: 'Плановое УЗИ для оценки роста плода и объема вод совместно с регулярным наблюдением у врача.',
     },
     category: 'routine',
   },
@@ -186,6 +200,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Cultivo de Estreptococo del Grupo B (GBS)',
       fr: 'Dépistage du Streptocoque B (Prélèvement Vaginal)',
       ar: 'مسحة بكتيريا المكورات العقدية (GBS)',
+      ru: 'Мазок на стрептококк группы B (GBS)',
     },
     desc: {
       he: 'משטח נרתיקי שגרתי לבדיקת נשאות חיידק ה-GBS. במידה וחיובי, יינתן אנטיביוטיקה בלידה להגנה על התינוק.',
@@ -193,6 +208,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Frotis de rutina para detectar estreptococo del grupo B y prevenir infecciones perinatales en el parto.',
       fr: 'Prélèvement vaginal de routine pour prévenir la transmission néonatale lors de l\'accouchement.',
       ar: 'مسحة روتينية للكشف عن بكتيريا GBS لتحديد الحاجة لمضاد حيوي وقائي أثناء المخاض.',
+      ru: 'Плановый мазок для выявления стрептококка группы B и профилактики осложнений в родах.',
     },
     category: 'routine',
   },
@@ -206,6 +222,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Embarazo a Término Completo y Preparto',
       fr: 'Grossesse à Terme et Préparation à l\'Accouchement',
       ar: 'اكتمال نمو الجنين (Full Term) والاستعداد للولادة',
+      ru: 'Доношенный срок (Full Term) и подготовка к родам',
     },
     desc: {
       he: 'העובר בשל לחלוטין לחיים בחוץ! מעקב תנועות עובר סדיר, בדיקת מוכנות צוואר הרחם ואריזת תיק לידה.',
@@ -213,6 +230,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: '¡El bebé está listo para nacer! Monitoreo de movimientos fetales y preparación de la bolsa del hospital.',
       fr: 'Le bébé est prêt ! Surveillance active des mouvements fœtaux, contractions et départ pour la maternité.',
       ar: 'الجنين مكتمل النمو تماماً وجاهز للولادة! مراقبة حركة الجنين وعلامات المخاض وتجهيز حقيبة الولادة.',
+      ru: 'Малыш полностью сформирован! Контроль шевелений, предвестников родов и подготовка сумки в роддом.',
     },
     category: 'birth',
   },
@@ -226,6 +244,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Monitoreo de Embarazo Post-Término (NST)',
       fr: 'Surveillance de Dépassement de Terme (Monitoring)',
       ar: 'متابعة ما بعد الموعد المحدد (تخطيط الجنين والمراقبة)',
+      ru: 'Мониторинг после 40-й недели (КТГ и УЗИ)',
     },
     desc: {
       he: 'בדיקות מוניטור עוברי ואולטרסאונד כל 2-3 ימים לווידוא תפקוד השליה, כמות מי שפיר וחיוניות העובר.',
@@ -233,6 +252,7 @@ const PRENATAL_MILESTONES: PrenatalMilestone[] = [
       es: 'Monitorización cardiotocográfica y ecografía cada 48-72h para asegurar el bienestar fetal.',
       fr: 'Enregistrement du rythme cardiaque fœtal (RCF) et échographie tous les 2 jours pour s\'assurer du bien-être.',
       ar: 'متابعة دورية بتخطيط قلب الجنين والسونار كل يومين إلى ثلاثة للتأكد من سلامة الجنين والمشيمة.',
+      ru: 'Кардиотокография (КТГ) и УЗИ каждые 2–3 дня для контроля состояния плода и плаценты.',
     },
     category: 'birth',
   },
@@ -279,6 +299,7 @@ export default function PregnancyCalculator() {
         es: 'Calculadora de Semanas de Embarazo y Fecha de Parto',
         fr: 'Calculateur de Grossesse et Date d\'Accouchement',
         ar: 'حاسبة أسابيع الحمل وموعد الولادة المتوقع',
+        ru: 'Калькулятор беременности и ПДР',
       },
       subtitle: {
         he: 'חישוב שבוע הריון מדויק, תאריך לידה משוער, טרימסטר נוכחי, ואבני דרך מרכזיות של התפתחות העובר',
@@ -286,6 +307,7 @@ export default function PregnancyCalculator() {
         es: 'Calcula semanas de gestación, fecha probable de parto, trimestre e hitos de desarrollo del bebé',
         fr: 'Calculez votre terme exact, la date prévue d\'accouchement, le trimestre et les étapes fœtales',
         ar: 'احسبي أسبوع الحمل الدقيق، موعد الولادة المتوقع، الثلث الحالي ومراحل نمو الجنين خطوة بخطوة',
+        ru: 'Точный расчет срока беременности, предполагаемой даты родов (ПДР), триместра и этапов развития',
       },
       methodLmp: {
         he: 'וסת אחרונה (LMP)',
@@ -293,6 +315,7 @@ export default function PregnancyCalculator() {
         es: 'Última Regla (FUM)',
         fr: 'Dernières Règles',
         ar: 'آخر دورة شهرية',
+        ru: 'Последняя менструация',
       },
       methodConception: {
         he: 'יום הביוץ / הפריה',
@@ -300,6 +323,7 @@ export default function PregnancyCalculator() {
         es: 'Concepción / Ovulación',
         fr: 'Date de Conception',
         ar: 'تاريخ الإخصاب / التبويض',
+        ru: 'Зачатие / Овуляция',
       },
       methodDueDate: {
         he: 'תאריך לידה ידוע',
@@ -307,6 +331,7 @@ export default function PregnancyCalculator() {
         es: 'Fecha de Parto Conocida',
         fr: 'Date Prévue d\'Accouchement',
         ar: 'موعد ولادة محدد مسبقاً',
+        ru: 'Известная ПДР',
       },
       methodIvf3: {
         he: 'החזרת עוברים (יום 3)',
@@ -314,6 +339,7 @@ export default function PregnancyCalculator() {
         es: 'FIV (Transferencia Día 3)',
         fr: 'FIV (Transfert J3)',
         ar: 'أطفال أنابيب (نقل يوم 3)',
+        ru: 'ЭКО (перенос 3-й день)',
       },
       methodIvf5: {
         he: 'החזרת בלסטוציסט (יום 5)',
@@ -321,6 +347,7 @@ export default function PregnancyCalculator() {
         es: 'FIV (Blastocisto Día 5)',
         fr: 'FIV (Blastocyste J5)',
         ar: 'أطفال أنابيب (بلستوسست يوم 5)',
+        ru: 'ЭКО (бластоциста 5-й день)',
       },
       dateLabelLmp: {
         he: 'תאריך היום הראשון של הווסת האחרונה:',
@@ -328,6 +355,7 @@ export default function PregnancyCalculator() {
         es: 'Primer día de tu última menstruación:',
         fr: 'Premier jour de vos dernières règles :',
         ar: 'أول يوم من آخر دورة شهرية:',
+        ru: 'Первый день последней менструации:',
       },
       dateLabelConception: {
         he: 'תאריך קיום הביוץ או ההפריה המשוערת:',
@@ -335,6 +363,7 @@ export default function PregnancyCalculator() {
         es: 'Fecha estimada de concepción u ovulación:',
         fr: 'Date estimée de la conception ou ovulation :',
         ar: 'تاريخ التبويض أو الإخصاب التقديري:',
+        ru: 'Предполагаемая дата зачатия или овуляции:',
       },
       dateLabelDueDate: {
         he: 'תאריך הלידה המשוער שנקבע לך (EDD):',
@@ -342,6 +371,7 @@ export default function PregnancyCalculator() {
         es: 'Tu fecha estimada de parto (FPP):',
         fr: 'Votre date présumée d\'accouchement :',
         ar: 'موعد الولادة المتوقع المحدد لكِ:',
+        ru: 'Ваша предполагаемая дата родов (ПДР):',
       },
       dateLabelIvf: {
         he: 'תאריך החזרת העובר לרחם:',
@@ -349,6 +379,7 @@ export default function PregnancyCalculator() {
         es: 'Fecha de transferencia embrionaria:',
         fr: 'Date du transfert d\'embryon :',
         ar: 'تاريخ نقل الأجنة إلى الرحم:',
+        ru: 'Дата переноса эмбриона:',
       },
       cycleLengthLabel: {
         he: 'אורך מחזור ממוצע (בימים):',
@@ -356,6 +387,7 @@ export default function PregnancyCalculator() {
         es: 'Duración media del ciclo (días):',
         fr: 'Durée moyenne du cycle (jours) :',
         ar: 'متوسط طول الدورة الشهرية (بالأيام):',
+        ru: 'Средняя длина цикла (дней):',
       },
       cycleNote: {
         he: 'מחזור סטנדרטי הוא 28 ימים. אם המחזור שלך ארוך או קצר יותר, מועד הביוץ מתעדכן בהתאם.',
@@ -363,6 +395,7 @@ export default function PregnancyCalculator() {
         es: 'El ciclo estándar es de 28 días. La ovulación se ajusta según la duración del ciclo.',
         fr: 'Le cycle standard est de 28 jours. L\'ovulation s\'adapte à la durée de votre cycle.',
         ar: 'الدورة الطبيعية 28 يوماً، ويتم تعديل موعد التبويض تلقائياً للدورات الأقصر أو الأطول.',
+        ru: 'Стандартный цикл — 28 дней. Овуляция сдвигается автоматически при более коротком или длинном цикле.',
       },
       dueDateTitle: {
         he: 'תאריך לידה משוער (EDD)',
@@ -370,6 +403,7 @@ export default function PregnancyCalculator() {
         es: 'Fecha Probable de Parto',
         fr: 'Date Prévue d\'Accouchement',
         ar: 'موعد الولادة المتوقع',
+        ru: 'Предполагаемая дата родов',
       },
       gestationalAgeTitle: {
         he: 'גיל ההריון המדויק',
@@ -377,6 +411,7 @@ export default function PregnancyCalculator() {
         es: 'Edad Gestacional Exacta',
         fr: 'Âge Gestationnel Précis',
         ar: 'عمر الحمل الدقيق',
+        ru: 'Точный срок беременности',
       },
       trimesterTitle: {
         he: 'טרימסטר נוכחי',
@@ -384,6 +419,7 @@ export default function PregnancyCalculator() {
         es: 'Trimestre Actual',
         fr: 'Trimestre Actuel',
         ar: 'الثلث الحالي',
+        ru: 'Текущий триместр',
       },
       progressTitle: {
         he: 'התקדמות ההריון',
@@ -391,6 +427,7 @@ export default function PregnancyCalculator() {
         es: 'Progreso del Embarazo',
         fr: 'Progression de la Grossesse',
         ar: 'نسبة اكتمال الحمل',
+        ru: 'Прогресс беременности',
       },
       weeks: {
         he: 'שבועות',
@@ -398,6 +435,7 @@ export default function PregnancyCalculator() {
         es: 'Semanas',
         fr: 'Semaines',
         ar: 'أسابيع',
+        ru: 'Нед.',
       },
       week: {
         he: 'שבוע',
@@ -405,6 +443,7 @@ export default function PregnancyCalculator() {
         es: 'Semana',
         fr: 'Semaine',
         ar: 'أسبوع',
+        ru: 'Неделя',
       },
       days: {
         he: 'ימים',
@@ -412,6 +451,7 @@ export default function PregnancyCalculator() {
         es: 'Días',
         fr: 'Jours',
         ar: 'أيام',
+        ru: 'Дн.',
       },
       daysLeft: {
         he: 'ימים נותרו',
@@ -419,6 +459,7 @@ export default function PregnancyCalculator() {
         es: 'días restantes',
         fr: 'jours restants',
         ar: 'يوماً متبقياً',
+        ru: 'дней осталось',
       },
       daysElapsed: {
         he: 'ימים חלפו מתוך 280',
@@ -426,6 +467,7 @@ export default function PregnancyCalculator() {
         es: 'días transcurridos de 280',
         fr: 'jours écoulés sur 280',
         ar: 'يوماً انقضى من 280',
+        ru: 'дней пройдено из 280',
       },
       trimester1: {
         he: 'שליש ראשון (שבועות 1–13)',
@@ -433,6 +475,7 @@ export default function PregnancyCalculator() {
         es: '1er Trimestre (Semanas 1–13)',
         fr: '1er Trimestre (Semaines 1–13)',
         ar: 'الثلث الأول (الأسابيع 1-13)',
+        ru: '1-й триместр (недели 1–13)',
       },
       trimester2: {
         he: 'שליש שני (שבועות 14–27)',
@@ -440,6 +483,7 @@ export default function PregnancyCalculator() {
         es: '2º Trimestre (Semanas 14–27)',
         fr: '2e Trimestre (Semaines 14–27)',
         ar: 'الثلث الثاني (الأسابيع 14-27)',
+        ru: '2-й триместр (недели 14–27)',
       },
       trimester3: {
         he: 'שליש שלישי (שבועות 28–40+)',
@@ -447,6 +491,7 @@ export default function PregnancyCalculator() {
         es: '3er Trimestre (Semanas 28–40+)',
         fr: '3e Trimestre (Semaines 28–40+)',
         ar: 'الثلث الثالث (الأسابيع 28-40+)',
+        ru: '3-й триместр (недели 28–40+)',
       },
       babySizeHeading: {
         he: 'התפתחות העובר והשוואה לפרי / ירק',
@@ -454,6 +499,7 @@ export default function PregnancyCalculator() {
         es: 'Desarrollo Fetal y Comparación de Tamaño',
         fr: 'Développement Fœtal & Comparaison de Taille',
         ar: 'تطور الجنين ومقارنة الحجم بفواكه وخضروات',
+        ru: 'Развитие плода и сравнение размера',
       },
       sizeOf: {
         he: 'השבוע העובר שלך בגודל של:',
@@ -461,6 +507,7 @@ export default function PregnancyCalculator() {
         es: 'Esta semana tu bebé tiene el tamaño de:',
         fr: 'Cette semaine votre bébé a la taille d\'un(e) :',
         ar: 'هذا الأسبوع حجم جنينك يعادل:',
+        ru: 'На этой неделе малыш размером с:',
       },
       estLength: {
         he: 'אורך משוער:',
@@ -468,6 +515,7 @@ export default function PregnancyCalculator() {
         es: 'Longitud Estimada:',
         fr: 'Taille Estimée :',
         ar: 'الطول التقديري:',
+        ru: 'Прим. длина:',
       },
       estWeight: {
         he: 'משקל משוער:',
@@ -475,6 +523,7 @@ export default function PregnancyCalculator() {
         es: 'Peso Estimado:',
         fr: 'Poids Estimé :',
         ar: 'الوزن التقديري:',
+        ru: 'Прим. вес:',
       },
       zodiacHeading: {
         he: 'מזל אסטרולוגי צפוי של התינוק:',
@@ -482,6 +531,7 @@ export default function PregnancyCalculator() {
         es: 'Signo Zodiacal Esperado del Bebé:',
         fr: 'Signe Astrologique Prévu du Bébé :',
         ar: 'البرج الفلكي المتوقع للمولود:',
+        ru: 'Предполагаемый знак зодиака:',
       },
       fullTermNotice: {
         he: 'הריון במועד מלא (Full Term) – הלידה יכולה להתרחש בכל רגע!',
@@ -489,13 +539,15 @@ export default function PregnancyCalculator() {
         es: '¡Término Completo Alcanzado! El parto puede comenzar en cualquier momento.',
         fr: 'Terme Atteint ! Le travail peut se déclencher à tout moment.',
         ar: 'حمل مكتمل المدة! يمكن أن تحدث الولادة بأمان في أي لحظة.',
+        ru: 'Доношенный срок — роды могут начаться в любой день!',
       },
       milestonesHeading: {
         he: 'לוח בדיקות מעקב ואבני דרך רפואיות',
         en: 'Clinical Prenatal Screenings & Milestones Schedule',
         es: 'Calendario de Pruebas Prenatales y Controles Médicos',
         fr: 'Calendrier des Examens Médicaux et Échographies',
-        ar: 'جدול الفحوصات الطبية ومواعيد المتابعة الدورية',
+        ar: 'جدول الفحوصات الطبية ومواعيد المتابعة الدورية',
+        ru: 'График скринингов и медицинских обследований',
       },
       milestonesSubtitle: {
         he: 'תאריכים מותאמים אישית לשבועות ההריון שלך לפי המלצות משרד הבריאות והאיגוד הגינקולוגי',
@@ -503,6 +555,7 @@ export default function PregnancyCalculator() {
         es: 'Fechas personalizadas para tus análisis y ecografías según tu semana de embarazo',
         fr: 'Dates cibles personnalisées pour vos consultations et échographies selon votre terme',
         ar: 'تواريخ مخصصة لجميع الفحوصات والسونار حسب أسابيع حملكِ الفعلية',
+        ru: 'Индивидуальные ориентировочные даты всех обследований по неделям беременности',
       },
       statusCompleted: {
         he: 'הושלם',
@@ -510,6 +563,7 @@ export default function PregnancyCalculator() {
         es: 'Completado',
         fr: 'Effectué',
         ar: 'مكتمل',
+        ru: 'Пройдено',
       },
       statusCurrent: {
         he: 'השבוע / הקרוב ביותר',
@@ -517,6 +571,7 @@ export default function PregnancyCalculator() {
         es: 'Actual / Próximo',
         fr: 'En cours / Prochain',
         ar: 'حالي / وشيك',
+        ru: 'Текущий / Скоро',
       },
       statusFuture: {
         he: 'עתידי',
@@ -524,6 +579,7 @@ export default function PregnancyCalculator() {
         es: 'Próximamente',
         fr: 'À venir',
         ar: 'قادم لاحقاً',
+        ru: 'В будущем',
       },
       copySummary: {
         he: 'העתק סיכום הריון',
@@ -531,6 +587,7 @@ export default function PregnancyCalculator() {
         es: 'Copiar Resumen de Embarazo',
         fr: 'Copier le Résumé de Grossesse',
         ar: 'نسخ ملخص بيانات الحمل',
+        ru: 'Скопировать сводку',
       },
       copiedNotice: {
         he: 'הסיכום הועתק בהצלחה ללוח!',
@@ -538,6 +595,7 @@ export default function PregnancyCalculator() {
         es: '¡Resumen copiado al portapapeles!',
         fr: 'Résumé copié dans le presse-papier !',
         ar: 'تم نسخ الملخص إلى الحافظة بنجاح!',
+        ru: 'Сводка скопирована в буфер обмена!',
       },
       filterAll: {
         he: 'כל הבדיקות',
@@ -545,6 +603,7 @@ export default function PregnancyCalculator() {
         es: 'Todos los Controles',
         fr: 'Tous les Examens',
         ar: 'كافة الفحوصات',
+        ru: 'Все обследования',
       },
       filterUpcoming: {
         he: 'בדיקות קרובות ועתידיות',
@@ -552,6 +611,7 @@ export default function PregnancyCalculator() {
         es: 'Próximas Pruebas',
         fr: 'Examens à Venir',
         ar: 'الفحوصات القادمة',
+        ru: 'Предстоящие',
       },
       filterCompleted: {
         he: 'בדיקות שכבר עברו',
@@ -559,6 +619,7 @@ export default function PregnancyCalculator() {
         es: 'Pruebas Pasadas',
         fr: 'Examens Passés',
         ar: 'الفحوصات السابقة',
+        ru: 'Прошедшие',
       },
       showMore: {
         he: 'הצג את כל הבדיקות והטיימליין המלא',
@@ -566,6 +627,7 @@ export default function PregnancyCalculator() {
         es: 'Ver calendario médico completo',
         fr: 'Afficher le calendrier complet',
         ar: 'عرض الجدول الطبي كاملاً',
+        ru: 'Показать весь график',
       },
       showLess: {
         he: 'הצג פחות',
@@ -573,6 +635,7 @@ export default function PregnancyCalculator() {
         es: 'Mostrar menos',
         fr: 'Afficher moins',
         ar: 'عرض أقل',
+        ru: 'Свернуть',
       },
       monthNumber: {
         he: 'חודש הריון',
@@ -580,6 +643,7 @@ export default function PregnancyCalculator() {
         es: 'Mes de Embarazo',
         fr: 'Mois de Grossesse',
         ar: 'شهر الحمل',
+        ru: 'Месяц беременности',
       },
       conceptionDateLabel: {
         he: 'תאריך הפריה משוער:',
@@ -587,6 +651,7 @@ export default function PregnancyCalculator() {
         es: 'Fecha Estimada de Concepción:',
         fr: 'Date Présumée de Fécondation :',
         ar: 'تاريخ الإخصاب التقديري:',
+        ru: 'Прим. дата зачатия:',
       },
       presetTitle: {
         he: 'בדיקה מהירה לפי שלב:',
@@ -594,7 +659,184 @@ export default function PregnancyCalculator() {
         es: 'Ejemplos rápidos:',
         fr: 'Exemples rapides :',
         ar: 'أمثلة سريعة جاهزة:',
-      }
+        ru: 'Быстрые примеры:',
+      },
+      selectMethodLabel: {
+        he: 'בחר שיטת חישוב:',
+        en: 'Select Calculation Method:',
+        es: 'Selecciona el método de cálculo:',
+        fr: 'Choisissez la méthode de calcul :',
+        ar: 'اختر طريقة الحساب:',
+        ru: 'Выберите метод расчета:',
+      },
+      ivfShortLabel: {
+        he: 'IVF / החזרת עוברים',
+        en: 'IVF / Transfer',
+        es: 'FIV / Transferencia',
+        fr: 'FIV / Transfert',
+        ar: 'أطفال أنابيب / نقل',
+        ru: 'ЭКО / Перенос',
+      },
+      transferTypeLabel: {
+        he: 'סוג החזרת עובר:',
+        en: 'Transfer Type:',
+        es: 'Tipo de transferencia:',
+        fr: 'Type de transfert :',
+        ar: 'نوع نقل الأجنة:',
+        ru: 'Тип переноса:',
+      },
+      cycleShortLabel: {
+        he: 'קצר',
+        en: 'Short',
+        es: 'Corto',
+        fr: 'Court',
+        ar: 'قصير',
+        ru: 'Короткий',
+      },
+      cycleStandardLabel: {
+        he: 'ממוצע',
+        en: 'Standard',
+        es: 'Estándar',
+        fr: 'Standard',
+        ar: 'قياسي',
+        ru: 'Стандартный',
+      },
+      cycleLongLabel: {
+        he: 'ארוך',
+        en: 'Long',
+        es: 'Largo',
+        fr: 'Long',
+        ar: 'طويل',
+        ru: 'Длинный',
+      },
+      presetW8: {
+        he: 'שבוע 8 (שליש 1)',
+        en: 'Week 8 (1st Tri)',
+        es: 'Semana 8 (1er Trim.)',
+        fr: 'Semaine 8 (1er Trim.)',
+        ar: 'الأسبوع 8 (الثلث 1)',
+        ru: '8 недель (1 трим.)',
+      },
+      presetW20: {
+        he: 'שבוע 20 (חצי דרך)',
+        en: 'Week 20 (Halfway)',
+        es: 'Semana 20 (Mitad)',
+        fr: 'Semaine 20 (Mi-parcours)',
+        ar: 'الأسبوع 20 (منتصف الحمل)',
+        ru: '20 недель (середина)',
+      },
+      presetW28: {
+        he: 'שבוע 28 (שליש 3)',
+        en: 'Week 28 (3rd Tri)',
+        es: 'Semana 28 (3er Trim.)',
+        fr: 'Semaine 28 (3e Trim.)',
+        ar: 'الأسبوع 28 (الثلث 3)',
+        ru: '28 недель (3 трим.)',
+      },
+      presetW38: {
+        he: 'שבוע 38 (מועד מלא)',
+        en: 'Week 38 (Full Term)',
+        es: 'Semana 38 (A término)',
+        fr: 'Semaine 38 (À terme)',
+        ar: 'الأسبوع 38 (مكتمل)',
+        ru: '38 недель (доношенный)',
+      },
+      trimesterWord: {
+        he: 'שליש',
+        en: 'Trimester',
+        es: 'Trimestre',
+        fr: 'Trimestre',
+        ar: 'الثلث',
+        ru: 'Триместр',
+      },
+      fullTermBadge: {
+        he: 'מועד מלא',
+        en: 'Full Term',
+        es: 'A término',
+        fr: 'À terme',
+        ar: 'مكتمل المدة',
+        ru: 'Доношенная',
+      },
+      dueDateReachedLabel: {
+        he: 'תאריך הלידה הגיע',
+        en: 'Due date reached',
+        es: 'Fecha de parto alcanzada',
+        fr: 'Terme atteint',
+        ar: 'تم الوصول لموعد الولادة',
+        ru: 'ПДР наступила',
+      },
+      trimesterTimelineTitle: {
+        he: 'ציר זמן טרימסטרים של ההריון',
+        en: 'Pregnancy Trimester Visual Progress',
+        es: 'Progreso Visual de los Trimestres',
+        fr: 'Progression Visuelle des Trimestres',
+        ar: 'المخطط الزمني لأثلاث الحمل',
+        ru: 'Визуальная шкала триместров',
+      },
+      tri1Short: {
+        he: 'שליש 1',
+        en: '1st Trimester',
+        es: '1er Trimestre',
+        fr: '1er Trimestre',
+        ar: 'الثلث 1',
+        ru: '1-й триместр',
+      },
+      tri1Weeks: {
+        he: 'שבועות 1–13',
+        en: 'Weeks 1–13',
+        es: 'Semanas 1–13',
+        fr: 'Semaines 1–13',
+        ar: 'الأسابيع 1–13',
+        ru: 'Недели 1–13',
+      },
+      tri2Short: {
+        he: 'שליש 2',
+        en: '2nd Trimester',
+        es: '2º Trimestre',
+        fr: '2e Trimestre',
+        ar: 'الثلث 2',
+        ru: '2-й триместр',
+      },
+      tri2Weeks: {
+        he: 'שבועות 14–27',
+        en: 'Weeks 14–27',
+        es: 'Semanas 14–27',
+        fr: 'Semaines 14–27',
+        ar: 'الأسابيع 14–27',
+        ru: 'Недели 14–27',
+      },
+      tri3Short: {
+        he: 'שליש 3',
+        en: '3rd Trimester',
+        es: '3er Trimestre',
+        fr: '3e Trimestre',
+        ar: 'الثلث 3',
+        ru: '3-й триместр',
+      },
+      tri3Weeks: {
+        he: 'שבועות 28–40+',
+        en: 'Weeks 28–40+',
+        es: 'Semanas 28–40+',
+        fr: 'Semaines 28–40+',
+        ar: 'الأسابيع 28–40+',
+        ru: 'Недели 28–40+',
+      },
+      weeklyMilestoneLabel: {
+        he: 'ציון דרך שבועי:',
+        en: 'Weekly Milestone:',
+        es: 'Hito semanal:',
+        fr: 'Étape hebdomadaire :',
+        ar: 'معلم أسبوعي:',
+        ru: 'Веха недели:',
+      },
+      faqHeading: {
+        he: 'שאלות ותשובות נפוצות על שבועות הריון ולידה',
+        en: 'Frequently Asked Questions about Pregnancy & Due Dates',
+        es: 'Preguntas Frecuentes sobre Embarazo y Fecha de Parto',
+        fr: 'Questions Fréquentes sur la Grossesse et l\'Accouchement',
+        ar: 'الأسئلة الشائعة حول الحمل وموعد الولادة',
+        ru: 'Частые вопросы о беременности и ПДР',
+      },
     };
 
     const curLang = lang in dict.title ? lang : 'en';
@@ -669,18 +911,18 @@ export default function PregnancyCalculator() {
 
   // Zodiac localized names & traits
   const zodiacMap: Record<string, { name: Record<string, string>; symbol: string }> = {
-    capricorn: { name: { he: 'גדי (Capricorn)', en: 'Capricorn ♑', es: 'Capricornio ♑', fr: 'Capricorne ♑', ar: 'الجدي ♑' }, symbol: '♑' },
-    aquarius: { name: { he: 'דלי (Aquarius)', en: 'Aquarius ♒', es: 'Acuario ♒', fr: 'Verseau ♒', ar: 'الدلو ♒' }, symbol: '♒' },
-    pisces: { name: { he: 'דגים (Pisces)', en: 'Pisces ♓', es: 'Piscis ♓', fr: 'Poissons ♓', ar: 'الحوت ♓' }, symbol: '♓' },
-    aries: { name: { he: 'טלה (Aries)', en: 'Aries ♈', es: 'Aries ♈', fr: 'Bélier ♈', ar: 'الحمل ♈' }, symbol: '♈' },
-    taurus: { name: { he: 'שור (Taurus)', en: 'Taurus ♉', es: 'Tauro ♉', fr: 'Taureau ♉', ar: 'الثور ♉' }, symbol: '♉' },
-    gemini: { name: { he: 'תאומים (Gemini)', en: 'Gemini ♊', es: 'Géminis ♊', fr: 'Gémeaux ♊', ar: 'الجوزاء ♊' }, symbol: '♊' },
-    cancer: { name: { he: 'סרטן (Cancer)', en: 'Cancer ♋', es: 'Cáncer ♋', fr: 'Cancer ♋', ar: 'السرطان ♋' }, symbol: '♋' },
-    leo: { name: { he: 'אריה (Leo)', en: 'Leo ♌', es: 'Leo ♌', fr: 'Lion ♌', ar: 'الأسد ♌' }, symbol: '♌' },
-    virgo: { name: { he: 'בתולה (Virgo)', en: 'Virgo ♍', es: 'Virgo ♍', fr: 'Vierge ♍', ar: 'العذراء ♍' }, symbol: '♍' },
-    libra: { name: { he: 'מאזניים (Libra)', en: 'Libra ♎', es: 'Libra ♎', fr: 'Balance ♎', ar: 'الميزان ♎' }, symbol: '♎' },
-    scorpio: { name: { he: 'עקרב (Scorpio)', en: 'Scorpio ♏', es: 'Escorpio ♏', fr: 'Scorpion ♏', ar: 'العقرب ♏' }, symbol: '♏' },
-    sagittarius: { name: { he: 'קשת (Sagittarius)', en: 'Sagittarius ♐', es: 'Sagitario ♐', fr: 'Sagittaire ♐', ar: 'القوس ♐' }, symbol: '♐' },
+    capricorn: { name: { he: 'גדי (Capricorn)', en: 'Capricorn ♑', es: 'Capricornio ♑', fr: 'Capricorne ♑', ar: 'الجدي ♑', ru: 'Козерог ♑' }, symbol: '♑' },
+    aquarius: { name: { he: 'דלי (Aquarius)', en: 'Aquarius ♒', es: 'Acuario ♒', fr: 'Verseau ♒', ar: 'الدلو ♒', ru: 'Водолей ♒' }, symbol: '♒' },
+    pisces: { name: { he: 'דגים (Pisces)', en: 'Pisces ♓', es: 'Piscis ♓', fr: 'Poissons ♓', ar: 'الحوت ♓', ru: 'Рыбы ♓' }, symbol: '♓' },
+    aries: { name: { he: 'טלה (Aries)', en: 'Aries ♈', es: 'Aries ♈', fr: 'Bélier ♈', ar: 'الحمل ♈', ru: 'Овен ♈' }, symbol: '♈' },
+    taurus: { name: { he: 'שור (Taurus)', en: 'Taurus ♉', es: 'Tauro ♉', fr: 'Taureau ♉', ar: 'الثور ♉', ru: 'Телец ♉' }, symbol: '♉' },
+    gemini: { name: { he: 'תאומים (Gemini)', en: 'Gemini ♊', es: 'Géminis ♊', fr: 'Gémeaux ♊', ar: 'الجوزاء ♊', ru: 'Близнецы ♊' }, symbol: '♊' },
+    cancer: { name: { he: 'סרטן (Cancer)', en: 'Cancer ♋', es: 'Cáncer ♋', fr: 'Cancer ♋', ar: 'السرطان ♋', ru: 'Рак ♋' }, symbol: '♋' },
+    leo: { name: { he: 'אריה (Leo)', en: 'Leo ♌', es: 'Leo ♌', fr: 'Lion ♌', ar: 'الأسد ♌', ru: 'Лев ♌' }, symbol: '♌' },
+    virgo: { name: { he: 'בתולה (Virgo)', en: 'Virgo ♍', es: 'Virgo ♍', fr: 'Vierge ♍', ar: 'العذراء ♍', ru: 'Дева ♍' }, symbol: '♍' },
+    libra: { name: { he: 'מאזניים (Libra)', en: 'Libra ♎', es: 'Libra ♎', fr: 'Balance ♎', ar: 'الميزان ♎', ru: 'Весы ♎' }, symbol: '♎' },
+    scorpio: { name: { he: 'עקרב (Scorpio)', en: 'Scorpio ♏', es: 'Escorpio ♏', fr: 'Scorpion ♏', ar: 'العقرب ♏', ru: 'Скорпион ♏' }, symbol: '♏' },
+    sagittarius: { name: { he: 'קשת (Sagittarius)', en: 'Sagittarius ♐', es: 'Sagitario ♐', fr: 'Sagittaire ♐', ar: 'القوس ♐', ru: 'Стрелец ♐' }, symbol: '♐' },
   };
 
   const babyZodiac = zodiacMap[calcResult.zodiacSign] || zodiacMap.sagittarius;
@@ -788,6 +1030,16 @@ export default function PregnancyCalculator() {
           a: 'حوالي 4% إلى 5% فقط يلدن في اليوم المتوقع بالضبط، بينما تحدث أكثر من 85% من الولادات بين الأسبوع 37 والأسبوع 41.',
         },
       ],
+      ru: [
+        {
+          q: 'Как калькулятор рассчитывает предполагаемую дату родов (ПДР)?',
+          a: 'Расчет основан на медицинском правиле Негеле: 280 дней (40 недель) от первого дня последней менструации. Если цикл короче или длиннее 28 дней, дата овуляции и ПДР корректируются автоматически.',
+        },
+        {
+          q: 'Какова вероятность родить точно в предполагаемую дату?',
+          a: 'Статистически около 4–5% детей рождаются точно в ПДР, однако более 85% родов происходят в нормальном интервале от 37 до 42 недель беременности.',
+        },
+      ],
     };
 
     const raw = questions[lang] || questions.en;
@@ -840,7 +1092,7 @@ export default function PregnancyCalculator() {
         {/* Method Selection Tabs */}
         <div>
           <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2.5">
-            {lang === 'he' ? 'בחר שיטת חישוב:' : 'Select Calculation Method:'}
+            {L.selectMethodLabel}
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button
@@ -892,7 +1144,7 @@ export default function PregnancyCalculator() {
               }`}
             >
               <Activity className="w-4 h-4" />
-              <span>IVF / {lang === 'he' ? 'החזרת עוברים' : 'Transfer'}</span>
+              <span>{L.ivfShortLabel}</span>
             </button>
           </div>
         </div>
@@ -901,7 +1153,7 @@ export default function PregnancyCalculator() {
         {(method === 'ivf_day5' || method === 'ivf_day3') && (
           <div className="flex items-center gap-3 p-3 bg-surface-container-low rounded-2xl border border-border-subtle">
             <span className="text-xs font-bold text-on-surface-variant">
-              {lang === 'he' ? 'סוג החזרת עובר:' : 'Transfer Type:'}
+              {L.transferTypeLabel}
             </span>
             <div className="flex gap-2">
               <button
@@ -967,9 +1219,9 @@ export default function PregnancyCalculator() {
               className="w-full accent-rose-600 dark:accent-rose-400 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] text-on-surface-variant font-medium">
-              <span>21 {L.days} ({lang === 'he' ? 'קצר' : 'Short'})</span>
-              <span>28 {L.days} ({lang === 'he' ? 'ממוצע' : 'Standard'})</span>
-              <span>40 {L.days} ({lang === 'he' ? 'ארוך' : 'Long'})</span>
+              <span>21 {L.days} ({L.cycleShortLabel})</span>
+              <span>28 {L.days} ({L.cycleStandardLabel})</span>
+              <span>40 {L.days} ({L.cycleLongLabel})</span>
             </div>
             <p className="text-xs text-on-surface-variant/80 mt-1">
               {L.cycleNote}
@@ -983,10 +1235,10 @@ export default function PregnancyCalculator() {
             {L.presetTitle}
           </span>
           {[
-            { label: lang === 'he' ? 'שבוע 8 (שליש 1)' : 'Week 8 (1st Tri)', weeks: 8 },
-            { label: lang === 'he' ? 'שבוע 20 (חצי דרך)' : 'Week 20 (Halfway)', weeks: 20 },
-            { label: lang === 'he' ? 'שבוע 28 (שליש 3)' : 'Week 28 (3rd Tri)', weeks: 28 },
-            { label: lang === 'he' ? 'שבוע 38 (מועד מלא)' : 'Week 38 (Full Term)', weeks: 38 },
+            { label: L.presetW8, weeks: 8 },
+            { label: L.presetW20, weeks: 20 },
+            { label: L.presetW28, weeks: 28 },
+            { label: L.presetW38, weeks: 38 },
           ].map((preset) => (
             <button
               key={preset.weeks}
@@ -1058,7 +1310,7 @@ export default function PregnancyCalculator() {
               <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-              {lang === 'he' ? `שליש ${calcResult.trimester}` : `Trimester ${calcResult.trimester}`}
+              {L.trimesterWord} {calcResult.trimester}
             </div>
             <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 mt-1">
               {calcResult.trimester === 1 && L.trimester1}
@@ -1069,7 +1321,7 @@ export default function PregnancyCalculator() {
           <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-on-surface-variant font-medium">
             {calcResult.isFullTerm ? (
               <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Full Term
+                <CheckCircle2 className="w-3.5 h-3.5" /> {L.fullTermBadge}
               </span>
             ) : (
               <span>{L.conceptionDateLabel} {calcResult.conceptionDate}</span>
@@ -1098,7 +1350,7 @@ export default function PregnancyCalculator() {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs text-on-surface-variant font-medium">
-            <span>{280 - calcResult.totalDaysPregnant > 0 ? `${280 - calcResult.totalDaysPregnant} ${L.daysLeft}` : 'Due date reached'}</span>
+            <span>{280 - calcResult.totalDaysPregnant > 0 ? `${280 - calcResult.totalDaysPregnant} ${L.daysLeft}` : L.dueDateReachedLabel}</span>
             <span className="font-bold">{calcResult.totalDaysPregnant} / 280</span>
           </div>
         </div>
@@ -1107,14 +1359,14 @@ export default function PregnancyCalculator() {
       {/* Trimester Timeline Visual Segment */}
       <section className="bg-surface rounded-3xl p-6 sm:p-8 border border-border-subtle shadow-xs space-y-4">
         <h2 className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
-          {lang === 'he' ? 'ציר זמן טרימסטרים של ההריון' : 'Pregnancy Trimester Visual Progress'}
+          {L.trimesterTimelineTitle}
         </h2>
 
         <div className="relative pt-2 pb-1">
           {/* Segmented Bar */}
           <div className="grid grid-cols-3 gap-1.5 h-4 w-full rounded-full overflow-hidden bg-surface-container-high p-0.5">
             {/* Tri 1: weeks 1-13 (13/40 = 32.5%) */}
-            <div className="relative h-full rounded-l-full overflow-hidden bg-surface-container-highest">
+            <div className="relative h-full rounded-s-full overflow-hidden bg-surface-container-highest">
               <div
                 className="h-full bg-emerald-500 transition-all duration-300"
                 style={{
@@ -1136,7 +1388,7 @@ export default function PregnancyCalculator() {
               />
             </div>
             {/* Tri 3: weeks 28-40 (13/40 = 32.5%) */}
-            <div className="relative h-full rounded-r-full overflow-hidden bg-surface-container-highest">
+            <div className="relative h-full rounded-e-full overflow-hidden bg-surface-container-highest">
               <div
                 className="h-full bg-purple-500 transition-all duration-300"
                 style={{
@@ -1153,16 +1405,16 @@ export default function PregnancyCalculator() {
           {/* Trimester Labels */}
           <div className="grid grid-cols-3 text-center text-xs mt-3 gap-2">
             <div className={`p-2 rounded-xl border ${calcResult.trimester === 1 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 text-emerald-800 dark:text-emerald-300 font-bold' : 'border-border-subtle text-on-surface-variant'}`}>
-              <div className="text-[11px] font-bold uppercase">{lang === 'he' ? 'שליש 1' : '1st Trimester'}</div>
-              <div className="text-[10px] opacity-80">{lang === 'he' ? 'שבועות 1–13' : 'Weeks 1–13'}</div>
+              <div className="text-[11px] font-bold uppercase">{L.tri1Short}</div>
+              <div className="text-[10px] opacity-80">{L.tri1Weeks}</div>
             </div>
             <div className={`p-2 rounded-xl border ${calcResult.trimester === 2 ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 text-sky-800 dark:text-sky-300 font-bold' : 'border-border-subtle text-on-surface-variant'}`}>
-              <div className="text-[11px] font-bold uppercase">{lang === 'he' ? 'שליש 2' : '2nd Trimester'}</div>
-              <div className="text-[10px] opacity-80">{lang === 'he' ? 'שבועות 14–27' : 'Weeks 14–27'}</div>
+              <div className="text-[11px] font-bold uppercase">{L.tri2Short}</div>
+              <div className="text-[10px] opacity-80">{L.tri2Weeks}</div>
             </div>
             <div className={`p-2 rounded-xl border ${calcResult.trimester === 3 ? 'bg-purple-50 dark:bg-purple-950/30 border-purple-300 text-purple-800 dark:text-purple-300 font-bold' : 'border-border-subtle text-on-surface-variant'}`}>
-              <div className="text-[11px] font-bold uppercase">{lang === 'he' ? 'שליש 3' : '3rd Trimester'}</div>
-              <div className="text-[10px] opacity-80">{lang === 'he' ? 'שבועות 28–40+' : 'Weeks 28–40+'}</div>
+              <div className="text-[11px] font-bold uppercase">{L.tri3Short}</div>
+              <div className="text-[10px] opacity-80">{L.tri3Weeks}</div>
             </div>
           </div>
         </div>
@@ -1247,7 +1499,7 @@ export default function PregnancyCalculator() {
           <div className="p-5 bg-surface rounded-2xl border border-border-subtle space-y-3">
             <div>
               <span className="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wide">
-                {lang === 'he' ? 'ציון דרך שבועי:' : 'Weekly Milestone:'}
+                {L.weeklyMilestoneLabel}
               </span>
               <p className="text-sm text-on-surface mt-1 font-semibold leading-relaxed">
                 {fetalData.highlight[lang as keyof typeof fetalData.highlight] || fetalData.highlight.en}
@@ -1387,7 +1639,7 @@ export default function PregnancyCalculator() {
       <CalculatorGuide guideKey="pregnancy" category="health" />
 
       {/* Frequently Asked Questions */}
-      <FAQ items={faqItems} title={t.faqTitle || (lang === 'he' ? 'שאלות ותשובות נפוצות על שבועות הריון ולידה' : 'Frequently Asked Questions about Pregnancy & Due Dates')} />
+      <FAQ items={faqItems} title={t.faqTitle || L.faqHeading} />
     </div>
   );
 }

@@ -156,9 +156,9 @@ function App() {
         {/* TopNavBar */}
       {!isEmbed && (
         <nav className="bg-surface shadow-xs top-0 sticky z-50 border-b border-border-subtle">
-        <div className="flex justify-between items-center px-4 sm:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+        <div className="flex justify-between items-center gap-2 lg:gap-3 px-4 sm:px-margin-desktop py-3.5 w-full max-w-container-max mx-auto min-w-0">
           {/* Brand & Mobile Menu Toggle */}
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2.5 md:gap-3 shrink-0">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden w-10 h-10 rounded-lg border border-border-subtle bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
@@ -169,18 +169,18 @@ function App() {
               </span>
             </button>
 
-            <Link to={`/${lang}/all`} className="font-headline-md text-headline-md font-bold text-primary hover:text-secondary transition-colors duration-200 cursor-pointer flex items-center">
+            <Link to={`/${lang}/all`} className="font-headline-md text-headline-md font-bold text-primary hover:text-secondary transition-colors duration-200 cursor-pointer flex items-center whitespace-nowrap">
               <span>{t.title}</span><span className="text-secondary">.</span>
             </Link>
           </div>
 
           {/* Navigation Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6">
+          <div className="hidden md:flex items-center gap-2.5 lg:gap-3.5 2xl:gap-5 min-w-0">
             {navLinks.map((link) => (
               <Link
                 key={link.id}
                 to={link.path}
-                className="text-secondary hover:text-primary-container font-label-bold text-xs lg:text-label-bold transition-colors cursor-pointer whitespace-nowrap"
+                className="text-secondary hover:text-primary-container font-label-bold text-xs xl:text-[13px] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -188,9 +188,9 @@ function App() {
           </div>
 
           {/* Trailing Action */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
             {/* Search Bar */}
-            <div className="hidden lg:block w-48 xl:w-56">
+            <div className="hidden lg:block w-36 xl:w-44 2xl:w-56 shrink-0">
               <SearchBar />
             </div>
 
@@ -216,7 +216,7 @@ function App() {
                 navigate(newPath + location.search);
               }}
               aria-label="Select Language"
-              className="bg-surface-container-lowest border border-border-subtle text-on-surface text-xs sm:text-sm rounded-lg px-2.5 py-2 cursor-pointer focus:outline-none focus:border-secondary transition-colors font-medium h-10"
+              className="bg-surface-container-lowest border border-border-subtle text-on-surface text-xs sm:text-sm rounded-lg px-2 py-2 max-w-[92px] cursor-pointer focus:outline-none focus:border-secondary transition-colors font-medium h-10 shrink-0"
             >
               <option value="he">עברית</option>
               <option value="en">English</option>
@@ -245,10 +245,15 @@ function App() {
             {/* Suggest Button */}
             <Link 
               to={`/${lang}/suggest`} 
-              className="font-label-bold text-xs sm:text-label-bold bg-secondary text-on-secondary px-3.5 sm:px-4 py-2 rounded-lg hover:bg-on-secondary-container transition-all duration-200 active:scale-95 border border-[#005144] whitespace-nowrap hidden sm:flex items-center gap-1.5 h-10"
+              aria-label={t.suggestionsTitle || 'Suggest a Feature'}
+              title={t.suggestionsTitle || 'Suggest a Feature'}
+              className="font-label-bold text-xs xl:text-[13px] bg-secondary text-on-secondary px-2.5 xl:px-3.5 py-2 rounded-lg hover:bg-on-secondary-container transition-all duration-200 active:scale-95 border border-[#005144] whitespace-nowrap hidden sm:flex items-center gap-1.5 h-10 shrink-0"
             >
               <span className="material-symbols-outlined text-sm sm:text-base">add_circle</span>
-              <span>{t.suggestionsTitle || 'Suggest a Feature'}</span>
+              <span className="hidden 2xl:inline">{t.suggestionsTitle || 'Suggest a Feature'}</span>
+              <span className="2xl:hidden">
+                {lang === 'he' ? 'הצעה' : lang === 'es' ? 'Sugerir' : lang === 'fr' ? 'Suggérer' : lang === 'ar' ? 'اقترح' : lang === 'ru' ? 'Идея' : 'Suggest'}
+              </span>
             </Link>
           </div>
         </div>

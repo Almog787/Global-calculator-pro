@@ -104,8 +104,12 @@ export default function SleepCalculator() {
   const [time, setTime] = useUrlState<string>('time', '07:00');
 
   const parseTime = (timeStr: string) => {
-    const [h, m] = timeStr.split(':').map(Number);
-    return h * 60 + m;
+    const m = /^(\d{1,2}):(\d{2})$/.exec((timeStr || '').trim());
+    if (!m) return 7 * 60;
+    const h = Number(m[1]);
+    const mins = Number(m[2]);
+    if (h < 0 || h > 23 || mins < 0 || mins > 59) return 7 * 60;
+    return h * 60 + mins;
   };
 
   const formatTime = (totalMins: number) => {
@@ -197,9 +201,9 @@ export default function SleepCalculator() {
       </div>
 
       <div className="space-y-6">
-        <h3 className="font-bold text-lg text-on-surface text-center">
+        <h2 className="font-bold text-lg text-on-surface text-center">
           {mode === 'wake' ? t.wakeResultTitle : t.sleepResultTitle}
-        </h3>
+        </h2>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {suggestedTimes.map((mins, i) => {

@@ -196,7 +196,7 @@ export default function ShareActions({
             {showHistory && hasHistory && onLoadHistory && (
               <div className={`absolute top-full mt-2 w-64 bg-surface-container-lowest border border-border-subtle rounded-xl shadow-xl z-50 overflow-hidden ${isRtl ? 'right-0' : 'left-0'}`}>
                 <div className="px-4 py-3 bg-surface-container-low border-b border-border-subtle">
-                  <h4 className="font-bold text-sm text-on-surface">{labels.history}</h4>
+                  <p className="font-bold text-sm text-on-surface">{labels.history}</p>
                 </div>
                 <div className="max-h-60 overflow-y-auto">
                   {historyEntries.map((entry, idx) => (

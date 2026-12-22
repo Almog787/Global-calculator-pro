@@ -232,10 +232,10 @@ export default function NotFound() {
 
         {/* Quick Links Matrix */}
         <section className="mb-8">
-          <h3 className="text-lg sm:text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
             <span className="material-symbols-outlined text-teal-600">auto_awesome</span>
             <span>{text.popularTitle}</span>
-          </h3>
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {quickLinks.map((item) => (
@@ -248,12 +248,12 @@ export default function NotFound() {
                   <span className="material-symbols-outlined text-xl">{item.icon}</span>
                 </div>
                 <div className="flex-grow min-w-0">
-                  <h4 className="font-bold text-base text-on-surface group-hover:text-primary transition-colors flex items-center justify-between">
+                  <h3 className="font-bold text-base text-on-surface group-hover:text-primary transition-colors flex items-center justify-between">
                     <span className="truncate">{item.title}</span>
                     <span className="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                       {isRtl ? 'arrow_back' : 'arrow_forward'}
                     </span>
-                  </h4>
+                  </h3>
                   <p className="text-xs text-on-surface-variant leading-relaxed line-clamp-2 mt-1">
                     {item.desc}
                   </p>

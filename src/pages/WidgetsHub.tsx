@@ -1607,7 +1607,7 @@ export default function WidgetsHub() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 border-b border-stone-200 pb-2">
+        <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-2">
           {[
             { id: 'wp' as const, label: 'WordPress (Gutenberg/Elementor)' },
             { id: 'wix' as const, label: 'Wix / Squarespace' },

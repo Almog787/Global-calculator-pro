@@ -86,8 +86,150 @@ function getDefaultToCurrency(lang: string): string {
   }
 }
 
+const localDict = {
+  en: {
+    seoTitle: 'Real-time Currency Converter - Live Exchange Rates',
+    seoDesc: 'Live currency converter with real-time exchange rates, supporting USD, EUR, ILS, GBP, RUB, SAR and major world currencies with instant local symbol formatting.',
+    breadcrumb: 'Currency Converter',
+    title: 'Real-Time Currency Converter',
+    subtitle: 'Live exchange rates with localized currency symbol formatting',
+    refreshTitle: 'Refresh rates',
+    refresh: 'Refresh',
+    amountLabel: 'Amount to Convert',
+    swapTitle: 'Swap currencies',
+    resultLabel: 'Converted Result',
+    liveRateLabel: 'Live Market Exchange Rate:',
+    lastUpdatedPrefix: 'Last updated:',
+    estimatedLocal: 'Estimated local rate',
+    loadingRates: 'Loading rates...',
+    popularPairsTitle: 'Popular Currency Pairs',
+    q1: 'Where are the live exchange rates sourced from?',
+    a1: 'Rates are dynamically retrieved from international foreign exchange feeds and the European Central Bank (ECB), with instant fallback calculations for complete offline reliability.',
+    q2: 'Can I use this currency converter offline?',
+    a2: 'Yes! The calculator includes local fallback exchange rates and works even without an active internet connection.',
+    q3: 'How is local currency detection applied?',
+    a3: 'The calculator automatically adapts to your active locale/language, selecting relevant default local currencies (USD $, EUR €, ILS ₪, GBP £, RUB ₽, etc.).',
+  },
+  he: {
+    seoTitle: 'מחשבון המרת מט"ח בזמן אמת - שערי חליפין מעודכנים',
+    seoDesc: 'מחשבון המרת מטבע חוץ בזמן אמת עם שערי חליפין מעודכנים, תמיכה בכל המטבעות המובילים (דולר, אירו, שקל, פאונד, רובל, ריאל) וייצוג מקומי מדויק.',
+    breadcrumb: 'מחשבון המרת מט"ח',
+    title: 'מחשבון המרת מט"ח בזמן אמת',
+    subtitle: 'שערי חליפין מעודכנים בזמן אמת עם ייצוג מטבע מקומי',
+    refreshTitle: 'רענן שערים',
+    refresh: 'רענן',
+    amountLabel: 'סכום להמרה',
+    swapTitle: 'החלף בין המטבעות',
+    resultLabel: 'תוצאה שהתקבלה',
+    liveRateLabel: 'שער חליפין ייצוגי מעודכן:',
+    lastUpdatedPrefix: 'עודכן לאחרונה:',
+    estimatedLocal: 'שער מקומי משוער',
+    loadingRates: 'טוען שערים...',
+    popularPairsTitle: 'צמדי מטבעות נפוצים',
+    q1: 'מאיפה נלקחים שערי החליפין המעודכנים?',
+    a1: 'שערי החליפין מתעדכנים בזמן אמת ממקורות פיננסיים בינלאומיים רשמיים ומהבנק המרכזי האירופי (ECB), עם גיבוי של חישוב מקומי לזמינות מלאה גם במצב אופליין.',
+    q2: 'האם ניתן להשתמש במחשבון המט"ח ללא חיבור לאינטרנט?',
+    a2: 'כן! המערכת שומרת טבלאות המרה מקומיות ומאפשרת חישוב והמרה מלאים גם ללא גישה לרשת.',
+    q3: 'איך מחושב שער המטבע המקומי?',
+    a3: 'המחשבון מזהה את שפת הממשק ומיקום הדפדפן ומציג באופן אוטומטי את המטבע המקומי הרלוונטי (שקל ₪ בישראל, אירו € באירופה, רובל ₽, ריאל סעודי ועוד).',
+  },
+  es: {
+    seoTitle: 'Conversor de Divisas en Tiempo Real - Tipos de Cambio',
+    seoDesc: 'Conversor de monedas en tiempo real compatible con USD, EUR, ILS, GBP, RUB, SAR y las principales divisas mundiales.',
+    breadcrumb: 'Conversor de Divisas',
+    title: 'Conversor de Divisas en Tiempo Real',
+    subtitle: 'Tipos de cambio actualizados con formato local de moneda',
+    refreshTitle: 'Actualizar tasas',
+    refresh: 'Actualizar',
+    amountLabel: 'Cantidad a Convertir',
+    swapTitle: 'Intercambiar divisas',
+    resultLabel: 'Resultado Convertido',
+    liveRateLabel: 'Tipo de Cambio de Mercado:',
+    lastUpdatedPrefix: 'Última actualización:',
+    estimatedLocal: 'Tasa local estimada',
+    loadingRates: 'Cargando tasas...',
+    popularPairsTitle: 'Pares de Divisas Populares',
+    q1: '¿De dónde provienen los tipos de cambio en vivo?',
+    a1: 'Las tasas se obtienen de fuentes cambiarias internacionales y del Banco Central Europeo (BCE), con respaldo local sin conexión.',
+    q2: '¿Puedo usar este conversor sin conexión a internet?',
+    a2: 'Sí, la herramienta incluye tablas de referencia locales para seguir calculando incluso sin conexión.',
+    q3: '¿Cómo se selecciona la moneda predeterminada?',
+    a3: 'El conversor detecta automáticamente el idioma activo para sugerir las divisas más habituales.',
+  },
+  fr: {
+    seoTitle: 'Convertisseur de Devises en Temps Réel - Taux de Change',
+    seoDesc: 'Convertisseur de devises en direct prenant en charge USD, EUR, ILS, GBP, RUB, SAR et les principales monnaies mondiales.',
+    breadcrumb: 'Convertisseur de Devises',
+    title: 'Convertisseur de Devises en Temps Réel',
+    subtitle: 'Taux de change actualisés avec formatage local',
+    refreshTitle: 'Actualiser les taux',
+    refresh: 'Actualiser',
+    amountLabel: 'Montant à Convertir',
+    swapTitle: 'Inverser les devises',
+    resultLabel: 'Montant Converti',
+    liveRateLabel: 'Taux de Change du Marché :',
+    lastUpdatedPrefix: 'Dernière mise à jour :',
+    estimatedLocal: 'Taux local estimé',
+    loadingRates: 'Chargement des taux...',
+    popularPairsTitle: 'Paires de Devises Populaires',
+    q1: 'D\'où proviennent les taux de change ?',
+    a1: 'Les taux sont récupérés depuis des flux financiers internationaux et la Banque Centrale Européenne (BCE), avec repli hors ligne.',
+    q2: 'Puis-je utiliser ce convertisseur hors ligne ?',
+    a2: 'Oui, des taux de référence locaux garantissent le bon fonctionnement même sans connexion.',
+    q3: 'Comment la devise par défaut est-elle choisie ?',
+    a3: 'La langue active et le fuseau horaire orientent automatiquement la sélection des devises.',
+  },
+  ar: {
+    seoTitle: 'محول العملات المباشر - أسعار الصرف اليومية',
+    seoDesc: 'محول عملات فوري يدعم الدولار واليورو والشيكل والريال السعودي والدرهم والجنيه الإسترليني وأبرز العملات العالمية.',
+    breadcrumb: 'محول العملات',
+    title: 'محول العملات بالوقت الفعلي',
+    subtitle: 'أسعار صرف محدثة مع تنسيق محلي للرموز المالية',
+    refreshTitle: 'تحديث الأسعار',
+    refresh: 'تحديث',
+    amountLabel: 'المبلغ المراد تحويله',
+    swapTitle: 'تبديل العملات',
+    resultLabel: 'النتيجة المحولة',
+    liveRateLabel: 'سعر الصرف الفعلي:',
+    lastUpdatedPrefix: 'آخر تحديث:',
+    estimatedLocal: 'سعر محلي تقديري',
+    loadingRates: 'جاري تحميل الأسعار...',
+    popularPairsTitle: 'أزواج العملات الشائعة',
+    q1: 'من أين يتم جلب أسعار الصرف المباشرة؟',
+    a1: 'يتم جلب الأسعار من مزودي بيانات الصرف الأجنبي العالميين والبنك المركزي الأوروبي مع توفر جدول احتياطي محلي للعمل دون إنترنت.',
+    q2: 'هل يمكنني استخدام محول العملات بدون اتصال بالإنترنت؟',
+    a2: 'نعم، يوفر المحول أسعاراً محلية احتياطية تضمن عمل الحسابات في وضع عدم الاتصال.',
+    q3: 'كيف يتم اختيار العملة الافتراضية؟',
+    a3: 'يتكيف المحول تلقائياً مع لغة الواجهة والمنطقة لعرض العملة المناسبة.',
+  },
+  ru: {
+    seoTitle: 'Конвертер валют онлайн - Актуальные курсы обмена',
+    seoDesc: 'Онлайн-конвертер валют с актуальными курсами обмена для USD, EUR, RUB, ILS, GBP, SAR и других мировых валют.',
+    breadcrumb: 'Конвертер валют',
+    title: 'Конвертер валют в реальном времени',
+    subtitle: 'Актуальные обменные курсы с локальным форматированием',
+    refreshTitle: 'Обновить курсы',
+    refresh: 'Обновить',
+    amountLabel: 'Сумма для конвертации',
+    swapTitle: 'Поменять валюты местами',
+    resultLabel: 'Результат конвертации',
+    liveRateLabel: 'Текущий рыночный курс:',
+    lastUpdatedPrefix: 'Последнее обновление:',
+    estimatedLocal: 'Оценочный локальный курс',
+    loadingRates: 'Загрузка курсов...',
+    popularPairsTitle: 'Популярные валютные пары',
+    q1: 'Откуда берутся актуальные курсы валют?',
+    a1: 'Курсы загружаются из международных финансовых лент и Европейского центрального банка (ЕЦБ) с резервной локальной таблицей.',
+    q2: 'Работает ли конвертер без интернета?',
+    a2: 'Да, встроенная резервная таблица позволяет выполнять расчеты даже в офлайн-режиме.',
+    q3: 'Как определяется валюта по умолчанию?',
+    a3: 'Калькулятор автоматически подбирает подходящую валюту в зависимости от выбранного языка интерфейса.',
+  },
+};
+
 export default function CurrencyConverter() {
   const { lang, t } = useI18n();
+  const lt = localDict[lang as keyof typeof localDict] || localDict.en;
   const defaultTo = getDefaultToCurrency(lang);
 
   const [amount, setAmount] = useUrlState<number>('amount', 100);
@@ -109,25 +251,25 @@ export default function CurrencyConverter() {
     setLoading(true);
     setError(null);
     try {
-      // 1. Try Frankfurter API (European Central Bank rates)
-      const response = await fetch(`https://api.frankfurter.app/latest?from=${fromCurrency}&to=${toCurrency}`);
-      if (response.ok) {
-        const data = await response.json();
-        if (data && data.rates && data.rates[toCurrency]) {
-          setExchangeRate(data.rates[toCurrency]);
-          setLastUpdated(data.date);
-          setLoading(false);
-          return;
-        }
-      }
-
-      // 2. Try Open ER API fallback for additional currencies (RUB, SAR, AED, etc.)
+      // 1. Primary CORS-friendly feed (covers USD, EUR, ILS, RUB, SAR, AED, etc.)
       const altRes = await fetch(`https://open.er-api.com/v6/latest/${fromCurrency}`);
       if (altRes.ok) {
         const altData = await altRes.json();
         if (altData && altData.rates && altData.rates[toCurrency]) {
           setExchangeRate(altData.rates[toCurrency]);
-          setLastUpdated(altData.time_last_update_utc ? new Date(altData.time_last_update_utc).toLocaleDateString() : new Date().toISOString().split('T')[0]);
+          setLastUpdated(altData.time_last_update_utc ? new Date(altData.time_last_update_utc).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]);
+          setLoading(false);
+          return;
+        }
+      }
+
+      // 2. Fallback to Frankfurter v1 API (CORS-enabled)
+      const response = await fetch(`https://api.frankfurter.dev/v1/latest?base=${fromCurrency}&symbols=${toCurrency}`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.rates && data.rates[toCurrency]) {
+          setExchangeRate(data.rates[toCurrency]);
+          setLastUpdated(data.date);
           setLoading(false);
           return;
         }
@@ -140,7 +282,7 @@ export default function CurrencyConverter() {
       const toBase = localFallbackRates[toCurrency] || 1;
       const fallbackRate = toBase / fromBase;
       setExchangeRate(Math.round(fallbackRate * 10000) / 10000);
-      setLastUpdated(lang === 'he' ? 'שער מקומי משוער' : 'Estimated local rate');
+      setLastUpdated(lt.estimatedLocal);
     } finally {
       setLoading(false);
     }
@@ -155,12 +297,14 @@ export default function CurrencyConverter() {
     setToCurrency(fromCurrency);
   };
 
-  const convertedAmount = exchangeRate ? amount * exchangeRate : 0;
+  const safeAmount = Math.max(0, Number(amount) || 0);
+  const convertedAmount = exchangeRate ? safeAmount * exchangeRate : 0;
   const fromInfo = CURRENCY_MAP[fromCurrency] || { symbol: '$', flag: '🌐', name: { en: fromCurrency, he: fromCurrency, es: fromCurrency, fr: fromCurrency, ar: fromCurrency, ru: fromCurrency } };
   const toInfo = CURRENCY_MAP[toCurrency] || { symbol: '€', flag: '🌐', name: { en: toCurrency, he: toCurrency, es: toCurrency, fr: toCurrency, ar: toCurrency, ru: toCurrency } };
 
   const formatNumber = (num: number, digits: number = 2) => {
-    return num.toLocaleString(lang === 'he' ? 'he-IL' : 'en-US', {
+    const locale = lang === 'he' ? 'he-IL' : lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar-SA' : lang === 'ru' ? 'ru-RU' : 'en-US';
+    return num.toLocaleString(locale, {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
@@ -178,16 +322,16 @@ export default function CurrencyConverter() {
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
       <SEO
-        title={lang === 'he' ? 'מחשבון המרת מט"ח בזמן אמת - שערי חליפין מעודכנים' : 'Real-time Currency Converter - Live Exchange Rates'}
-        description={lang === 'he' ? 'מחשבון המרת מטבע חוץ בזמן אמת עם שערי חליפין מעודכנים, תמיכה בכל המטבעות המובילים (דולר, אירו, שקל, פאונד, רובל, ריאל) וייצוג מקומי מדויק.' : 'Live currency converter with real-time exchange rates, supporting USD, EUR, ILS, GBP, RUB, SAR and major world currencies with instant local symbol formatting.'}
+        title={lt.seoTitle}
+        description={lt.seoDesc}
         canonicalUrl="/calculators/currency-converter"
         keywords={['currency converter', 'exchange rates', 'מחשבון המרת מטח', 'שערי חליפין', 'דולר לשקל', 'אירו לשקל', 'forex converter']}
       />
 
       <Breadcrumbs
         items={[
-          { label: t.catFinance || (lang === 'he' ? 'פיננסים' : 'Finance'), path: `/${lang}/category/finance` },
-          { label: lang === 'he' ? 'מחשבון המרת מט"ח' : 'Currency Converter' },
+          { label: t.catFinance || 'Finance', path: `/${lang}/category/finance` },
+          { label: lt.breadcrumb },
         ]}
       />
 
@@ -200,10 +344,10 @@ export default function CurrencyConverter() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold text-on-surface">
-                {lang === 'he' ? 'מחשבון המרת מט"ח בזמן אמת' : 'Real-Time Currency Converter'}
+                {lt.title}
               </h1>
               <p className="text-on-surface-variant mt-1 text-sm">
-                {lang === 'he' ? 'שערי חליפין מעודכנים בזמן אמת עם ייצוג מטבע מקומי' : 'Live exchange rates with localized currency symbol formatting'}
+                {lt.subtitle}
               </p>
             </div>
           </div>
@@ -211,10 +355,10 @@ export default function CurrencyConverter() {
             onClick={fetchRate}
             disabled={loading}
             className="flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-xl text-xs font-semibold transition-all border border-border-subtle"
-            title={lang === 'he' ? 'רענן שערים' : 'Refresh rates'}
+            title={lt.refreshTitle}
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span>{lang === 'he' ? 'רענן' : 'Refresh'}</span>
+            <span>{lt.refresh}</span>
           </button>
         </div>
 
@@ -222,7 +366,7 @@ export default function CurrencyConverter() {
           {/* From Currency Input */}
           <div className="bg-surface-container-low p-4 rounded-2xl border border-border-subtle space-y-2">
             <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
-              {lang === 'he' ? 'סכום להמרה' : 'Amount to Convert'}
+              {lt.amountLabel}
             </label>
             <div className="flex items-center gap-3">
               <span className="text-xl font-bold text-primary w-8 text-center">{fromInfo.symbol}</span>
@@ -238,7 +382,7 @@ export default function CurrencyConverter() {
               <select
                 value={fromCurrency}
                 onChange={(e) => setFromCurrency(e.target.value)}
-                className="bg-surface-container-high font-bold text-on-surface rounded-xl px-3 py-2 border border-border-subtle cursor-pointer text-sm"
+                className="bg-surface-container-high font-bold text-on-surface rounded-xl px-3 py-2 border border-border-subtle cursor-pointer text-sm max-w-[140px]"
               >
                 {commonCurrencies.map((code) => {
                   const info = CURRENCY_MAP[code];
@@ -261,7 +405,7 @@ export default function CurrencyConverter() {
             <button
               onClick={handleSwap}
               className="p-4 bg-primary hover:bg-primary/90 text-on-primary rounded-full transition-all shadow-md hover:scale-105 active:scale-95"
-              title={lang === 'he' ? 'החלף בין המטבעות' : 'Swap currencies'}
+              title={lt.swapTitle}
             >
               <ArrowRightLeft className="w-5 h-5" />
             </button>
@@ -270,17 +414,17 @@ export default function CurrencyConverter() {
           {/* To Currency Display */}
           <div className="bg-primary/5 p-4 rounded-2xl border border-primary/20 space-y-2">
             <label className="block text-xs font-semibold text-primary uppercase tracking-wider">
-              {lang === 'he' ? 'תוצאה שהתקבלה' : 'Converted Result'}
+              {lt.resultLabel}
             </label>
             <div className="flex items-center gap-3">
               <span className="text-xl font-bold text-primary w-8 text-center">{toInfo.symbol}</span>
-              <div className="w-full text-2xl font-bold text-on-surface truncate">
+              <div className="w-full text-2xl font-bold text-on-surface truncate" dir="ltr">
                 {loading ? '...' : formatNumber(convertedAmount, 2)}
               </div>
               <select
                 value={toCurrency}
                 onChange={(e) => setToCurrency(e.target.value)}
-                className="bg-surface-container-high font-bold text-on-surface rounded-xl px-3 py-2 border border-border-subtle cursor-pointer text-sm"
+                className="bg-surface-container-high font-bold text-on-surface rounded-xl px-3 py-2 border border-border-subtle cursor-pointer text-sm max-w-[140px]"
               >
                 {commonCurrencies.map((code) => {
                   const info = CURRENCY_MAP[code];
@@ -307,27 +451,27 @@ export default function CurrencyConverter() {
             <>
               <div className="flex items-center justify-center gap-2 text-sm text-on-surface-variant font-medium">
                 <TrendingUp className="w-4 h-4 text-primary" />
-                <span>{lang === 'he' ? 'שער חליפין ייצוגי מעודכן:' : 'Live Market Exchange Rate:'}</span>
+                <span>{lt.liveRateLabel}</span>
               </div>
-              <div className="text-3xl font-extrabold text-primary tracking-tight">
+              <div className="text-3xl font-extrabold text-primary tracking-tight" dir="ltr">
                 1 {fromCurrency} ({fromInfo.symbol}) = {formatNumber(exchangeRate, 4)} {toCurrency} ({toInfo.symbol})
               </div>
               <div className="text-xs text-on-surface-variant/70">
-                {lang === 'he' ? `עודכן לאחרונה: ${lastUpdated}` : `Last updated: ${lastUpdated}`}
+                {lt.lastUpdatedPrefix} {lastUpdated}
               </div>
             </>
           ) : (
-            <p className="text-on-surface-variant font-medium">{lang === 'he' ? 'טוען שערים...' : 'Loading rates...'}</p>
+            <p className="text-on-surface-variant font-medium">{lt.loadingRates}</p>
           )}
         </div>
       </div>
 
       {/* Popular Currency Pairs Quick Reference */}
       <div className="bg-surface-container-lowest rounded-3xl p-6 border border-border-subtle">
-        <h3 className="text-lg font-bold text-on-surface mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-on-surface mb-4 flex items-center gap-2">
           <DollarSign className="w-5 h-5 text-primary" />
-          <span>{lang === 'he' ? 'צמדי מטבעות נפוצים' : 'Popular Currency Pairs'}</span>
-        </h3>
+          <span>{lt.popularPairsTitle}</span>
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {popularPairs.map((pair) => {
             const fInfo = CURRENCY_MAP[pair.from];
@@ -347,7 +491,7 @@ export default function CurrencyConverter() {
                 }`}
               >
                 <div className="text-xs opacity-90">{fInfo?.flag} {pair.from} → {tInfo?.flag} {pair.to}</div>
-                <div className="text-sm font-extrabold mt-1">{fInfo?.symbol} 1 = {tInfo?.symbol}</div>
+                <div className="text-sm font-extrabold mt-1" dir="ltr">{fInfo?.symbol} 1 = {tInfo?.symbol}</div>
               </button>
             );
           })}
@@ -360,24 +504,9 @@ export default function CurrencyConverter() {
 
       <FAQ
         items={[
-          {
-            question: lang === 'he' ? 'מאיפה נלקחים שערי החליפין המעודכנים?' : 'Where are the live exchange rates sourced from?',
-            answer: lang === 'he'
-              ? 'שערי החליפין מתעדכנים בזמן אמת מול הבנק המרכזי האירופי (ECB) ומקורות פיננסיים בינלאומיים רשמיים, עם גיבוי של חישוב מקומי לזמינות מלאה גם במצב אופליין.'
-              : 'Rates are dynamically retrieved from the European Central Bank (ECB) and official financial institutions, with instant fallback calculations for complete offline PWA reliability.',
-          },
-          {
-            question: lang === 'he' ? 'האם ניתן להשתמש במחשבון המט"ח ללא חיבור לאינטרנט?' : 'Can I use this currency converter offline?',
-            answer: lang === 'he'
-              ? 'כן! המערכת שומרת את השערים האחרונים ומאפשרת חישוב והמרה מלאים גם ללא גישה לרשת.'
-              : 'Yes! The applet caches recent conversion tables and allows offline calculations.',
-          },
-          {
-            question: lang === 'he' ? 'איך מחושב שער המטבע המקומי?' : 'How is local currency detection applied?',
-            answer: lang === 'he'
-              ? 'המחשבון מזהה את שפת הממשק ומיקום הדפדפן ומציג באופן אוטומטי את המטבע המקומי הרלוונטי (שקל ₪ בישראל, אירו € באירופה, רובל ₽, ריאל סעודי ועוד).'
-              : 'The calculator automatically adapts to your active locale/language, selecting relevant default local currencies (USD $, EUR €, ILS ₪, GBP £, RUB ₽, etc.).',
-          },
+          { question: lt.q1, answer: lt.a1 },
+          { question: lt.q2, answer: lt.a2 },
+          { question: lt.q3, answer: lt.a3 },
         ]}
       />
     </div>

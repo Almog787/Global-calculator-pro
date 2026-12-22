@@ -423,9 +423,9 @@ export default function SalaryCalculator() {
         
         {/* Cross-Sell Box */}
         <div className="bg-blue-50 border border-blue-100 rounded-3xl p-6 shadow-sm">
-          <h3 className="font-bold text-blue-900 text-lg mb-2">
+          <h2 className="font-bold text-blue-900 text-lg mb-2">
             {lang === 'he' ? 'קונים דירה בקרוב?' : 'Buying a home soon?'}
-          </h3>
+          </h2>
           <p className="text-blue-800/80 text-sm mb-4">
             {lang === 'he' 
               ? 'בדקו איזה תקציב דירה מתאים לשכר שלכם, עם מחשבון המשכנתא שלנו.'

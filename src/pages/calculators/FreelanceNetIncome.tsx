@@ -64,6 +64,17 @@ const localDict = {
     netIncome: 'صافي الدخل الصافي',
     totalTaxes: 'إجمالي الضرائب',
     totalExpenses: 'إجمالي النفقات',
+  },
+  ru: {
+    title: 'Калькулятор чистого дохода фрилансера',
+    description: 'Рассчитайте реальный чистый доход после вычета деловых расходов и налогов.',
+    grossIncome: 'Валовой годовой доход',
+    expenses: 'Годовые расходы бизнеса',
+    incomeTaxRate: 'Подоходный налог (%)',
+    selfEmploymentTax: 'Страховые взносы / налог (%)',
+    netIncome: 'Чистый доход на руки',
+    totalTaxes: 'Всего налогов',
+    totalExpenses: 'Всего расходов',
   }
 };
 
@@ -81,10 +92,10 @@ export default function FreelanceNetIncome() {
 
   useEffect(() => {
     try {
-      const decGross = new Decimal(gross || 0);
-      const decExp = new Decimal(expenses || 0);
-      const decIncTax = new Decimal(incomeTax || 0).div(100);
-      const decSeTax = new Decimal(seTax || 0).div(100);
+      const decGross = Decimal.max(0, new Decimal(gross || 0));
+      const decExp = Decimal.max(0, new Decimal(expenses || 0));
+      const decIncTax = Decimal.max(0, new Decimal(incomeTax || 0)).div(100);
+      const decSeTax = Decimal.max(0, new Decimal(seTax || 0)).div(100);
 
       let taxable = decGross.sub(decExp);
       if (taxable.isNegative()) taxable = new Decimal(0);
@@ -111,7 +122,7 @@ export default function FreelanceNetIncome() {
   const chartData = {
     labels: [t.netIncome, t.totalTaxes, t.totalExpenses],
     datasets: [{
-      data: [results.net, results.taxes, expenses],
+      data: [results.net, results.taxes, Math.max(0, Number(expenses) || 0)],
       backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
       borderWidth: 0,
     }],
@@ -171,11 +182,11 @@ export default function FreelanceNetIncome() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-8">
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.netIncome}</span>
-              <div className="text-3xl md:text-4xl font-headline text-blue-600" dir="ltr">{currencyFormat.format(results.net)}</div>
+              <div className="text-3xl md:text-4xl font-headline text-blue-400" dir="ltr">{currencyFormat.format(results.net)}</div>
             </div>
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.totalTaxes}</span>
-              <div className="text-xl md:text-2xl font-black text-stone-900" dir="ltr">{currencyFormat.format(results.taxes)}</div>
+              <div className="text-xl md:text-2xl font-black text-rose-400" dir="ltr">{currencyFormat.format(results.taxes)}</div>
             </div>
           </div>
         </div>

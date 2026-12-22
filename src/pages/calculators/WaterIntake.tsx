@@ -98,14 +98,18 @@ export default function WaterIntake() {
   const [weight, setWeight] = useUrlState<number>('weight', 70); // kg
   const [exerciseMins, setExerciseMins] = useUrlState<number>('exerciseMins', 30);
   
-  const displayWeight = system === 'metric' ? weight : (weight * 2.20462);
+  const safeWeight = Math.max(0, Number(weight) || 0);
+  const safeExerciseMins = Math.max(0, Number(exerciseMins) || 0);
+
+  const displayWeight = system === 'metric' ? safeWeight : (safeWeight * 2.20462);
   const handleWeightChange = (val: number) => {
-    setWeight(system === 'metric' ? val : (val / 2.20462));
+    const clean = Math.max(0, val);
+    setWeight(system === 'metric' ? clean : (clean / 2.20462));
   };
 
   // Base water: weight(kg) * 35ml. Plus 350ml per 30 mins exercise
-  const baseWater = weight * 35;
-  const exerciseWater = (exerciseMins / 30) * 350;
+  const baseWater = safeWeight * 35;
+  const exerciseWater = (safeExerciseMins / 30) * 350;
   const totalWaterMl = baseWater + exerciseWater;
   
   const totalWaterLiters = totalWaterMl / 1000;
@@ -131,11 +135,11 @@ export default function WaterIntake() {
         <div className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.weight} ({system === 'metric' ? t.kg : t.lbs})</label>
-            <input type="number" value={Math.round(displayWeight * 10) / 10 || ''} onChange={e => handleWeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500" />
+            <input type="number" min="0" value={Math.round(displayWeight * 10) / 10 || ''} onChange={e => handleWeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.exerciseMins}</label>
-            <input type="number" value={exerciseMins || ''} onChange={e => setExerciseMins(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500" />
+            <input type="number" min="0" value={exerciseMins || ''} onChange={e => setExerciseMins(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
         <div className="bg-blue-50 dark:bg-blue-900/10 p-6 sm:p-8 rounded-3xl flex flex-col justify-center text-center">

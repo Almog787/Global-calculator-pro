@@ -27,8 +27,8 @@ export default function TipCalculator() {
 
   useEffect(() => {
     try {
-      const decBill = new Decimal(bill || 0);
-      const decTipPercent = new Decimal(tipPercent || 0).div(100);
+      const decBill = Decimal.max(0, new Decimal(bill || 0));
+      const decTipPercent = Decimal.max(0, new Decimal(tipPercent || 0)).div(100);
       const decTip = decBill.mul(decTipPercent);
       const decTotal = decBill.add(decTip);
       const decPeople = new Decimal(Math.max(1, Number(people) || 1));
@@ -157,7 +157,7 @@ export default function TipCalculator() {
           <div className="bg-stone-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-xs border border-stone-800 h-full">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs tracking-wider uppercase font-bold text-stone-600 block">{t.totalPerPerson}</span>
+                <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block">{t.totalPerPerson}</span>
                 <CopyButton textToCopy={currencyFormat.format(totalPerPerson)} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
               </div>
               <div className="text-3xl md:text-5xl font-headline font-bold text-emerald-400 tracking-tight my-2" dir="ltr">
@@ -167,7 +167,7 @@ export default function TipCalculator() {
 
             <div className="border-t border-stone-800 pt-4 mt-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs tracking-wider uppercase font-bold text-stone-600 block">{t.tipAmount}</span>
+                <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block">{t.tipAmount}</span>
                 <CopyButton textToCopy={currencyFormat.format(tipAmount)} className="bg-stone-800 text-white border-stone-700 hover:bg-white hover:text-stone-900" />
               </div>
               <div className="text-xl md:text-2xl font-headline text-stone-200 mt-1 font-semibold" dir="ltr">

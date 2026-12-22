@@ -97,9 +97,9 @@ export default function ScenarioComparator({
             <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
             {lang === 'he' ? 'ניתוח השוואתי חכם' : 'Smart Comparison Analysis'}
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
             {title || defaultTitle}
-          </h3>
+          </h2>
         </div>
 
         <button
@@ -155,9 +155,9 @@ export default function ScenarioComparator({
               {highlight.type === 'positive' ? 'verified' : highlight.type === 'warning' ? 'info' : 'analytics'}
             </span>
             <div className="space-y-1">
-              <h4 className="font-extrabold text-sm sm:text-base leading-snug">
+              <h3 className="font-extrabold text-sm sm:text-base leading-snug">
                 {highlight.headline}
-              </h4>
+              </h3>
               {highlight.subtext && (
                 <p className="text-xs sm:text-sm font-medium opacity-90">
                   {highlight.subtext}

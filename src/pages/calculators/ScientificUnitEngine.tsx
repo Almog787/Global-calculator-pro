@@ -395,10 +395,10 @@ export default function ScientificUnitEngine() {
 
       {/* Multi-Unit Conversion Matrix Table */}
       <div className="p-6 rounded-3xl bg-surface-container-lowest border border-border-subtle space-y-4 shadow-xs">
-        <h3 className="text-base font-extrabold text-on-surface flex items-center gap-2">
+        <h2 className="text-base font-extrabold text-on-surface flex items-center gap-2">
           <Binary className="w-5 h-5 text-primary" />
           <span>{d.matrixTitle}</span>
-        </h3>
+        </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>

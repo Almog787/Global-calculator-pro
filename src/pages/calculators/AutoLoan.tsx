@@ -68,6 +68,17 @@ const localDict = {
     monthlyPayment: 'الدفعة الشهرية',
     totalInterest: 'إجمالي الفائدة',
     principal: 'رأس المال',
+  },
+  ru: {
+    title: 'Калькулятор автокредита',
+    description: 'Точный расчет ежемесячного платежа, общей суммы процентов и полной стоимости автокредита.',
+    vehiclePrice: 'Стоимость автомобиля',
+    downPayment: 'Первоначальный взнос',
+    interestRate: 'Процентная ставка (%)',
+    loanTerm: 'Срок кредита (мес.)',
+    monthlyPayment: 'Ежемесячный платеж',
+    totalInterest: 'Всего процентов',
+    principal: 'Тело кредита',
   }
 };
 
@@ -91,13 +102,13 @@ export default function AutoLoan() {
 
   useEffect(() => {
     try {
-      const decPrice = new Decimal(price || 0);
-      const decDown = new Decimal(downPayment || 0);
+      const decPrice = Decimal.max(0, new Decimal(price || 0));
+      const decDown = Decimal.max(0, new Decimal(downPayment || 0));
       let principalAmt = decPrice.sub(decDown);
       if (principalAmt.isNegative()) principalAmt = new Decimal(0);
 
-      const decRate = new Decimal(rate || 0).div(100).div(12);
-      const decTerm = new Decimal(term || 1); // Avoid div by zero
+      const decRate = Decimal.max(0, new Decimal(rate || 0)).div(100).div(12);
+      const decTerm = new Decimal(Math.max(1, Number(term) || 1)); // Avoid div by zero or negative term
 
       let mp = new Decimal(0);
       if (principalAmt.isZero()) {
@@ -193,11 +204,11 @@ export default function AutoLoan() {
           <div className="grid grid-cols-2 gap-x-4 gap-y-8">
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.monthlyPayment}</span>
-              <div className="text-2xl md:text-3xl font-headline text-blue-600" dir="ltr">{currencyFormat.format(results.monthlyPayment)}</div>
+              <div className="text-2xl md:text-3xl font-headline text-blue-400" dir="ltr">{currencyFormat.format(results.monthlyPayment)}</div>
             </div>
             <div>
               <span className="text-xs tracking-wider uppercase font-bold text-stone-400 block mb-1">{t.totalInterest}</span>
-              <div className="text-xl md:text-2xl font-black text-stone-900" dir="ltr">{currencyFormat.format(results.totalInterest)}</div>
+              <div className="text-xl md:text-2xl font-black text-amber-400" dir="ltr">{currencyFormat.format(results.totalInterest)}</div>
             </div>
           </div>
         </div>

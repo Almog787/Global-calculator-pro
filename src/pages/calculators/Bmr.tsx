@@ -207,21 +207,30 @@ export default function Bmr() {
   const [height, setHeight] = useUrlState<number>('height', 175); // Always in cm
   const [activity, setActivity] = useUrlState<number>('activity', 1.2);
 
-  const displayHeight = system === 'metric' ? height : (height / 2.54);
-  const displayWeight = system === 'metric' ? weight : (weight * 2.20462);
+  const safeAge = Math.max(0, Number(age) || 0);
+  const safeWeight = Math.max(0, Number(weight) || 0);
+  const safeHeight = Math.max(0, Number(height) || 0);
+  const safeActivity = Math.max(1, Number(activity) || 1.2);
+
+  const displayHeight = system === 'metric' ? safeHeight : (safeHeight / 2.54);
+  const displayWeight = system === 'metric' ? safeWeight : (safeWeight * 2.20462);
 
   const handleHeightChange = (val: number) => {
-    setHeight(system === 'metric' ? val : (val * 2.54));
+    const clean = Math.max(0, val);
+    setHeight(system === 'metric' ? clean : (clean * 2.54));
   };
 
   const handleWeightChange = (val: number) => {
-    setWeight(system === 'metric' ? val : (val / 2.20462));
+    const clean = Math.max(0, val);
+    setWeight(system === 'metric' ? clean : (clean / 2.20462));
   };
 
   // Mifflin-St Jeor Equation
-  const baseBmr = (10 * weight) + (6.25 * height) - (5 * age);
-  const bmr = gender === 'male' ? baseBmr + 5 : baseBmr - 161;
-  const tdee = bmr * activity;
+  const rawBaseBmr = (10 * safeWeight) + (6.25 * safeHeight) - (5 * safeAge);
+  const bmr = safeWeight > 0 && safeHeight > 0
+    ? Math.max(0, gender === 'male' ? rawBaseBmr + 5 : rawBaseBmr - 161)
+    : 0;
+  const tdee = bmr * safeActivity;
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
@@ -241,7 +250,7 @@ export default function Bmr() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.age}</label>
-              <input type="number" value={age || ''} onChange={e => setAge(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
+              <input type="number" min="0" value={age || ''} onChange={e => setAge(Math.max(0, Number(e.target.value)))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.gender}</label>
@@ -254,11 +263,11 @@ export default function Bmr() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.weight} ({system === 'metric' ? t.kg : t.lbs})</label>
-              <input type="number" value={Math.round(displayWeight * 10) / 10 || ''} onChange={e => handleWeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
+              <input type="number" min="0" value={Math.round(displayWeight * 10) / 10 || ''} onChange={e => handleWeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t.height} ({system === 'metric' ? t.cm : t.inches})</label>
-              <input type="number" value={Math.round(displayHeight * 10) / 10 || ''} onChange={e => handleHeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
+              <input type="number" min="0" value={Math.round(displayHeight * 10) / 10 || ''} onChange={e => handleHeightChange(Number(e.target.value))} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-teal-500" />
             </div>
           </div>
           <div>
@@ -282,15 +291,15 @@ export default function Bmr() {
           <div className="space-y-4">
             <div className="flex justify-between items-center py-3 border-t border-teal-100 dark:border-teal-800/30">
               <span className="text-slate-600 dark:text-slate-400">{t.mildLoss}</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{Math.round(tdee - 250).toLocaleString()} {t.kcal}</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{Math.max(0, Math.round(tdee - 250)).toLocaleString()} {t.kcal}</span>
             </div>
             <div className="flex justify-between items-center py-3 border-t border-teal-100 dark:border-teal-800/30">
               <span className="text-slate-600 dark:text-slate-400">{t.weightLoss}</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{Math.round(tdee - 500).toLocaleString()} {t.kcal}</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{Math.max(0, Math.round(tdee - 500)).toLocaleString()} {t.kcal}</span>
             </div>
             <div className="flex justify-between items-center py-3 border-t border-teal-100 dark:border-teal-800/30">
               <span className="text-slate-600 dark:text-slate-400">{t.weightGain}</span>
-              <span className="font-semibold text-slate-900 dark:text-white">{Math.round(tdee + 500).toLocaleString()} {t.kcal}</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{(tdee > 0 ? Math.round(tdee + 500) : 0).toLocaleString()} {t.kcal}</span>
             </div>
             <div className="flex justify-between items-center py-3 border-t border-teal-100 dark:border-teal-800/30">
               <span className="text-slate-600 dark:text-slate-400">{t.bmrLabel}</span>
