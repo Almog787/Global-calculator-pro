@@ -54,11 +54,13 @@ async function indexSite() {
     }
   } catch (err) {
     console.error('❌ Failed to parse GOOGLE_SERVICE_ACCOUNT_KEY:', err.message);
+    process.exitCode = 1;
     return;
   }
 
   if (!credentials || !credentials.client_email || !credentials.private_key) {
     console.error('❌ Invalid Service Account JSON: Missing client_email or private_key.');
+    process.exitCode = 1;
     return;
   }
 
@@ -173,10 +175,12 @@ async function indexSite() {
 
             if (urlErr.message && urlErr.message.includes('has been deleted')) {
               console.error('\n🛑 FATAL ERROR: The Google Cloud Project associated with this Service Account has been deleted.');
+              process.exitCode = 1;
               shouldStop = true;
             } else if (urlErr.message && (urlErr.message.includes('invalid_grant') || urlErr.message.includes('Permission denied') || urlErr.message.includes('has not been used in project'))) {
               console.error('\n🛑 FATAL AUTH/PERMISSIONS ERROR:', urlErr.message);
               console.error('👉 Verify that the Indexing API is enabled and the Service Account has Owner permissions in Google Search Console.');
+              process.exitCode = 1;
               shouldStop = true;
             } else if (urlErr.message && (urlErr.message.includes('Quota exceeded') || urlErr.code === 429)) {
               console.log('\n🛑 Quota exceeded (200/day limit). Remaining URLs will run automatically in the next scheduled batch.');
@@ -190,6 +194,7 @@ async function indexSite() {
     console.log(`✨ Google Indexing API execution completed! (${successCount}/${urls.length} URLs submitted)`);
   } catch (err) {
     console.error('❌ Google Indexing API Error:', err.message);
+    process.exitCode = 1;
   }
 }
 

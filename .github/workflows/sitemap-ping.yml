@@ -1,4 +1,4 @@
-name: Sitemap Health & Ping Check (Auto + Manual)
+name: "SEO: Sitemap Health & Ping Check (Auto + Manual)"
 
 on:
   workflow_run:
@@ -11,6 +11,9 @@ on:
         description: 'Sitemap URL to verify'
         required: false
         default: 'https://globalcalcpro.com/sitemap.xml'
+
+permissions:
+  contents: read
 
 concurrency:
   group: 'sitemap-ping'

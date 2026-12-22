@@ -1,9 +1,12 @@
-name: "QA: Logic & Link Checker"
+name: "QA: Logic, SEO & Link Check"
 
 on:
   pull_request:
     branches: ["main", "master"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: "qa-${{ github.ref }}"
@@ -23,7 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - name: Install dependencies
         run: |
@@ -35,8 +37,6 @@ jobs:
 
       - name: Run Tests & Typecheck
         run: npm run test
-        env:
-          BASE_URL: http://127.0.0.1:3000
 
       - name: Build Application
         run: npm run build

@@ -1,4 +1,4 @@
-name: Bing & IndexNow Streaming (Auto + Manual)
+name: "SEO: IndexNow Streaming (Auto + Manual)"
 
 on:
   workflow_run:
@@ -30,6 +30,9 @@ on:
         description: 'Optional comma/space-separated URLs to stream immediately'
         required: false
         default: ''
+
+permissions:
+  contents: read
 
 concurrency:
   group: 'indexnow'

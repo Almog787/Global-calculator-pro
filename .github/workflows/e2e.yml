@@ -3,6 +3,9 @@ name: "QA: E2E Playwright Tests (Manual)"
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: "e2e-${{ github.ref }}"
   cancel-in-progress: true
@@ -21,7 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - name: Install dependencies
         run: |
@@ -36,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json', 'bun.lock', 'package.json') }}
 
       - name: Install Playwright Browsers
         run: |

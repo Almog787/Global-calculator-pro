@@ -1,8 +1,8 @@
-name: Google Search Console & Indexing API (Auto + Manual)
+name: "SEO: Google Indexing API (Auto + Manual)"
 
 on:
   schedule:
-    # Daily automatic batch rotation so all 384+ URLs stay within Google's 200/day quota
+    # Daily automatic batch rotation so all 787+ URLs stay within Google's 200/day quota
     - cron: '0 6 * * *'
   workflow_run:
     workflows: ['Deploy static content to Pages']
@@ -27,6 +27,9 @@ on:
           - 'auto'
           - 'batch_1'
           - 'batch_2'
+          - 'batch_3'
+          - 'batch_4'
+          - 'batch_5'
           - 'all'
       lang_filter:
         description: 'Language Filter'
@@ -42,6 +45,9 @@ on:
           - 'ar'
           - 'ru'
 
+permissions:
+  contents: read
+
 concurrency:
   group: 'google-indexing'
   cancel-in-progress: false
@@ -53,19 +59,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check Google Service Account Secret
+        id: check-secret
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Google Indexing API: GOOGLE_SERVICE_ACCOUNT_KEY secret is not configured."
+          fi
+
       - name: Checkout
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Set up Node
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
       - name: Install runtime dependencies
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY != '' }}
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
         run: |
           if [ -f package-lock.json ]; then
             npm ci --omit=dev --prefer-offline --no-audit --no-fund
@@ -74,18 +93,14 @@ jobs:
           fi
 
       - name: Generate Sitemap
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY != '' }}
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
         run: node scripts/generate-sitemap.js
 
       - name: Submit to Google Indexing API
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY != '' }}
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
         run: npm run index-site
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           INDEXING_ACTION_TYPE: ${{ github.event.inputs.action_type || 'URL_UPDATED' }}
           INDEXING_BATCH_MODE: ${{ github.event.inputs.batch_mode || 'auto' }}
           INDEXING_LANG_FILTER: ${{ github.event.inputs.lang_filter || 'all' }}
-
-      - name: Notice if Service Account Secret Not Configured
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY == '' }}
-        run: echo "Skipping Google Indexing API: GOOGLE_SERVICE_ACCOUNT_KEY secret is not configured."
