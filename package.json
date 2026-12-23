@@ -49,9 +49,7 @@
     "test": "tsc --noEmit && eslint . && vitest run",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "lint": "eslint .",
-    "prepare:main": "node scripts/prepare-for-main.js",
-    "prepare:main:check": "node scripts/prepare-for-main.js --check-only"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@react-spring/three": "^10.1.2",

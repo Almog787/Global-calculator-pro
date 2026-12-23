@@ -1,15 +1,6 @@
-name: "QA: E2E Playwright Tests"
+name: "QA: E2E Playwright Tests (Manual)"
 
 on:
-  push:
-    branches: ['test']
-    paths-ignore:
-      - 'repomix-output/**'
-      - 'playwright-report/**'
-      - 'lychee/**'
-      - '.fabric-report/**'
-  pull_request:
-    branches: ['test']
   workflow_dispatch:
     inputs:
       project:
@@ -33,11 +24,7 @@ concurrency:
 jobs:
   e2e-testing:
     name: Run Playwright E2E Suite
-    if: >-
-      (github.event_name == 'push' && github.ref == 'refs/heads/test')
-      || (github.event_name == 'pull_request' && github.base_ref == 'test')
-      || (github.event_name == 'workflow_dispatch'
-        && (github.ref == 'refs/heads/test' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -110,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report-${{ github.ref_name }}
+          name: playwright-report
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 7

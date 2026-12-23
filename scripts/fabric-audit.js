@@ -126,6 +126,65 @@ function collectSourceCorpus() {
   return codeFiles.map((p) => fs.readFileSync(p, 'utf8')).join('\n');
 }
 
+const EXPECTED_MAIN_WORKFLOWS = new Set([
+  'deploy.yml',
+  'qa.yml',
+  'e2e.yml',
+  'google-indexing.yml',
+  'indexnow.yml',
+  'sitemap-ping.yml',
+  'repomix-snapshot.yml',
+  'main-fabric-repair.yml',
+]);
+
+const EXPECTED_TEST_WORKFLOWS = new Set([
+  'test-ci.yml',
+  'test-e2e.yml',
+  'prepare-main-pr.yml',
+]);
+
+function checkPackageLockSync() {
+  const pkgPath = path.join(ROOT, 'package.json');
+  const lockPath = path.join(ROOT, 'package-lock.json');
+  if (!fs.existsSync(lockPath)) {
+    return { ok: false, reason: 'קובץ package-lock.json חסר בשורש המאגר' };
+  }
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    const rootLock = lock.packages && lock.packages[''];
+    if (!rootLock) {
+      return { ok: false, reason: 'מבנה package-lock.json חסר רשומת packages[""]' };
+    }
+    const mismatches = [];
+    for (const section of ['dependencies', 'devDependencies']) {
+      const pkgMap = pkg[section] || {};
+      const lockMap = rootLock[section] || {};
+      for (const [name, spec] of Object.entries(pkgMap)) {
+        if (lockMap[name] !== spec) {
+          mismatches.push(`${name} (${section}: ${lockMap[name] || 'missing'} !== ${spec})`);
+        } else if (!lock.packages[`node_modules/${name}`]) {
+          mismatches.push(`${name} (missing resolved entry in packages)`);
+        }
+      }
+      for (const name of Object.keys(lockMap)) {
+        if (!(name in pkgMap)) {
+          mismatches.push(`${name} (extra in package-lock.json ${section})`);
+        }
+      }
+    }
+    if (mismatches.length > 0) {
+      return {
+        ok: false,
+        reason: `פער בין package.json ל-package-lock.json: ${mismatches.slice(0, 5).join(', ')}${mismatches.length > 5 ? '…' : ''}`,
+      };
+    }
+    return { ok: true, reason: 'מסונכרן מול package.json' };
+  } catch (err) {
+    return { ok: false, reason: `שגיאה בקריאת package-lock.json: ${err.message}` };
+  }
+}
+
 function auditWorkflows() {
   const wfDir = path.join(ROOT, '.github/workflows');
   const issues = [];
@@ -165,6 +224,27 @@ function auditWorkflows() {
     }
     if (/\bnpx\s+repomix\b/.test(txt)) {
       issues.push(`${f}: uses "npx repomix" without "--yes" (can hang in CI)`);
+    }
+    if (EXPECTED_MAIN_WORKFLOWS.has(f)) {
+      const guardsMain =
+        txt.includes('refs/heads/main') || txt.includes("base_ref == 'main'") || txt.includes("head_branch == 'main'");
+      if (!guardsMain) {
+        issues.push(`${f}: missing explicit main branch guard`);
+      }
+      if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]test['"]/.test(txt)) {
+        issues.push(`${f}: main workflow must not trigger on push to test`);
+      }
+    } else if (EXPECTED_TEST_WORKFLOWS.has(f)) {
+      const guardsTest =
+        txt.includes('refs/heads/test') || txt.includes("base_ref == 'test'") || txt.includes("head_ref == 'test'");
+      if (!guardsTest) {
+        issues.push(`${f}: missing explicit test branch guard`);
+      }
+      if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]main['"]/.test(txt)) {
+        issues.push(`${f}: test workflow must not trigger on push to main`);
+      }
+    } else {
+      issues.push(`${f}: unclassified workflow outside main/test isolation matrix`);
     }
     let inRun = false;
     let runIndent = 0;
@@ -250,7 +330,23 @@ function main() {
       });
     }
 
-    // 2c. Sitemap regeneration
+    // 2c. package-lock.json synchronization
+    const lockBefore = checkPackageLockSync();
+    if (!lockBefore.ok) {
+      const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+      execFileSync(npmBin, ['install', '--package-lock-only', '--no-audit', '--no-fund'], {
+        cwd: ROOT,
+        stdio: 'pipe',
+        encoding: 'utf8',
+      });
+      autoFixed.push({
+        category: 'Lockfile',
+        target: 'package-lock.json',
+        summary: `סונכרן package-lock.json מול package.json (${lockBefore.reason})`,
+      });
+    }
+
+    // 2d. Sitemap regeneration
     const sitemapBefore = readTextSafe('public/sitemap.xml');
     runNodeScript('scripts/generate-sitemap.js');
     const sitemapAfter = readTextSafe('public/sitemap.xml');
@@ -262,7 +358,7 @@ function main() {
       });
     }
 
-    // 2d. README regeneration
+    // 2e. README regeneration
     const readmeBefore = readTextSafe('README.md');
     runNodeScript('scripts/update-readme.js');
     const readmeAfter = readTextSafe('README.md');
@@ -275,12 +371,21 @@ function main() {
     }
   }
 
-  // 3. Check deterministic drift (in both check and post-fix verification)
+  // 3. Check deterministic drift & lockfile integrity (in both check and post-fix verification)
   if (!fs.existsSync(path.join(ROOT, '.gitignore'))) {
     drift.push({
       category: 'Hygiene',
       target: '.gitignore',
       reason: 'קובץ .gitignore חסר בשורש המאגר',
+    });
+  }
+
+  const lockStatus = checkPackageLockSync();
+  if (!lockStatus.ok) {
+    blockers.push({
+      category: 'Lockfile',
+      path: 'package-lock.json',
+      reason: `${lockStatus.reason} (הרץ npm run fabric:fix לסנכרון)`,
     });
   }
 
@@ -471,6 +576,7 @@ function main() {
       unitTestFiles: testStats.files,
       unitTestCases: testStats.cases,
       workflows: wfAudit.count,
+      packageLockSynced: lockStatus.ok,
       activeIndexNowKey: activeKey,
     },
     autoFixed,
@@ -505,6 +611,7 @@ function main() {
     `| כתובות במפת האתר (קיים / צפוי) | ${report.metrics.sitemapUrls} / ${report.metrics.expectedSitemapUrls} |`,
     `| דפי HTML ב-dist (Prerender) | ${report.metrics.distHtmlFiles || 'לא נבנה'} |`,
     `| בדיקות יחידה (קבצים / מקרי בדיקה) | ${report.metrics.unitTestFiles} / ${report.metrics.unitTestCases}+ |`,
+    `| סנכרון package-lock.json | ${report.metrics.packageLockSynced ? '✅ מסונכרן' : '❌ לא מסונכרן'} |`,
     `| GitHub Workflows מאומתים | ${report.metrics.workflows} |`,
     ``,
     ...(blockers.length > 0
