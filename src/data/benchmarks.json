@@ -8013,5 +8013,104 @@
       "ar": "يمثل الاستهلاك عادةً 40%–55% من إجمالي تكلفة الملكية؛ قارن دائماً قيمة إعادة البيع والتأمين إلى جانب توفير الوقود.",
       "ru": "Амортизация обычно составляет 40–55% всех расходов на авто; обязательно учитывайте остаточную стоимость и страховку наравне с экономией на топливе."
     }
+  },
+  "demo-canvas-studio": {
+    "category": "tech",
+    "title": {
+      "en": "Demo Canvas Studio Modules, Export Formats & Browser Limits",
+      "he": "מודולים, פורמטי ייצוא ויכולות הקלטה ב-Demo Canvas Studio",
+      "es": "Módulos, Formatos de Exportación y Capacidades de Demo Canvas Studio",
+      "fr": "Modules, Formats d’Export et Capacités de Demo Canvas Studio",
+      "ar": "وحدات استوديو Demo Canvas وصيغ التصدير وإمكانيات التسجيل",
+      "ru": "Модули, форматы экспорта и возможности Demo Canvas Studio"
+    },
+    "description": {
+      "en": "Practical reference comparing the four built-in studio workflows, supported exports, and zero-server client-side storage behavior.",
+      "he": "טבלת ייחוס של ארבעת המודולים המובנים, פורמטי הייצוא המיתמכים ואופן העבודה המקומי בדפדפן.",
+      "es": "Referencia práctica de los cuatro flujos integrados, exportaciones compatibles y almacenamiento local sin servidor.",
+      "fr": "Référence pratique des quatre modules intégrés, formats d’export et fonctionnement 100% local sans serveur.",
+      "ar": "مرجع عملي للمسارات الأربعة المدمجة وصيغ التصدير والتخزين المحلي الكامل دون خادم.",
+      "ru": "Справочная таблица четырёх встроенных режимов, форматов экспорта и полностью локальной работы."
+    },
+    "directAnswer": {
+      "en": "Demo Canvas Studio runs 100% client-side in your browser using Rough.js, Marked + DOMPurify, Canvas captureStream(), and MediaRecorder: zero uploads, automatic localStorage drafts, SVG/PNG/JSON diagram export, and raw or Smart Zoom WebM video export.",
+      "he": "Demo Canvas Studio פועל 100% בצד הלקוח בדפדפן באמצעות Rough.js, Marked + DOMPurify, Canvas captureStream() ו-MediaRecorder: אפס העלאות לשרת, שמירה אוטומטית מקומית, ייצוא SVG/PNG/JSON וייצוא וידאו WebM רגיל או ערוך עם Smart Zoom.",
+      "es": "Demo Canvas Studio funciona 100% en el navegador con Rough.js, Marked + DOMPurify, captureStream() y MediaRecorder: sin subidas al servidor, autoguardado local, exportación SVG/PNG/JSON y video WebM con Smart Zoom.",
+      "fr": "Demo Canvas Studio fonctionne 100% côté client avec Rough.js, Marked + DOMPurify, captureStream() et MediaRecorder : aucun envoi serveur, sauvegarde locale, export SVG/PNG/JSON et vidéo WebM avec Smart Zoom.",
+      "ar": "يعمل Demo Canvas Studio بالكامل داخل المتصفح عبر Rough.js وMarked + DOMPurify وcaptureStream() وMediaRecorder دون رفع ملفات: حفظ تلقائي محلي وتصدير SVG/PNG/JSON وفيديو WebM مع Smart Zoom.",
+      "ru": "Demo Canvas Studio работает полностью в браузере на базе Rough.js, Marked + DOMPurify, captureStream() и MediaRecorder: без загрузки на сервер, автосохранение локально, экспорт SVG/PNG/JSON и WebM со Smart Zoom."
+    },
+    "headers": {
+      "en": [
+        "Studio Module",
+        "Core Capability",
+        "Primary Export",
+        "Privacy / Storage"
+      ],
+      "he": [
+        "מודול בסטודיו",
+        "יכולת מרכזית",
+        "פורמט ייצוא",
+        "פרטיות / שמירה"
+      ],
+      "es": [
+        "Módulo",
+        "Capacidad Principal",
+        "Exportación",
+        "Privacidad / Guardado"
+      ],
+      "fr": [
+        "Module",
+        "Fonction Clé",
+        "Export Principal",
+        "Confidentialité"
+      ],
+      "ar": [
+        "الوحدة",
+        "الميزة الأساسية",
+        "صيغة التصدير",
+        "الخصوصية / الحفظ"
+      ],
+      "ru": [
+        "Модуль",
+        "Ключевая функция",
+        "Формат экспорта",
+        "Приватность"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Rough Canvas",
+        "col1": "Hand-drawn shapes, arrows, freedraw, text, Undo/Redo",
+        "col2": "SVG / PNG / JSON",
+        "col3": "localStorage auto-save"
+      },
+      {
+        "label": "Mind Maps",
+        "col1": "Tab/Enter keyboard tree, collapse/expand, auto-connectors",
+        "col2": "SVG / Canvas import",
+        "col3": "100% local state"
+      },
+      {
+        "label": "Markdown Slides",
+        "col1": "Split editor, sanitized code highlight, laser spotlight",
+        "col2": "Live fullscreen deck",
+        "col3": "DOMPurify sanitized"
+      },
+      {
+        "label": "Multi-Source + Smart Zoom",
+        "col1": "Up to 4 sources (Focus/PiP/Split/Grid) + zoom keyframes",
+        "col2": "Raw & Edited WebM",
+        "col3": "Zero server upload"
+      }
+    ],
+    "expertTip": {
+      "en": "Record in Chromium-based browsers (Chrome/Edge) for the most reliable VP9/VP8 WebM encoding and system audio capture. Keep your whiteboard tab mounted while switching to the Recorder tab so the live canvas stream stays active.",
+      "he": "להקלטת WebM ואיכות קידוד VP9/VP8 מיטבית מומלץ להשתמש ב-Chrome או Edge. החלפת לשונית ל-Recorder משאירה את הלוח פעיל ברקע כדי שתוכלו להקליט אותו בשידור חי במקביל למסך ולמצלמה.",
+      "es": "Usa Chrome o Edge para una codificación VP9/VP8 WebM estable y captura de audio. Al cambiar a la pestaña de grabación, la pizarra sigue activa para capturarla en directo.",
+      "fr": "Privilégiez Chrome ou Edge pour un encodage WebM VP9/VP8 optimal. Le tableau blanc reste monté en arrière-plan afin d’être capturé en direct dans l’enregistreur.",
+      "ar": "استخدم متصفح Chrome أو Edge للحصول على أفضل ترميز WebM VP9/VP8. تبقى لوحة الرسم نشطة في الخلفية عند الانتقال إلى تبويب التسجيل لالتقاطها مباشرة.",
+      "ru": "Для стабильного кодирования WebM VP9/VP8 лучше использовать Chrome или Edge. Доска остаётся активной при переключении на вкладку записи, чтобы захватывать её в прямом эфире."
+    }
   }
 }

@@ -1682,6 +1682,30 @@
           "answer": "No. Usa MD5 solo para sumas de verificación heredadas."
         }
       ]
+    },
+    "demo-canvas-studio": {
+      "guideTitle": "Cómo funcionan la pizarra, los mapas mentales y la grabación Smart Zoom",
+      "guideDesc": "Todo se ejecuta localmente en tu navegador usando HTML5 Canvas, Rough.js, Marked + DOMPurify y MediaRecorder. Sin cuenta, sin base de datos y sin subir archivos de video.",
+      "formulaHeading": "Reglas de Interpolación y Almacenamiento Local",
+      "formulaLines": [
+        "Curva Ease-In-Out Cubic: t < 0.5 ? 4t^3 : 1 - (-2t + 2)^3 / 2",
+        "Anclaje de Cámara: scale(s) sobre coordenadas (x, y) acotadas a [0, 1]",
+        "Clave Local: localStorage[globalcalcpro_demo_canvas_studio_v1]"
+      ],
+      "faq": [
+        {
+          "question": "¿Se suben mis grabaciones o diagramas a algún servidor?",
+          "answer": "No. Todo el procesamiento, Smart Zoom y exportación a SVG, PNG, JSON y WebM ocurre 100% en tu navegador."
+        },
+        {
+          "question": "¿Puedo editar los acercamientos Smart Zoom después de grabar?",
+          "answer": "Sí. Tras detener la grabación puedes ajustar escala, duración, transición y posición de cada keyframe antes de exportar el WebM editado."
+        },
+        {
+          "question": "¿Cuántas fuentes se pueden grabar al mismo tiempo?",
+          "answer": "Hasta 4 fuentes simultáneas (pantalla, webcam y pizarra en vivo) usando diseños Focus, PiP, Split o Grid."
+        }
+      ]
     }
   },
   "assistant": {

@@ -571,6 +571,38 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     ar: { title: "مختبر التجزئة Hash وHMAC والترميز (SHA-256, Base64)", description: "احسب SHA-256 وSHA-512 وSHA-1 وMD5 وCRC-32 وHMAC-SHA256 وترميزات Base64 وHex وURL ومقياس الإنتروبيا محلياً." },
     ru: { title: "Лаборатория хэшей, HMAC и кодировок (SHA-256, Base64)", description: "Вычисляйте SHA-256/512/1, MD5, CRC-32, HMAC-SHA256, Base64/URL/Hex и энтропию Шеннона локально." },
   },
+  "demo-canvas-studio": {
+    en: {
+      title: "Demo Canvas Studio: Whiteboard, Mind Map & Smart Zoom Recorder",
+      seoTitle: "Free Online Whiteboard, Mind Map, Markdown Slides & Smart Zoom Screen Recorder",
+      description: "Sketch hand-drawn Rough Canvas diagrams, build mind maps, present Markdown slides, and record multi-source demos with post-capture Smart Zoom — 100% client-side with zero uploads.",
+    },
+    he: {
+      title: "סטודיו לוח ציור, מפות חשיבה, מצגות והקלטת מסך עם Smart Zoom",
+      seoTitle: "לוח ציור ידני, מפת חשיבה, מצגות Markdown והקלטת הדגמות עם Smart Zoom חינם",
+      description: "כלי דפדפן אחד לשרטוט דיאגרמות Rough Canvas, מפות חשיבה, מצגות Markdown והקלטת מסך מרובת מקורות עם זום חכם (Smart Zoom) וייצוא SVG/PNG/WebM — ללא שרת וללא הרשמה.",
+    },
+    es: {
+      title: "Estudio Demo Canvas: Pizarra, Mapa Mental y Grabador con Smart Zoom",
+      seoTitle: "Pizarra Rough Canvas, Mapas Mentales, Diapositivas Markdown y Grabador Smart Zoom",
+      description: "Dibuja diagramas hechos a mano, crea mapas mentales, presenta diapositivas Markdown y graba demos multifuente con Smart Zoom y exportación WebM/SVG/PNG 100% local.",
+    },
+    fr: {
+      title: "Studio Demo Canvas : Tableau Blanc, Carte Mentale et Enregistreur Smart Zoom",
+      seoTitle: "Tableau Blanc Rough Canvas, Cartes Mentales, Slides Markdown & Smart Zoom",
+      description: "Esquissez des schémas à la main, structurez des cartes mentales, présentez en Markdown et enregistrez vos démos multi-sources avec Smart Zoom 100% côté client.",
+    },
+    ar: {
+      title: "استوديو Demo Canvas: سبورة رسم، خرائط ذهنية، عروض ومسجل Smart Zoom",
+      seoTitle: "سبورة رسم يدوية، خرائط ذهنية، عروض Markdown وتسجيل شاشة Smart Zoom مجاناً",
+      description: "ارسم مخططات Rough Canvas يدوية، ابنِ خرائط ذهنية، اعرض شرائح Markdown وسجّل عروضاً متعددة المصادر مع تكبير ذكي Smart Zoom وتصدير محلي 100%.",
+    },
+    ru: {
+      title: "Студия Demo Canvas: Доска, Mind Map, Презентации и Smart Zoom",
+      seoTitle: "Бесплатная доска Rough Canvas, интеллект-карты, слайды Markdown и Smart Zoom",
+      description: "Рисуйте схемы в стиле Rough Canvas, создавайте Mind Map, показывайте слайды Markdown и записывайте демо с нескольких источников и умным зумом (WebM/SVG/PNG) локально.",
+    },
+  },
 };
 
 export const calculators: CalculatorMeta[] = [
@@ -1198,6 +1230,14 @@ export const calculators: CalculatorMeta[] = [
     category: "tech",
     tags: ["sha256", "sha512", "md5", "crc32", "hmac", "base64", "hex", "hash", "entropy", "checksum", "גיבוב", "הצפנה"],
   },
+  {
+    id: "demo-canvas-studio",
+    path: "/calculators/demo-canvas-studio",
+    fallbackTitle: "Demo Canvas Studio: Whiteboard, Mind Map & Smart Zoom Recorder",
+    description: "Sketch hand-drawn Rough Canvas diagrams, build mind maps, present Markdown slides, and record multi-source demos with post-capture Smart Zoom — 100% client-side.",
+    category: "tech",
+    tags: ["whiteboard", "rough canvas", "mind map", "markdown slides", "screen recorder", "smart zoom", "webm", "svg export", "לוח ציור", "מפת חשיבה", "מצגות", "הקלטת מסך"],
+  },
 ];
 
 export function getCalculatorTitle(calc: CalculatorMeta, t: any, lang: string): string {
@@ -1309,6 +1349,7 @@ export function getRelatedCalculators(currentId: string, limit: number = 3) {
     'data-recipe-studio': ['jwt-decoder', 'hash-encoding-lab', 'sqlite-csv-explorer'],
     'jwt-decoder': ['data-recipe-studio', 'hash-encoding-lab', 'text-diff-tool'],
     'hash-encoding-lab': ['data-recipe-studio', 'jwt-decoder', 'base-converter'],
+    'demo-canvas-studio': ['qr-poster-studio', 'image-compressor-resizer', 'print-label-layout'],
   };
 
   const directClusterIds = curatedClusters[current.id] || curatedClusters[current.id.replace('calc-', '')] || [];

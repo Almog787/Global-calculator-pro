@@ -2581,5 +2581,50 @@
         }
       }
     ]
+  },
+  "demo-canvas-studio": {
+    "currentRole": {
+      "en": "Choose Demo Canvas Studio when you want to draw architecture diagrams, map ideas, run Markdown presentations, and capture multi-source Smart Zoom demo videos in one browser tab.",
+      "he": "בחרו ב-Demo Canvas Studio כשאתם צריכים לוח ציור ידני, מפת חשיבה, מצגת Markdown והקלטת מסך עם זום חכם (Smart Zoom) בלשונית אחת ללא התקנה.",
+      "es": "Elige Demo Canvas Studio cuando necesites dibujar diagramas, crear mapas mentales, presentar Markdown y grabar demos con Smart Zoom en una sola pestaña.",
+      "fr": "Choisissez Demo Canvas Studio pour dessiner des schémas, structurer des cartes mentales, présenter en Markdown et enregistrer des démos Smart Zoom dans un seul onglet.",
+      "ar": "اختر Demo Canvas Studio عندما تحتاج إلى سبورة رسم وخرائط ذهنية وعروض Markdown وتسجيل فيديوهات عرض بـ Smart Zoom في تبويب واحد.",
+      "ru": "Выберите Demo Canvas Studio, когда нужны доска для схем, интеллект-карта, слайды Markdown и запись демо со Smart Zoom в одной вкладке браузера."
+    },
+    "alternatives": [
+      {
+        "targetId": "qr-poster-studio",
+        "whenToUse": {
+          "en": "You need printable A4 Wi-Fi signs, WhatsApp quick links, or vCard contact QR posters instead of demo videos.",
+          "he": "אתם צריכים שלט QR להדפסה ב-A4 ל-Wi-Fi, וואטסאפ או כרטיס ביקור במקום הקלטת וידאו ומצגות.",
+          "es": "Necesitas carteles A4 imprimibles con códigos QR de Wi-Fi, WhatsApp o vCard en lugar de demos en video.",
+          "fr": "Vous avez besoin d’affiches QR A4 imprimables pour Wi-Fi, WhatsApp ou vCard plutôt que de vidéos de démo.",
+          "ar": "تحتاج إلى ملصقات QR قابلة للطباعة بحجم A4 لشبكة Wi-Fi أو واتساب أو vCard بدلاً من فيديوهات العرض.",
+          "ru": "Вам нужны печатные QR-постеры A4 для Wi-Fi, WhatsApp или визиток vCard вместо видео-демонстраций."
+        }
+      },
+      {
+        "targetId": "image-compressor-resizer",
+        "whenToUse": {
+          "en": "You already exported PNG screenshots or graphics and want to resize or compress them for faster web publishing.",
+          "he": "כבר ייצאתם תמונות PNG/צילומי מסך ואתם רוצים לכווץ או לשנות להן גודל לפרסום מהיר באתר.",
+          "es": "Ya exportaste imágenes PNG y deseas comprimirlas o redimensionarlas antes de publicarlas en la web.",
+          "fr": "Vous avez déjà exporté des PNG et souhaitez les redimensionner ou les compresser pour le web.",
+          "ar": "قمت بالفعل بتصدير صور PNG وتريد ضغطها أو تغيير أبعادها لتسريع نشرها على الويب.",
+          "ru": "Вы уже экспортировали изображения PNG и хотите сжать или изменить их размер для публикации."
+        }
+      },
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You are nesting physical sticker labels or barcodes tightly on a printable A4 or Letter sheet.",
+          "he": "אתם מסדרים תוויות ומדבקות פיזיות להדפסה צפופה על דפי A4 או Letter.",
+          "es": "Quieres acomodar etiquetas adhesivas o códigos de barras en una hoja A4 o Carta para imprimir.",
+          "fr": "Vous préparez une planche d’étiquettes ou codes-barres optimisée pour impression A4 ou Lettre.",
+          "ar": "تقوم بتنسيق ملصقات مادية أو رموز شريطية للطباعة على ورق A4 أو Letter.",
+          "ru": "Вы раскладываете наклейки или штрих-коды для плотной печати на листах A4 или Letter."
+        }
+      }
+    ]
   }
 }
