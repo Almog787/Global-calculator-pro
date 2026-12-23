@@ -63,8 +63,8 @@ describe('Phase 3: Automated Calculator Registry & Universal Test Auto-Discovery
   });
 
   // 2. Multilingual Translations Verification for All Calculators
-  describe('Universal Multilingual Translation Coverage (en, he, es, fr, ar)', () => {
-    it('should ensure every dynamic calculator has non-empty title and description across ALL 5 languages', () => {
+  describe('Universal Multilingual Translation Coverage (en, he, es, fr, ar, ru)', () => {
+    it('should ensure every dynamic calculator has non-empty title and description across ALL 6 languages', () => {
       const dynamicCalcs = calculators.filter((c) => c.path.startsWith('/calculators/'));
 
       for (const calc of dynamicCalcs) {

@@ -1,7 +1,7 @@
 {
   "name": "global-calc-pro",
   "version": "1.0.0",
-  "description": "High-precision open-source calculator engine, embeddable widgets suite (iframe, React, WordPress), and multi-domain financial, math, and health tools in 5 languages.",
+  "description": "High-precision open-source calculator engine, embeddable widgets suite (iframe, React, WordPress), and multi-domain financial, math, and health tools in 6 languages.",
   "keywords": [
     "calculator",
     "calculator-widgets",
@@ -40,6 +40,8 @@
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "node scripts/generate-sitemap.js && node scripts/update-readme.js && vite build && node scripts/prerender.js",
     "verify:seo": "node scripts/verify-dist-seo.js",
+    "fabric:check": "node scripts/fabric-audit.js --mode=check",
+    "fabric:fix": "node scripts/fabric-audit.js --mode=fix",
     "index-site": "node scripts/index-site.js",
     "indexnow": "node scripts/indexnow.js",
     "ping-sitemap": "node scripts/ping-sitemap.js",

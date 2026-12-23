@@ -7,6 +7,7 @@ on:
       - 'repomix-output/**'
       - 'playwright-report/**'
       - 'lychee/**'
+      - '.fabric-report/**'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,12 +51,6 @@ jobs:
 
       - name: Verify Sitemap, JSON-LD & Dist Links
         run: npm run verify:seo
-
-      - name: Commit updated README and sitemap
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "docs: update README and sitemap with new calculator links [skip ci]"
-          file_pattern: "README.md public/sitemap.xml"
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

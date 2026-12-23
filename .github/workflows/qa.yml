@@ -3,6 +3,13 @@ name: "QA: Logic, SEO & Link Check"
 on:
   pull_request:
     branches: ["main", "master"]
+  push:
+    branches: ["main", "master"]
+    paths-ignore:
+      - "repomix-output/**"
+      - "playwright-report/**"
+      - "lychee/**"
+      - ".fabric-report/**"
   workflow_dispatch:
 
 permissions:
@@ -13,11 +20,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-assurance:
+  code-checks:
+    name: "Gate: Typecheck, Lint, Unit Tests & Fabric Audit"
     if: >-
       (github.event_name == 'pull_request'
         && (github.base_ref == 'main' || github.base_ref == 'master'))
-      || (github.event_name == 'workflow_dispatch'
+      || (github.event_name != 'pull_request'
         && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -40,13 +48,59 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
-      - name: Run Tests & Typecheck
-        run: npm run test
+      - name: Typecheck
+        run: npx tsc --noEmit
 
-      - name: Build Application
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Unit & Integrity Tests
+        run: npm run test:unit
+
+      - name: Run Fabric Audit (Read-Only Check)
+        run: npm run fabric:check
+
+      - name: Upload Fabric Audit Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: main-fabric-check-report
+          path: .fabric-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-and-seo:
+    name: "Gate: Build, Prerender, SEO & Broken Links"
+    if: >-
+      (github.event_name == 'pull_request'
+        && (github.base_ref == 'main' || github.base_ref == 'master'))
+      || (github.event_name != 'pull_request'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --prefer-offline --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Build & Prerender Application
         run: npm run build
 
-      - name: Verify Sitemap, JSON-LD & Dist Links
+      - name: Verify Sitemap, JSON-LD, Prerender & Dist Links
         run: npm run verify:seo
 
       - name: Check for Broken Links
@@ -55,7 +109,7 @@ jobs:
           args: --verbose --no-progress --max-concurrency 16 --timeout 15 --root-dir ./dist --fallback-extensions html --index-files index.html --exclude 'mailto:.*' --exclude 'fonts.googleapis.com' --exclude 'fonts.gstatic.com' --exclude 'https://globalcalcpro.com.*' --exclude 'http://localhost.*' --exclude 'http://127.0.0.1.*' './dist/**/*.html'
           fail: true
 
-      - name: Upload Test Results
+      - name: Upload Link Check Report
         uses: actions/upload-artifact@v4
         if: always()
         with:
