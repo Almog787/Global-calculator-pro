@@ -1728,6 +1728,34 @@
           "answer": "MD5 is vulnerable to hash collisions and should only be used for non-security checksums."
         }
       ]
+    },
+    "demo-canvas-studio": {
+      "guideTitle": "How Demo Canvas Studio, Mind Maps & Smart Zoom Recording Work",
+      "guideDesc": "Everything executes directly inside your browser memory using HTML5 Canvas, Rough.js vector geometry, Marked + DOMPurify, and the MediaRecorder API. No account, no database, and zero video files leave your device.",
+      "formulaHeading": "Core Pipeline & Smart Zoom Interpolation",
+      "formulaLines": [
+        "Ease-In-Out Cubic Zoom: t < 0.5 ? 4t^3 : 1 - (-2t + 2)^3 / 2",
+        "Camera Viewport: scale(s) centered on clamped anchor (x, y) within [0, 1]",
+        "Auto-Save Key: localStorage[globalcalcpro_demo_canvas_studio_v1]"
+      ],
+      "faq": [
+        {
+          "question": "Are my screen recordings, slides, or diagrams uploaded to any server?",
+          "answer": "No. Recording, Smart Zoom rendering, Markdown parsing, and SVG/PNG/WebM exports all happen 100% locally inside your browser."
+        },
+        {
+          "question": "How does Smart Zoom work during and after recording?",
+          "answer": "Click the stage preview while recording to drop zoom keyframes anchored to the pointer. After stopping, open the Smart Zoom editor to tweak scale, hold duration, easing time, anchor mode, or add/delete keyframes before exporting the edited WebM."
+        },
+        {
+          "question": "Can I record my whiteboard, webcam, and screen at the same time?",
+          "answer": "Yes. Add up to 4 live sources and switch instantly between Focus, PiP (corner + size S/M/L), Split, and Grid stage layouts."
+        },
+        {
+          "question": "How do I back up or move a project between devices?",
+          "answer": "Use Export JSON in the studio header to save your canvas elements, mind map nodes, and Markdown slides to a portable file, then import it anytime on another browser."
+        }
+      ]
     }
   },
   "assistant": {

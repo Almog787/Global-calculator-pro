@@ -1,0 +1,126 @@
+name: "Test Branch: Prepare & Sync Check for main"
+
+on:
+  pull_request:
+    branches: ['main', 'master']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check-only = report only, sync-and-check = test-merge origin/main, open-pr = create/update PR after checks pass'
+        required: true
+        default: 'check-only'
+        type: choice
+        options:
+          - 'check-only'
+          - 'sync-and-check'
+          - 'open-pr'
+      base_branch:
+        description: 'Target base branch to reconcile against'
+        required: true
+        default: 'main'
+        type: string
+      skip_full_qa:
+        description: 'Skip full build/tests (check git drift, workflow isolation, and IndexNow key only)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "prepare-main-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  prepare-for-main:
+    name: Reconcile test branch with main & verify readiness
+    if: >-
+      (github.event_name == 'pull_request'
+        && (github.base_ref == 'main' || github.base_ref == 'master')
+        && github.head_ref == 'test')
+      || (github.event_name == 'workflow_dispatch'
+        && github.ref == 'refs/heads/test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout test branch with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --prefer-offline --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Fetch latest target branch
+        env:
+          BASE_BRANCH: ${{ github.event.inputs.base_branch || github.base_ref || 'main' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BASE_BRANCH" --no-tags
+
+      - name: Run reconciliation & readiness verification
+        env:
+          BASE_BRANCH: ${{ github.event.inputs.base_branch || github.base_ref || 'main' }}
+          MODE: ${{ github.event.inputs.mode || 'check-only' }}
+          SKIP_QA: ${{ github.event.inputs.skip_full_qa || 'false' }}
+        run: |
+          FLAGS="--base $BASE_BRANCH --strict-git --report prepare-main-report.md"
+          if [ "$MODE" = "sync-and-check" ]; then
+            FLAGS="$FLAGS --sync"
+          fi
+          if [ "$SKIP_QA" = "true" ]; then
+            FLAGS="$FLAGS --check-only"
+          fi
+          node scripts/prepare-for-main.js $FLAGS
+
+      - name: Push synced merge commit to test branch (only when explicitly requested)
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'sync-and-check' }}
+        run: |
+          if [ -n "$(git log @{u}..HEAD --oneline 2>/dev/null)" ]; then
+            git push origin HEAD:test
+          else
+            echo "test branch is already up to date with remote."
+          fi
+
+      - name: Open or verify Pull Request (test -> main)
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'open-pr' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.inputs.base_branch || 'main' }}
+        run: |
+          EXISTING_PR=$(gh pr list --base "$BASE_BRANCH" --head test --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "Updating existing PR #$EXISTING_PR with latest readiness report..."
+            gh pr comment "$EXISTING_PR" --body-file prepare-main-report.md
+          else
+            echo "Creating Pull Request from test -> $BASE_BRANCH..."
+            gh pr create \
+              --base "$BASE_BRANCH" \
+              --head test \
+              --title "chore(release): promote verified test branch to $BASE_BRANCH" \
+              --body-file prepare-main-report.md
+          fi
+
+      - name: Upload Readiness Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepare-main-readiness-report
+          path: prepare-main-report.md
+          if-no-files-found: ignore
+          retention-days: 14

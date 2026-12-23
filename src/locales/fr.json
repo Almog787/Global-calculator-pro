@@ -1678,6 +1678,30 @@
           "answer": "Non, réservez-le aux sommes de contrôle non cryptographiques."
         }
       ]
+    },
+    "demo-canvas-studio": {
+      "guideTitle": "Fonctionnement du tableau blanc, des cartes mentales et du Smart Zoom",
+      "guideDesc": "Tout s’exécute localement dans votre navigateur via HTML5 Canvas, Rough.js, Marked + DOMPurify et MediaRecorder. Aucun compte ni téléversement vers un serveur.",
+      "formulaHeading": "Interpolation Smart Zoom et Sauvegarde",
+      "formulaLines": [
+        "Courbe Ease-In-Out Cubic : t < 0.5 ? 4t^3 : 1 - (-2t + 2)^3 / 2",
+        "Cadre caméra : scale(s) centré sur un point d’ancrage (x, y) dans [0, 1]",
+        "Clé locale : localStorage[globalcalcpro_demo_canvas_studio_v1]"
+      ],
+      "faq": [
+        {
+          "question": "Mes enregistrements vidéo sont-ils envoyés sur un serveur ?",
+          "answer": "Non. La capture, le rendu Smart Zoom et les exports SVG, PNG, JSON et WebM restent 100% sur votre appareil."
+        },
+        {
+          "question": "Puis-je ajuster le Smart Zoom après la capture ?",
+          "answer": "Oui. Modifiez le facteur de zoom, la durée, la transition et la position de chaque point clé puis exportez le fichier WebM édité."
+        },
+        {
+          "question": "Peut-on combiner écran, webcam et tableau blanc ?",
+          "answer": "Oui, jusqu’à 4 sources simultanées avec les dispositions Focus, PiP, Split et Grid."
+        }
+      ]
     }
   },
   "assistant": {

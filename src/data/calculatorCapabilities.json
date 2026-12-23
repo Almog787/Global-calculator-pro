@@ -3598,5 +3598,59 @@
         "Показывает расход в месяц, стоимость километра, структуру затрат и срок окупаемости"
       ]
     }
+  },
+  "demo-canvas-studio": {
+    "bestFor": {
+      "en": "Best for indie makers, developers, technical educators, and product teams creating hand-drawn architecture diagrams, mind maps, Markdown decks, and Smart Zoom demo videos in the browser.",
+      "he": "מתאים למפתחים, יוצרי מוצר, מדריכים טכנולוגיים וצוותי Onboarding להפקת תרשימים ידניים, מפות חשיבה, מצגות Markdown וסרטוני הדגמה עם Smart Zoom ישירות מהדפדפן.",
+      "es": "Ideal para desarrolladores, creadores de producto y formadores que producen diagramas hechos a mano, mapas mentales, presentaciones Markdown y videos demo con Smart Zoom.",
+      "fr": "Idéal pour les créateurs de produits, développeurs et formateurs réalisant des schémas dessinés à la main, cartes mentales, slides Markdown et démos vidéo Smart Zoom.",
+      "ar": "مثالي للمطورين وصنّاع المنتجات والمدربين لإعداد المخططات اليدوية والخرائط الذهنية وعروض Markdown وفيديوهات العرض مع Smart Zoom مباشرة من المتصفح.",
+      "ru": "Подходит для разработчиков, инди-мейкеров и преподавателей для создания схем Rough Canvas, интеллект-карт, презентаций Markdown и демо-видео со Smart Zoom."
+    },
+    "features": {
+      "en": [
+        "Draws hand-styled Rough Canvas shapes, arrows, freedraw strokes, and editable text with Undo/Redo and snap grid",
+        "Builds interactive keyboard-first mind maps with collapsible branches and one-click conversion to Rough Canvas",
+        "Presents live Markdown slides with sanitized syntax-highlighted code blocks, embedded diagrams, and laser pointer",
+        "Records up to 4 live sources (screen, webcam, whiteboard) in Focus, PiP, Split, or Grid layouts to WebM",
+        "Edits Smart Zoom keyframes post-capture with eased zoom/pan transitions and exports edited WebM, SVG, PNG, and JSON locally"
+      ],
+      "he": [
+        "מצייר תרשימי Rough Canvas בסגנון ידני (צורות, חצים, קו חופשי וטקסט) עם Undo/Redo, שכבות ויישור בסיסי",
+        "בונה מפות חשיבה עם קיצורי מקלדת (Tab/Enter), קיפול ענפים והמרה בלחיצה אחת ללוח הציור החופשי",
+        "מציג מצגות Markdown בשידור חי עם הדגשת קוד מאובטחת, שילוב דיאגרמות מהלוח ומצב לייזר ממוקד",
+        "מקליט עד 4 מקורות במקביל (מסך, מצלמה ולוח ציור) בפריסות Focus, PiP, Split ו-Grid ישירות לקובץ WebM",
+        "עורך פריימים של Smart Zoom לאחר ההקלטה עם מעברי זום חלקים ומייצא WebM, SVG, PNG ו-JSON ללא שרת"
+      ],
+      "es": [
+        "Dibuja formas, flechas, trazos libres y texto estilo Rough Canvas con Undo/Redo y fondo de rejilla o puntos",
+        "Crea mapas mentales rápidos por teclado con ramas plegables y conversión directa a la pizarra libre",
+        "Presenta diapositivas Markdown en vivo con código resaltado seguro, diagramas integrados y puntero láser",
+        "Graba hasta 4 fuentes simultáneas (pantalla, webcam y pizarra) en diseños Focus, PiP, Split o Grid a WebM",
+        "Edita fotogramas Smart Zoom tras la captura con transiciones suaves y exporta WebM, SVG, PNG y JSON local"
+      ],
+      "fr": [
+        "Dessine formes, flèches, tracés libres et textes style Rough Canvas avec Undo/Redo et grille ou points",
+        "Construit des cartes mentales pilotées au clavier avec branches repliables et conversion vers le tableau blanc",
+        "Présente des diapositives Markdown en direct avec coloration syntaxique assainie, schémas intégrés et pointeur laser",
+        "Enregistre jusqu’à 4 sources (écran, webcam, tableau) en dispositions Focus, PiP, Split ou Grid vers WebM",
+        "Édite les keyframes Smart Zoom après capture avec transitions fluides et exporte WebM, SVG, PNG et JSON en local"
+      ],
+      "ar": [
+        "يرسم أشكالاً وأسهماً وخطوطاً حرة ونصوصاً بأسلوب Rough Canvas مع التراجع والإعادة وخلفية نقاط أو شبكة",
+        "ينشئ خرائط ذهنية سريعة بلوحة المفاتيح مع طيّ الفروع والتحويل المباشر إلى لوحة الرسم الحر",
+        "يعرض شرائح Markdown مباشرة مع تلوين شيفرة آمن ودمج المخططات ومؤشر ليزر للتركيز",
+        "يسجّل حتى 4 مصادر متزامنة (شاشة وكاميرا ولوحة رسم) بتخطيطات Focus وPiP وSplit وGrid إلى WebM",
+        "يحرّر إطارات Smart Zoom بعد التسجيل بانتقالات سلسة ويصدّر WebM وSVG وPNG وJSON محلياً"
+      ],
+      "ru": [
+        "Рисует фигуры, стрелки, свободные линии и текст в стиле Rough Canvas с Undo/Redo и сеткой/точками",
+        "Строит интеллект-карты с клавиатурным управлением, сворачиванием веток и конвертацией на доску",
+        "Показывает живые слайды Markdown с безопасной подсветкой кода, встроенными схемами и лазерной указкой",
+        "Записывает до 4 источников (экран, веб-камера, доска) в режимах Focus, PiP, Split и Grid в WebM",
+        "Редактирует ключевые кадры Smart Zoom после записи и экспортирует WebM, SVG, PNG и JSON локально"
+      ]
+    }
   }
 }
