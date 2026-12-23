@@ -20,42 +20,12 @@ concurrency:
 jobs:
   qa:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --prefer-offline --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
-
-      - name: Run Tests & Typecheck
-        run: npm run test
-
-      - name: Run Build
-        run: npm run build
-
-      - name: Verify Sitemap, JSON-LD & Dist Links
-        run: npm run verify:seo
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
+    uses: ./.github/workflows/ci-verify.yml
+    with:
+      upload_pages_artifact: true
+      run_link_check: true
 
   deploy:
     needs: qa

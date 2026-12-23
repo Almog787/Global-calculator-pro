@@ -36,8 +36,6 @@ const WORKFLOWS_DIR = path.join(ROOT, '.github', 'workflows');
 
 const EXPECTED_MAIN_WORKFLOWS = new Set([
   'deploy.yml',
-  'qa.yml',
-  'e2e.yml',
   'google-indexing.yml',
   'indexnow.yml',
   'sitemap-ping.yml',
@@ -46,9 +44,12 @@ const EXPECTED_MAIN_WORKFLOWS = new Set([
 ]);
 
 const EXPECTED_TEST_WORKFLOWS = new Set([
-  'test-ci.yml',
-  'test-e2e.yml',
   'prepare-main-pr.yml',
+]);
+
+const EXPECTED_SHARED_WORKFLOWS = new Set([
+  'ci-verify.yml',
+  'e2e.yml',
 ]);
 
 const checks = [];
@@ -182,8 +183,17 @@ function auditWorkflows() {
       if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]main['"]/.test(content)) {
         fileIssues.push(`${file}: test workflow must not trigger on push to main`);
       }
+    } else if (EXPECTED_SHARED_WORKFLOWS.has(file)) {
+      const handlesTest = content.includes("'test'") || content.includes('refs/heads/test');
+      const handlesMain = content.includes("'main'") || content.includes('refs/heads/main');
+      if (!handlesTest || !handlesMain) {
+        fileIssues.push(`${file}: shared workflow must explicitly handle both test and main branches`);
+      }
+      if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]main['"]/.test(content)) {
+        fileIssues.push(`${file}: shared workflow must not trigger directly on push to main (deploy.yml invokes it)`);
+      }
     } else {
-      warnings.push(`Workflow ${file} is not classified in main/test matrix`);
+      warnings.push(`Workflow ${file} is not classified in main/test/shared matrix`);
     }
   }
 
@@ -199,7 +209,7 @@ function auditWorkflows() {
     recordCheck(
       'Workflow Isolation & YAML Audit',
       warnings.length > 0 ? 'WARN' : 'PASS',
-      `${files.length} workflows validated (${EXPECTED_MAIN_WORKFLOWS.size} main, ${EXPECTED_TEST_WORKFLOWS.size} test), unique names, valid workflow_run refs & branch guards.${warnings.length > 0 ? ` Warnings: ${warnings.join('; ')}` : ''}`
+      `${files.length} workflows validated (${EXPECTED_MAIN_WORKFLOWS.size} main, ${EXPECTED_TEST_WORKFLOWS.size} test, ${EXPECTED_SHARED_WORKFLOWS.size} shared), unique names, valid workflow_run refs & branch guards.${warnings.length > 0 ? ` Warnings: ${warnings.join('; ')}` : ''}`
     );
   }
 }

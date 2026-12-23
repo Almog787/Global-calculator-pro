@@ -1,4 +1,4 @@
-name: "Test Branch: QA, Build & SEO Check"
+name: "CI: Verify Code, Build, SEO & Links"
 
 on:
   push:
@@ -7,24 +7,33 @@ on:
       - 'repomix-output/**'
       - 'playwright-report/**'
       - 'lychee/**'
+      - '.fabric-report/**'
   pull_request:
-    branches: ['test']
+    branches: ['main', 'master', 'test']
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload_pages_artifact:
+        description: 'Upload ./dist as a GitHub Pages artifact for deploy.yml'
+        required: false
+        type: boolean
+        default: false
+      run_link_check:
+        description: 'Run lychee broken link verification on ./dist'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: "test-branch-ci-${{ github.ref }}"
+  group: "ci-verify-${{ github.workflow }}-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
-  test-qa-and-build:
-    name: Verify test branch (Typecheck, Lint, Unit Tests, Build & SEO)
-    if: >-
-      (github.event_name == 'push' && github.ref == 'refs/heads/test')
-      || (github.event_name == 'pull_request' && github.base_ref == 'test')
-      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/test')
+  verify:
+    name: Verify (Typecheck, Lint, Tests, Fabric, Build & SEO)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,7 +45,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "22"
 
       - name: Install dependencies
         run: |
@@ -46,7 +55,11 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
-      - name: Check Workflow Isolation & Main Reconciliation
+      - name: Check Workflow Isolation (test branch only)
+        if: >-
+          github.ref == 'refs/heads/test'
+          || github.base_ref == 'test'
+          || github.head_ref == 'test'
         run: node scripts/prepare-for-main.js --check-only
 
       - name: Typecheck
@@ -55,34 +68,46 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Run Unit Tests
+      - name: Run Unit & Integrity Tests
         run: npm run test:unit
 
-      - name: Build Application
+      - name: Run Fabric Audit (Read-Only Check)
+        run: npm run fabric:check
+
+      - name: Build & Prerender Application
         run: npm run build
 
-      - name: Verify Sitemap, JSON-LD & Dist Links
+      - name: Verify Sitemap, JSON-LD, Prerender & Dist Links
         run: npm run verify:seo
 
       - name: Check for Broken Links
+        if: ${{ inputs.run_link_check != false }}
         uses: lycheeverse/lychee-action@v2
         with:
           args: --verbose --no-progress --max-concurrency 16 --timeout 15 --root-dir ./dist --fallback-extensions html --index-files index.html --exclude 'mailto:.*' --exclude 'fonts.googleapis.com' --exclude 'fonts.gstatic.com' --exclude 'https://globalcalcpro.com.*' --exclude 'http://localhost.*' --exclude 'http://127.0.0.1.*' './dist/**/*.html'
           fail: true
 
-      - name: Upload Test Branch Build Artifact
+      - name: Upload Build Artifact (non-deploy runs)
+        if: ${{ inputs.upload_pages_artifact != true }}
         uses: actions/upload-artifact@v4
         with:
-          name: test-branch-dist
+          name: build-dist-${{ github.ref_name }}
           path: ./dist
           retention-days: 7
 
-      - name: Upload Broken Link Check Report
+      - name: Upload GitHub Pages Artifact (deploy runs)
+        if: ${{ inputs.upload_pages_artifact == true }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Upload Fabric & Link Reports
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-branch-qa-reports
+          name: ci-verify-reports-${{ github.ref_name }}
           path: |
+            .fabric-report/
             lychee/
           if-no-files-found: ignore
           retention-days: 7

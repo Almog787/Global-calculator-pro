@@ -57,7 +57,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
+      - name: Install dependencies (manual full QA only)
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.skip_full_qa }}
         run: |
           if [ -f package-lock.json ]; then
             npm ci --prefer-offline --no-audit --no-fund
@@ -75,6 +76,7 @@ jobs:
 
       - name: Run reconciliation & readiness verification
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_BRANCH: ${{ github.event.inputs.base_branch || github.base_ref || 'main' }}
           MODE: ${{ github.event.inputs.mode || 'check-only' }}
           SKIP_QA: ${{ github.event.inputs.skip_full_qa || 'false' }}
@@ -83,7 +85,8 @@ jobs:
           if [ "$MODE" = "sync-and-check" ]; then
             FLAGS="$FLAGS --sync"
           fi
-          if [ "$SKIP_QA" = "true" ]; then
+          # On pull_request, ci-verify.yml already runs tsc/lint/vitest/build/verify:seo/lychee.
+          if [ "$EVENT_NAME" = "pull_request" ] || [ "$SKIP_QA" = "true" ]; then
             FLAGS="$FLAGS --check-only"
           fi
           node scripts/prepare-for-main.js $FLAGS

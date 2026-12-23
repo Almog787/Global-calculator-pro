@@ -1,13 +1,6 @@
 name: "Main Branch: Fabric Audit & Auto-Repair PR"
 
 on:
-  push:
-    branches: ['main', 'master']
-    paths-ignore:
-      - 'repomix-output/**'
-      - 'playwright-report/**'
-      - 'lychee/**'
-      - '.fabric-report/**'
   schedule:
     # Weekly full fabric audit every Monday at 04:00 UTC
     - cron: '0 4 * * 1'
@@ -51,22 +44,38 @@ jobs:
       - name: Run Fabric Audit & Apply Safe Auto-Fixes
         run: npm run fabric:fix
 
+      - name: Detect Auto-Fix Changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No deterministic fabric drift found; skipping post-fix verification and PR."
+          fi
+
       - name: Post-Fix Verification (Typecheck)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         run: npx tsc --noEmit
 
       - name: Post-Fix Verification (Lint)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         run: npm run lint
 
       - name: Post-Fix Verification (Unit & Integrity Tests)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         run: npm run test:unit
 
       - name: Post-Fix Verification (Build & Prerender)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         run: npm run build
 
       - name: Post-Fix Verification (SEO & Dist Links)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         run: npm run verify:seo
 
       - name: Check Broken Links (Report Only)
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:
@@ -85,6 +94,7 @@ jobs:
           retention-days: 14
 
       - name: Open or Update Rolling Auto-Repair Pull Request
+        if: ${{ steps.changes.outputs.has_changes == 'true' }}
         uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/main-fabric-repair
