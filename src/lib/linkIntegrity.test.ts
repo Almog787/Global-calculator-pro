@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { calculators } from '../data/calculators';
 import { AVAILABLE_WIDGETS } from '../lib/widgets/widgetsConfig';
 import programmaticNichePages from '../data/programmaticNichePages.json';
+import { localizePath } from '../utils/localePath';
 
 /**
  * Route & Link Integrity Test Suite
@@ -242,7 +243,7 @@ describe('Link & Route Integrity Test Suite (Dead Links & 404 Prevention)', () =
     it('verifies that canonical URLs across all 6 languages resolve without dead links for all calculators', () => {
       VALID_LANGUAGES.forEach((lang) => {
         calculators.forEach((calc) => {
-          const localizedUrl = `/${lang}${calc.path}`;
+          const localizedUrl = localizePath(lang, calc.path);
           expect(
             isValidRoute(localizedUrl),
             `Localized URL "${localizedUrl}" failed route resolution`

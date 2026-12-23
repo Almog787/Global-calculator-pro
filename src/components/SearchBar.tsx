@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { searchCalculators, getCalculatorTitle, getCalculatorDescription, CalculatorMeta } from "../data/calculators";
 import { useI18n } from "../contexts/i18n";
 import DecryptedText from "./DecryptedText";
+import { localizePath } from "../utils/localePath";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -121,7 +122,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
     setQuery("");
     setIsOpen(false);
     if (onSelect) onSelect();
-    navigate(`/${lang}${path}`);
+    navigate(localizePath(lang, path));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -129,7 +130,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
       e.preventDefault();
       setIsOpen(false);
       if (onSelect) onSelect();
-      navigate(`/${lang}/all?q=${encodeURIComponent(query.trim())}`);
+      navigate(`${localizePath(lang, '/')}?q=${encodeURIComponent(query.trim())}`);
     }
   };
 

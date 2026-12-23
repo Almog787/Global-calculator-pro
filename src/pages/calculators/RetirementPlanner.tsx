@@ -13,6 +13,7 @@ import * as XLSX from 'xlsx';
 import { TrendingUp, FileSpreadsheet, Layers, Sparkles } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { localizePath } from '../../utils/localePath';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -342,7 +343,7 @@ export default function RetirementPlanner() {
         title={`${d.title} – ${d.subtitle}`}
         description={d.description}
         keywords={['pension calculator', 'retirement planner', 'מחשבון פנסיה', 'חישוב פנסיה', 'דמי ניהול פנסיה', 'מקדם קצבה']}
-        canonicalUrl="/calculators/retirement-planner"
+        canonicalUrl={localizePath(lang, '/calculators/retirement-planner')}
         type="SoftwareApplication"
         applicationCategory="FinanceApplication"
         faq={[
@@ -355,9 +356,9 @@ export default function RetirementPlanner() {
       <div className="w-full max-w-5xl mx-auto space-y-8 animate-fadeIn pb-12">
         <Breadcrumbs
           items={[
-            { label: t.home || 'Home', path: `/${lang}` },
-            { label: d.catFinance, path: `/${lang}/category/finance` },
-            { label: d.title, path: `/${lang}/calculators/retirement-planner` },
+            { label: t.home || 'Home', path: localizePath(lang, '/') },
+            { label: d.catFinance, path: localizePath(lang, '/category/finance') },
+            { label: d.title, path: localizePath(lang, '/calculators/retirement-planner') },
           ]}
         />
 

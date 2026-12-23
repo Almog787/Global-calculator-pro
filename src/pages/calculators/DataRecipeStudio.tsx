@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import { dynamicTranslations } from '../../data/calculators';
+import { localizePath } from '../../utils/localePath';
 import {
   decodeHashInput,
   decodeRecipeFromQuery,
@@ -428,11 +429,11 @@ export default function DataRecipeStudio() {
           </p>
         </div>
         <div className="flex items-center gap-4 text-xs font-bold shrink-0">
-          <Link to={`/${lang}/calculators/jwt-decoder`} className="text-secondary hover:underline flex items-center gap-1">
+          <Link to={localizePath(lang, '/calculators/jwt-decoder')} className="text-secondary hover:underline flex items-center gap-1">
             <span>{ui.jwtToolLink}</span>
             {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
           </Link>
-          <Link to={`/${lang}/calculators/hash-encoding-lab`} className="text-secondary hover:underline flex items-center gap-1">
+          <Link to={localizePath(lang, '/calculators/hash-encoding-lab')} className="text-secondary hover:underline flex items-center gap-1">
             <span>{ui.hashToolLink}</span>
             {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
           </Link>

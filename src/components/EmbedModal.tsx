@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../contexts/i18n';
 import { X, Copy, Check, Eye, Code2, ExternalLink, Palette } from 'lucide-react';
+import { buildFullCanonicalUrl, localizePath, stripLangPrefix } from '../utils/localePath';
 
 interface EmbedModalProps {
   isOpen: boolean;
@@ -30,11 +31,8 @@ export default function EmbedModal({
   if (!isOpen) return null;
 
   const currentPath = calculatorPath || window.location.pathname;
-  // Ensure path starts without double slash
-  const cleanPath = currentPath.startsWith('/') ? currentPath : `/${currentPath}`;
-  // Extract path without existing language prefix if any
-  const pathWithoutLang = cleanPath.replace(/^\/(en|he|es|fr|ar)(\/|$)/, '/');
-  
+  const { subPath: pathWithoutLang } = stripLangPrefix(currentPath);
+
   const queryParts = ['embed=true'];
   if (theme === 'dark') queryParts.push('theme=dark');
   if (primaryColor && primaryColor !== '#006B5B') {
@@ -42,9 +40,10 @@ export default function EmbedModal({
   }
   const queryString = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  const fullEmbedUrl = `https://globalcalcpro.com/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}${queryString}`;
-  const previewEmbedUrl = `/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}${queryString}`;
-  const canonicalUrl = `https://globalcalcpro.com/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const localizedBase = localizePath(lang, pathWithoutLang);
+  const fullEmbedUrl = `${buildFullCanonicalUrl(lang, pathWithoutLang)}${queryString}`;
+  const previewEmbedUrl = `${localizedBase}${queryString}`;
+  const canonicalUrl = buildFullCanonicalUrl(lang, pathWithoutLang);
 
   const widthValue = widthType === 'responsive' ? '100%' : `${fixedWidth}px`;
   const titleText = calculatorTitle || t.title || 'Calculator';
@@ -412,7 +411,7 @@ export default function EmbedModal({
                   </a>
 
                   <Link
-                    to={`/${lang}/widgets?calc=${encodeURIComponent(pathWithoutLang.replace(/^\//, ''))}`}
+                    to={`${localizePath(lang, '/widgets')}?calc=${encodeURIComponent(pathWithoutLang.replace(/^\//, ''))}`}
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-900 font-bold hover:underline"
                   >

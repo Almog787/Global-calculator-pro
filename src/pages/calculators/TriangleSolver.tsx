@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Compass
 } from 'lucide-react';
+import { localizePath } from '../../utils/localePath';
 
 const localDict = {
   en: {
@@ -250,7 +251,7 @@ export default function TriangleSolver() {
       <SEO
         title={dict.title}
         description={dict.description}
-        canonicalUrl={`/${lang}/calculators/triangle-solver`}
+        canonicalUrl={localizePath(lang, '/calculators/triangle-solver')}
       />
 
       {/* Header Card */}

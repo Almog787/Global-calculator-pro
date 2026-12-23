@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import { dynamicTranslations } from '../../data/calculators';
+import { localizePath } from '../../utils/localePath';
 import {
   decodeJwtDetailed,
   encodeHashInput,
@@ -168,7 +169,7 @@ export default function JwtDecoder() {
 
   const studioUrl = useMemo(() => {
     const recipe = encodeRecipeToQuery([{ uid: 'jwt1', opId: 'jwt_decode', enabled: true, args: {} }]);
-    return `/${lang}/calculators/data-recipe-studio?recipe=${encodeURIComponent(recipe)}#${encodeHashInput(token)}`;
+    return `${localizePath(lang, '/calculators/data-recipe-studio')}?recipe=${encodeURIComponent(recipe)}#${encodeHashInput(token)}`;
   }, [lang, token]);
 
   const copyJson = async (obj: Record<string, unknown> | null, key: 'header' | 'payload') => {

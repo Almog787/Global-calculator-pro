@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getRelatedCalculators, getCalculatorTitle, getCalculatorDescription, calculators } from "../data/calculators";
 import { useI18n } from "../contexts/i18n";
+import { localizePath } from "../utils/localePath";
 
 export default function RelatedCalculators({
   currentId,
@@ -72,7 +73,7 @@ export default function RelatedCalculators({
 
         {targetCategory && (
           <Link
-            to={`/${lang}/category/${targetCategory}`}
+            to={localizePath(lang, `/category/${targetCategory}`)}
             className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline transition-colors shrink-0"
           >
             <span>{viewCategoryLabel}</span>
@@ -89,7 +90,7 @@ export default function RelatedCalculators({
           return (
             <Link
               key={calc.id}
-              to={`/${lang}${calc.path}`}
+              to={localizePath(lang, calc.path)}
               className="group flex flex-col justify-between p-4 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all"
             >
               <div>

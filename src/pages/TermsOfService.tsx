@@ -1,5 +1,6 @@
 import SEO from '../components/SEO';
 import { useI18n, Language } from '../contexts/i18n';
+import { localizePath } from '../utils/localePath';
 
 interface TermsContent {
   lastUpdated: string;
@@ -147,7 +148,7 @@ export default function TermsOfService() {
       <SEO
         title={t.termsTitle}
         description={t.termsDesc}
-        canonicalUrl={`/${lang}/terms-of-service`}
+        canonicalUrl={localizePath(lang, '/terms-of-service')}
         type="website"
       />
 

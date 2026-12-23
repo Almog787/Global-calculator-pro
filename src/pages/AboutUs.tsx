@@ -1,5 +1,6 @@
 import SEO from '../components/SEO';
 import { useI18n, Language } from '../contexts/i18n';
+import { localizePath, buildFullCanonicalUrl } from '../utils/localePath';
 
 const content: Record<Language, {
   subtitle: string;
@@ -89,13 +90,13 @@ export default function AboutUs() {
       <SEO
         title={t.aboutTitle}
         description={t.aboutDesc}
-        canonicalUrl={`/${lang}/about`}
+        canonicalUrl={localizePath(lang, '/about')}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
           name: t.aboutTitle,
           description: t.aboutDesc,
-          url: `https://globalcalcpro.com/${lang}/about`,
+          url: buildFullCanonicalUrl(lang, '/about'),
           publisher: {
             '@type': 'Organization',
             name: 'GlobalCalc Pro',

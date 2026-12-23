@@ -9,6 +9,7 @@ import SkeletonLoader from '../components/SkeletonLoader';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { useI18n } from '../contexts/i18n';
 import { useHistory } from '../contexts/HistoryContext';
+import { localizePath } from '../utils/localePath';
 import SEO from '../components/SEO';
 import { SeoOverrideContext, FaqOverrideContext, GuideOverrideContext } from '../contexts/SeoOverrideContext';
 import DisclaimerNotice, { DisclaimerType } from '../components/DisclaimerNotice';
@@ -80,7 +81,7 @@ export default function CalculatorWrapper() {
   );
   const title = calcData ? getCalculatorTitle(calcData, t, lang) : (slug || 'Calculator');
   const description = calcData ? getCalculatorDescription(calcData, t, lang) : 'Free online calculator tool';
-  const canonicalUrl = `/${lang}${calcData?.path || currentPath}`;
+  const canonicalUrl = localizePath(lang, calcData?.path || currentPath);
 
   let disclaimerType: DisclaimerType = 'general';
   if (calcData?.category === 'health') {
@@ -101,12 +102,12 @@ export default function CalculatorWrapper() {
   };
 
   const categoryLabel = calcData?.category ? categoryNames[calcData.category] : null;
-  const categoryPath = calcData?.category ? `/${lang}/category/${calcData.category}` : undefined;
+  const categoryPath = calcData?.category ? localizePath(lang, `/category/${calcData.category}`) : undefined;
 
   const breadcrumbItems = [
     ...(categoryLabel && categoryPath
       ? [{ label: categoryLabel, path: categoryPath }]
-      : [{ label: t.catAll || 'Library', path: `/${lang}/all` }]),
+      : [{ label: t.catAll || 'Library', path: localizePath(lang, '/') }]),
     { label: title }
   ];
 

@@ -7,6 +7,7 @@ import SEO from '../../components/SEO';
 import FAQ from '../../components/FAQ';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { localizePath } from '../../utils/localePath';
 
 export interface CurrencyDetails {
   code: string;
@@ -324,13 +325,13 @@ export default function CurrencyConverter() {
       <SEO
         title={lt.seoTitle}
         description={lt.seoDesc}
-        canonicalUrl="/calculators/currency-converter"
+        canonicalUrl={localizePath(lang, '/calculators/currency-converter')}
         keywords={['currency converter', 'exchange rates', 'מחשבון המרת מטח', 'שערי חליפין', 'דולר לשקל', 'אירו לשקל', 'forex converter']}
       />
 
       <Breadcrumbs
         items={[
-          { label: t.catFinance || 'Finance', path: `/${lang}/category/finance` },
+          { label: t.catFinance || 'Finance', path: localizePath(lang, '/category/finance') },
           { label: lt.breadcrumb },
         ]}
       />

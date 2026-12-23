@@ -113,7 +113,10 @@ function detectChangedUrls(entries) {
   if (changedFiles.length > 0) {
     const changedFileSet = new Set(changedFiles);
     for (const entry of entries) {
-      const routePath = entry.loc.replace(new RegExp(`^${BASE_URL}/(?:${LANGUAGES.join('|')})`), '');
+      const stripped = entry.loc
+        .replace(new RegExp(`^${BASE_URL}`), '')
+        .replace(new RegExp(`^/(?:${LANGUAGES.join('|')})(?=/|$)`), '');
+      const routePath = stripped === '' || stripped === '/' ? '/all' : stripped;
       const sourceFile = resolveSourceFileForPath(routePath);
       if (changedFileSet.has(sourceFile)) {
         candidates.add(entry.loc);

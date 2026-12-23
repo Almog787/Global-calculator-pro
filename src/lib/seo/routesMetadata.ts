@@ -31,9 +31,10 @@ export const STATIC_ROUTES = [
   '/suggest',
 ] as const;
 
+import { buildFullCanonicalUrl } from '../../utils/localePath';
+
 export function buildCanonicalUrl(lang: string, unlocalizedPath: string): string {
-  const cleanPath = unlocalizedPath === '/' ? '' : unlocalizedPath;
-  return `https://globalcalcpro.com/${lang}${cleanPath}`;
+  return buildFullCanonicalUrl(lang, unlocalizedPath);
 }
 
 export function generateStructuredData(

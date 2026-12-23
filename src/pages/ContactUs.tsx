@@ -3,6 +3,7 @@ import { useUrlState } from '../hooks/useUrlState';
 import SEO from '../components/SEO';
 import { useI18n } from '../contexts/i18n';
 import { trackFormSubmission } from '../lib/analytics';
+import { localizePath, buildFullCanonicalUrl } from '../utils/localePath';
 
 export default function ContactUs() {
   const { t, lang } = useI18n();
@@ -26,13 +27,13 @@ export default function ContactUs() {
       <SEO
         title={t.contactTitle}
         description={t.contactDesc}
-        canonicalUrl={`/${lang}/contact`}
+        canonicalUrl={localizePath(lang, '/contact')}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
           name: t.contactTitle,
           description: t.contactDesc,
-          url: `https://globalcalcpro.com/${lang}/contact`
+          url: buildFullCanonicalUrl(lang, '/contact')
         }}
       />
 

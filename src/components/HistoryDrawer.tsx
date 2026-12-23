@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useHistory } from '../contexts/HistoryContext';
 import { useI18n } from '../contexts/i18n';
+import { localizePath } from '../utils/localePath';
 import {
   History,
   X,
@@ -177,8 +178,8 @@ export default function HistoryDrawer() {
 
   const handleLoad = (path: string) => {
     closeDrawer();
-    // Path includes localized prefix or relative params
-    const targetUrl = path.startsWith('/') ? path : `/${lang}/${path}`;
+    const clean = path.startsWith('/en/') ? path.slice(3) : path === '/en' || path === '/en/all' ? '/' : path;
+    const targetUrl = clean.startsWith('/') ? clean : localizePath(lang, `/${clean}`);
     navigate(targetUrl);
   };
 
@@ -236,7 +237,7 @@ export default function HistoryDrawer() {
                 <button
                   onClick={() => {
                     closeDrawer();
-                    navigate(`/${lang}/all`);
+                    navigate(localizePath(lang, '/'));
                   }}
                   className="mt-2 text-xs font-bold px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container transition-colors cursor-pointer flex items-center gap-2"
                 >

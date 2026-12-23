@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Copy, Fingerprint, ShieldCheck } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import { dynamicTranslations } from '../../data/calculators';
+import { localizePath } from '../../utils/localePath';
 import {
   bytesToHex,
   calculateEntropy,
@@ -185,7 +186,7 @@ export default function HashEncodingLab() {
 
   const studioUrl = useMemo(() => {
     const recipe = encodeRecipeToQuery([{ uid: 's1', opId: 'sha256', enabled: true, args: {} }]);
-    return `/${lang}/calculators/data-recipe-studio?recipe=${encodeURIComponent(recipe)}#${encodeHashInput(input)}`;
+    return `${localizePath(lang, '/calculators/data-recipe-studio')}?recipe=${encodeURIComponent(recipe)}#${encodeHashInput(input)}`;
   }, [lang, input]);
 
   const handleCopy = async (id: string, value: string) => {

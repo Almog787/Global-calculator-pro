@@ -20,7 +20,7 @@ const WidgetsHub = lazy(() => import('./pages/WidgetsHub'));
 const NicheGuidePage = lazy(() => import('./pages/NicheGuidePage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-import { useI18n } from './contexts/i18n';
+import { Language, useI18n } from './contexts/i18n';
 import { useHistory } from './contexts/HistoryContext';
 import HistoryDrawer from './components/HistoryDrawer';
 import Footer from './components/Footer';
@@ -30,6 +30,7 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import ClickSpark from './components/ClickSpark';
 import { getCanonicalRedirect } from './utils/legacyRedirects';
+import { localizePath } from './utils/localePath';
 import { trackPageView, trackLanguageChange } from './lib/analytics';
 
 function App() {
@@ -44,7 +45,7 @@ function App() {
   useEffect(() => {
     const currentPath = location.pathname;
 
-    // 301-equivalent redirect for legacy WordPress blog URLs, .html extensions, and trailing slashes
+    // 301-equivalent redirect for legacy WordPress blog URLs, .html extensions, legacy /en prefix, and trailing slashes
     const redirectPath = getCanonicalRedirect(currentPath, lang);
     if (redirectPath && redirectPath !== currentPath) {
       navigate(redirectPath + location.search, { replace: true });
@@ -78,9 +79,9 @@ function App() {
           } else {
             window.scrollTo({ top: 0, behavior: "instant" });
           }
-        }, 100); // slightly longer timeout to allow page render
+        }, 100);
       } else {
-        // General page transitions (e.g. going to a calculator, or going to /all from calculator)
+        // General page transitions
         window.scrollTo({ top: 0, behavior: "instant" });
       }
     }
@@ -93,13 +94,13 @@ function App() {
   }, [location.pathname, location.search, lang, navigate]);
 
   const navLinks = [
-    { id: 'finance', path: `/${lang}/category/finance`, label: t.catFinance },
-    { id: 'real-estate', path: `/${lang}/category/real-estate`, label: t.catRealEstate },
-    { id: 'health', path: `/${lang}/category/health`, label: t.catHealth },
-    { id: 'math', path: `/${lang}/category/math`, label: t.catMath },
-    { id: 'tech', path: `/${lang}/category/tech`, label: t.catTech },
-    { id: 'lifestyle', path: `/${lang}/category/lifestyle`, label: t.catLifestyle },
-    { id: 'all', path: `/${lang}/all`, label: t.catAll },
+    { id: 'finance', path: localizePath(lang, '/category/finance'), label: t.catFinance },
+    { id: 'real-estate', path: localizePath(lang, '/category/real-estate'), label: t.catRealEstate },
+    { id: 'health', path: localizePath(lang, '/category/health'), label: t.catHealth },
+    { id: 'math', path: localizePath(lang, '/category/math'), label: t.catMath },
+    { id: 'tech', path: localizePath(lang, '/category/tech'), label: t.catTech },
+    { id: 'lifestyle', path: localizePath(lang, '/category/lifestyle'), label: t.catLifestyle },
+    { id: 'all', path: localizePath(lang, '/'), label: t.catAll },
   ];
 
   const historyLabels: Record<string, string> = {
@@ -170,7 +171,7 @@ function App() {
               </span>
             </button>
 
-            <Link to={`/${lang}/all`} className="font-headline-md text-headline-md font-bold text-primary hover:text-secondary transition-colors duration-200 cursor-pointer flex items-center whitespace-nowrap">
+            <Link to={localizePath(lang, '/')} className="font-headline-md text-headline-md font-bold text-primary hover:text-secondary transition-colors duration-200 cursor-pointer flex items-center whitespace-nowrap">
               <span>{t.title}</span><span className="text-secondary">.</span>
             </Link>
           </div>
@@ -202,16 +203,8 @@ function App() {
             <select 
               value={lang} 
               onChange={(e) => {
-                const newLang = e.target.value as any;
-                const currentPath = location.pathname;
-                const match = currentPath.match(/^\/(en|he|es|fr|ar|ru)(\/|$)/);
-                let newPath: string;
-                if (match) {
-                  newPath = currentPath.replace(/^\/[^/]+/, `/${newLang}`);
-                } else {
-                  newPath = `/${newLang}${currentPath}`;
-                }
-                if (newPath === `/${newLang}/`) newPath = `/${newLang}`;
+                const newLang = e.target.value as Language;
+                const newPath = localizePath(newLang, location.pathname);
                 trackLanguageChange(lang, newLang);
                 setLang(newLang);
                 navigate(newPath + location.search);
@@ -227,7 +220,7 @@ function App() {
               <option value="ru">Русский</option>
             </select>
 
-            {/* History Drawer Trigger (Desktop only - mobile is in the search row below) */}
+            {/* History Drawer Trigger */}
             <button
               type="button"
               onClick={toggleDrawer}
@@ -245,7 +238,7 @@ function App() {
 
             {/* Suggest Button */}
             <Link 
-              to={`/${lang}/suggest`} 
+              to={localizePath(lang, '/suggest')} 
               aria-label={t.suggestionsTitle || 'Suggest a Feature'}
               title={t.suggestionsTitle || 'Suggest a Feature'}
               className="font-label-bold text-xs xl:text-[13px] bg-secondary text-on-secondary px-2.5 xl:px-3.5 py-2 rounded-lg hover:bg-on-secondary-container transition-all duration-200 active:scale-95 border border-[#005144] whitespace-nowrap hidden sm:flex items-center gap-1.5 h-10 shrink-0"
@@ -294,7 +287,7 @@ function App() {
                 </Link>
               ))}
               <Link
-                to={`/${lang}/suggest`}
+                to={localizePath(lang, '/suggest')}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-bold text-sm transition-colors mt-2"
               >
@@ -311,54 +304,19 @@ function App() {
       <main id="main-content" className={`flex-grow w-full max-w-container-max mx-auto px-4 sm:px-margin-desktop py-6 sm:py-8 md:py-12 ${isEmbed ? 'pb-16' : ''}`}>
         <Suspense fallback={<SkeletonLoader />}>
           <Routes>
-            <Route path="/" element={<AllCalculators />} />
+            {/* Legacy /en prefix redirects cleanly to root-level English URLs */}
+            <Route path="/en" element={<EnPrefixRedirect />} />
+            <Route path="/en/*" element={<EnPrefixRedirect />} />
 
-            {/* Direct unlocalized root redirects to language prefix */}
-            <Route path="/all" element={<Navigate to={`/${lang}/all`} replace />} />
-            <Route path="/guides/:slug" element={<GuideRootRedirect lang={lang} />} />
-            <Route path="/percentage" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
-            <Route path="/percent" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
-            <Route path="/percentage-calculator" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
-            <Route path="/percent-finder" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
-            <Route path="/percentage-finder" element={<Navigate to={`/${lang}/percentage-finder`} replace />} />
-            <Route path="/compound-interest" element={<Navigate to={`/${lang}/compound-interest`} replace />} />
-            <Route path="/mortgage-calculator" element={<Navigate to={`/${lang}/mortgage-calculator`} replace />} />
-            <Route path="/car-tco-calculator" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
-            <Route path="/car-tco" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
-            <Route path="/tco-calculator" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
-            <Route path="/tco" element={<Navigate to={`/${lang}/car-tco-calculator`} replace />} />
-            <Route path="/unit-converter" element={<Navigate to={`/${lang}/unit-converter`} replace />} />
-            <Route path="/bmi-calculator" element={<Navigate to={`/${lang}/bmi-calculator`} replace />} />
-            <Route path="/tip-calculator" element={<Navigate to={`/${lang}/tip-calculator`} replace />} />
-            <Route path="/salary-calculator" element={<Navigate to={`/${lang}/salary-calculator`} replace />} />
-            <Route path="/age-calculator" element={<Navigate to={`/${lang}/age-calculator`} replace />} />
-            <Route path="/retirement-planner" element={<Navigate to={`/${lang}/calculators/retirement-planner`} replace />} />
-            <Route path="/pension-calculator" element={<Navigate to={`/${lang}/calculators/retirement-planner`} replace />} />
-            <Route path="/pension" element={<Navigate to={`/${lang}/calculators/retirement-planner`} replace />} />
-            <Route path="/capital-gains-tax" element={<Navigate to={`/${lang}/calculators/capital-gains-tax`} replace />} />
-            <Route path="/capital-gains" element={<Navigate to={`/${lang}/calculators/capital-gains-tax`} replace />} />
-            <Route path="/car-finance-lease" element={<Navigate to={`/${lang}/calculators/car-finance-lease`} replace />} />
-            <Route path="/car-lease-vs-buy" element={<Navigate to={`/${lang}/calculators/car-finance-lease`} replace />} />
-            <Route path="/car-finance" element={<Navigate to={`/${lang}/calculators/car-finance-lease`} replace />} />
-            <Route path="/scientific-unit-engine" element={<Navigate to={`/${lang}/calculators/scientific-unit-engine`} replace />} />
-            <Route path="/scientific-units" element={<Navigate to={`/${lang}/calculators/scientific-unit-engine`} replace />} />
-            <Route path="/unit-engine" element={<Navigate to={`/${lang}/calculators/scientific-unit-engine`} replace />} />
-            <Route path="/pregnancy-calculator" element={<Navigate to={`/${lang}/calculators/pregnancy-calculator`} replace />} />
-            <Route path="/pregnancy" element={<Navigate to={`/${lang}/calculators/pregnancy-calculator`} replace />} />
-            <Route path="/due-date-calculator" element={<Navigate to={`/${lang}/calculators/pregnancy-calculator`} replace />} />
-            <Route path="/privacy" element={<Navigate to={`/${lang}/privacy-policy`} replace />} />
-            <Route path="/privacy-policy" element={<Navigate to={`/${lang}/privacy-policy`} replace />} />
-            <Route path="/terms" element={<Navigate to={`/${lang}/terms-of-service`} replace />} />
-            <Route path="/terms-of-service" element={<Navigate to={`/${lang}/terms-of-service`} replace />} />
-            <Route path="/about" element={<Navigate to={`/${lang}/about`} replace />} />
-            <Route path="/about-us" element={<Navigate to={`/${lang}/about`} replace />} />
-            <Route path="/contact" element={<Navigate to={`/${lang}/contact`} replace />} />
-            <Route path="/contact-us" element={<Navigate to={`/${lang}/contact`} replace />} />
-            <Route path="/suggest" element={<Navigate to={`/${lang}/suggest`} replace />} />
-            <Route path="/widgets" element={<Navigate to={`/${lang}/widgets`} replace />} />
+            {/* Explicit Non-English Localized Routing */}
+            <Route path="/he/*" element={<LocalizedRoutes urlLang="he" />} />
+            <Route path="/es/*" element={<LocalizedRoutes urlLang="es" />} />
+            <Route path="/fr/*" element={<LocalizedRoutes urlLang="fr" />} />
+            <Route path="/ar/*" element={<LocalizedRoutes urlLang="ar" />} />
+            <Route path="/ru/*" element={<LocalizedRoutes urlLang="ru" />} />
 
-            {/* Localized Routing */}
-            <Route path="/:urlLang/*" element={<LocalizedRoutes />} />
+            {/* Default English Routing at Root (no /en prefix) */}
+            <Route path="/*" element={<LocalizedRoutes urlLang="en" />} />
           </Routes>
         </Suspense>
       </main>
@@ -388,45 +346,63 @@ function App() {
 
 export default App;
 
-function LocalizedRoutes() {
-  const { urlLang } = useParams<{ urlLang: string }>();
-  const { lang: contextLang, setLang } = useI18n();
-  const navigate = useNavigate();
+function EnPrefixRedirect() {
   const location = useLocation();
+  const target = localizePath('en', location.pathname);
+  return <Navigate to={`${target}${location.search}`} replace />;
+}
+
+function LocalizedRoutes({ urlLang }: { urlLang: Language }) {
+  const { lang: contextLang, setLang } = useI18n();
 
   useEffect(() => {
-    const validLangs = ['en', 'he', 'es', 'fr', 'ar', 'ru'];
-    if (urlLang && validLangs.includes(urlLang) && urlLang !== contextLang) {
-      setLang(urlLang as any);
-    } else if (urlLang && !validLangs.includes(urlLang)) {
-      const targetLang = contextLang || 'en';
-      const redirect = getCanonicalRedirect(location.pathname, targetLang);
-      if (redirect && redirect !== location.pathname) {
-        navigate(redirect + location.search, { replace: true });
-      } else {
-        navigate(`/${targetLang}${location.pathname}${location.search}`, { replace: true });
-      }
+    if (urlLang !== contextLang) {
+      setLang(urlLang);
     }
-  }, [urlLang, contextLang, setLang, navigate, location.pathname, location.search]);
+  }, [urlLang, contextLang, setLang]);
 
   return (
     <Routes>
       <Route path="/" element={<AllCalculators />} />
-      <Route path="all" element={<AllCalculators />} />
+      <Route
+        path="all"
+        element={urlLang === 'en' ? <Navigate to="/" replace /> : <AllCalculators />}
+      />
       <Route path="category/:categoryId" element={<AllCalculators />} />
       <Route path="mortgage-calculator" element={<MortgageCalculator />} />
       <Route path="car-tco-calculator" element={<CarTcoCalculator />} />
-      <Route path="car-tco" element={<Navigate to="../car-tco-calculator" replace />} />
-      <Route path="tco-calculator" element={<Navigate to="../car-tco-calculator" replace />} />
-      <Route path="tco" element={<Navigate to="../car-tco-calculator" replace />} />
+      <Route path="car-tco" element={<Navigate to={localizePath(urlLang, '/car-tco-calculator')} replace />} />
+      <Route path="tco-calculator" element={<Navigate to={localizePath(urlLang, '/car-tco-calculator')} replace />} />
+      <Route path="tco" element={<Navigate to={localizePath(urlLang, '/car-tco-calculator')} replace />} />
       <Route path="compound-interest" element={<CompoundInterest />} />
       <Route path="percentage-finder" element={<PercentageFinder />} />
 
-      {/* Aliases inside language prefix */}
-      <Route path="percentage" element={<Navigate to="../percentage-finder" replace />} />
-      <Route path="percent" element={<Navigate to="../percentage-finder" replace />} />
-      <Route path="percentage-calculator" element={<Navigate to="../percentage-finder" replace />} />
-      <Route path="percent-finder" element={<Navigate to="../percentage-finder" replace />} />
+      {/* Aliases */}
+      <Route path="percentage" element={<Navigate to={localizePath(urlLang, '/percentage-finder')} replace />} />
+      <Route path="percent" element={<Navigate to={localizePath(urlLang, '/percentage-finder')} replace />} />
+      <Route path="percentage-calculator" element={<Navigate to={localizePath(urlLang, '/percentage-finder')} replace />} />
+      <Route path="percent-finder" element={<Navigate to={localizePath(urlLang, '/percentage-finder')} replace />} />
+      <Route path="mortgage" element={<Navigate to={localizePath(urlLang, '/mortgage-calculator')} replace />} />
+      <Route path="compound" element={<Navigate to={localizePath(urlLang, '/compound-interest')} replace />} />
+      <Route path="unit" element={<Navigate to={localizePath(urlLang, '/unit-converter')} replace />} />
+      <Route path="bmi" element={<Navigate to={localizePath(urlLang, '/bmi-calculator')} replace />} />
+      <Route path="tip" element={<Navigate to={localizePath(urlLang, '/tip-calculator')} replace />} />
+      <Route path="salary" element={<Navigate to={localizePath(urlLang, '/salary-calculator')} replace />} />
+      <Route path="age" element={<Navigate to={localizePath(urlLang, '/age-calculator')} replace />} />
+      <Route path="pension" element={<Navigate to={localizePath(urlLang, '/calculators/retirement-planner')} replace />} />
+      <Route path="pension-calculator" element={<Navigate to={localizePath(urlLang, '/calculators/retirement-planner')} replace />} />
+      <Route path="retirement-planner" element={<Navigate to={localizePath(urlLang, '/calculators/retirement-planner')} replace />} />
+      <Route path="capital-gains" element={<Navigate to={localizePath(urlLang, '/calculators/capital-gains-tax')} replace />} />
+      <Route path="capital-gains-tax" element={<Navigate to={localizePath(urlLang, '/calculators/capital-gains-tax')} replace />} />
+      <Route path="car-finance-lease" element={<Navigate to={localizePath(urlLang, '/calculators/car-finance-lease')} replace />} />
+      <Route path="car-lease-vs-buy" element={<Navigate to={localizePath(urlLang, '/calculators/car-finance-lease')} replace />} />
+      <Route path="car-finance" element={<Navigate to={localizePath(urlLang, '/calculators/car-finance-lease')} replace />} />
+      <Route path="scientific-unit-engine" element={<Navigate to={localizePath(urlLang, '/calculators/scientific-unit-engine')} replace />} />
+      <Route path="scientific-units" element={<Navigate to={localizePath(urlLang, '/calculators/scientific-unit-engine')} replace />} />
+      <Route path="unit-engine" element={<Navigate to={localizePath(urlLang, '/calculators/scientific-unit-engine')} replace />} />
+      <Route path="pregnancy-calculator" element={<Navigate to={localizePath(urlLang, '/calculators/pregnancy-calculator')} replace />} />
+      <Route path="pregnancy" element={<Navigate to={localizePath(urlLang, '/calculators/pregnancy-calculator')} replace />} />
+      <Route path="due-date-calculator" element={<Navigate to={localizePath(urlLang, '/calculators/pregnancy-calculator')} replace />} />
 
       <Route path="unit-converter" element={<UnitConverter />} />
       <Route path="bmi-calculator" element={<BmiCalculator />} />
@@ -435,29 +411,23 @@ function LocalizedRoutes() {
       <Route path="age-calculator" element={<AgeCalculator />} />
       <Route path="calculators/:slug" element={<CalculatorWrapper />} />
       <Route path="contact" element={<ContactUs />} />
-      <Route path="contact-us" element={<Navigate to="../contact" replace />} />
+      <Route path="contact-us" element={<Navigate to={localizePath(urlLang, '/contact')} replace />} />
       <Route path="privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="privacy" element={<Navigate to="../privacy-policy" replace />} />
+      <Route path="privacy" element={<Navigate to={localizePath(urlLang, '/privacy-policy')} replace />} />
       <Route path="terms-of-service" element={<TermsOfService />} />
-      <Route path="terms" element={<Navigate to="../terms-of-service" replace />} />
+      <Route path="terms" element={<Navigate to={localizePath(urlLang, '/terms-of-service')} replace />} />
       <Route path="about" element={<AboutUs />} />
-      <Route path="about-us" element={<Navigate to="../about" replace />} />
+      <Route path="about-us" element={<Navigate to={localizePath(urlLang, '/about')} replace />} />
       <Route path="suggest" element={<SuggestFeature />} />
       <Route path="widgets" element={<WidgetsHub />} />
       <Route path="guides/:slug" element={<NicheGuidePage />} />
-      <Route path=":slug" element={<SlugCanonicalOrNotFound />} />
+      <Route path=":slug" element={<SlugCanonicalOrNotFound urlLang={urlLang} />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
 
-function GuideRootRedirect({ lang }: { lang: string }) {
-  const { slug } = useParams<{ slug: string }>();
-  const location = useLocation();
-  return <Navigate to={`/${lang}/guides/${slug || ''}${location.search}`} replace />;
-}
-
-function SlugCanonicalOrNotFound() {
+function SlugCanonicalOrNotFound({ urlLang }: { urlLang: Language }) {
   const { slug } = useParams<{ slug: string }>();
   const clean = slug ? slug.toLowerCase() : '';
   const knownDynamic = [
@@ -481,7 +451,7 @@ function SlugCanonicalOrNotFound() {
     'demo-canvas-studio',
   ];
   if (knownDynamic.includes(clean)) {
-    return <Navigate to={`../calculators/${clean}`} replace />;
+    return <Navigate to={localizePath(urlLang, `/calculators/${clean}`)} replace />;
   }
   return <NotFound />;
 }

@@ -48,7 +48,13 @@ export class BaseCalculatorPage {
    */
   async navigate(path: string, lang: SupportedLanguage = 'en') {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const targetUrl = cleanPath.startsWith(`/${lang}`) ? cleanPath : `/${lang}${cleanPath}`;
+    const strippedPath = cleanPath.replace(/^\/(en|he|es|fr|ar|ru)(?=\/|$)/, '') || '/';
+    let targetUrl: string;
+    if (lang === 'en') {
+      targetUrl = strippedPath === '/all' ? '/' : strippedPath;
+    } else {
+      targetUrl = strippedPath === '/' ? `/${lang}/all` : `/${lang}${strippedPath}`;
+    }
     await this.page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
     await expect(this.mainContent).toBeVisible();
   }
@@ -59,7 +65,11 @@ export class BaseCalculatorPage {
   async switchLanguage(targetLang: SupportedLanguage) {
     await this.languageSelector.waitFor({ state: 'visible' });
     await this.languageSelector.selectOption(targetLang);
-    await expect(this.page).toHaveURL(new RegExp(`/${targetLang}(/|$)`));
+    if (targetLang === 'en') {
+      await expect(this.page).not.toHaveURL(/\/(en|he|es|fr|ar|ru)(\/|$)/);
+    } else {
+      await expect(this.page).toHaveURL(new RegExp(`/${targetLang}(/|$)`));
+    }
   }
 
   /**

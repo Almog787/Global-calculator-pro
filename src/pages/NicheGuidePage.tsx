@@ -16,6 +16,7 @@ import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import RelatedCalculators from "../components/RelatedCalculators";
 import NotFound from "./NotFound";
+import { localizePath } from "../utils/localePath";
 
 interface NicheRow {
   label: string;
@@ -157,9 +158,9 @@ export default function NicheGuidePage() {
     answer: f.answer[lang] || f.answer.en,
   }));
 
-  const canonicalUrl = `/${lang}/guides/${entry.slug}`;
+  const canonicalUrl = localizePath(lang, `/guides/${entry.slug}`);
   const fullShareUrl = `https://globalcalcpro.com${canonicalUrl}`;
-  const interactiveTarget = `/${lang}${entry.parentCalcPath}${entry.preloadedQuery || ""}`;
+  const interactiveTarget = localizePath(lang, `${entry.parentCalcPath}${entry.preloadedQuery || ""}`);
 
   const categoryLabels: Record<string, string> = {
     finance: t.catFinance || "Finance",
@@ -196,14 +197,14 @@ export default function NicheGuidePage() {
         keywords={[title, catLabel, entry.parentCalcId]}
         faq={faqs}
         breadcrumbs={[
-          { name: catLabel, url: `/${lang}/category/${entry.category}` },
+          { name: catLabel, url: localizePath(lang, `/category/${entry.category}`) },
           { name: title, url: canonicalUrl },
         ]}
       />
 
       <Breadcrumbs
         items={[
-          { label: catLabel, path: `/${lang}/category/${entry.category}` },
+          { label: catLabel, path: localizePath(lang, `/category/${entry.category}`) },
           { label: title },
         ]}
       />
@@ -338,7 +339,7 @@ export default function NicheGuidePage() {
               {relatedGuides.map((g) => (
                 <Link
                   key={g.slug}
-                  to={`/${lang}/guides/${g.slug}`}
+                  to={localizePath(lang, `/guides/${g.slug}`)}
                   className="group p-4 rounded-2xl bg-surface border border-border-subtle hover:border-secondary transition-all flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">

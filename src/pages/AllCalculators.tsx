@@ -10,6 +10,7 @@ import Magnet from "../components/Magnet";
 import Squares from "../components/Squares";
 import { useI18n } from "../contexts/i18n";
 import Breadcrumbs from "../components/Breadcrumbs";
+import { localizePath } from "../utils/localePath";
 import { categoryHubsData } from "../data/categoryHubs";
 import {
   ALGORITHMIC_FAMILIES,
@@ -371,11 +372,9 @@ export default function AllCalculators() {
     ? (activeHub.subtitle[lang] || activeHub.subtitle.en || t.librarySubtitle)
     : t.librarySubtitle;
   const isRootHome = location.pathname === '/' && !activeHub;
-  const seoCanonical = isRootHome
-    ? '/'
-    : activeHub
-      ? `/${lang}/category/${activeCategory}`
-      : `/${lang}/all`;
+  const seoCanonical = activeHub
+    ? localizePath(lang, `/category/${activeCategory}`)
+    : localizePath(lang, '/');
   const seoKeywords = activeHub
     ? Array.from(new Set([seoTitle, ...filtered.map((c) => getCalculatorTitle(c, t, lang))].filter(Boolean))).slice(0, 15)
     : ['calculators', 'qr poster generator', 'tire size comparison', 'air fryer converter', 'ac btu calculator', 'finance', 'math'];
@@ -407,7 +406,7 @@ export default function AllCalculators() {
             items={[
               {
                 label: activeHub.title[lang] || activeHub.title.en || activeCategory,
-                path: `/${lang}/category/${activeCategory}`
+                path: localizePath(lang, `/category/${activeCategory}`)
               }
             ]}
           />
@@ -517,33 +516,33 @@ export default function AllCalculators() {
                 {[
                   {
                     label: isRtl ? 'סטודיו שלטי QR' : 'QR Poster Studio',
-                    path: `/${lang}/calculators/qr-poster-studio`,
+                    path: localizePath(lang, '/calculators/qr-poster-studio'),
                     featured: true,
                   },
                   {
                     label: isRtl ? 'השוואת צמיגים' : 'Tire Size Comparator',
-                    path: `/${lang}/calculators/tire-size-comparator`,
+                    path: localizePath(lang, '/calculators/tire-size-comparator'),
                     featured: true,
                   },
                   {
                     label: isRtl ? 'המרת אייר פרייר' : 'Air Fryer Converter',
-                    path: `/${lang}/calculators/air-fryer-converter`,
+                    path: localizePath(lang, '/calculators/air-fryer-converter'),
                   },
                   {
                     label: isRtl ? 'מזגן לפי חדר BTU' : 'AC BTU Estimator',
-                    path: `/${lang}/calculators/ac-btu-estimator`,
+                    path: localizePath(lang, '/calculators/ac-btu-estimator'),
                   },
                   {
                     label: isRtl ? 'מדבקות A4 להדפסה' : 'Print Label Layout',
-                    path: `/${lang}/calculators/print-label-layout`,
+                    path: localizePath(lang, '/calculators/print-label-layout'),
                   },
                   {
                     label: isRtl ? 'משכנתא' : 'Mortgage',
-                    path: `/${lang}/mortgage-calculator`,
+                    path: localizePath(lang, '/mortgage-calculator'),
                   },
                   {
                     label: isRtl ? 'שכר נטו' : 'Net Salary',
-                    path: `/${lang}/salary-calculator`,
+                    path: localizePath(lang, '/salary-calculator'),
                   },
                 ].map((chip) => (
                   <Link
@@ -708,7 +707,7 @@ export default function AllCalculators() {
                 return (
                   <Link
                     key={calcObj.id}
-                    to={`/${lang}${calcObj.path}`}
+                    to={localizePath(lang, calcObj.path)}
                     className="group rounded-2xl bg-surface border border-border-subtle hover:border-secondary p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -741,7 +740,7 @@ export default function AllCalculators() {
                 {featuredGuides.map((g) => (
                   <Link
                     key={g.slug}
-                    to={`/${lang}/guides/${g.slug}`}
+                    to={localizePath(lang, `/guides/${g.slug}`)}
                     className="group px-3.5 py-2.5 rounded-xl bg-surface-container-low/70 hover:bg-surface border border-border-subtle/70 hover:border-secondary/50 transition-all flex items-center justify-between gap-2"
                   >
                     <span className="text-xs font-bold text-on-surface group-hover:text-secondary truncate">
@@ -838,7 +837,7 @@ export default function AllCalculators() {
                 return (
                   <Link
                     key={calcObj.id}
-                    to={`/${lang}${calcObj.path}`}
+                    to={localizePath(lang, calcObj.path)}
                     className="group rounded-2xl bg-surface border border-border-subtle hover:border-secondary p-4 flex flex-col justify-between gap-3 transition-all hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -871,7 +870,7 @@ export default function AllCalculators() {
                 {featuredLabGuides.map((g) => (
                   <Link
                     key={g.slug}
-                    to={`/${lang}/guides/${g.slug}`}
+                    to={localizePath(lang, `/guides/${g.slug}`)}
                     className="group px-3.5 py-2.5 rounded-xl bg-surface-container-low/70 hover:bg-surface border border-border-subtle/70 hover:border-secondary/50 transition-all flex items-center justify-between gap-2"
                   >
                     <span className="text-xs font-bold text-on-surface group-hover:text-secondary truncate">
@@ -995,7 +994,7 @@ export default function AllCalculators() {
                     {fam.tools.map((tool) => (
                       <Link
                         key={tool.id}
-                        to={`/${lang}${tool.path}`}
+                        to={localizePath(lang, tool.path)}
                         className="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border border-border-subtle/60 hover:border-secondary/50 transition-all"
                       >
                         <div className="min-w-0">
@@ -1024,7 +1023,7 @@ export default function AllCalculators() {
         <section className="grid grid-cols-1 md:grid-cols-12 gap-bento-gap mb-12 sm:mb-16">
           {/* Finance & Mortgages (Large Card - 8 Cols) */}
           <div 
-            onClick={() => navigate(`/${lang}/mortgage-calculator`)}
+            onClick={() => navigate(localizePath(lang, '/mortgage-calculator'))}
             className="md:col-span-8 group cursor-pointer"
           >
             <SpotlightCard
@@ -1107,7 +1106,7 @@ export default function AllCalculators() {
 
           {/* Health & BMI (Small Card - 4 Cols) */}
           <div 
-            onClick={() => navigate(`/${lang}/bmi-calculator`)}
+            onClick={() => navigate(localizePath(lang, '/bmi-calculator'))}
             className="md:col-span-4 group cursor-pointer"
           >
             <SpotlightCard
@@ -1161,7 +1160,7 @@ export default function AllCalculators() {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate(`/${lang}/bmi-calculator`);
+                    navigate(localizePath(lang, '/bmi-calculator'));
                   }}
                   className="w-full bg-surface text-primary-container border border-primary-container font-label-bold text-label-bold py-2.5 rounded-xl hover:bg-primary-container hover:text-on-primary transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
@@ -1174,7 +1173,7 @@ export default function AllCalculators() {
 
           {/* Real Estate (Medium Card - 6 Cols) */}
           <div 
-            onClick={() => navigate(`/${lang}/calculators/cap-rate`)}
+            onClick={() => navigate(localizePath(lang, '/calculators/cap-rate'))}
             className="md:col-span-6 group cursor-pointer"
           >
             <SpotlightCard
@@ -1207,7 +1206,7 @@ export default function AllCalculators() {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate(`/${lang}/calculators/cap-rate`);
+                    navigate(localizePath(lang, '/calculators/cap-rate'));
                   }}
                   className="w-full bg-surface text-primary-container border border-primary-container font-label-bold text-label-bold py-3 rounded-xl hover:bg-primary-container hover:text-on-primary transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
@@ -1220,7 +1219,7 @@ export default function AllCalculators() {
 
           {/* Math & Conversions (Medium Card - 6 Cols) */}
           <div 
-            onClick={() => navigate(`/${lang}/unit-converter`)}
+            onClick={() => navigate(localizePath(lang, '/unit-converter'))}
             className="md:col-span-6 group cursor-pointer"
           >
             <SpotlightCard
@@ -1326,7 +1325,7 @@ export default function AllCalculators() {
       <section id="category-filters" className="mb-8 overflow-x-auto pb-3 scrollbar-hide">
         <div className="flex gap-3 min-w-max">
           {categories.map((cat) => {
-            const path = cat.id === "all" ? `/${lang}/all` : `/${lang}/category/${cat.id}`;
+            const path = cat.id === "all" ? localizePath(lang, '/') : localizePath(lang, `/category/${cat.id}`);
             return (
               <Magnet key={cat.id} padding={20} magnetStrength={4}>
                 <Link
@@ -1362,7 +1361,7 @@ export default function AllCalculators() {
           return (
             <Link
               key={calc.id}
-              to={`/${lang}${calc.path}`}
+              to={localizePath(lang, calc.path)}
               className="block group h-full"
             >
               <SpotlightCard

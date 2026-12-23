@@ -104,7 +104,7 @@ function computeExpectedSitemapCount(langCount) {
   const nichePages = fs.existsSync(nichePath) ? JSON.parse(fs.readFileSync(nichePath, 'utf8')) : [];
   const nichePaths = nichePages.map((p) => `/guides/${p.slug}`);
   const uniquePaths = new Set([...staticPaths, ...dynamicPaths, ...nichePaths]);
-  return 1 + uniquePaths.size * langCount;
+  return uniquePaths.size * langCount;
 }
 
 function runNodeScript(relScript) {

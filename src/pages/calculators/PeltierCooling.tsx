@@ -12,6 +12,7 @@ import ShinyText from '../../components/ShinyText';
 import FAQ from '../../components/FAQ';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
+import { localizePath } from '../../utils/localePath';
 import Decimal from 'decimal.js';
 import {
   Chart as ChartJS,
@@ -265,7 +266,7 @@ export default function PeltierCooling() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: `/${lang}/category/science` },
+          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: localizePath(lang, '/category/science') },
           { label: t.title },
         ]}
       />

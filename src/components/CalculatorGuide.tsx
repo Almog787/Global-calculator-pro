@@ -8,6 +8,7 @@ import CalculatorCapabilities from './CalculatorCapabilities';
 import CalculatorComparison from './CalculatorComparison';
 import { GuideOverrideContext } from '../contexts/SeoOverrideContext';
 import { resolveGuideKey } from '../lib/seo/calculatorFallbackGuide';
+import { localizePath } from '../utils/localePath';
 
 interface CalculatorGuideProps {
   guideKey: string;
@@ -382,7 +383,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
               c && (
                 <Link
                   key={c.id}
-                  to={`/${lang}${c.path}`}
+                  to={localizePath(lang, c.path)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 hover:bg-blue-50 text-stone-700 hover:text-blue-700 border border-stone-200 hover:border-blue-300 transition-all"
                 >
                   <span className="material-symbols-outlined text-[14px]">calculate</span>

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useI18n } from '../contexts/i18n';
 import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { localizePath, buildFullCanonicalUrl } from '../utils/localePath';
 import {
   Code2,
   Copy,
@@ -693,8 +694,8 @@ export default function WidgetsHub() {
         name: 'GlobalCalc Pro Widgets Hub',
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All',
-        license: `https://globalcalcpro.com/${lang}/terms-of-service`,
-        url: `https://globalcalcpro.com/${lang}/widgets`,
+        license: buildFullCanonicalUrl(lang, '/terms-of-service'),
+        url: buildFullCanonicalUrl(lang, '/widgets'),
         description: uiText.pageDesc,
         offers: {
           '@type': 'Offer',
@@ -710,7 +711,7 @@ export default function WidgetsHub() {
           '@type': 'ListItem',
           position: index + 1,
           name: w.name[lang as keyof typeof w.name] || w.name.en,
-          url: `https://globalcalcpro.com/${lang}/${w.slug}`
+          url: buildFullCanonicalUrl(lang, `/${w.slug}`)
         }))
       },
       {
@@ -820,7 +821,7 @@ export default function WidgetsHub() {
       <SEO
         title={uiText.pageTitle}
         description={uiText.pageDesc}
-        canonicalUrl={`/${lang}/widgets`}
+        canonicalUrl={localizePath(lang, '/widgets')}
         type="SoftwareApplication"
         applicationCategory="UtilitiesApplication"
         structuredData={structuredData}
@@ -828,7 +829,7 @@ export default function WidgetsHub() {
 
       <Breadcrumbs
         items={[
-          { label: t.catAll || 'Library', path: `/${lang}/all` },
+          { label: t.catAll || 'Library', path: localizePath(lang, '/') },
           { label: lang === 'he' ? 'מחולל ווידג\'טים בעיצוב אישי' : 'Widget Customizer & Hub' }
         ]}
       />

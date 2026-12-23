@@ -9,9 +9,9 @@ test.describe('Dynamic Calculator Matrix Suite (47+ Calculators)', () => {
   for (const lang of locales) {
     const isRtl = lang === 'he' || lang === 'ar';
 
-    test(`Home Page [/${lang}] should mount with correct direction and zero errors`, async ({ page }) => {
+    test(`Home Page [${lang === 'en' ? '/' : `/${lang}/all`}] should mount with correct direction and zero errors`, async ({ page }) => {
       const calcPage = new BaseCalculatorPage(page);
-      await calcPage.navigate('/all', lang);
+      await calcPage.navigate('/', lang);
 
       // Verify direction
       await calcPage.verifyDirection(isRtl ? 'rtl' : 'ltr');

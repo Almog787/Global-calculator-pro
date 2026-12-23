@@ -43,6 +43,6 @@ Allow: /
 # Knowledge Documentation & LLMs Specifications
 # LLMs specification file: https://globalcalcpro.com/llms.txt
 # Full schema documentation: https://globalcalcpro.com/llms-full.txt
-# Embeddable Widgets & API Hub: https://globalcalcpro.com/en/widgets
+# Embeddable Widgets & API Hub: https://globalcalcpro.com/widgets
 
 Sitemap: https://globalcalcpro.com/sitemap.xml

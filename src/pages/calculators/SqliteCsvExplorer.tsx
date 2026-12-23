@@ -23,6 +23,7 @@ import {
 import { useI18n } from '../../contexts/i18n';
 import { dynamicTranslations } from '../../data/calculators';
 import { sanitizeExcelCell } from '../../lib/export/excelExport';
+import { localizePath } from '../../utils/localePath';
 import { jsonArrayToTable, parseCsvToTable, quoteIdent, sanitizeIdentifier } from '../../lib/dataLab/csvParser';
 import {
   buildDatasetteLiteUrl,
@@ -605,7 +606,7 @@ export default function SqliteCsvExplorer() {
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            to={`/${lang}/calculators/data-recipe-studio`}
+            to={localizePath(lang, '/calculators/data-recipe-studio')}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-secondary hover:underline whitespace-nowrap"
           >
             <span>{ui.toRecipeLink}</span>

@@ -5,11 +5,11 @@ test.describe('i18n & Multi-Language RTL/LTR Integrity Suite', () => {
 
   test('Language switcher dynamically switches between RTL (Hebrew, Arabic) and LTR (English, Spanish, French, Russian)', async ({ page }) => {
     const calcPage = new BaseCalculatorPage(page);
-    await calcPage.navigate('/all', 'en');
+    await calcPage.navigate('/', 'en');
 
-    // 1. Initial English (LTR)
+    // 1. Initial English (LTR, no /en prefix)
     await calcPage.verifyDirection('ltr');
-    await expect(page).toHaveURL(/\/en/);
+    await expect(page).not.toHaveURL(/\/en(\/|$)/);
 
     // 2. Switch to Hebrew (RTL)
     await calcPage.switchLanguage('he');
@@ -46,7 +46,7 @@ test.describe('i18n & Multi-Language RTL/LTR Integrity Suite', () => {
 
   test('History drawer correctly opens, displays translated header, and closes', async ({ page }) => {
     const calcPage = new BaseCalculatorPage(page);
-    await calcPage.navigate('/en/mortgage-calculator', 'en');
+    await calcPage.navigate('/mortgage-calculator', 'en');
 
     // Open History Drawer (Desktop button)
     const historyBtn = page.getByRole('button', { name: /calculation history|היסטוריית חישובים/i }).first();

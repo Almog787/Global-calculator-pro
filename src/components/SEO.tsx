@@ -6,6 +6,7 @@ import { SeoOverrideContext } from '../contexts/SeoOverrideContext';
 import { Language, useOptionalI18n } from '../contexts/i18n';
 import { buildCalculatorFallbackFaqs, FaqEntry, resolveGuideKey } from '../lib/seo/calculatorFallbackGuide';
 import calculatorCapabilities from '../data/calculatorCapabilities.json';
+import { buildFullCanonicalUrl, stripLangPrefix, VALID_LANGS } from '../utils/localePath';
 
 interface CapabilityRecord {
   bestFor?: Record<string, string>;
@@ -102,15 +103,14 @@ const SEO: React.FC<SEOProps> = ({
   }, [location?.pathname, location?.search, canonicalUrl, title]);
 
   // Determine current pathname safely
-  const currentPath = location ? location.pathname : '/en/all';
+  const currentPath = location ? location.pathname : '/';
   const searchStr = location?.search || '';
   const hasSearchParams = searchStr.includes('search=') || searchStr.includes('q=') || searchStr.includes('embed=true');
   const isNoIndex = noindex || hasSearchParams;
 
   // Extract language or fallback to 'en'
   const pathParts = currentPath.split('/').filter(Boolean);
-  const validLangs = ['en', 'he', 'es', 'fr', 'ar', 'ru'];
-  const currentLang = pathParts.length > 0 && validLangs.includes(pathParts[0]) ? pathParts[0] : 'en';
+  const currentLang = pathParts.length > 0 && (VALID_LANGS as readonly string[]).includes(pathParts[0]) ? pathParts[0] : 'en';
 
   const localeMap: Record<string, string> = {
     en: 'en_US',
@@ -122,31 +122,15 @@ const SEO: React.FC<SEOProps> = ({
   };
   const currentLocale = localeMap[currentLang] || 'en_US';
 
-  // Calculate canonical URL (preserve root "/" without forcing "/en/" prefix)
-  const isExplicitRoot = canonicalUrl === '/';
-  let resolvedCanonicalPath = canonicalUrl || currentPath;
-  if (!isExplicitRoot && !resolvedCanonicalPath.startsWith('http')) {
-    if (!resolvedCanonicalPath.startsWith('/')) {
-      resolvedCanonicalPath = `/${resolvedCanonicalPath}`;
-    }
-    // Ensure language prefix exists on relative canonical
-    const firstSegment = resolvedCanonicalPath.split('/')[1];
-    if (!validLangs.includes(firstSegment)) {
-      resolvedCanonicalPath = `/${currentLang}${resolvedCanonicalPath}`;
-    }
-  }
+  // Calculate canonical URL (English uses unprefixed root paths; other languages use /:lang/...)
+  const finalCanonicalUrl = canonicalUrl?.startsWith('http')
+    ? canonicalUrl
+    : buildFullCanonicalUrl(currentLang, canonicalUrl || currentPath);
 
-  const finalCanonicalUrl = isExplicitRoot
-    ? `${baseUrl}/`
-    : resolvedCanonicalPath.startsWith('http')
-      ? resolvedCanonicalPath
-      : `${baseUrl}${resolvedCanonicalPath}`;
-
-  const rawPath = isExplicitRoot ? '/all' : finalCanonicalUrl.replace(baseUrl, '');
-  const pathWithoutLang = rawPath.replace(/^\/(en|he|es|fr|ar|ru)(\/|$)/, '$2');
-  const normalizedPath = pathWithoutLang.startsWith('/') ? pathWithoutLang : `/${pathWithoutLang}`;
+  const { subPath: strippedCanonicalPath } = stripLangPrefix(finalCanonicalUrl.replace(baseUrl, '') || '/');
+  const normalizedPath = strippedCanonicalPath === '/all' ? '/' : strippedCanonicalPath;
   const subPath = normalizedPath === '/' ? '' : normalizedPath;
-  const hreflangSubPath = isExplicitRoot ? '/all' : subPath;
+  const hreflangBasePath = normalizedPath === '/' ? '/' : normalizedPath;
 
   // Resolve matched calculator from registry for automatic keywords, localized fallback & category metadata
   const matchedCalc = calculators.find(
@@ -222,10 +206,10 @@ const SEO: React.FC<SEOProps> = ({
     publisher: {
       '@id': `${baseUrl}/#organization`
     },
-    inLanguage: validLangs,
+    inLanguage: [...VALID_LANGS],
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${baseUrl}/${currentLang}/all?q={search_term_string}`,
+      target: `${buildFullCanonicalUrl(currentLang, '/all')}?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
     }
   };
@@ -249,7 +233,7 @@ const SEO: React.FC<SEOProps> = ({
 
   // Determine if this route is an interactive calculator / software tool
   const isStaticInfoPage =
-    isExplicitRoot ||
+    normalizedPath === '/' ||
     normalizedPath.startsWith('/guides/') ||
     ['/all', '/contact', '/privacy-policy', '/terms-of-service', '/about', '/suggest', '/widgets'].includes(normalizedPath);
   const isCalculatorApp = (type === 'SoftwareApplication' || Boolean(applicationCategory) || Boolean(matchedCalc)) && !isStaticInfoPage;
@@ -259,7 +243,7 @@ const SEO: React.FC<SEOProps> = ({
     applicationCategory !== 'UtilityApplication'
       ? applicationCategory
       : (matchedCalc?.category && googleAppCategoryMap[matchedCalc.category]) || 'UtilitiesApplication';
-  const licenseUrl = `${baseUrl}/${currentLang}/terms-of-service`;
+  const licenseUrl = buildFullCanonicalUrl(currentLang, '/terms-of-service');
 
   // WebApplication / Software Schema (Only for actual calculator tools)
   const softwareSchema = isCalculatorApp ? {
@@ -325,7 +309,7 @@ const SEO: React.FC<SEOProps> = ({
   };
 
   let breadcrumbItemsList: Array<{ '@type': string; position: number; name: string; item: string }>;
-  const homeCanonicalUrl = `${baseUrl}/${currentLang}/all`;
+  const homeCanonicalUrl = buildFullCanonicalUrl(currentLang, '/');
   if (breadcrumbs && breadcrumbs.length > 0) {
     breadcrumbItemsList = [
       {
@@ -356,7 +340,7 @@ const SEO: React.FC<SEOProps> = ({
         '@type': 'ListItem',
         position: 2,
         name: catLabel,
-        item: `${baseUrl}/${currentLang}/category/${matchedCalc.category}`
+        item: buildFullCanonicalUrl(currentLang, `/category/${matchedCalc.category}`)
       });
     }
     if (subPath && subPath !== '/all') {
@@ -509,7 +493,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta data-rh="true" property="og:image" content={image} />
       <meta data-rh="true" property="og:site_name" content={siteName} />
       <meta data-rh="true" property="og:locale" content={currentLocale} />
-      {validLangs.filter(l => l !== currentLang).map(l => (
+      {VALID_LANGS.filter(l => l !== currentLang).map(l => (
         <meta data-rh="true" key={l} property="og:locale:alternate" content={localeMap[l]} />
       ))}
 
@@ -526,13 +510,10 @@ const SEO: React.FC<SEOProps> = ({
       </script>
     
       {/* hreflang tags for i18n */}
-      <link data-rh="true" rel="alternate" hrefLang="en" href={`${baseUrl}/en${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="he" href={`${baseUrl}/he${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="es" href={`${baseUrl}/es${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="x-default" href={isExplicitRoot || hreflangSubPath === '/all' ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
+      {VALID_LANGS.map((l) => (
+        <link data-rh="true" key={l} rel="alternate" hrefLang={l} href={buildFullCanonicalUrl(l, hreflangBasePath)} />
+      ))}
+      <link data-rh="true" rel="alternate" hrefLang="x-default" href={buildFullCanonicalUrl('en', hreflangBasePath)} />
     </Helmet>
   );
 };

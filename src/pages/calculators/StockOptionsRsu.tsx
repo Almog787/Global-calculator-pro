@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip as ChartTooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { localizePath, buildFullCanonicalUrl } from '../../utils/localePath';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, ChartTooltip, Legend);
 
@@ -314,7 +315,7 @@ export default function StockOptionsRsu() {
       <SEO
         title={t.title}
         description={t.description}
-        canonicalUrl={`/${lang}/calculators/stock-options-rsu`}
+        canonicalUrl={localizePath(lang, '/calculators/stock-options-rsu')}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
@@ -322,7 +323,7 @@ export default function StockOptionsRsu() {
           description: t.description,
           applicationCategory: 'FinanceApplication',
           operatingSystem: 'Any',
-          url: `https://globalcalcpro.com/${lang}/calculators/stock-options-rsu`
+          url: buildFullCanonicalUrl(lang, '/calculators/stock-options-rsu')
         }}
       />
 

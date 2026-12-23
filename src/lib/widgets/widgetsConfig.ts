@@ -1,3 +1,5 @@
+import { buildFullCanonicalUrl, localizePath } from '../../utils/localePath';
+
 export interface WidgetOption {
   id: string;
   slug: string;
@@ -1817,7 +1819,8 @@ export function buildRelativeEmbedUrl(
   theme: 'light' | 'dark' = 'light',
   customization?: { primaryColor?: string; accentColor?: string; borderRadius?: number }
 ): string {
-  let url = `/${lang}/${slug}?embed=true`;
+  const baseSlug = slug.startsWith('/') ? slug : `/${slug}`;
+  let url = `${localizePath(lang, baseSlug)}?embed=true`;
   if (theme === 'dark') url += '&theme=dark';
   if (customization?.primaryColor) {
     url += `&primary=${encodeURIComponent(customization.primaryColor.replace('#', ''))}`;
@@ -1834,7 +1837,8 @@ export function buildEmbedUrl(
   theme: 'light' | 'dark' = 'light',
   customization?: { primaryColor?: string; accentColor?: string; borderRadius?: number }
 ): string {
-  let url = `https://globalcalcpro.com/${lang}/${slug}?embed=true`;
+  const baseSlug = slug.startsWith('/') ? slug : `/${slug}`;
+  let url = `${buildFullCanonicalUrl(lang, baseSlug)}?embed=true`;
   if (theme === 'dark') url += '&theme=dark';
   if (customization?.primaryColor && customization.primaryColor !== '#006B5B') {
     url += `&primary=${encodeURIComponent(customization.primaryColor.replace('#', ''))}`;
@@ -1846,7 +1850,8 @@ export function buildEmbedUrl(
 }
 
 export function buildCanonicalUrl(slug: string, lang: string): string {
-  return `https://globalcalcpro.com/${lang}/${slug}`;
+  const baseSlug = slug.startsWith('/') ? slug : `/${slug}`;
+  return buildFullCanonicalUrl(lang, baseSlug);
 }
 
 export function getShadowCss(shadow: 'none' | 'subtle' | 'elevated' | 'deep' = 'elevated'): string {

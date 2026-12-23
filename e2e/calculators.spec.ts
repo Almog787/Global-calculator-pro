@@ -5,14 +5,14 @@ test.describe('Core Calculators Sanity & Navigation Suite', () => {
 
   test('Home page mounts with hero section, search bar, and calculator catalog grid', async ({ page }) => {
     const calcPage = new BaseCalculatorPage(page);
-    await calcPage.navigate('/all', 'en');
+    await calcPage.navigate('/', 'en');
 
     // Hero Search Bar is visible and functional
     const searchInput = calcPage.searchInput;
     await expect(searchInput).toBeVisible();
 
-    // Verify catalog cards
-    const cards = page.locator('a[href*="/en/"]');
+    // Verify catalog cards (English uses unprefixed paths without /en)
+    const cards = page.locator('main a[href^="/"]');
     const count = await cards.count();
     expect(count).toBeGreaterThan(10);
 

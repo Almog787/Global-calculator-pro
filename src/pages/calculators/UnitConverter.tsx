@@ -14,6 +14,7 @@ import CalculatorCapabilities from '../../components/CalculatorCapabilities';
 import ExpertReviewBox from '../../components/ExpertReviewBox';
 import CalculatorComparison from '../../components/CalculatorComparison';
 import CalculatorBenchmarkCard from '../../components/CalculatorBenchmarkCard';
+import { localizePath, buildFullCanonicalUrl } from '../../utils/localePath';
 
 const conversions: Record<string, Record<string, (v: number) => number>> = {
   length: {
@@ -93,7 +94,7 @@ export default function UnitConverter() {
       ar: `${formattedResult}`,
       ru: `${formattedResult}`,
     },
-    path: `/${lang}/unit-converter?val=${numericVal}&cat=${encodeURIComponent(cat)}&type=${encodeURIComponent(type)}`,
+    path: `${localizePath(lang, '/unit-converter')}?val=${numericVal}&cat=${encodeURIComponent(cat)}&type=${encodeURIComponent(type)}`,
     badge: type.toUpperCase(),
   };
 
@@ -105,12 +106,12 @@ export default function UnitConverter() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 py-2">
-      <Breadcrumbs items={[{ label: t.catMath || 'Math', path: `/${lang}/category/math` }, { label: t.unitConvTitle }]} />
+      <Breadcrumbs items={[{ label: t.catMath || 'Math', path: localizePath(lang, '/category/math') }, { label: t.unitConvTitle }]} />
       <article className="w-full bg-white rounded-2xl p-6 md:p-8 shadow-xs border border-stone-200/80">
         <SEO
         title={t.unitConvTitle}
         description={t.unitConvDesc}
-        canonicalUrl={`/${lang}/unit-converter`}
+        canonicalUrl={localizePath(lang, '/unit-converter')}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
@@ -118,7 +119,7 @@ export default function UnitConverter() {
           description: t.unitConvDesc,
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'Any',
-          url: `https://globalcalcpro.com/${lang}/unit-converter`
+          url: buildFullCanonicalUrl(lang, '/unit-converter')
         }}
       />
         <div className="mb-8">

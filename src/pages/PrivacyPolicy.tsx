@@ -1,5 +1,6 @@
 import SEO from '../components/SEO';
 import { useI18n, Language } from '../contexts/i18n';
+import { localizePath } from '../utils/localePath';
 
 interface PrivacyContent {
   lastUpdated: string;
@@ -105,7 +106,7 @@ export default function PrivacyPolicy() {
       <SEO
         title={t.privacyTitle}
         description={t.privacyDesc}
-        canonicalUrl={`/${lang}/privacy-policy`}
+        canonicalUrl={localizePath(lang, '/privacy-policy')}
         type="website"
       />
 

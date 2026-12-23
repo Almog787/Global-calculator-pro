@@ -12,6 +12,7 @@ import ShinyText from '../../components/ShinyText';
 import FAQ from '../../components/FAQ';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
+import { localizePath } from '../../utils/localePath';
 import Decimal from 'decimal.js';
 import {
   Chart as ChartJS,
@@ -250,7 +251,7 @@ export default function Roi() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: `/${lang}/category/finance` },
+          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: localizePath(lang, '/category/finance') },
           { label: t.title },
         ]}
       />

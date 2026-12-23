@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../contexts/i18n";
+import { localizePath } from "../utils/localePath";
 
 export type BreadcrumbItem = {
   label: string;
@@ -27,7 +28,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       aria-label="Breadcrumb"
     >
         <Link
-          to={`/${lang}/all`}
+          to={localizePath(lang, '/')}
           className="hover:text-primary transition-colors inline-flex items-center gap-1 text-stone-600 hover:underline"
         >
           <span className="material-symbols-outlined text-[15px]">home</span>

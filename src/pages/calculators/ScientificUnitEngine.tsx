@@ -10,6 +10,7 @@ import {
   UnitCategory,
 } from '../../lib/math/scientificUnits';
 import { Atom, Gauge, Zap, HardDrive, Compass, Thermometer, Binary, ArrowRightLeft, Sparkles } from 'lucide-react';
+import { localizePath } from '../../utils/localePath';
 
 const localDict = {
   en: {
@@ -275,7 +276,7 @@ export default function ScientificUnitEngine() {
       <SEO
         title={d.title}
         description={d.description}
-        canonicalUrl="/calculators/scientific-unit-engine"
+        canonicalUrl={localizePath(lang, '/calculators/scientific-unit-engine')}
       />
 
       {/* Header */}

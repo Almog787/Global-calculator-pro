@@ -32,7 +32,7 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
       expect(robotsContent).toContain('Sitemap: https://globalcalcpro.com/sitemap.xml');
       expect(robotsContent).toContain('https://globalcalcpro.com/llms.txt');
       expect(robotsContent).toContain('https://globalcalcpro.com/llms-full.txt');
-      expect(robotsContent).toContain('https://globalcalcpro.com/en/widgets');
+      expect(robotsContent).toContain('https://globalcalcpro.com/widgets');
     });
   });
 
@@ -44,7 +44,7 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
     const llmsFullContent = fs.readFileSync(llmsFullPath, 'utf8');
 
     it('should document the Embeddable Widgets Hub in llms.txt', () => {
-      expect(llmsContent).toContain('https://globalcalcpro.com/en/widgets');
+      expect(llmsContent).toContain('https://globalcalcpro.com/widgets');
       expect(llmsContent).toContain('Embeddable Widgets Hub');
     });
 
@@ -79,8 +79,14 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
 
     it('should include all 6 language endpoints for /widgets in sitemap.xml', () => {
       for (const lang of validLanguages) {
-        expect(sitemapContent).toContain(`<loc>https://globalcalcpro.com/${lang}/widgets</loc>`);
+        const expected =
+          lang === 'en'
+            ? 'https://globalcalcpro.com/widgets'
+            : `https://globalcalcpro.com/${lang}/widgets`;
+        expect(sitemapContent).toContain(`<loc>${expected}</loc>`);
       }
+      expect(sitemapContent).toContain('<loc>https://globalcalcpro.com/</loc>');
+      expect(sitemapContent).not.toContain('<loc>https://globalcalcpro.com/en/');
     });
 
     it('should include all 6 language endpoints for new flagship calculators in sitemap.xml', () => {
@@ -94,14 +100,18 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
 
       for (const lang of validLanguages) {
         for (const fp of flagshipPaths) {
-          expect(sitemapContent).toContain(`<loc>https://globalcalcpro.com/${lang}${fp}</loc>`);
+          const expected =
+            lang === 'en'
+              ? `https://globalcalcpro.com${fp}`
+              : `https://globalcalcpro.com/${lang}${fp}`;
+          expect(sitemapContent).toContain(`<loc>${expected}</loc>`);
         }
       }
     });
 
     it('should include x-default hreflang pointing to English for /widgets', () => {
       expect(sitemapContent).toContain(
-        '<xhtml:link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/en/widgets"/>'
+        '<xhtml:link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/widgets"/>'
       );
     });
   });

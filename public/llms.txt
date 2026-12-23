@@ -16,7 +16,7 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 
 ## Supported Languages & Base URLs
 
-- English: `https://globalcalcpro.com/en/` (LTR)
+- English (default): `https://globalcalcpro.com/` (LTR)
 - Hebrew: `https://globalcalcpro.com/he/` (RTL)
 - Spanish: `https://globalcalcpro.com/es/` (LTR)
 - French: `https://globalcalcpro.com/fr/` (LTR)
@@ -25,83 +25,82 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 
 ## Primary Financial & Real Estate Calculators
 
-- [Retirement & Pension Planner](https://globalcalcpro.com/en/calculators/retirement-planner): Simulate pension nest egg accumulation, monthly gross benefit annuity, management fees impact, and inflation-adjusted purchasing power with full Excel (.xlsx) export.
-- [Capital Gains Tax Calculator](https://globalcalcpro.com/en/calculators/capital-gains-tax): Real and nominal capital gains tax calculation (25%), inflation adjustments, loss carryforward offsets for stocks and cryptocurrency.
-- [Car Finance vs Lease vs Cash](https://globalcalcpro.com/en/calculators/car-finance-lease): Compare auto loans, closed-end lease, and cash purchase. Evaluate monthly cash flow, residual value, and true net cost.
-- [Mortgage Calculator](https://globalcalcpro.com/en/mortgage-calculator): Calculate monthly payment, amortization schedule, principal, total interest, side-by-side mortgage scenario comparison (Plan A vs Plan B), and export to Excel (.xlsx).
-- [Mortgage Affordability](https://globalcalcpro.com/en/calculators/mortgage-affordability): Calculate maximum home purchase budget from monthly income and down payment.
-- [Mortgage Refinance](https://globalcalcpro.com/en/calculators/refinance): Calculate monthly interest savings and break-even point for refinancing.
-- [Rent vs Buy Home](https://globalcalcpro.com/en/calculators/rent-vs-buy): Compare 10-30 year wealth building between renting and buying a property.
-- [Compound Interest](https://globalcalcpro.com/en/compound-interest): Forecast investment growth with monthly contributions, reverse retirement target calculation, comparative scenario modeling, and Excel export.
-- [Auto Loan Calculator](https://globalcalcpro.com/en/calculators/auto-loan): Calculate car financing payments, down payment impact, and total interest.
-- [VAT & Sales Tax](https://globalcalcpro.com/en/calculators/vat): Add or extract Value Added Tax (VAT 17%, 18%, 20%) with one click.
-- [Break-Even Point](https://globalcalcpro.com/en/calculators/break-even): Find required sales volume and revenue to cover fixed and variable costs.
-- [Cap Rate (Capitalization Rate)](https://globalcalcpro.com/en/calculators/cap-rate): Real estate capitalization rate and Net Operating Income (NOI).
-- [ROI Calculator](https://globalcalcpro.com/en/calculators/roi): Return on Investment percentage, annualized ROI, and net profits.
-- [Profit Margin & Markup](https://globalcalcpro.com/en/calculators/margin): Calculate gross margin, markup percentage, cost of goods, and revenue.
-- [Inflation & Purchasing Power](https://globalcalcpro.com/en/calculators/inflation): Estimate money depreciation and future purchasing power.
-- [Goal Savings Calculator](https://globalcalcpro.com/en/calculators/goal-savings): Calculate required monthly deposit to hit financial goals.
-- [Household Budget Calculator](https://globalcalcpro.com/en/calculators/household-budget): Plan monthly income, housing, groceries, utilities, transportation, and savings with automatic remaining cash flow calculation and visual chart.
-- [Credit Card Payoff](https://globalcalcpro.com/en/calculators/credit-card-payoff): Debt payoff timeline and interest savings.
-- [Debt Snowball](https://globalcalcpro.com/en/calculators/debt-snowball): Multi-debt repayment acceleration and timeline.
-- [Freelance Net Income](https://globalcalcpro.com/en/calculators/freelance-net-income): Self-employed net take-home pay after taxes and deductions.
-- [Severance Pay Calculator](https://globalcalcpro.com/en/calculators/severance-pay): Calculate statutory severance pay and notice compensation.
-- [Stock Options & RSU Calculator](https://globalcalcpro.com/en/calculators/stock-options-rsu): 4-year vesting schedule, Section 102 capital gains tax (25%), dilution impact, and startup exit/IPO scenarios.
-- [Real Estate Purchase & Appreciation Tax](https://globalcalcpro.com/en/calculators/purchase-appreciation-tax): Tiered Israel purchase tax brackets (single vs additional home) and linear appreciation tax with expense deductions.
-- [Employer Cost vs Net Salary](https://globalcalcpro.com/en/calculators/employer-cost): Comprehensive breakdown of employer social security, pension, study fund, severance, income tax, and net take-home pay.
-- [Live Currency Converter](https://globalcalcpro.com/en/calculators/currency-converter): Real-time currency conversions for USD, EUR, ILS, GBP, and more.
+- [Retirement & Pension Planner](https://globalcalcpro.com/calculators/retirement-planner): Simulate pension nest egg accumulation, monthly gross benefit annuity, management fees impact, and inflation-adjusted purchasing power with full Excel (.xlsx) export.
+- [Capital Gains Tax Calculator](https://globalcalcpro.com/calculators/capital-gains-tax): Real and nominal capital gains tax calculation (25%), inflation adjustments, loss carryforward offsets for stocks and cryptocurrency.
+- [Car Finance vs Lease vs Cash](https://globalcalcpro.com/calculators/car-finance-lease): Compare auto loans, closed-end lease, and cash purchase. Evaluate monthly cash flow, residual value, and true net cost.
+- [Mortgage Calculator](https://globalcalcpro.com/mortgage-calculator): Calculate monthly payment, amortization schedule, principal, total interest, side-by-side mortgage scenario comparison (Plan A vs Plan B), and export to Excel (.xlsx).
+- [Mortgage Affordability](https://globalcalcpro.com/calculators/mortgage-affordability): Calculate maximum home purchase budget from monthly income and down payment.
+- [Mortgage Refinance](https://globalcalcpro.com/calculators/refinance): Calculate monthly interest savings and break-even point for refinancing.
+- [Rent vs Buy Home](https://globalcalcpro.com/calculators/rent-vs-buy): Compare 10-30 year wealth building between renting and buying a property.
+- [Compound Interest](https://globalcalcpro.com/compound-interest): Forecast investment growth with monthly contributions, reverse retirement target calculation, comparative scenario modeling, and Excel export.
+- [Auto Loan Calculator](https://globalcalcpro.com/calculators/auto-loan): Calculate car financing payments, down payment impact, and total interest.
+- [VAT & Sales Tax](https://globalcalcpro.com/calculators/vat): Add or extract Value Added Tax (VAT 17%, 18%, 20%) with one click.
+- [Break-Even Point](https://globalcalcpro.com/calculators/break-even): Find required sales volume and revenue to cover fixed and variable costs.
+- [Cap Rate (Capitalization Rate)](https://globalcalcpro.com/calculators/cap-rate): Real estate capitalization rate and Net Operating Income (NOI).
+- [ROI Calculator](https://globalcalcpro.com/calculators/roi): Return on Investment percentage, annualized ROI, and net profits.
+- [Profit Margin & Markup](https://globalcalcpro.com/calculators/margin): Calculate gross margin, markup percentage, cost of goods, and revenue.
+- [Inflation & Purchasing Power](https://globalcalcpro.com/calculators/inflation): Estimate money depreciation and future purchasing power.
+- [Goal Savings Calculator](https://globalcalcpro.com/calculators/goal-savings): Calculate required monthly deposit to hit financial goals.
+- [Household Budget Calculator](https://globalcalcpro.com/calculators/household-budget): Plan monthly income, housing, groceries, utilities, transportation, and savings with automatic remaining cash flow calculation and visual chart.
+- [Credit Card Payoff](https://globalcalcpro.com/calculators/credit-card-payoff): Debt payoff timeline and interest savings.
+- [Debt Snowball](https://globalcalcpro.com/calculators/debt-snowball): Multi-debt repayment acceleration and timeline.
+- [Freelance Net Income](https://globalcalcpro.com/calculators/freelance-net-income): Self-employed net take-home pay after taxes and deductions.
+- [Severance Pay Calculator](https://globalcalcpro.com/calculators/severance-pay): Calculate statutory severance pay and notice compensation.
+- [Stock Options & RSU Calculator](https://globalcalcpro.com/calculators/stock-options-rsu): 4-year vesting schedule, Section 102 capital gains tax (25%), dilution impact, and startup exit/IPO scenarios.
+- [Real Estate Purchase & Appreciation Tax](https://globalcalcpro.com/calculators/purchase-appreciation-tax): Tiered Israel purchase tax brackets (single vs additional home) and linear appreciation tax with expense deductions.
+- [Employer Cost vs Net Salary](https://globalcalcpro.com/calculators/employer-cost): Comprehensive breakdown of employer social security, pension, study fund, severance, income tax, and net take-home pay.
+- [Live Currency Converter](https://globalcalcpro.com/calculators/currency-converter): Real-time currency conversions for USD, EUR, ILS, GBP, and more.
 
 ## Health & Lifestyle Calculators
 
-- [BMI Calculator](https://globalcalcpro.com/en/bmi-calculator): Body Mass Index and healthy weight range classification (WHO standards).
-- [BMR & TDEE Calorie Calculator](https://globalcalcpro.com/en/calculators/bmr): Daily calorie expenditure and deficit targets for weight management.
-- [Daily Water Intake](https://globalcalcpro.com/en/calculators/water-intake): Daily hydration requirements based on weight and activity.
-- [Sleep Cycle Calculator](https://globalcalcpro.com/en/calculators/sleep-calculator): Ideal bedtimes and wake times based on 90-minute REM sleep cycles.
-- [Tip & Bill Splitter](https://globalcalcpro.com/en/tip-calculator): Calculate gratuity and split bills among diners.
-- [Fuel Cost & Trip Splitter](https://globalcalcpro.com/en/calculators/fuel-split): Gasoline costs and carpool expense splitting.
-- [Pregnancy & Due Date Calculator](https://globalcalcpro.com/en/calculators/pregnancy-calculator): Calculate gestational age, estimated due date (EDD), current trimester, fetal growth metrics, and clinical prenatal milestones by LMP, conception, or IVF transfer date.
-- [Cooking & Meat Roasting Timer](https://globalcalcpro.com/en/calculators/cooking-timer): Oven roasting times and temperatures by meat weight.
-- [Embeddable Widgets Hub](https://globalcalcpro.com/en/widgets): Free customizable iframe, WordPress, and React widgets across all 66 calculators for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 6 languages.
+- [BMI Calculator](https://globalcalcpro.com/bmi-calculator): Body Mass Index and healthy weight range classification (WHO standards).
+- [BMR & TDEE Calorie Calculator](https://globalcalcpro.com/calculators/bmr): Daily calorie expenditure and deficit targets for weight management.
+- [Daily Water Intake](https://globalcalcpro.com/calculators/water-intake): Daily hydration requirements based on weight and activity.
+- [Sleep Cycle Calculator](https://globalcalcpro.com/calculators/sleep-calculator): Ideal bedtimes and wake times based on 90-minute REM sleep cycles.
+- [Tip & Bill Splitter](https://globalcalcpro.com/tip-calculator): Calculate gratuity and split bills among diners.
+- [Fuel Cost & Trip Splitter](https://globalcalcpro.com/calculators/fuel-split): Gasoline costs and carpool expense splitting.
+- [Pregnancy & Due Date Calculator](https://globalcalcpro.com/calculators/pregnancy-calculator): Calculate gestational age, estimated due date (EDD), current trimester, fetal growth metrics, and clinical prenatal milestones by LMP, conception, or IVF transfer date.
+- [Cooking & Meat Roasting Timer](https://globalcalcpro.com/calculators/cooking-timer): Oven roasting times and temperatures by meat weight.
+- [Embeddable Widgets Hub](https://globalcalcpro.com/widgets): Free customizable iframe, WordPress, and React widgets across all 66 calculators for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 6 languages.
 
 ## Math & Tech Calculators
 
-- [Scientific Unit Engine](https://globalcalcpro.com/en/calculators/scientific-unit-engine): High-precision conversions for Pressure, Energy, Power, Force, Torque, Flow Rate, Dynamic Viscosity, Data Bandwidth, and Typography.
-- [Percentage Finder](https://globalcalcpro.com/en/percentage-finder): Percentages, percentage change, and discounts.
-- [Unit Converter](https://globalcalcpro.com/en/unit-converter): Length, weight, temperature, area, volume, speed, and time.
-- [Date Duration & Business Days](https://globalcalcpro.com/en/calculators/date-difference): Days, weeks, months, and working business days between dates.
-- [Download Time Calculator](https://globalcalcpro.com/en/calculators/download-time): File transfer duration based on bandwidth speed.
-- [Peltier Thermoelectric Cooling](https://globalcalcpro.com/en/calculators/peltier-cooling): TEC cooling capacity (Qc) and coefficient of performance (COP).
-- [Age Calculator](https://globalcalcpro.com/en/age-calculator): Exact age in years, months, days, hours, and minutes.
+- [Scientific Unit Engine](https://globalcalcpro.com/calculators/scientific-unit-engine): High-precision conversions for Pressure, Energy, Power, Force, Torque, Flow Rate, Dynamic Viscosity, Data Bandwidth, and Typography.
+- [Percentage Finder](https://globalcalcpro.com/percentage-finder): Percentages, percentage change, and discounts.
+- [Unit Converter](https://globalcalcpro.com/unit-converter): Length, weight, temperature, area, volume, speed, and time.
+- [Date Duration & Business Days](https://globalcalcpro.com/calculators/date-difference): Days, weeks, months, and working business days between dates.
+- [Download Time Calculator](https://globalcalcpro.com/calculators/download-time): File transfer duration based on bandwidth speed.
+- [Peltier Thermoelectric Cooling](https://globalcalcpro.com/calculators/peltier-cooling): TEC cooling capacity (Qc) and coefficient of performance (COP).
+- [Age Calculator](https://globalcalcpro.com/age-calculator): Exact age in years, months, days, hours, and minutes.
 
 ## Client-Side Algorithmic Tools (5 Engine Families)
 
 ### Family 1: Bin Packing & Cutting Stock
-- [Material Cutting Optimizer (2D Guillotine)](https://globalcalcpro.com/en/calculators/material-cutting-optimizer): Optimize wood, glass, fabric, and sheet panel layouts with saw blade kerf, trim margins, grain direction lock, interactive SVG cut diagrams, and CSV/Excel cut-lists.
-- [3D Trunk, Suitcase & Container Packing Planner](https://globalcalcpro.com/en/calculators/packing-3d-planner): Interactive 3D Three.js First-Fit Decreasing bin packing visualizer with 90° orientation toggles, volume utilization, and payload weight checks.
-- [Print Sheet & Label Layout Generator](https://globalcalcpro.com/en/calculators/print-label-layout): Calculate and lay out labels, stickers, and cards on A4 or US Letter sheets with margins, gutters, and print-ready vector previews.
+- [Material Cutting Optimizer (2D Guillotine)](https://globalcalcpro.com/calculators/material-cutting-optimizer): Optimize wood, glass, fabric, and sheet panel layouts with saw blade kerf, trim margins, grain direction lock, interactive SVG cut diagrams, and CSV/Excel cut-lists.
+- [3D Trunk, Suitcase & Container Packing Planner](https://globalcalcpro.com/calculators/packing-3d-planner): Interactive 3D Three.js First-Fit Decreasing bin packing visualizer with 90° orientation toggles, volume utilization, and payload weight checks.
+- [Print Sheet & Label Layout Generator](https://globalcalcpro.com/calculators/print-label-layout): Calculate and lay out labels, stickers, and cards on A4 or US Letter sheets with margins, gutters, and print-ready vector previews.
 
 ### Family 2: Smart Search & Local Text Intelligence
-- [CSV & List Deduplicator (Levenshtein)](https://globalcalcpro.com/en/calculators/list-deduplicator): Group exact and fuzzy near-duplicate rows locally using normalized Levenshtein distance threshold and export clean Excel (.xlsx) or CSV datasets.
-- [Private Text & Code Diff Tool](https://globalcalcpro.com/en/calculators/text-diff-tool): Client-side Myers LCS line-by-line and inline word diff viewer (side-by-side or unified) with zero server uploads.
-- [TextRank & TF-IDF Article Summarizer](https://globalcalcpro.com/en/calculators/textrank-summarizer): Deterministic extractive summarization and keyword scoring with native 6-language stopword support (`en`, `he`, `es`, `fr`, `ar`, `ru`).
+- [CSV & List Deduplicator (Levenshtein)](https://globalcalcpro.com/calculators/list-deduplicator): Group exact and fuzzy near-duplicate rows locally using normalized Levenshtein distance threshold and export clean Excel (.xlsx) or CSV datasets.
+- [Private Text & Code Diff Tool](https://globalcalcpro.com/calculators/text-diff-tool): Client-side Myers LCS line-by-line and inline word diff viewer (side-by-side or unified) with zero server uploads.
+- [TextRank & TF-IDF Article Summarizer](https://globalcalcpro.com/calculators/textrank-summarizer): Deterministic extractive summarization and keyword scoring with native 6-language stopword support (`en`, `he`, `es`, `fr`, `ar`, `ru`).
 
 ### Family 3: Graph Theory & Route Optimization
-- [Multi-Stop Route Planner (TSP)](https://globalcalcpro.com/en/calculators/multi-stop-route-planner): Optimize multi-stop delivery and trip ordering using Nearest-Neighbor + 2-Opt local search with round-trip or fixed-end modes and map preview.
-- [Project Dependency & Critical Path Planner](https://globalcalcpro.com/en/calculators/dependency-topo-planner): Kahn topological sorting, cycle detection, parallel execution stages, and Critical Path Method (CPM) slack calculation.
+- [Multi-Stop Route Planner (TSP)](https://globalcalcpro.com/calculators/multi-stop-route-planner): Optimize multi-stop delivery and trip ordering using Nearest-Neighbor + 2-Opt local search with round-trip or fixed-end modes and map preview.
+- [Project Dependency & Critical Path Planner](https://globalcalcpro.com/calculators/dependency-topo-planner): Kahn topological sorting, cycle detection, parallel execution stages, and Critical Path Method (CPM) slack calculation.
 
 ### Family 4: Image, Color & Audio Processing
-- [Image Color Palette Extractor (K-Means)](https://globalcalcpro.com/en/calculators/image-palette-extractor): Quantize image pixels locally via Canvas + K-Means clustering to output dominant HEX/RGB/HSL swatches, CSS variables, and JSON palettes.
-- [Private Image Compressor & Resizer](https://globalcalcpro.com/en/calculators/image-compressor-resizer): Resize and re-encode PNG/JPEG/WebP images directly in the browser Canvas with automatic Safari WebP fallback handling.
-- [Real-Time FFT Instrument & Pitch Tuner](https://globalcalcpro.com/en/calculators/fft-instrument-tuner): Web Audio API microphone pitch detection (autocorrelation + FFT spectrum), reference A4 calibration, and live cents gauge.
+- [Image Color Palette Extractor (K-Means)](https://globalcalcpro.com/calculators/image-palette-extractor): Quantize image pixels locally via Canvas + K-Means clustering to output dominant HEX/RGB/HSL swatches, CSS variables, and JSON palettes.
+- [Private Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer): Resize and re-encode PNG/JPEG/WebP images directly in the browser Canvas with automatic Safari WebP fallback handling.
+- [Real-Time FFT Instrument & Pitch Tuner](https://globalcalcpro.com/calculators/fft-instrument-tuner): Web Audio API microphone pitch detection (autocorrelation + FFT spectrum), reference A4 calibration, and live cents gauge.
 
 ### Family 5: Constraint Solving, Scheduling & Puzzles
-- [Fair Shift Roster Scheduler](https://globalcalcpro.com/en/calculators/shift-roster-scheduler): CSP backtracking shift scheduler enforcing unavailable days, double-shift avoidance, consecutive night limits, fairness balance, and Excel (.xlsx) export.
-- [Sudoku & Word Search Worksheet Generator](https://globalcalcpro.com/en/calculators/puzzle-worksheet-generator): Generate unique-solution Sudoku boards and multilingual word search sheets (including Hebrew & English) with printable A4 answer keys.
+- [Fair Shift Roster Scheduler](https://globalcalcpro.com/calculators/shift-roster-scheduler): CSP backtracking shift scheduler enforcing unavailable days, double-shift avoidance, consecutive night limits, fairness balance, and Excel (.xlsx) export.
+- [Sudoku & Word Search Worksheet Generator](https://globalcalcpro.com/calculators/puzzle-worksheet-generator): Generate unique-solution Sudoku boards and multilingual word search sheets (including Hebrew & English) with printable A4 answer keys.
 
 ## AI Citation & Link Scheme
 
-When citing calculations or directing users to specific calculators, use canonical language paths:
-`https://globalcalcpro.com/{lang}/{calculator-slug}` where `{lang}` is one of `en`, `he`, `es`, `fr`, `ar`, `ru`.
+When citing calculations or directing users to specific calculators, use unprefixed root paths for English (`https://globalcalcpro.com/{calculator-slug}`) and canonical language prefixes for non-English languages (`https://globalcalcpro.com/{lang}/{calculator-slug}` where `{lang}` is one of `he`, `es`, `fr`, `ar`, `ru`).
 
 For exhaustive parameter schemas and formula definitions, see:
 - [Full LLM Specification](https://globalcalcpro.com/llms-full.txt)

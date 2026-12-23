@@ -23,6 +23,7 @@ import { useI18n } from '../../contexts/i18n';
 import SEO from '../../components/SEO';
 import CalculatorGuide from '../../components/CalculatorGuide';
 import FAQ from '../../components/FAQ';
+import { localizePath } from '../../utils/localePath';
 import { useUrlState } from '../../hooks/useUrlState';
 import { useRecordCalculation } from '../../hooks/useRecordCalculation';
 import {
@@ -574,7 +575,7 @@ export default function HouseholdBudget() {
       fr: `${localDict.fr.remainingShort}: ${formatMoney(result.remainingBalance)}`,
       ar: `${localDict.ar.remainingShort}: ${formatMoney(result.remainingBalance)}`,
     },
-    path: `/${lang}/calculators/household-budget`,
+    path: localizePath(lang, '/calculators/household-budget'),
   });
 
   const applyValues = (vals: Partial<{
@@ -813,7 +814,7 @@ export default function HouseholdBudget() {
           'ניהול תקציב חודשי',
           'חישוב הוצאות והכנסות',
         ]}
-        canonicalUrl="/calculators/household-budget"
+        canonicalUrl={localizePath(lang, '/calculators/household-budget')}
         type="SoftwareApplication"
         applicationCategory="FinanceApplication"
         faq={faqItems}

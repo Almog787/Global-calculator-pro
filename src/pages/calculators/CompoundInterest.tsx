@@ -18,6 +18,7 @@ import { trackCalculation, trackExcelExport, trackScenarioComparison } from '../
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import PopularScenarios from '../../components/PopularScenarios';
 import { POPULAR_COMPOUND_SCENARIOS } from '../../lib/seo/programmaticScenarios';
+import { localizePath } from '../../utils/localePath';
 
 
 export default function CompoundInterest() {
@@ -136,7 +137,7 @@ export default function CompoundInterest() {
             ar: `القيمة المستقبلية: ${currencyFormat.format(activeFutureValue)}`,
             ru: `Итоговая сумма: ${currencyFormat.format(activeFutureValue)}`,
           },
-          path: `/${lang}/compound-interest?mode=${mode}&principal=${principal}&rate=${rate}&years=${years}&contribution=${contribution}`,
+          path: `${localizePath(lang, '/compound-interest')}?mode=${mode}&principal=${principal}&rate=${rate}&years=${years}&contribution=${contribution}`,
           badge: `${years}Y @ ${rate}%`,
         }
       : null
@@ -303,7 +304,7 @@ ${lang === 'he' ? 'הפרש ורווח עודף' : 'Difference & Extra Returns'}
 
   return (
     <div className="w-full">
-      <Breadcrumbs items={[{ label: t.catFinance || 'Finance', path: `/${lang}/category/finance` }, { label: t.compoundTitle }]} />
+      <Breadcrumbs items={[{ label: t.catFinance || 'Finance', path: localizePath(lang, '/category/finance') }, { label: t.compoundTitle }]} />
       
       {/* Programmatic Scenario Presets */}
       <ScenarioPresets
@@ -323,7 +324,7 @@ ${lang === 'he' ? 'הפרש ורווח עודף' : 'Difference & Extra Returns'}
       <SEO
         title={t.compoundTitle}
         description={t.compoundDesc}
-        canonicalUrl={`/${lang}/compound-interest`}
+        canonicalUrl={localizePath(lang, '/compound-interest')}
         type="SoftwareApplication"
         applicationCategory="FinanceApplication"
       />

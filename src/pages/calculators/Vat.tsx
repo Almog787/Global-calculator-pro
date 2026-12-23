@@ -11,6 +11,7 @@ import ShinyText from '../../components/ShinyText';
 import { Calculator, PlusCircle, MinusCircle, FileText, Plus, Trash2 } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, Tooltip as ChartTooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { localizePath } from '../../utils/localePath';
 
 ChartJS.register(ArcElement, ChartTooltip, Legend);
 
@@ -324,7 +325,7 @@ export default function Vat() {
       <SEO
         title={t.title}
         description={t.description}
-        canonicalUrl={`/${lang}/calculators/vat`}
+        canonicalUrl={localizePath(lang, '/calculators/vat')}
         faq={faqList}
         structuredData={{
           '@context': 'https://schema.org',
@@ -340,7 +341,7 @@ export default function Vat() {
         items={[
           {
             label: t.catFinance,
-            path: `/${lang}/category/finance`
+            path: localizePath(lang, '/category/finance')
           },
           { label: t.title }
         ]}

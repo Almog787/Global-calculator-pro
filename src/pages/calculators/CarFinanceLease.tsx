@@ -10,6 +10,7 @@ import * as XLSX from 'xlsx';
 import { Car, DollarSign, Download, CheckCircle2, TrendingDown, Percent, Sparkles, Scale } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { localizePath } from '../../utils/localePath';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -376,7 +377,7 @@ export default function CarFinanceLease() {
       <SEO
         title={d.title}
         description={d.description}
-        canonicalUrl="/calculators/car-finance-lease"
+        canonicalUrl={localizePath(lang, '/calculators/car-finance-lease')}
       />
 
       {/* Header */}

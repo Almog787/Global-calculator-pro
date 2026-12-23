@@ -115,7 +115,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
 
   it('should build accurate embed URLs with language and theme parameters', () => {
     const lightUrl = buildEmbedUrl('mortgage-calculator', 'en', 'light');
-    expect(lightUrl).toBe('https://globalcalcpro.com/en/mortgage-calculator?embed=true');
+    expect(lightUrl).toBe('https://globalcalcpro.com/mortgage-calculator?embed=true');
 
     const darkUrl = buildEmbedUrl('compound-interest', 'he', 'dark');
     expect(darkUrl).toBe('https://globalcalcpro.com/he/compound-interest?embed=true&theme=dark');
@@ -125,6 +125,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
   });
 
   it('should build accurate canonical URLs for calculators', () => {
+    expect(buildCanonicalUrl('mortgage-calculator', 'en')).toBe('https://globalcalcpro.com/mortgage-calculator');
     expect(buildCanonicalUrl('mortgage-calculator', 'fr')).toBe('https://globalcalcpro.com/fr/mortgage-calculator');
     expect(buildCanonicalUrl('bmi-calculator', 'ar')).toBe('https://globalcalcpro.com/ar/bmi-calculator');
   });
@@ -146,12 +147,12 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
       const code = generateIframeCode(options);
 
       expect(code).toContain('<iframe');
-      expect(code).toContain('src="https://globalcalcpro.com/en/mortgage-calculator?embed=true"');
+      expect(code).toContain('src="https://globalcalcpro.com/mortgage-calculator?embed=true"');
       expect(code).toContain('width="100%"');
       expect(code).toContain('height="680"');
       expect(code).toContain('loading="lazy"');
       expect(code).toContain('frameborder="0"');
-      expect(code).toContain('Powered by <a href="https://globalcalcpro.com/en/mortgage-calculator"');
+      expect(code).toContain('Powered by <a href="https://globalcalcpro.com/mortgage-calculator"');
     });
 
     it('should omit backlink paragraph when includeBacklink is false', () => {
@@ -221,7 +222,7 @@ describe('Embeddable Widgets Configuration & Code Generator Suite', () => {
       expect(code).toContain('export function CompoundWidget() {');
       expect(code).toContain('frameBorder="0"');
       expect(code).toContain('loading="lazy"');
-      expect(code).toContain("src=\"https://globalcalcpro.com/en/compound-interest?embed=true\"");
+      expect(code).toContain("src=\"https://globalcalcpro.com/compound-interest?embed=true\"");
     });
   });
 

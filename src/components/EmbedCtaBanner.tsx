@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Code2, Sparkles, ArrowRight } from 'lucide-react';
 import { useI18n } from '../contexts/i18n';
+import { localizePath } from '../utils/localePath';
 
 interface EmbedCtaBannerProps {
   calculatorId: string;
@@ -62,7 +63,7 @@ export default function EmbedCtaBanner({ calculatorId, calculatorTitle }: EmbedC
     cta: 'Customize & Get Embed Code',
   };
 
-  const widgetsHubUrl = `/${lang}/widgets?calc=${encodeURIComponent(cleanSlug)}`;
+  const widgetsHubUrl = `${localizePath(lang, '/widgets')}?calc=${encodeURIComponent(cleanSlug)}`;
 
   return (
     <div className="my-8 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 text-white shadow-md border border-emerald-800/60 relative overflow-hidden print:hidden">

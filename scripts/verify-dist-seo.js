@@ -40,8 +40,9 @@ for (const m of locMatches) {
   const fullUrl = m[1];
   const relPath = m[2].replace(/^\//, "");
   const isRootHome = relPath === "";
-  const langMatch = relPath.match(/^([a-z]{2})\//);
+  const langMatch = relPath.match(/^(he|es|fr|ar|ru)\//);
   const lang = langMatch ? langMatch[1] : "en";
+  const cleanRel = langMatch ? relPath.slice(lang.length + 1) : relPath;
   const expectedDir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
   const htmlFile = isRootHome ? path.join(distDir, "index.html") : path.join(distDir, `${relPath}.html`);
   const indexFile = isRootHome ? null : path.join(distDir, relPath, "index.html");
@@ -78,7 +79,7 @@ for (const m of locMatches) {
     }
   }
   const xDefaultMatch = hreflangMatches.find((x) => x[1] === "x-default");
-  if ((isRootHome || relPath.endsWith("/all")) && xDefaultMatch?.[2] !== "https://globalcalcpro.com/") {
+  if ((isRootHome || cleanRel === "all") && xDefaultMatch?.[2] !== "https://globalcalcpro.com/") {
     errors.push(`Inconsistent x-default on ${relPath}: got "${xDefaultMatch?.[2]}", expected "https://globalcalcpro.com/"`);
   }
 
@@ -125,22 +126,22 @@ for (const m of locMatches) {
     try {
       const json = JSON.parse(ldMatches[0][1]);
       const types = (json["@graph"] || []).map((x) => x["@type"]);
-      const isGuide = relPath.includes("/guides/");
+      const isGuide = cleanRel.startsWith("guides/");
       const isCalc =
         !isRootHome &&
         !isGuide &&
-        !relPath.endsWith("/all") &&
-        !relPath.includes("/category/") &&
-        !relPath.endsWith("/widgets") &&
-        !relPath.endsWith("/about") &&
-        !relPath.endsWith("/contact") &&
-        !relPath.endsWith("/privacy-policy") &&
-        !relPath.endsWith("/terms-of-service") &&
-        !relPath.endsWith("/suggest");
+        cleanRel !== "all" &&
+        !cleanRel.startsWith("category/") &&
+        cleanRel !== "widgets" &&
+        cleanRel !== "about" &&
+        cleanRel !== "contact" &&
+        cleanRel !== "privacy-policy" &&
+        cleanRel !== "terms-of-service" &&
+        cleanRel !== "suggest";
       if ((isCalc || isGuide) && !types.includes("FAQPage")) {
         errors.push(`Route missing FAQPage JSON-LD: ${relPath}`);
       }
-      if ((relPath.endsWith("/privacy-policy") || relPath.endsWith("/terms-of-service")) && types.includes("WebApplication")) {
+      if ((cleanRel === "privacy-policy" || cleanRel === "terms-of-service") && types.includes("WebApplication")) {
         errors.push(`Legal page should not emit WebApplication schema: ${relPath}`);
       }
       const webApp = (json["@graph"] || []).find((x) => x["@type"] === "WebApplication");
@@ -185,13 +186,13 @@ for (const m of locMatches) {
           "calculators/auto-loan",
           "calculators/credit-card-payoff",
         ];
-        if (benchmarkRoutes.some((r) => relPath.endsWith(`/${r}`)) && (!html.includes('data-section="benchmark-table"') || !html.includes("<table"))) {
+        if (benchmarkRoutes.some((r) => cleanRel === r) && (!html.includes('data-section="benchmark-table"') || !html.includes("<table"))) {
           errors.push(`Benchmark-enabled route missing static benchmark <table> on ${relPath}`);
         }
         if (
-          (relPath.endsWith("/mortgage-calculator") ||
-            relPath.endsWith("/compound-interest") ||
-            relPath.endsWith("/salary-calculator")) &&
+          (cleanRel === "mortgage-calculator" ||
+            cleanRel === "compound-interest" ||
+            cleanRel === "salary-calculator") &&
           !html.includes('data-section="programmatic-scenarios"')
         ) {
           errors.push(`Scenario-enabled route missing static programmatic scenarios on ${relPath}`);
@@ -226,18 +227,34 @@ if (!fs.existsSync(h404Path)) {
 }
 
 for (const lang of ["en", "he", "es", "fr", "ar", "ru"]) {
-  const suggestPath = path.join(distDir, lang, "suggest.html");
+  const suggestPath = lang === "en" ? path.join(distDir, "suggest.html") : path.join(distDir, lang, "suggest.html");
   if (fs.existsSync(suggestPath)) {
     const suggestHtml = fs.readFileSync(suggestPath, "utf8");
     if (!suggestHtml.includes("noindex") || suggestHtml.includes('content="index,')) {
-      errors.push(`dist/${lang}/suggest.html must be strictly noindex and not index,follow`);
+      errors.push(`${path.relative(distDir, suggestPath)} must be strictly noindex and not index,follow`);
     }
+  } else {
+    errors.push(`Missing noindex suggest page: ${path.relative(distDir, suggestPath)}`);
   }
+
   const langIndexPath = path.join(distDir, lang, "index.html");
+  const expectedRedirectTarget = lang === "en" ? "/" : `/${lang}/all`;
   if (fs.existsSync(langIndexPath)) {
     const langIndexHtml = fs.readFileSync(langIndexPath, "utf8");
-    if (!langIndexHtml.includes("noindex") || !langIndexHtml.includes(`url=/${lang}/all`)) {
-      errors.push(`dist/${lang}/index.html must be a noindex redirect to /${lang}/all`);
+    if (!langIndexHtml.includes("noindex") || !langIndexHtml.includes(`url=${expectedRedirectTarget}`)) {
+      errors.push(`dist/${lang}/index.html must be a noindex redirect to ${expectedRedirectTarget}`);
+    }
+  }
+}
+
+for (const legacyRedirectFile of ["all.html", "en/all.html", "en/mortgage-calculator.html"]) {
+  const redirPath = path.join(distDir, legacyRedirectFile);
+  if (!fs.existsSync(redirPath)) {
+    errors.push(`Missing legacy redirect HTML file: dist/${legacyRedirectFile}`);
+  } else {
+    const redirHtml = fs.readFileSync(redirPath, "utf8");
+    if (!redirHtml.includes("noindex")) {
+      errors.push(`dist/${legacyRedirectFile} must be strictly noindex`);
     }
   }
 }

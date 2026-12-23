@@ -23,6 +23,7 @@ import { MORTGAGE_REGIMES, MortgageRegimeId, detectUserCountry } from '../../lib
 import PopularScenarios from '../../components/PopularScenarios';
 import { POPULAR_MORTGAGE_SCENARIOS, getProgrammaticFaqs } from '../../lib/seo/programmaticScenarios';
 import AnimatedNumber from '../../components/AnimatedNumber';
+import { localizePath } from '../../utils/localePath';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import ShinyText from '../../components/ShinyText';
 import { trackCalculation, trackExcelExport, trackScenarioComparison } from '../../lib/analytics';
@@ -130,7 +131,7 @@ export default function MortgageCalculator() {
             ar: `القسط: ${currencyFormat.format(activeMonthlyPayment)} شهرياً`,
             ru: `Платеж: ${currencyFormat.format(activeMonthlyPayment)} / мес.`,
           },
-          path: `/${lang}/mortgage-calculator?mode=${mode}&principal=${activePrincipal}&rate=${rate}&years=${years}&regime=${regimeId}`,
+          path: `${localizePath(lang, '/mortgage-calculator')}?mode=${mode}&principal=${activePrincipal}&rate=${rate}&years=${years}&regime=${regimeId}`,
           badge: `${years}Y @ ${rate}%`,
         }
       : null
@@ -327,7 +328,7 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
 
   return (
     <div className="w-full">
-      <Breadcrumbs items={[{ label: t.catRealEstate || 'Real Estate', path: `/${lang}/category/real-estate` }, { label: t.mortgageTitle }]} />
+      <Breadcrumbs items={[{ label: t.catRealEstate || 'Real Estate', path: localizePath(lang, '/category/real-estate') }, { label: t.mortgageTitle }]} />
 
       <ScenarioPresets
         presets={presets}
@@ -344,7 +345,7 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
       <SEO
         title={programmaticTitle}
         description={t.mortgageDesc}
-        canonicalUrl={`/${lang}/mortgage-calculator`}
+        canonicalUrl={localizePath(lang, '/mortgage-calculator')}
         faq={getProgrammaticFaqs('mortgage')}
         type="SoftwareApplication"
         applicationCategory="FinanceApplication"

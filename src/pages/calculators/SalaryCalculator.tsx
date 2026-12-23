@@ -23,6 +23,7 @@ import { useRecordCalculation } from '../../hooks/useRecordCalculation';
 import { useHistory } from '../../contexts/HistoryContext';
 import ShareActions from '../../components/ShareActions';
 import CountUp from '../../components/CountUp';
+import { localizePath } from '../../utils/localePath';
 import ShinyText from '../../components/ShinyText';
 import { calculateGrossFromNet } from '../../lib/math/finance';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
@@ -153,7 +154,7 @@ export default function SalaryCalculator() {
       ar: `${currencyFormat.format(results.monthly)} شهرياً`,
       ru: `${currencyFormat.format(results.monthly)} / мес`,
     },
-    path: `/${lang}/salary-calculator?amount=${amount}&frequency=${encodeURIComponent(frequency)}&mode=${mode}`,
+    path: `${localizePath(lang, '/salary-calculator')}?amount=${amount}&frequency=${encodeURIComponent(frequency)}&mode=${mode}`,
     badge: frequency.toUpperCase(),
   };
 
@@ -248,7 +249,7 @@ export default function SalaryCalculator() {
 
   return (
     <div className="w-full">
-      <Breadcrumbs items={[{ label: t.catFinance || 'Finance', path: `/${lang}/category/finance` }, { label: t.salaryTitle }]} />
+      <Breadcrumbs items={[{ label: t.catFinance || 'Finance', path: localizePath(lang, '/category/finance') }, { label: t.salaryTitle }]} />
 
       {/* Programmatic Scenario Presets */}
       <ScenarioPresets
@@ -268,7 +269,7 @@ export default function SalaryCalculator() {
       <SEO
         title={t.salaryTitle}
         description={t.salaryDesc}
-        canonicalUrl={`/${lang}/salary-calculator`}
+        canonicalUrl={localizePath(lang, '/salary-calculator')}
         type="SoftwareApplication"
         applicationCategory="FinanceApplication"
       />
@@ -432,7 +433,7 @@ export default function SalaryCalculator() {
               : 'See how much house you can afford based on your salary with our Mortgage Calculator.'}
           </p>
           <Link 
-            to={`/${lang}/mortgage-calculator`}
+            to={localizePath(lang, '/mortgage-calculator')}
             className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-xl transition-colors text-sm"
           >
             {lang === 'he' ? 'למחשבון המשכנתא' : 'To Mortgage Calculator'}

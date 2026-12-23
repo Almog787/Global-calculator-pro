@@ -13,6 +13,7 @@ import CopyButton from '../../components/CopyButton';
 import PresetChips from '../../components/PresetChips';
 import ShareActions from '../../components/ShareActions';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
+import { localizePath, buildFullCanonicalUrl } from '../../utils/localePath';
 
 export default function TipCalculator() {
   const { t, lang, guides } = useI18n();
@@ -84,7 +85,7 @@ export default function TipCalculator() {
       ar: `${currencyFormat.format(totalPerPerson)} للشخص`,
       ru: `${currencyFormat.format(totalPerPerson)} / чел.`,
     },
-    path: `/${lang}/tip-calculator?bill=${Number(bill || 0)}&tipPercent=${Number(tipPercent || 0)}&people=${Number(people || 1)}`,
+    path: `${localizePath(lang, '/tip-calculator')}?bill=${Number(bill || 0)}&tipPercent=${Number(tipPercent || 0)}&people=${Number(people || 1)}`,
     badge: `${tipPercent || 0}% TIP`,
   };
 
@@ -96,12 +97,12 @@ export default function TipCalculator() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 py-2">
-      <Breadcrumbs items={[{ label: t.catLifestyle || 'Lifestyle', path: `/${lang}/category/lifestyle` }, { label: t.tipTitle }]} />
+      <Breadcrumbs items={[{ label: t.catLifestyle || 'Lifestyle', path: localizePath(lang, '/category/lifestyle') }, { label: t.tipTitle }]} />
       <article className="w-full bg-white rounded-2xl p-6 md:p-8 shadow-xs border border-stone-200/80">
         <SEO
         title={t.tipTitle}
         description={t.tipDesc}
-        canonicalUrl={`/${lang}/tip-calculator`}
+        canonicalUrl={localizePath(lang, '/tip-calculator')}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
@@ -109,7 +110,7 @@ export default function TipCalculator() {
           description: t.tipDesc,
           applicationCategory: 'LifestyleApplication',
           operatingSystem: 'Any',
-          url: `https://globalcalcpro.com/${lang}/tip-calculator`
+          url: buildFullCanonicalUrl(lang, '/tip-calculator')
         }}
       />
         <div className="mb-8">

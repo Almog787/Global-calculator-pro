@@ -3,9 +3,10 @@ import { useUrlState } from '../hooks/useUrlState';
 import SEO from '../components/SEO';
 import { useI18n } from '../contexts/i18n';
 import { trackFormSubmission } from '../lib/analytics';
+import { localizePath, buildFullCanonicalUrl } from '../utils/localePath';
 
 export default function SuggestFeature() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [category, setCategory] = useUrlState('category', 'New Calculator');
   const [title, setTitle] = useUrlState('title', '');
   const [details, setDetails] = useUrlState('details', '');
@@ -26,7 +27,7 @@ export default function SuggestFeature() {
       <SEO
         title={t.suggestionsTitle || 'Suggest a Feature'}
         description={t.suggestionsDesc || 'Submit feature ideas and calculator requests for GlobalCalc Pro.'}
-        canonicalUrl="/suggest"
+        canonicalUrl={localizePath(lang, '/suggest')}
         noindex={true}
         structuredData={{
           '@context': 'https://schema.org',
@@ -35,7 +36,7 @@ export default function SuggestFeature() {
           description: t.suggestionsDesc || 'Submit feature ideas and calculator requests for GlobalCalc Pro.',
           applicationCategory: 'UtilitiesApplication',
           operatingSystem: 'Any',
-          url: `https://globalcalcpro.com${"/suggest"}`
+          url: buildFullCanonicalUrl(lang, '/suggest')
         }}
       />
 

@@ -9,7 +9,8 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
   });
 
   it('should generate accurate canonical URLs across languages', () => {
-    expect(buildCanonicalUrl('en', '/')).toBe('https://globalcalcpro.com/en');
+    expect(buildCanonicalUrl('en', '/')).toBe('https://globalcalcpro.com/');
+    expect(buildCanonicalUrl('en', '/mortgage-calculator')).toBe('https://globalcalcpro.com/mortgage-calculator');
     expect(buildCanonicalUrl('he', '/mortgage-calculator')).toBe('https://globalcalcpro.com/he/mortgage-calculator');
     expect(buildCanonicalUrl('es', '/widgets')).toBe('https://globalcalcpro.com/es/widgets');
   });
@@ -18,7 +19,7 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
     const schema = generateStructuredData(
       'Mortgage Calculator',
       'Calculate monthly payments and amortization schedules.',
-      'https://globalcalcpro.com/en/mortgage-calculator',
+      'https://globalcalcpro.com/mortgage-calculator',
       'en',
       'WebApplication'
     );
@@ -26,11 +27,11 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
     expect(schema['@context']).toBe('https://schema.org');
     expect(schema['@type']).toBe('WebApplication');
     expect(schema.name).toBe('Mortgage Calculator');
-    expect(schema.url).toBe('https://globalcalcpro.com/en/mortgage-calculator');
+    expect(schema.url).toBe('https://globalcalcpro.com/mortgage-calculator');
     expect(schema.offers.price).toBe('0');
     expect(schema.inLanguage).toBe('en');
     expect(schema.applicationCategory).toBe('UtilitiesApplication');
-    expect(schema.license).toBe('https://globalcalcpro.com/en/terms-of-service');
+    expect(schema.license).toBe('https://globalcalcpro.com/terms-of-service');
   });
 
   it('should cover all key static pages in STATIC_ROUTES', () => {
