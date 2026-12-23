@@ -273,6 +273,33 @@ function main() {
         summary: `סונכרן README.md (קטלוג ${calcFiles.length} מחשבונים, ${testStats.cases}+ בדיקות ב-${testStats.files} קבצים)`,
       });
     }
+    // 2e. package-lock.json sync (if present)
+    const lockPath = path.join(ROOT, 'package-lock.json');
+    if (fs.existsSync(lockPath)) {
+      try {
+        const lockObj = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+        const rootDeps = {
+          ...((lockObj.packages && lockObj.packages[''] && lockObj.packages[''].dependencies) || {}),
+          ...((lockObj.packages && lockObj.packages[''] && lockObj.packages[''].devDependencies) || {}),
+        };
+        const expectedDeps = { ...(pkgObj.dependencies || {}), ...(pkgObj.devDependencies || {}) };
+        const stale = Object.keys(expectedDeps).filter((k) => rootDeps[k] !== expectedDeps[k]);
+        if (stale.length > 0) {
+          execFileSync('npm', ['install', '--package-lock-only', '--no-audit', '--no-fund'], {
+            cwd: ROOT,
+            stdio: 'pipe',
+            shell: process.platform === 'win32',
+          });
+          autoFixed.push({
+            category: 'Lockfile',
+            target: 'package-lock.json',
+            summary: `סונכרן package-lock.json עם package.json (${stale.length} חבילות)`,
+          });
+        }
+      } catch {
+        // handled in drift/check phase below
+      }
+    }
   }
 
   // 3. Check deterministic drift (in both check and post-fix verification)
@@ -291,6 +318,32 @@ function main() {
       target: 'package.json',
       reason: `תיאור החבילה אינו תואם למספר השפות בפועל (${langCount})`,
     });
+  }
+
+  const lockPathCheck = path.join(ROOT, 'package-lock.json');
+  if (fs.existsSync(lockPathCheck)) {
+    try {
+      const lockObj = JSON.parse(fs.readFileSync(lockPathCheck, 'utf8'));
+      const rootDeps = {
+        ...((lockObj.packages && lockObj.packages[''] && lockObj.packages[''].dependencies) || {}),
+        ...((lockObj.packages && lockObj.packages[''] && lockObj.packages[''].devDependencies) || {}),
+      };
+      const expectedDeps = { ...(pkgObj.dependencies || {}), ...(pkgObj.devDependencies || {}) };
+      const outOfSync = Object.keys(expectedDeps).filter((k) => rootDeps[k] !== expectedDeps[k]);
+      if (outOfSync.length > 0) {
+        drift.push({
+          category: 'Lockfile',
+          target: 'package-lock.json',
+          reason: `package-lock.json אינו מסונכרן עם package.json (${outOfSync.slice(0, 5).join(', ')})`,
+        });
+      }
+    } catch {
+      drift.push({
+        category: 'Lockfile',
+        target: 'package-lock.json',
+        reason: 'שגיאה בקריאת package-lock.json',
+      });
+    }
   }
 
   const sitemapXml = readTextSafe('public/sitemap.xml');

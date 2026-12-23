@@ -93,7 +93,7 @@ jobs:
         if: ${{ steps.check-secret.outputs.configured == 'true' }}
         run: |
           if [ -f package-lock.json ]; then
-            npm ci --omit=dev --prefer-offline --no-audit --no-fund
+            npm ci --omit=dev --prefer-offline --no-audit --no-fund || npm install --omit=dev --no-audit --no-fund
           else
             npm install --omit=dev --no-audit --no-fund
           fi

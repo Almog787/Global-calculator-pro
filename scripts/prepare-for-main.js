@@ -397,11 +397,40 @@ function buildMarkdownReport(gitInfo) {
   return lines.join('\n') + '\n';
 }
 
+function auditPackageLock() {
+  const pkgPath = path.join(ROOT, 'package.json');
+  const lockPath = path.join(ROOT, 'package-lock.json');
+  if (!fs.existsSync(lockPath)) {
+    recordCheck('Lockfile Sync (package-lock.json)', 'WARN', 'package-lock.json not present in workspace; CI will use npm install.');
+    return;
+  }
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    const rootPkg = (lock.packages && lock.packages['']) || {};
+    const expectedDeps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
+    const lockDeps = { ...(rootPkg.dependencies || {}), ...(rootPkg.devDependencies || {}) };
+    const missing = Object.keys(expectedDeps).filter((name) => lockDeps[name] !== expectedDeps[name]);
+    if (missing.length > 0) {
+      recordCheck(
+        'Lockfile Sync (package-lock.json)',
+        'FAIL',
+        `Out of sync with package.json for: ${missing.join(', ')}. Run: npm install --package-lock-only`
+      );
+    } else {
+      recordCheck('Lockfile Sync (package-lock.json)', 'PASS', 'package-lock.json matches all package.json dependencies.');
+    }
+  } catch (err) {
+    recordCheck('Lockfile Sync (package-lock.json)', 'FAIL', `Failed parsing package-lock.json: ${err.message}`);
+  }
+}
+
 console.log('=== GlobalCalcPro: Prepare & Reconcile Branch for main ===\n');
 
 const gitInfo = inspectGitState();
 auditWorkflows();
 auditIndexNowKey();
+auditPackageLock();
 
 if (!CHECK_ONLY && !gitInfo.conflicts) {
   runCommandStep('TypeScript Typecheck', 'npx', ['tsc', '--noEmit']);
