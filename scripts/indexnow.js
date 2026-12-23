@@ -56,6 +56,7 @@ function loadCurrentSitemap() {
 function resolveSourceFileForPath(routePath) {
   if (STATIC_FILE_MAP[routePath]) return STATIC_FILE_MAP[routePath];
   if (routePath.startsWith('/category/')) return 'src/data/categoryHubs.ts';
+  if (routePath.startsWith('/guides/')) return 'src/data/programmaticNichePages.json';
   const slug = routePath.replace(/^\/calculators\//, '').replace(/^\//, '');
   const pascal = slug
     .split('-')

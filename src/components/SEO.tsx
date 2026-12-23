@@ -170,7 +170,9 @@ const SEO: React.FC<SEOProps> = ({
     }
   }
 
-  const hasExplicitBrand = /\|\s*Global\s*Calc\s*Pro\s*$/i.test(effectiveRawTitle);
+  const hasExplicitBrand =
+    /\|\s*Global\s*Calc\s*Pro\s*$/i.test(effectiveRawTitle) ||
+    /^Global\s+Calculator\s+Pro\b/i.test(effectiveRawTitle.trim());
   const normalizedTitleBase = effectiveRawTitle.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
   const defaultTitle = hasExplicitBrand ? effectiveRawTitle.trim() : `${normalizedTitleBase} | ${siteName}`;
 
@@ -530,7 +532,7 @@ const SEO: React.FC<SEOProps> = ({
       <link data-rh="true" rel="alternate" hrefLang="fr" href={`${baseUrl}/fr${hreflangSubPath}`} />
       <link data-rh="true" rel="alternate" hrefLang="ar" href={`${baseUrl}/ar${hreflangSubPath}`} />
       <link data-rh="true" rel="alternate" hrefLang="ru" href={`${baseUrl}/ru${hreflangSubPath}`} />
-      <link data-rh="true" rel="alternate" hrefLang="x-default" href={isExplicitRoot ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
+      <link data-rh="true" rel="alternate" hrefLang="x-default" href={isExplicitRoot || hreflangSubPath === '/all' ? `${baseUrl}/` : `${baseUrl}/en${hreflangSubPath}`} />
     </Helmet>
   );
 };
