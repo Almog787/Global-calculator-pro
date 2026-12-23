@@ -118,7 +118,8 @@ for (const lang of languages) {
     for (const altLang of languages) {
       hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${baseUrl}/${altLang}${p}"/>`;
     }
-    hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/en${p}"/>`;
+    const xDefaultUrl = p === "/all" ? `${baseUrl}/` : `${baseUrl}/en${p}`;
+    hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultUrl}"/>`;
 
     urlEntries.push(`  <url>
     <loc>${loc}</loc>${hreflangLinks}

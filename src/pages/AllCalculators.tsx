@@ -393,7 +393,7 @@ export default function AllCalculators() {
   return (
     <div className="w-full">
       <SEO
-        title={isRootHome ? 'Free Smart Calculators & Everyday Micro-Tools' : seoTitle}
+        title={isRootHome ? 'Global Calculator Pro – Free Financial, Mortgage & Math Suite' : seoTitle}
         description={seoDesc}
         keywords={seoKeywords}
         canonicalUrl={seoCanonical}

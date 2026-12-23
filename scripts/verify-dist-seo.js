@@ -77,6 +77,10 @@ for (const m of locMatches) {
       errors.push(`Hreflang "${reqLang}" count=${occurrences} on ${relPath} (expected 1)`);
     }
   }
+  const xDefaultMatch = hreflangMatches.find((x) => x[1] === "x-default");
+  if ((isRootHome || relPath.endsWith("/all")) && xDefaultMatch?.[2] !== "https://globalcalcpro.com/") {
+    errors.push(`Inconsistent x-default on ${relPath}: got "${xDefaultMatch?.[2]}", expected "https://globalcalcpro.com/"`);
+  }
 
   // 4. Check unique non-empty title & meta description >= 50 chars
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
@@ -103,9 +107,9 @@ for (const m of locMatches) {
     }
   }
 
-  // 5. Ensure indexable sitemap pages are NOT noindex and do NOT contain duplicate robots tags with conflicting directives
-  if (/content="[^"]*noindex/i.test(html)) {
-    errors.push(`Sitemap URL ${relPath} contains noindex directive!`);
+  // 5. Ensure indexable sitemap pages are NOT noindex / noarchive / nocache / nosnippet
+  if (/content="[^"]*(noindex|noarchive|nocache|nosnippet)/i.test(html)) {
+    errors.push(`Sitemap URL ${relPath} contains restrictive directive (noindex/noarchive/nocache/nosnippet)!`);
   }
 
   // 6. Check visible <h1> in prerendered HTML
@@ -227,6 +231,13 @@ for (const lang of ["en", "he", "es", "fr", "ar", "ru"]) {
     const suggestHtml = fs.readFileSync(suggestPath, "utf8");
     if (!suggestHtml.includes("noindex") || suggestHtml.includes('content="index,')) {
       errors.push(`dist/${lang}/suggest.html must be strictly noindex and not index,follow`);
+    }
+  }
+  const langIndexPath = path.join(distDir, lang, "index.html");
+  if (fs.existsSync(langIndexPath)) {
+    const langIndexHtml = fs.readFileSync(langIndexPath, "utf8");
+    if (!langIndexHtml.includes("noindex") || !langIndexHtml.includes(`url=/${lang}/all`)) {
+      errors.push(`dist/${lang}/index.html must be a noindex redirect to /${lang}/all`);
     }
   }
 }

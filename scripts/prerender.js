@@ -1113,7 +1113,6 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
         ${faqHtml}
         ${featuredGuidesHtml}
         ${relatedHtml}
-        ${meta.keywords?.length > 0 ? `<p style="margin-top:24px;font-size:0.8rem;color:#78716c;">${escapeHtml(meta.keywords.join(" · "))}</p>` : ""}
       </main>
     </div>`;
 }
@@ -1248,13 +1247,17 @@ for (const route of allPaths) {
   );
 
   // 6. Inject or Replace Canonical and Hreflang tags
+  const xDefaultUrl =
+    hreflangSubPath === "/all"
+      ? "https://globalcalcpro.com/"
+      : `https://globalcalcpro.com/en${hreflangSubPath}`;
   const hreflangTags = languages
     .map(
       (l) =>
         `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com/${l}${hreflangSubPath}" />`,
     )
     .concat(
-      `  <link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/en${hreflangSubPath}" />`,
+      `  <link rel="alternate" hreflang="x-default" href="${xDefaultUrl}" />`,
     )
     .join("\n");
 
@@ -1305,7 +1308,25 @@ for (const route of allPaths) {
   if (unlocalizedPath === "/") {
     const langDir = path.join(distPath, lang);
     if (!fs.existsSync(langDir)) fs.mkdirSync(langDir, { recursive: true });
-    fs.writeFileSync(path.join(langDir, "index.html"), customHtml);
+    const targetPath = `/${lang}/all`;
+    const targetUrl = `https://globalcalcpro.com${targetPath}`;
+    const langRedirectHtml = `<!DOCTYPE html>
+<html lang="${lang}" dir="${isRtl ? "rtl" : "ltr"}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="bingbot" content="noindex, follow">
+  <meta name="googlebot" content="noindex, follow">
+  <title>Redirecting to ${targetPath}...</title>
+  <meta http-equiv="refresh" content="0; url=${targetPath}">
+  <link rel="canonical" href="${targetUrl}">
+  <script>window.location.replace('${targetPath}');</script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+  <p>Redirecting to <a href="${targetPath}">${targetUrl}</a>...</p>
+</body>
+</html>`;
+    fs.writeFileSync(path.join(langDir, "index.html"), langRedirectHtml);
   } else {
     const relHtmlFile = `${route.replace(/^\//, "")}.html`;
     const outFile = path.join(distPath, relHtmlFile);
