@@ -1,5 +1,6 @@
 import { buildFullCanonicalUrl, localizePath } from '../../utils/localePath';
 
+
 export interface WidgetOption {
   id: string;
   slug: string;
