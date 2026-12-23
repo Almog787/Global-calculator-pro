@@ -1,0 +1,98 @@
+name: "Main Branch: Fabric Audit & Auto-Repair PR"
+
+on:
+  push:
+    branches: ['main', 'master']
+    paths-ignore:
+      - 'repomix-output/**'
+      - 'playwright-report/**'
+      - 'lychee/**'
+      - '.fabric-report/**'
+  schedule:
+    # Weekly full fabric audit every Monday at 04:00 UTC
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'main-fabric-repair'
+  cancel-in-progress: false
+
+jobs:
+  audit-and-repair:
+    name: Audit Fabric, Apply Safe Fixes & Open/Update Repair PR
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --prefer-offline --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Run Fabric Audit & Apply Safe Auto-Fixes
+        run: npm run fabric:fix
+
+      - name: Post-Fix Verification (Typecheck)
+        run: npx tsc --noEmit
+
+      - name: Post-Fix Verification (Lint)
+        run: npm run lint
+
+      - name: Post-Fix Verification (Unit & Integrity Tests)
+        run: npm run test:unit
+
+      - name: Post-Fix Verification (Build & Prerender)
+        run: npm run build
+
+      - name: Post-Fix Verification (SEO & Dist Links)
+        run: npm run verify:seo
+
+      - name: Check Broken Links (Report Only)
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --max-concurrency 16 --timeout 15 --root-dir ./dist --fallback-extensions html --index-files index.html --exclude 'mailto:.*' --exclude 'fonts.googleapis.com' --exclude 'fonts.gstatic.com' --exclude 'https://globalcalcpro.com.*' --exclude 'http://localhost.*' --exclude 'http://127.0.0.1.*' './dist/**/*.html'
+          fail: false
+
+      - name: Upload Fabric Audit & Link Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: main-fabric-audit-report
+          path: |
+            .fabric-report/
+            lychee/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Open or Update Rolling Auto-Repair Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/main-fabric-repair
+          base: ${{ github.ref_name }}
+          delete-branch: true
+          commit-message: 'chore(fabric): automated SEO, sitemap, README & hygiene sync'
+          title: 'chore(fabric): תיקוני מארג אוטומטיים לענף main'
+          body-path: .fabric-report/audit-report.md
+          labels: |
+            automated
+            maintenance

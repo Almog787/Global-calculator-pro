@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build & generated artifacts
+dist/
+dev-dist/
+.fabric-report/
+
+# Test & audit reports
+playwright-report/
+test-results/
+lychee/
+
+# Snapshots & temp tooling
+repomix-output/
+.custom_repomix/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

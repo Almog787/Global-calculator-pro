@@ -29,8 +29,11 @@ if (fs.existsSync(CALCS_DIR)) {
     if (file.endsWith('.tsx')) {
       const baseName = file.replace('.tsx', '');
       
-      // Skip files already in staticCalculators
-      const isStatic = staticCalculators.some(sc => sc.path.replace('/', '') === baseName.toLowerCase() || sc.title.toLowerCase().includes(baseName.toLowerCase()));
+      // Skip files already in staticCalculators (normalize hyphens/case so e.g. MortgageCalculator matches /mortgage-calculator)
+      const normalizedBase = baseName.toLowerCase();
+      const isStatic = staticCalculators.some(
+        (sc) => sc.path.replace(/^\//, '').replace(/-/g, '').toLowerCase() === normalizedBase
+      );
       if (isStatic) continue;
 
       const slug = baseName.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
@@ -71,6 +74,29 @@ if (fs.existsSync(CALCS_DIR)) {
 // Combine and sort
 const allCalculators = [...staticCalculators, ...dynamicCalculators].sort((a, b) => a.title.localeCompare(b.title));
 
+// Dynamically count unit test files and test cases in src/
+function countUnitTests(dir) {
+  let files = 0;
+  let cases = 0;
+  if (!fs.existsSync(dir)) return { files, cases };
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const sub = countUnitTests(full);
+      files += sub.files;
+      cases += sub.cases;
+    } else if (/\.test\.tsx?$/.test(entry.name)) {
+      files += 1;
+      const src = fs.readFileSync(full, 'utf8');
+      const matches = src.match(/^\s*(?:it|test)(?:\.each\([^)]*\))?\s*\(/gm);
+      cases += matches ? matches.length : 0;
+    }
+  }
+  return { files, cases };
+}
+
+const { files: testFileCount, cases: testCaseCount } = countUnitTests(path.join(__dirname, '../src'));
+
 const linkList = allCalculators.map(calc => 
   `- **[${calc.title}](${DOMAIN}${calc.path})** - ${calc.desc}`
 ).join('\n');
@@ -81,7 +107,7 @@ const readmeTemplate = `# Global Calc Pro 🧮
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](${DOMAIN})
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](${DOMAIN}/en/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-230%20Passed-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-${testCaseCount}%2B%20(${testFileCount}%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](${DOMAIN})
@@ -198,7 +224,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 210+ Vitest unit tests, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: ${testCaseCount}+ Vitest unit tests across ${testFileCount} suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 
@@ -349,7 +375,7 @@ npm run build
 │   │   ├── math/            # Financial, algebraic, geometric, and fuzzing engines
 │   │   └── widgets/         # Widgets catalog and code generation utilities
 │   ├── pages/               # Top-level view controllers and Widgets Hub
-│   │   └── calculators/     # 40+ precision calculator implementations
+│   │   └── calculators/     # ${allCalculators.length} precision calculator implementations
 │   └── locales/             # Multilingual dictionaries (EN, HE, ES, FR, AR, RU)
 └── public/                  # Manifest, icons, sitemaps, and robots.txt
 \`\`\`
