@@ -13,6 +13,7 @@ import ScenarioPresets from '../../components/ScenarioPresets';
 import { useMeasurementSystem } from '../../hooks/useMeasurementSystem';
 import MeasurementToggle from '../../components/MeasurementToggle';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 export default function BmiCalculator() {
   const { t, lang, guides } = useI18n();
@@ -106,7 +107,7 @@ export default function BmiCalculator() {
           ar: `المؤشر ${bmi.toFixed(1)}`,
           ru: `ИМТ ${bmi.toFixed(1)}`,
         },
-        path: `/${lang}/bmi-calculator?height=${Math.round(height)}&weight=${Math.round(weight)}`,
+        path: `${localizePath('/bmi-calculator', lang)}?height=${Math.round(height)}&weight=${Math.round(weight)}`,
         badge: `${bmi.toFixed(1)} BMI`,
       }
     : null;
@@ -155,7 +156,7 @@ export default function BmiCalculator() {
 
   return (
     <div className="w-full">
-      <Breadcrumbs items={[{ label: t.catHealth || 'Health', path: `/${lang}/category/health` }, { label: t.bmiTitle }]} />
+      <Breadcrumbs items={[{ label: t.catHealth || 'Health', path: localizePath('/category/health', lang) }, { label: t.bmiTitle }]} />
 
       {/* Programmatic Scenario Presets */}
       <ScenarioPresets
@@ -172,7 +173,7 @@ export default function BmiCalculator() {
       <SEO
         title={t.bmiTitle}
         description={t.bmiDesc}
-        canonicalUrl={`/${lang}/bmi-calculator`}
+        canonicalUrl={localizePath('/bmi-calculator', lang)}
         type="SoftwareApplication"
         applicationCategory="HealthApplication"
       />

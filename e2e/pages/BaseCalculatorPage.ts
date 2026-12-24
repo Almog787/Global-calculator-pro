@@ -44,11 +44,19 @@ export class BaseCalculatorPage {
   }
 
   /**
-   * Navigate to a calculator route with an optional language prefix
+   * Navigate to a calculator route with an optional language prefix (unprefixed for default 'en')
    */
   async navigate(path: string, lang: SupportedLanguage = 'en') {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const targetUrl = cleanPath.startsWith(`/${lang}`) ? cleanPath : `/${lang}${cleanPath}`;
+    let targetUrl: string;
+    if (lang === 'en') {
+      const stripped = cleanPath.replace(/^\/en(?=\/|$)/, '') || '/';
+      targetUrl = stripped === '/all' ? '/' : stripped;
+    } else if (cleanPath === '/' || cleanPath === '/all') {
+      targetUrl = `/${lang}/all`;
+    } else {
+      targetUrl = cleanPath.startsWith(`/${lang}`) ? cleanPath : `/${lang}${cleanPath}`;
+    }
     await this.page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
     await expect(this.mainContent).toBeVisible();
   }
@@ -59,7 +67,11 @@ export class BaseCalculatorPage {
   async switchLanguage(targetLang: SupportedLanguage) {
     await this.languageSelector.waitFor({ state: 'visible' });
     await this.languageSelector.selectOption(targetLang);
-    await expect(this.page).toHaveURL(new RegExp(`/${targetLang}(/|$)`));
+    if (targetLang === 'en') {
+      await expect(this.page).not.toHaveURL(/\/(he|es|fr|ar|ru)(\/|$)/);
+    } else {
+      await expect(this.page).toHaveURL(new RegExp(`/${targetLang}(/|$)`));
+    }
   }
 
   /**

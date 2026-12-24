@@ -29,6 +29,7 @@ import {
   calculateHouseholdBudget,
   BudgetCategoryId,
 } from '../../lib/math/householdBudget';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 interface LocalCopy {
   eyebrow: string;
@@ -574,7 +575,7 @@ export default function HouseholdBudget() {
       fr: `${localDict.fr.remainingShort}: ${formatMoney(result.remainingBalance)}`,
       ar: `${localDict.ar.remainingShort}: ${formatMoney(result.remainingBalance)}`,
     },
-    path: `/${lang}/calculators/household-budget`,
+    path: localizePath('/calculators/household-budget', lang),
   });
 
   const applyValues = (vals: Partial<{

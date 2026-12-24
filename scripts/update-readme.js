@@ -105,7 +105,7 @@ const readmeTemplate = `# Global Calc Pro 🧮
 ### Next-Gen Open-Source Calculator Engine & Free Embeddable Widgets Suite
 
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](${DOMAIN})
-[![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](${DOMAIN}/en/widgets)
+[![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](${DOMAIN}/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Vitest Tests](https://img.shields.io/badge/Tests-${testCaseCount}%2B%20(${testFileCount}%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -113,7 +113,7 @@ const readmeTemplate = `# Global Calc Pro 🧮
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](${DOMAIN})
 [![i18n Ready](https://img.shields.io/badge/Languages-EN%20%7C%20HE%20%7C%20ES%20%7C%20FR%20%7C%20AR%20%7C%20RU-orange?style=for-the-badge)](${DOMAIN})
 
-**[Global Calc Pro](https://globalcalcpro.com)** is an open-source, high-performance web suite of precision online calculators, financial modeling tools, and **[free embeddable calculator widgets](https://globalcalcpro.com/en/widgets)** for webmasters, developers, and bloggers. 
+**[Global Calc Pro](https://globalcalcpro.com)** is an open-source, high-performance web suite of precision online calculators, financial modeling tools, and **[free embeddable calculator widgets](https://globalcalcpro.com/widgets)** for webmasters, developers, and bloggers. 
 
 Built with a zero-latency, client-side first architecture, Global Calc Pro delivers arbitrary-precision math (powered by \`Decimal.js\`), interactive visual charts, offline Progressive Web App (PWA) capabilities, and full Right-to-Left (RTL) localization across 6 major languages: **English, Hebrew, Spanish, French, Arabic, and Russian**.
 
@@ -146,8 +146,8 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
 
 ## 🌐 Live Interactive Portal & Widgets Hub
 - 🚀 **Full Web Application:** [https://globalcalcpro.com](https://globalcalcpro.com)
-- 🧩 **Interactive Widget Builder:** [https://globalcalcpro.com/en/widgets](https://globalcalcpro.com/en/widgets)
-- 📚 **Sitemap & Directory:** [https://globalcalcpro.com/en/all](https://globalcalcpro.com/en/all)
+- 🧩 **Interactive Widget Builder:** [https://globalcalcpro.com/widgets](https://globalcalcpro.com/widgets)
+- 📚 **Full Calculator Directory:** [https://globalcalcpro.com/](https://globalcalcpro.com/)
 - 🔍 **SEO & Structured Data Index:** [https://globalcalcpro.com/sitemap.xml](https://globalcalcpro.com/sitemap.xml)
 
 ---
@@ -162,7 +162,7 @@ Copy and paste this snippet into any webpage:
 \`\`\`html
 <!-- Global Calc Pro: Mortgage & Loan Amortization Widget -->
 <iframe 
-  src="https://globalcalcpro.com/en/mortgage-calculator?embed=true" 
+  src="https://globalcalcpro.com/mortgage-calculator?embed=true" 
   width="100%" 
   height="680" 
   frameborder="0" 
@@ -187,9 +187,10 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
   lang = 'en', 
   height = 680 
 }) => {
+  const prefix = lang === 'en' ? '' : \`/\${lang}\`;
   return (
     <iframe
-      src={\`https://globalcalcpro.com/\${lang}/\${slug}?embed=true\`}
+      src={\`https://globalcalcpro.com\${prefix}/\${slug}?embed=true\`}
       width="100%"
       height={height}
       className="w-full max-w-4xl mx-auto rounded-2xl border-0 shadow-lg"

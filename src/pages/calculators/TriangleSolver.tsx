@@ -6,6 +6,7 @@ import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
 import { solveTriangleSSS, solveTriangleSAS } from '../../lib/math/geometry';
 import { trackCalculation } from '../../lib/analytics';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   Triangle,
   HelpCircle,
@@ -250,7 +251,7 @@ export default function TriangleSolver() {
       <SEO
         title={dict.title}
         description={dict.description}
-        canonicalUrl={`/${lang}/calculators/triangle-solver`}
+        canonicalUrl={localizePath('/calculators/triangle-solver', lang)}
       />
 
       {/* Header Card */}

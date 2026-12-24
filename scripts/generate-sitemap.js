@@ -95,30 +95,25 @@ function resolveLastModForPath(p) {
   return getGitLastMod("src/data/calculators.ts");
 }
 
-const urlEntries = [];
-
-// Unified root homepage entry (self-canonical with x-default="/")
-{
-  const rootHreflangs = languages
-    .map((altLang) => `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${baseUrl}/${altLang}/all"/>`)
-    .concat(`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/"/>`)
-    .join("");
-  urlEntries.push(`  <url>
-    <loc>${baseUrl}/</loc>${rootHreflangs}
-    <lastmod>${getGitLastMod("src/pages/AllCalculators.tsx")}</lastmod>
-  </url>`);
+function buildLocalizedUrl(lang, p) {
+  if (lang === "en") {
+    return p === "/" || p === "/all" ? `${baseUrl}/` : `${baseUrl}${p}`;
+  }
+  return `${baseUrl}/${lang}${p}`;
 }
+
+const urlEntries = [];
 
 for (const lang of languages) {
   for (const p of rawPaths) {
-    const loc = `${baseUrl}/${lang}${p}`;
+    const loc = buildLocalizedUrl(lang, p);
     const lastmod = resolveLastModForPath(p);
 
     let hreflangLinks = "";
     for (const altLang of languages) {
-      hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${baseUrl}/${altLang}${p}"/>`;
+      hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${buildLocalizedUrl(altLang, p)}"/>`;
     }
-    const xDefaultUrl = p === "/all" ? `${baseUrl}/` : `${baseUrl}/en${p}`;
+    const xDefaultUrl = buildLocalizedUrl("en", p);
     hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultUrl}"/>`;
 
     urlEntries.push(`  <url>

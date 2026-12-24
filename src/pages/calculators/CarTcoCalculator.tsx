@@ -23,6 +23,7 @@ import RelatedCalculators from '../../components/RelatedCalculators';
 import ShareActions from '../../components/ShareActions';
 import { useI18n, Language } from '../../contexts/i18n';
 import { useRecordCalculation } from '../../hooks/useRecordCalculation';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   calculateVehicleTco,
   compareVehiclesTco,
@@ -847,7 +848,7 @@ export default function CarTcoCalculator() {
       ar: `شهرياً: ${formatMoney(singleResult.monthlyTco)}`,
       ru: `В месяц: ${formatMoney(singleResult.monthlyTco)}`,
     },
-    path: `/${lang}/car-tco-calculator?${serializeTcoUrlParams(scenario).toString()}`,
+    path: `${localizePath('/car-tco-calculator', lang)}?${serializeTcoUrlParams(scenario).toString()}`,
     badge: `${scenario.years}Y TCO`,
   });
 
@@ -983,15 +984,15 @@ export default function CarTcoCalculator() {
         applicationCategory="FinanceApplication"
         keywords={['Car TCO Calculator', 'Total Cost of Ownership', 'EV vs Petrol', 'עלות החזקת רכב', 'מחשבון TCO']}
         breadcrumbs={[
-          { name: lang === 'he' ? 'פיננסים' : 'Finance', url: `/${lang}/category/finance` },
-          { name: copy.h1, url: `/${lang}/car-tco-calculator` },
+          { name: lang === 'he' ? 'פיננסים' : 'Finance', url: localizePath('/category/finance', lang) },
+          { name: copy.h1, url: localizePath('/car-tco-calculator', lang) },
         ]}
         faq={guide?.faq || []}
       />
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'פיננסים' : 'Finance', path: `/${lang}/category/finance` },
+          { label: lang === 'he' ? 'פיננסים' : 'Finance', path: localizePath('/category/finance', lang) },
           { label: lang === 'he' ? 'מחשבון עלות בעלות על רכב (TCO)' : 'Car TCO Calculator' },
         ]}
       />
@@ -1436,10 +1437,10 @@ export default function CarTcoCalculator() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {[
-            { to: `/${lang}/calculators/fuel-split`, title: copy.relatedLinks.fuelTitle, desc: copy.relatedLinks.fuelDesc },
-            { to: `/${lang}/calculators/auto-loan`, title: copy.relatedLinks.autoLoanTitle, desc: copy.relatedLinks.autoLoanDesc },
-            { to: `/${lang}/calculators/car-finance-lease`, title: copy.relatedLinks.leaseTitle, desc: copy.relatedLinks.leaseDesc },
-            { to: `/${lang}/percentage-finder`, title: copy.relatedLinks.percTitle, desc: copy.relatedLinks.percDesc },
+            { to: localizePath('/calculators/fuel-split', lang), title: copy.relatedLinks.fuelTitle, desc: copy.relatedLinks.fuelDesc },
+            { to: localizePath('/calculators/auto-loan', lang), title: copy.relatedLinks.autoLoanTitle, desc: copy.relatedLinks.autoLoanDesc },
+            { to: localizePath('/calculators/car-finance-lease', lang), title: copy.relatedLinks.leaseTitle, desc: copy.relatedLinks.leaseDesc },
+            { to: localizePath('/percentage-finder', lang), title: copy.relatedLinks.percTitle, desc: copy.relatedLinks.percDesc },
           ].map((item) => (
             <Link
               key={item.to}

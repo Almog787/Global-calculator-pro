@@ -26,7 +26,7 @@ export interface CalculationHistoryItem {
     ar: string;
     ru?: string;
   };
-  path: string; // e.g. "/en/mortgage-calculator?principal=1000000&rate=5.5&years=30"
+  path: string; // e.g. "/mortgage-calculator?principal=1000000&rate=5.5&years=30"
   badge?: string;
 }
 

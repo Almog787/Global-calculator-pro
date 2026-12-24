@@ -6,6 +6,7 @@ import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
 import { calculateStockOptionsRsu } from '../../lib/math/finance';
 import { trackCalculation } from '../../lib/analytics';
+import { buildCanonicalUrl, localizePath } from '../../lib/seo/routesMetadata';
 import { 
   TrendingUp, 
   PieChart as PieIcon, 
@@ -314,7 +315,7 @@ export default function StockOptionsRsu() {
       <SEO
         title={t.title}
         description={t.description}
-        canonicalUrl={`/${lang}/calculators/stock-options-rsu`}
+        canonicalUrl={localizePath('/calculators/stock-options-rsu', lang)}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
@@ -322,7 +323,7 @@ export default function StockOptionsRsu() {
           description: t.description,
           applicationCategory: 'FinanceApplication',
           operatingSystem: 'Any',
-          url: `https://globalcalcpro.com/${lang}/calculators/stock-options-rsu`
+          url: buildCanonicalUrl(lang, '/calculators/stock-options-rsu')
         }}
       />
 

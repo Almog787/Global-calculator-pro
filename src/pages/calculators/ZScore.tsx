@@ -6,6 +6,7 @@ import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
 import { calculateZScore, calculateInverseZScore, standardNormalPdf } from '../../lib/math/statistics';
 import { trackCalculation } from '../../lib/analytics';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   HelpCircle,
   Percent,
@@ -333,7 +334,7 @@ export default function ZScore() {
       <SEO
         title={dict.title}
         description={dict.description}
-        canonicalUrl={`/${lang}/calculators/z-score`}
+        canonicalUrl={localizePath('/calculators/z-score', lang)}
       />
 
       {/* Main Header Card */}

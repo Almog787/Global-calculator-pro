@@ -2,6 +2,7 @@ import { FormEvent } from 'react';
 import { useUrlState } from '../hooks/useUrlState';
 import SEO from '../components/SEO';
 import { useI18n } from '../contexts/i18n';
+import { buildCanonicalUrl, localizePath } from '../lib/seo/routesMetadata';
 import { trackFormSubmission } from '../lib/analytics';
 
 export default function ContactUs() {
@@ -26,13 +27,13 @@ export default function ContactUs() {
       <SEO
         title={t.contactTitle}
         description={t.contactDesc}
-        canonicalUrl={`/${lang}/contact`}
+        canonicalUrl={localizePath('/contact', lang)}
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
           name: t.contactTitle,
           description: t.contactDesc,
-          url: `https://globalcalcpro.com/${lang}/contact`
+          url: buildCanonicalUrl(lang, '/contact')
         }}
       />
 

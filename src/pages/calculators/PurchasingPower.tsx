@@ -10,6 +10,7 @@ import EmbedCtaBanner from '../../components/EmbedCtaBanner';
 import AnimatedNumber from '../../components/AnimatedNumber';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   GLOBAL_CITIES_COST_DATA,
   calculatePurchasingPower,
@@ -78,7 +79,7 @@ export default function PurchasingPower() {
       fr: `Équivalent : ${result.targetCity.currencySymbol}${result.equivalentTargetSalary.toLocaleString()} / mois`,
       ar: `المعادل: ${result.targetCity.currencySymbol}${result.equivalentTargetSalary.toLocaleString()} شهرياً`,
     },
-    path: `/${lang}/calculators/purchasing-power?from=${sourceCityId}&to=${targetCityId}&salary=${monthlySalary}`,
+    path: `${localizePath('/calculators/purchasing-power', lang)}?from=${sourceCityId}&to=${targetCityId}&salary=${monthlySalary}`,
     badge: `${result.sourceCity.countryCode}➔${result.targetCity.countryCode}`,
   });
 
@@ -181,12 +182,12 @@ export default function PurchasingPower() {
       <SEO
         title={pageTitle}
         description={pageDesc}
-        canonicalUrl={`/${lang}/calculators/purchasing-power`}
+        canonicalUrl={localizePath('/calculators/purchasing-power', lang)}
       />
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'כל הכלים' : 'All Calculators', path: `/${lang}/all` },
+          { label: lang === 'he' ? 'כל הכלים' : 'All Calculators', path: localizePath('/all', lang) },
           { label: lang === 'he' ? 'כוח קנייה ועלויות מחייה' : 'Purchasing Power' },
         ]}
       />

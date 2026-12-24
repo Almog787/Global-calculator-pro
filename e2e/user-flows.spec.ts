@@ -41,7 +41,7 @@ test.describe('End-to-End User Flow Tests (Semantic & Zero-Flake)', () => {
 
   test('URL State parameter restoration on initial load', async ({ page }) => {
     const calcPage = new BaseCalculatorPage(page);
-    await page.goto('/en/bmi-calculator?height=160&weight=64', { waitUntil: 'domcontentloaded' });
+    await page.goto('/bmi-calculator?height=160&weight=64', { waitUntil: 'domcontentloaded' });
 
     const inputs = calcPage.getNumericInputs();
     await expect(inputs.nth(0)).toHaveValue('160');
@@ -55,7 +55,7 @@ test.describe('End-to-End User Flow Tests (Semantic & Zero-Flake)', () => {
 
   test('Hero search bar filters calculators and navigates to target tool', async ({ page }) => {
     const calcPage = new BaseCalculatorPage(page);
-    await calcPage.navigate('/all', 'en');
+    await calcPage.navigate('/', 'en');
 
     const searchInput = calcPage.searchInput;
     await expect(searchInput).toBeVisible();
@@ -68,7 +68,7 @@ test.describe('End-to-End User Flow Tests (Semantic & Zero-Flake)', () => {
 
     // Click and verify navigation
     await resultItem.click();
-    await expect(page).toHaveURL(/\/en\/mortgage-calculator/);
+    await expect(page).toHaveURL(/\/mortgage-calculator$/);
 
     calcPage.verifyNoConsoleErrors();
   });

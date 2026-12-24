@@ -182,11 +182,27 @@ const staticPaths = [
 
 const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths, ...nichePaths]));
 const languages = ["en", "he", "es", "fr", "ar", "ru"];
+const DEFAULT_LANG = "en";
 
-const allPaths = [];
+function localizePath(unlocalizedPath, lang) {
+  const clean = unlocalizedPath.startsWith("/") ? unlocalizedPath : `/${unlocalizedPath}`;
+  if (lang === DEFAULT_LANG) {
+    return clean === "/all" ? "/" : clean;
+  }
+  return clean === "/" ? `/${lang}` : `/${lang}${clean}`;
+}
+
+const allRoutes = [];
 for (const lang of languages) {
   for (const p of rawPaths) {
-    allPaths.push(`/${lang}${p === "/" ? "" : p}`);
+    if (lang === DEFAULT_LANG && (p === "/" || p === "/all")) {
+      continue;
+    }
+    allRoutes.push({
+      lang,
+      unlocalizedPath: p,
+      route: localizePath(p, lang),
+    });
   }
 }
 
@@ -199,7 +215,7 @@ if (!fs.existsSync(baseHtmlPath)) {
 const baseHtml = fs.readFileSync(baseHtmlPath, "utf8");
 
 console.log(
-  `[Prerender] Generating static HTML entry points for ${allPaths.length} routes...`,
+  `[Prerender] Generating static HTML entry points for ${allRoutes.length + 1} routes...`,
 );
 
 function escapeHtml(str) {
@@ -259,7 +275,12 @@ function resolveGuideAndBenchmark(unlocalizedPath, calc) {
 function getRouteMetadata(route, lang) {
   const t = locales[lang]?.ui || locales.en.ui;
   const siteName = "Global Calc Pro";
-  const unlocalizedPath = route.replace(new RegExp(`^\\/${lang}`), "") || "/";
+  const unlocalizedPath =
+    lang === DEFAULT_LANG
+      ? route === "/en"
+        ? "/"
+        : route.replace(/^\/en(?=\/|$)/, "") || "/"
+      : route.replace(new RegExp(`^\\/${lang}(?=\\/|$)`), "") || "/";
   const matchedCalc = calculatorsByPath.get(unlocalizedPath) || null;
 
   // Home / Language Root
@@ -575,7 +596,7 @@ function createSchemaJsonLd(
       "@type": "ListItem",
       position: 1,
       name: homeLabels[lang] || homeLabels.en,
-      item: `${baseUrl}/${lang}/all`,
+      item: `${baseUrl}${localizePath("/all", lang)}`,
     },
   ];
 
@@ -584,7 +605,7 @@ function createSchemaJsonLd(
       "@type": "ListItem",
       position: 2,
       name: categoryLabels[category][lang] || categoryLabels[category].en,
-      item: `${baseUrl}/${lang}/category/${category}`,
+      item: `${baseUrl}${localizePath(`/category/${category}`, lang)}`,
     });
   }
 
@@ -613,7 +634,7 @@ function createSchemaJsonLd(
       inLanguage: ["en", "he", "es", "fr", "ar", "ru"],
       potentialAction: {
         "@type": "SearchAction",
-        target: `${baseUrl}/${lang}/all?q={search_term_string}`,
+        target: `${baseUrl}${localizePath("/all", lang)}?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },
@@ -660,7 +681,7 @@ function createSchemaJsonLd(
       operatingSystem: "All",
       browserRequirements: "Requires JavaScript. Requires HTML5.",
       isAccessibleForFree: true,
-      license: `${baseUrl}/${lang}/terms-of-service`,
+      license: `${baseUrl}${localizePath("/terms-of-service", lang)}`,
       inLanguage: lang,
       ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
       ...(Array.isArray(featureList) && featureList.length > 0 ? { featureList } : {}),
@@ -826,7 +847,12 @@ const scenarioHeadings = {
 // Build rich semantic HTML shell inside #root so Googlebot sees full content & internal links before hydration
 function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = [], calcCaps = null, guideCandidates = []) {
   const t = locales[lang]?.ui || locales.en.ui;
-  const unlocalizedPath = route.replace(new RegExp(`^\\/${lang}`), "") || "/";
+  const unlocalizedPath =
+    lang === DEFAULT_LANG
+      ? route === "/en"
+        ? "/"
+        : route.replace(/^\/en(?=\/|$)/, "") || "/"
+      : route.replace(new RegExp(`^\\/${lang}(?=\\/|$)`), "") || "/";
   const cleanTitle = meta.h1 || meta.title.replace(/ \| Global ?Calc ?Pro/gi, "").trim();
   const isRtl = lang === "he" || lang === "ar";
 
@@ -841,7 +867,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
   const navCategories = Object.keys(categoryLabels)
     .map(
       (catId) =>
-        `<a href="/${lang}/category/${catId}" style="margin-inline-end:12px;color:#0f766e;text-decoration:none;font-weight:600;">${escapeHtml(categoryLabels[catId][lang] || categoryLabels[catId].en)}</a>`,
+        `<a href="${localizePath(`/category/${catId}`, lang)}" style="margin-inline-end:12px;color:#0f766e;text-decoration:none;font-weight:600;">${escapeHtml(categoryLabels[catId][lang] || categoryLabels[catId].en)}</a>`,
     )
     .join("");
 
@@ -869,7 +895,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
   };
   const nicheSectionHtml =
     meta.nicheGuide
-      ? `<div style="margin:14px 0;"><a href="/${lang}${escapeHtml(meta.nicheGuide.parentCalcPath)}" style="display:inline-block;padding:10px 16px;background:#0f766e;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;">${escapeHtml(openCalcLabels[lang] || openCalcLabels.en)}</a></div>` +
+      ? `<div style="margin:14px 0;"><a href="${localizePath(escapeHtml(meta.nicheGuide.parentCalcPath), lang)}" style="display:inline-block;padding:10px 16px;background:#0f766e;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;">${escapeHtml(openCalcLabels[lang] || openCalcLabels.en)}</a></div>` +
         (nicheHeaders.length > 0 && nicheRows.length > 0
           ? `<section data-section="niche-table" style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
               <div style="overflow-x:auto;">
@@ -906,7 +932,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
               .slice(0, 12)
               .map(
                 (ng) => `<li style="padding:8px 10px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
-                  <a href="/${lang}/guides/${escapeHtml(ng.slug)}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;">${escapeHtml(ng.title?.[lang] || ng.title?.en || ng.slug)}</a>
+                  <a href="${localizePath(`/guides/${escapeHtml(ng.slug)}`, lang)}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;">${escapeHtml(ng.title?.[lang] || ng.title?.en || ng.slug)}</a>
                 </li>`,
               )
               .join("")}
@@ -985,7 +1011,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
                 const scKeyMetric = sc.computedResult?.keyMetric?.[lang] || sc.computedResult?.keyMetric?.en || "";
                 const scSecondary = sc.computedResult?.secondaryMetric?.[lang] || sc.computedResult?.secondaryMetric?.en || "";
                 return `<li style="padding:10px 12px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
-                  <a href="/${lang}${escapeHtml(sc.path)}" style="font-weight:700;color:#1d4ed8;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(scTitle)}</a>
+                  <a href="${localizePath(escapeHtml(sc.path), lang)}" style="font-weight:700;color:#1d4ed8;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(scTitle)}</a>
                   <p style="margin:0 0 6px 0;font-size:0.85rem;color:#57534e;line-height:1.45;">${escapeHtml(scDesc)}</p>
                   ${scKeyMetric ? `<div style="font-size:0.8rem;font-weight:700;color:#0f766e;">${escapeHtml(scKeyMetric)}${scSecondary ? ` · ${escapeHtml(scSecondary)}` : ""}</div>` : ""}
                 </li>`;
@@ -1012,7 +1038,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
       ? `<section data-section="comparison" aria-label="${escapeHtml(compLabels.heading)}" style="margin-top:20px;padding:16px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;">
           <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;color:#1e1b4b;">${escapeHtml(compLabels.heading)}</h2>
           ${compRole ? `<p style="margin:0 0 12px 0;padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;color:#1c1917;line-height:1.55;"><strong>${escapeHtml(compLabels.current)}:</strong> ${escapeHtml(compRole)}</p>` : ""}
-          ${compAlts.length > 0 ? `<ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;padding:0;margin:0;">${compAlts.map((alt) => `<li style="padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;"><span style="display:block;font-size:0.75rem;color:#57534e;font-weight:700;">${escapeHtml(compLabels.alt)}</span><a href="/${lang}${escapeHtml(alt.target.path)}" style="font-weight:700;color:#4338ca;text-decoration:none;display:block;margin:2px 0 4px 0;">${escapeHtml(alt.title)}</a><span style="font-size:0.85rem;color:#44403c;line-height:1.45;">${escapeHtml(alt.reason)}</span></li>`).join("")}</ul>` : ""}
+          ${compAlts.length > 0 ? `<ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;padding:0;margin:0;">${compAlts.map((alt) => `<li style="padding:10px 12px;background:#fff;border:1px solid #c7d2fe;border-radius:8px;"><span style="display:block;font-size:0.75rem;color:#57534e;font-weight:700;">${escapeHtml(compLabels.alt)}</span><a href="${localizePath(escapeHtml(alt.target.path), lang)}" style="font-weight:700;color:#4338ca;text-decoration:none;display:block;margin:2px 0 4px 0;">${escapeHtml(alt.title)}</a><span style="font-size:0.85rem;color:#44403c;line-height:1.45;">${escapeHtml(alt.reason)}</span></li>`).join("")}</ul>` : ""}
         </section>`
       : "";
 
@@ -1073,7 +1099,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
             ${relatedCalcs
               .map(
                 (c) => `<li style="padding:10px 12px;background:#fff;border:1px solid #e7e5e4;border-radius:10px;">
-                  <a href="/${lang}${c.path}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(getLocalizedCalcTitle(c, lang))}</a>
+                  <a href="${localizePath(c.path, lang)}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(getLocalizedCalcTitle(c, lang))}</a>
                   <span style="font-size:0.85rem;color:#57534e;line-height:1.4;">${escapeHtml(getLocalizedCalcDesc(c, lang))}</span>
                 </li>`,
               )
@@ -1084,19 +1110,21 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
 
   const catCrumb =
     meta.category && categoryLabels[meta.category] && !meta.isCategoryHub
-      ? ` &rsaquo; <a href="/${lang}/category/${meta.category}" style="color:#57534e;text-decoration:none;">${escapeHtml(categoryLabels[meta.category][lang] || categoryLabels[meta.category].en)}</a>`
+      ? ` &rsaquo; <a href="${localizePath(`/category/${meta.category}`, lang)}" style="color:#57534e;text-decoration:none;">${escapeHtml(categoryLabels[meta.category][lang] || categoryLabels[meta.category].en)}</a>`
       : "";
+
+  const homeHref = localizePath("/all", lang);
 
   return `<div dir="${isRtl ? "rtl" : "ltr"}" style="min-height:100vh;background:#fafaf9;color:#1c1917;font-family:system-ui,-apple-system,sans-serif;">
       <header style="background:#fff;border-bottom:1px solid #e7e5e4;padding:14px 20px;">
         <div style="max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <a href="/${lang}/all" style="font-weight:800;font-size:1.15rem;color:#1c1917;text-decoration:none;">GlobalCalc Pro</a>
-          <nav aria-label="Main navigation">${navCategories}<a href="/${lang}/all" style="color:#0f766e;text-decoration:none;font-weight:600;">${escapeHtml(t.allTools || "All Calculators")}</a></nav>
+          <a href="${homeHref}" style="font-weight:800;font-size:1.15rem;color:#1c1917;text-decoration:none;">GlobalCalc Pro</a>
+          <nav aria-label="Main navigation">${navCategories}<a href="${homeHref}" style="color:#0f766e;text-decoration:none;font-weight:600;">${escapeHtml(t.allTools || "All Calculators")}</a></nav>
         </div>
       </header>
       <main style="max-width:64rem;margin:0 auto;padding:24px 20px;">
         <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#57534e;margin-bottom:14px;">
-          <a href="/${lang}/all" style="color:#57534e;text-decoration:none;">${escapeHtml(homeLabels[lang] || homeLabels.en)}</a>${catCrumb}${unlocalizedPath !== "/" && unlocalizedPath !== "/all" ? ` &rsaquo; <span>${escapeHtml(cleanTitle)}</span>` : ""}
+          <a href="${homeHref}" style="color:#57534e;text-decoration:none;">${escapeHtml(homeLabels[lang] || homeLabels.en)}</a>${catCrumb}${unlocalizedPath !== "/" && unlocalizedPath !== "/all" ? ` &rsaquo; <span>${escapeHtml(cleanTitle)}</span>` : ""}
         </nav>
         <h1 style="font-size:1.9rem;font-weight:800;margin:0 0 10px 0;line-height:1.25;">${escapeHtml(cleanTitle)}</h1>
         <p style="font-size:1.05rem;color:#44403c;line-height:1.65;margin:0 0 16px 0;">${escapeHtml(meta.description)}</p>
@@ -1117,16 +1145,32 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
     </div>`;
 }
 
-// Process and write prerendered files
-for (const route of allPaths) {
-  const langMatch = route.match(/^\/([a-z]{2})/);
-  const lang = langMatch ? langMatch[1] : "en";
+function buildRedirectHtml(targetPath, lang = "en") {
+  const targetUrl = `https://globalcalcpro.com${targetPath}`;
   const isRtl = lang === "he" || lang === "ar";
-  const unlocalizedPath = route.replace(new RegExp(`^\\/${lang}`), "") || "/";
-  const canonicalUrl =
-    unlocalizedPath === "/"
-      ? `https://globalcalcpro.com/${lang}/all`
-      : `https://globalcalcpro.com${route}`;
+  return `<!DOCTYPE html>
+<html lang="${lang}" dir="${isRtl ? "rtl" : "ltr"}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="bingbot" content="noindex, follow">
+  <meta name="googlebot" content="noindex, follow">
+  <title>Redirecting to ${targetPath}...</title>
+  <meta http-equiv="refresh" content="0; url=${targetPath}">
+  <link rel="canonical" href="${targetUrl}">
+  <script>window.location.replace('${targetPath}');</script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+  <p>Redirecting to <a href="${targetPath}">${targetUrl}</a>...</p>
+</body>
+</html>`;
+}
+
+// Process and write prerendered files
+const canonicalOutFiles = new Set([path.resolve(baseHtmlPath)]);
+for (const { lang, unlocalizedPath, route } of allRoutes) {
+  const isRtl = lang === "he" || lang === "ar";
+  const canonicalUrl = `https://globalcalcpro.com${route}`;
   const hreflangSubPath = unlocalizedPath === "/" ? "/all" : unlocalizedPath;
 
   const meta = getRouteMetadata(route, lang);
@@ -1247,14 +1291,11 @@ for (const route of allPaths) {
   );
 
   // 6. Inject or Replace Canonical and Hreflang tags
-  const xDefaultUrl =
-    hreflangSubPath === "/all"
-      ? "https://globalcalcpro.com/"
-      : `https://globalcalcpro.com/en${hreflangSubPath}`;
+  const xDefaultUrl = `https://globalcalcpro.com${localizePath(hreflangSubPath, DEFAULT_LANG)}`;
   const hreflangTags = languages
     .map(
       (l) =>
-        `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com/${l}${hreflangSubPath}" />`,
+        `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com${localizePath(hreflangSubPath, l)}" />`,
     )
     .concat(
       `  <link rel="alternate" hreflang="x-default" href="${xDefaultUrl}" />`,
@@ -1308,32 +1349,32 @@ for (const route of allPaths) {
   if (unlocalizedPath === "/") {
     const langDir = path.join(distPath, lang);
     if (!fs.existsSync(langDir)) fs.mkdirSync(langDir, { recursive: true });
-    const targetPath = `/${lang}/all`;
-    const targetUrl = `https://globalcalcpro.com${targetPath}`;
-    const langRedirectHtml = `<!DOCTYPE html>
-<html lang="${lang}" dir="${isRtl ? "rtl" : "ltr"}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <meta name="bingbot" content="noindex, follow">
-  <meta name="googlebot" content="noindex, follow">
-  <title>Redirecting to ${targetPath}...</title>
-  <meta http-equiv="refresh" content="0; url=${targetPath}">
-  <link rel="canonical" href="${targetUrl}">
-  <script>window.location.replace('${targetPath}');</script>
-</head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px;">
-  <p>Redirecting to <a href="${targetPath}">${targetUrl}</a>...</p>
-</body>
-</html>`;
-    fs.writeFileSync(path.join(langDir, "index.html"), langRedirectHtml);
+    fs.writeFileSync(path.join(langDir, "index.html"), buildRedirectHtml(localizePath("/all", lang), lang));
   } else {
     const relHtmlFile = `${route.replace(/^\//, "")}.html`;
     const outFile = path.join(distPath, relHtmlFile);
     const outDir = path.dirname(outFile);
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(outFile, customHtml);
+    canonicalOutFiles.add(path.resolve(outFile));
+
+    // Emit noindex redirect shells for legacy /en/<subpath> URLs so unprefixed canonical wins without 404
+    if (lang === DEFAULT_LANG) {
+      const legacyEnHtmlFile = path.join(distPath, "en", `${unlocalizedPath.replace(/^\//, "")}.html`);
+      const legacyEnDir = path.dirname(legacyEnHtmlFile);
+      if (!fs.existsSync(legacyEnDir)) fs.mkdirSync(legacyEnDir, { recursive: true });
+      fs.writeFileSync(legacyEnHtmlFile, buildRedirectHtml(route, "en"));
+    }
   }
+}
+
+// Emit noindex redirects for legacy English hub routes (/en, /en/all, /all -> /)
+{
+  const enDir = path.join(distPath, "en");
+  if (!fs.existsSync(enDir)) fs.mkdirSync(enDir, { recursive: true });
+  fs.writeFileSync(path.join(enDir, "index.html"), buildRedirectHtml("/", "en"));
+  fs.writeFileSync(path.join(enDir, "all.html"), buildRedirectHtml("/", "en"));
+  fs.writeFileSync(path.join(distPath, "all.html"), buildRedirectHtml("/", "en"));
 }
 
 // Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
@@ -1360,7 +1401,7 @@ const rootShellMeta = {
   category: null,
   calc: null,
 };
-const rootSemanticShell = buildSemanticShell("/en/all", "en", rootShellMeta, null, null, [], null, []);
+const rootSemanticShell = buildSemanticShell("/", "en", rootShellMeta, null, null, [], null, []);
 
 let rootHtml = baseHtml;
 rootHtml = rootHtml.replace(/<html[^>]*>/i, `<html lang="en" dir="ltr">`);
@@ -1370,7 +1411,7 @@ rootHtml = rootHtml.replace(/<meta property="og:url" content="[^"]*"/i, `<meta p
 rootHtml = rootHtml.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="https://globalcalcpro.com/" />`);
 rootHtml = rootHtml.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/gi, "");
 const rootHreflangs = languages
-  .map((l) => `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com/${l}/all" />`)
+  .map((l) => `  <link rel="alternate" hreflang="${l}" href="https://globalcalcpro.com${localizePath("/all", l)}" />`)
   .concat(`  <link rel="alternate" hreflang="x-default" href="https://globalcalcpro.com/" />`)
   .join("\n");
 rootHtml = rootHtml.replace("</head>", `${rootHreflangs}\n</head>`);
@@ -1401,91 +1442,73 @@ fs.writeFileSync(path.join(distPath, "404.html"), notFoundHtml);
 
 // Generate static redirect entry points for legacy URLs (.html, trailing slashes, old blog posts)
 const legacyRedirectMap = {
-  "/percentage": "/en/percentage-finder",
-  "/percentage/": "/en/percentage-finder",
-  "/percentage.html": "/en/percentage-finder",
-  "/percentage-calculator": "/en/percentage-finder",
-  "/percent": "/en/percentage-finder",
-  "/percent/": "/en/percentage-finder",
-  "/percent-finder": "/en/percentage-finder",
-  "/percentages": "/en/percentage-finder",
-  "/mortgage": "/en/mortgage-calculator",
-  "/mortgage/": "/en/mortgage-calculator",
-  "/mortgage-calculator.html": "/en/mortgage-calculator",
-  "/compound": "/en/compound-interest",
-  "/compound-interest.html": "/en/compound-interest",
-  "/unit": "/en/unit-converter",
-  "/unit-converter.html": "/en/unit-converter",
-  "/bmi": "/en/bmi-calculator",
-  "/bmi-calculator.html": "/en/bmi-calculator",
-  "/tip": "/en/tip-calculator",
-  "/tip-calculator.html": "/en/tip-calculator",
-  "/salary": "/en/salary-calculator",
-  "/salary-calculator.html": "/en/salary-calculator",
-  "/age": "/en/age-calculator",
-  "/age-calculator.html": "/en/age-calculator",
-  "/privacy": "/en/privacy-policy",
-  "/privacy/": "/en/privacy-policy",
-  "/privacy.html": "/en/privacy-policy",
-  "/terms": "/en/terms-of-service",
-  "/terms/": "/en/terms-of-service",
-  "/terms.html": "/en/terms-of-service",
-  "/about-us": "/en/about",
-  "/about/": "/en/about",
-  "/about.html": "/en/about",
-  "/contact-us": "/en/contact",
-  "/contact/": "/en/contact",
-  "/contact.html": "/en/contact",
-  "/suggest-feature": "/en/suggest",
-  "/2026/04/12/tech-as-your-personal-time-machine": "/en/calculators/download-time",
-  "/2026/04/18/iran-negotiations-global-economy-impact": "/en/calculators/inflation",
-  "/2026/04/10/happiness-roi-the-1-percent-rule": "/en/percentage-finder",
-  "/2026/04/06/high-yield-savings-illusion": "/en/compound-interest",
-  "/2026/03/30/mastering-mental-math-tricks": "/en/percentage-finder",
-  "/2026/04/09/shrinkflation-hidden-price-hikes": "/en/calculators/inflation",
-  "/2026/04/07/iran-conflict-strait-of-hormuz-economic-impact-on-global-markets-gas-prices-today": "/en/calculators/fuel-split",
-  "/2026/04/08/hormuz-strait-iran-global-economy": "/en/calculators/fuel-split",
-  "/2026/03/28/4-Simple-Ways-to-Calculate-Percentages-in-Your-Head-(No-Math-Degree-Required.html": "/en/percentage-finder",
-  "/2026/03/28/4-simple-ways-to-calculate-percentages-in-your-head-no-math-degree-required": "/en/percentage-finder",
-  "/2026/03/28/the-magic-of-compound-interest": "/en/compound-interest",
-  "/2026/04/01/why-your-wallet-feels-the-squeeze-navigating-global-tensions-and-your-finances": "/en/category/finance",
-  "/2026/04/16/the-silver-tax-demographic-economic-impact": "/en/calculators/severance-pay",
+  "/percentage": "/percentage-finder",
+  "/percentage/": "/percentage-finder",
+  "/percentage.html": "/percentage-finder",
+  "/percentage-calculator": "/percentage-finder",
+  "/percent": "/percentage-finder",
+  "/percent/": "/percentage-finder",
+  "/percent-finder": "/percentage-finder",
+  "/percentages": "/percentage-finder",
+  "/mortgage": "/mortgage-calculator",
+  "/mortgage/": "/mortgage-calculator",
+  "/compound": "/compound-interest",
+  "/unit": "/unit-converter",
+  "/bmi": "/bmi-calculator",
+  "/tip": "/tip-calculator",
+  "/salary": "/salary-calculator",
+  "/age": "/age-calculator",
+  "/privacy": "/privacy-policy",
+  "/privacy/": "/privacy-policy",
+  "/privacy.html": "/privacy-policy",
+  "/terms": "/terms-of-service",
+  "/terms/": "/terms-of-service",
+  "/terms.html": "/terms-of-service",
+  "/about-us": "/about",
+  "/contact-us": "/contact",
+  "/suggest-feature": "/suggest",
+  "/2026/04/12/tech-as-your-personal-time-machine": "/calculators/download-time",
+  "/2026/04/18/iran-negotiations-global-economy-impact": "/calculators/inflation",
+  "/2026/04/10/happiness-roi-the-1-percent-rule": "/percentage-finder",
+  "/2026/04/06/high-yield-savings-illusion": "/compound-interest",
+  "/2026/03/30/mastering-mental-math-tricks": "/percentage-finder",
+  "/2026/04/09/shrinkflation-hidden-price-hikes": "/calculators/inflation",
+  "/2026/04/07/iran-conflict-strait-of-hormuz-economic-impact-on-global-markets-gas-prices-today": "/calculators/fuel-split",
+  "/2026/04/08/hormuz-strait-iran-global-economy": "/calculators/fuel-split",
+  "/2026/03/28/4-Simple-Ways-to-Calculate-Percentages-in-Your-Head-(No-Math-Degree-Required.html": "/percentage-finder",
+  "/2026/03/28/4-simple-ways-to-calculate-percentages-in-your-head-no-math-degree-required": "/percentage-finder",
+  "/2026/03/28/the-magic-of-compound-interest": "/compound-interest",
+  "/2026/04/01/why-your-wallet-feels-the-squeeze-navigating-global-tensions-and-your-finances": "/category/finance",
+  "/2026/04/16/the-silver-tax-demographic-economic-impact": "/calculators/severance-pay",
 };
 
 for (const [legacyPath, targetCanonical] of Object.entries(legacyRedirectMap)) {
-  const targetUrl = `https://globalcalcpro.com${targetCanonical}`;
-  const redirectHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Redirecting to ${targetCanonical}...</title>
-  <meta http-equiv="refresh" content="0; url=${targetCanonical}">
-  <link rel="canonical" href="${targetUrl}">
-  <script>window.location.replace('${targetCanonical}');</script>
-</head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px;">
-  <p>Redirecting to <a href="${targetCanonical}">${targetUrl}</a>...</p>
-</body>
-</html>`;
+  const redirectHtml = buildRedirectHtml(targetCanonical, "en");
 
+  let filePath;
   if (legacyPath.endsWith(".html")) {
-    const filePath = path.join(distPath, legacyPath.replace(/^\//, ""));
-    const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(filePath, redirectHtml);
+    filePath = path.join(distPath, legacyPath.replace(/^\//, ""));
   } else if (legacyPath.endsWith("/")) {
-    const dir = path.join(distPath, legacyPath.replace(/^\//, ""));
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), redirectHtml);
+    filePath = path.join(distPath, legacyPath.replace(/^\//, ""), "index.html");
   } else {
-    const filePath = path.join(distPath, `${legacyPath.replace(/^\//, "")}.html`);
-    const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(filePath, redirectHtml);
+    filePath = path.join(distPath, `${legacyPath.replace(/^\//, "")}.html`);
   }
+
+  if (canonicalOutFiles.has(path.resolve(filePath))) {
+    continue;
+  }
+  if (legacyPath.endsWith("/")) {
+    const extensionlessTwin = path.join(distPath, `${legacyPath.replace(/^\/|\/$/g, "")}.html`);
+    if (canonicalOutFiles.has(path.resolve(extensionlessTwin))) {
+      continue;
+    }
+  }
+
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(filePath, redirectHtml);
 }
 
 console.log(
-  `[Prerender] Complete! Generated ${allPaths.length} static HTML pages with full SEO metadata, keywords, semantic HTML shells, FAQs, and JSON-LD schemas.`,
+  `[Prerender] Complete! Generated ${allRoutes.length + 1} static HTML pages with full SEO metadata, keywords, semantic HTML shells, FAQs, and JSON-LD schemas.`,
 );

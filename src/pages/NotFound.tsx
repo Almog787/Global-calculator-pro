@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../contexts/i18n';
+import { localizePath } from '../lib/seo/routesMetadata';
 import SEO from '../components/SEO';
 import SearchBar from '../components/SearchBar';
 import Squares from '../components/Squares';
@@ -114,42 +115,42 @@ export default function NotFound() {
       title: currentQL[0].title,
       desc: currentQL[0].desc,
       icon: 'real_estate_agent',
-      path: `/${lang}/mortgage-calculator`,
+      path: localizePath('/mortgage-calculator', lang),
       color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
     },
     {
       title: currentQL[1].title,
       desc: currentQL[1].desc,
       icon: 'payments',
-      path: `/${lang}/salary-calculator`,
+      path: localizePath('/salary-calculator', lang),
       color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
     },
     {
       title: currentQL[2].title,
       desc: currentQL[2].desc,
       icon: 'show_chart',
-      path: `/${lang}/calculators/stock-options-rsu`,
+      path: localizePath('/calculators/stock-options-rsu', lang),
       color: 'text-teal-600 dark:text-teal-400 bg-teal-500/10 border-teal-500/20',
     },
     {
       title: currentQL[3].title,
       desc: currentQL[3].desc,
       icon: 'trending_up',
-      path: `/${lang}/compound-interest`,
+      path: localizePath('/compound-interest', lang),
       color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
     },
     {
       title: currentQL[4].title,
       desc: currentQL[4].desc,
       icon: 'currency_exchange',
-      path: `/${lang}/calculators/currency-converter`,
+      path: localizePath('/calculators/currency-converter', lang),
       color: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/20',
     },
     {
       title: isRtl ? 'כל 65+ המחשבונים' : 'All 65+ Calculators',
       desc: isRtl ? 'עיון בקטלוג המלא לפי קטגוריות' : 'Browse full library by categories',
       icon: 'grid_view',
-      path: `/${lang}/all`,
+      path: localizePath('/all', lang),
       color: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20',
     },
   ];
@@ -212,7 +213,7 @@ export default function NotFound() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
-                to={`/${lang}/all`}
+                to={localizePath('/all', lang)}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-on-secondary font-bold text-sm rounded-xl shadow-md hover:bg-on-secondary-container transition-all active:scale-95 border border-[#005144]"
               >
                 <span className="material-symbols-outlined text-lg">home</span>
@@ -220,7 +221,7 @@ export default function NotFound() {
               </Link>
 
               <Link
-                to={`/${lang}/suggest`}
+                to={localizePath('/suggest', lang)}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold text-sm rounded-xl border border-border-subtle/80 transition-all active:scale-95"
               >
                 <span className="material-symbols-outlined text-lg text-teal-600">add_circle</span>

@@ -172,13 +172,10 @@ export function getInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'en';
   
   const path = window.location.pathname;
-  const match = path.match(/^\/(en|he|es|fr|ar|ru)(\/|$)/);
+  const match = path.match(/^\/(he|es|fr|ar|ru)(\/|$)/);
   if (match) {
     return match[1] as Language;
   }
-  
-  const savedLang = localStorage.getItem('globalcalc_lang') as Language;
-  if (savedLang) return savedLang;
   
   return 'en';
 }

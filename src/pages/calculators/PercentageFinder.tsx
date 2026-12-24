@@ -14,6 +14,7 @@ import FAQ from '../../components/FAQ';
 import ShareActions from '../../components/ShareActions';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import CalculatorGuide from '../../components/CalculatorGuide';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 export default function PercentageFinder() {
   const { t, lang, guides } = useI18n();
@@ -190,7 +191,7 @@ export default function PercentageFinder() {
       ar: historySummary.res,
       ru: historySummary.res,
     },
-    path: `/${lang}/percentage-finder?${historySummary.query}`,
+    path: `${localizePath('/percentage-finder', lang)}?${historySummary.query}`,
     badge: historySummary.res,
   };
 
@@ -273,7 +274,7 @@ export default function PercentageFinder() {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-2">
-      <Breadcrumbs items={[{ label: t.catMath || 'Math', path: `/${lang}/category/math` }, { label: t.percFinderTitle }]} />
+      <Breadcrumbs items={[{ label: t.catMath || 'Math', path: localizePath('/category/math', lang) }, { label: t.percFinderTitle }]} />
 
       <SEO
         title={
@@ -286,7 +287,7 @@ export default function PercentageFinder() {
             ? 'מחשבון אחוזים חינמי ומדויק. למדו איך למצוא אחוז מתוך מספר, איך להשתמש במקש האחוזים (%) במחשבון, ולחשב שינוי באחוזים והנחות עם נוסחאות והסברים.'
             : 'Free online Percent Finder & Percentage Calculator. Learn how to find a percentage of any number, calculate percentage changes, and how to use the percent (%) key on a calculator.'
         }
-        canonicalUrl={`/${lang}/percentage-finder`}
+        canonicalUrl={localizePath('/percentage-finder', lang)}
         structuredData={jsonLdData}
       />
 

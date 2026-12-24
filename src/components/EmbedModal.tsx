@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../contexts/i18n';
+import { buildCanonicalUrl, localizePath, stripLangPrefix } from '../lib/seo/routesMetadata';
 import { X, Copy, Check, Eye, Code2, ExternalLink, Palette } from 'lucide-react';
 
 interface EmbedModalProps {
@@ -33,7 +34,7 @@ export default function EmbedModal({
   // Ensure path starts without double slash
   const cleanPath = currentPath.startsWith('/') ? currentPath : `/${currentPath}`;
   // Extract path without existing language prefix if any
-  const pathWithoutLang = cleanPath.replace(/^\/(en|he|es|fr|ar)(\/|$)/, '/');
+  const pathWithoutLang = stripLangPrefix(cleanPath);
   
   const queryParts = ['embed=true'];
   if (theme === 'dark') queryParts.push('theme=dark');
@@ -42,9 +43,10 @@ export default function EmbedModal({
   }
   const queryString = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  const fullEmbedUrl = `https://globalcalcpro.com/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}${queryString}`;
-  const previewEmbedUrl = `/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}${queryString}`;
-  const canonicalUrl = `https://globalcalcpro.com/${lang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const localizedEmbedPath = localizePath(pathWithoutLang, lang);
+  const fullEmbedUrl = `https://globalcalcpro.com${localizedEmbedPath === '/' ? '' : localizedEmbedPath}${queryString}`;
+  const previewEmbedUrl = `${localizedEmbedPath}${queryString}`;
+  const canonicalUrl = buildCanonicalUrl(lang, pathWithoutLang);
 
   const widthValue = widthType === 'responsive' ? '100%' : `${fixedWidth}px`;
   const titleText = calculatorTitle || t.title || 'Calculator';
@@ -412,7 +414,7 @@ export default function EmbedModal({
                   </a>
 
                   <Link
-                    to={`/${lang}/widgets?calc=${encodeURIComponent(pathWithoutLang.replace(/^\//, ''))}`}
+                    to={`${localizePath('/widgets', lang)}?calc=${encodeURIComponent(pathWithoutLang.replace(/^\//, ''))}`}
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 text-xs text-emerald-700 hover:text-emerald-900 font-bold hover:underline"
                   >

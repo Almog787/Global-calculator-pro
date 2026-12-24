@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import { dynamicTranslations } from '../../data/calculators';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import { sanitizeExcelCell } from '../../lib/export/excelExport';
 import { jsonArrayToTable, parseCsvToTable, quoteIdent, sanitizeIdentifier } from '../../lib/dataLab/csvParser';
 import {
@@ -605,7 +606,7 @@ export default function SqliteCsvExplorer() {
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            to={`/${lang}/calculators/data-recipe-studio`}
+            to={localizePath('/calculators/data-recipe-studio', lang)}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-secondary hover:underline whitespace-nowrap"
           >
             <span>{ui.toRecipeLink}</span>

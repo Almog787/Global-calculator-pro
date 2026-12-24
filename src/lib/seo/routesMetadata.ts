@@ -1,5 +1,5 @@
 /**
- * Single source of truth for SEO routes metadata, titles, descriptions, and JSON-LD schemas.
+ * Single source of truth for SEO routes metadata, language path localization, and JSON-LD schemas.
  */
 
 export interface RouteMetadata {
@@ -11,6 +11,8 @@ export interface RouteMetadata {
   schemaType?: 'WebApplication' | 'SoftwareApplication' | 'WebPage' | 'AboutPage' | 'ContactPage';
 }
 
+export const DEFAULT_LANGUAGE = 'en' as const;
+export const NON_DEFAULT_LANGUAGES = ['he', 'es', 'fr', 'ar', 'ru'] as const;
 export const SUPPORTED_LANGUAGES = ['en', 'he', 'es', 'fr', 'ar', 'ru'] as const;
 export type SupportedLang = typeof SUPPORTED_LANGUAGES[number];
 
@@ -31,9 +33,40 @@ export const STATIC_ROUTES = [
   '/suggest',
 ] as const;
 
+export function stripLangPrefix(path: string): string {
+  if (!path) return '/';
+  const cleaned = path.replace(/^\/(en|he|es|fr|ar|ru)(?=\/|$)/, '');
+  if (!cleaned || cleaned === '') return '/';
+  return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
+export function getLangFromPath(pathname: string): SupportedLang {
+  if (!pathname) return DEFAULT_LANGUAGE;
+  const match = pathname.match(/^\/(he|es|fr|ar|ru)(?=\/|$)/);
+  return match ? (match[1] as SupportedLang) : DEFAULT_LANGUAGE;
+}
+
+export function localizePath(path: string, lang: string = DEFAULT_LANGUAGE): string {
+  const cleanPath = stripLangPrefix(path);
+  const normalizedLang = (SUPPORTED_LANGUAGES as readonly string[]).includes(lang)
+    ? lang
+    : DEFAULT_LANGUAGE;
+
+  if (normalizedLang === DEFAULT_LANGUAGE) {
+    if (cleanPath === '/' || cleanPath === '/all') {
+      return '/';
+    }
+    return cleanPath;
+  }
+
+  if (cleanPath === '/' || cleanPath === '/all') {
+    return `/${normalizedLang}/all`;
+  }
+  return `/${normalizedLang}${cleanPath}`;
+}
+
 export function buildCanonicalUrl(lang: string, unlocalizedPath: string): string {
-  const cleanPath = unlocalizedPath === '/' ? '' : unlocalizedPath;
-  return `https://globalcalcpro.com/${lang}${cleanPath}`;
+  return `https://globalcalcpro.com${localizePath(unlocalizedPath, lang)}`;
 }
 
 export function generateStructuredData(

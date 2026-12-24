@@ -3,6 +3,7 @@ import { ThermometerSnowflake } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import CalculatorGuide from '../../components/CalculatorGuide';
 import ScenarioPresets from '../../components/ScenarioPresets';
@@ -265,7 +266,7 @@ export default function PeltierCooling() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: `/${lang}/category/science` },
+          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: localizePath('/category/tech', lang) },
           { label: t.title },
         ]}
       />

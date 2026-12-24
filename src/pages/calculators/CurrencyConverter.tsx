@@ -7,6 +7,7 @@ import SEO from '../../components/SEO';
 import FAQ from '../../components/FAQ';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 export interface CurrencyDetails {
   code: string;
@@ -330,7 +331,7 @@ export default function CurrencyConverter() {
 
       <Breadcrumbs
         items={[
-          { label: t.catFinance || 'Finance', path: `/${lang}/category/finance` },
+          { label: t.catFinance || 'Finance', path: localizePath('/category/finance', lang) },
           { label: lt.breadcrumb },
         ]}
       />

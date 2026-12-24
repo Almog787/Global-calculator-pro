@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import nichePagesRaw from "../data/programmaticNichePages.json";
 import { useI18n } from "../contexts/i18n";
+import { localizePath } from "../lib/seo/routesMetadata";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import RelatedCalculators from "../components/RelatedCalculators";
@@ -157,9 +158,9 @@ export default function NicheGuidePage() {
     answer: f.answer[lang] || f.answer.en,
   }));
 
-  const canonicalUrl = `/${lang}/guides/${entry.slug}`;
+  const canonicalUrl = localizePath(`/guides/${entry.slug}`, lang);
   const fullShareUrl = `https://globalcalcpro.com${canonicalUrl}`;
-  const interactiveTarget = `/${lang}${entry.parentCalcPath}${entry.preloadedQuery || ""}`;
+  const interactiveTarget = `${localizePath(entry.parentCalcPath, lang)}${entry.preloadedQuery || ""}`;
 
   const categoryLabels: Record<string, string> = {
     finance: t.catFinance || "Finance",
@@ -196,14 +197,14 @@ export default function NicheGuidePage() {
         keywords={[title, catLabel, entry.parentCalcId]}
         faq={faqs}
         breadcrumbs={[
-          { name: catLabel, url: `/${lang}/category/${entry.category}` },
+          { name: catLabel, url: localizePath(`/category/${entry.category}`, lang) },
           { name: title, url: canonicalUrl },
         ]}
       />
 
       <Breadcrumbs
         items={[
-          { label: catLabel, path: `/${lang}/category/${entry.category}` },
+          { label: catLabel, path: localizePath(`/category/${entry.category}`, lang) },
           { label: title },
         ]}
       />
@@ -338,7 +339,7 @@ export default function NicheGuidePage() {
               {relatedGuides.map((g) => (
                 <Link
                   key={g.slug}
-                  to={`/${lang}/guides/${g.slug}`}
+                  to={localizePath(`/guides/${g.slug}`, lang)}
                   className="group p-4 rounded-2xl bg-surface border border-border-subtle hover:border-secondary transition-all flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">

@@ -108,8 +108,19 @@ async function indexSite() {
   // Optional language filter (e.g. 'he', 'en', 'ar', etc.)
   const langFilter = (process.env.INDEXING_LANG_FILTER || 'all').toLowerCase().trim();
   if (langFilter && langFilter !== 'all') {
-    const langPrefix = `https://globalcalcpro.com/${langFilter}/`;
-    urls = urls.filter((u) => u.startsWith(langPrefix) || u === `https://globalcalcpro.com/${langFilter}`);
+    if (langFilter === 'en') {
+      urls = urls.filter((u) => {
+        try {
+          const pathname = new URL(u).pathname;
+          return !/^\/(he|es|fr|ar|ru)(\/|$)/.test(pathname);
+        } catch {
+          return false;
+        }
+      });
+    } else {
+      const langPrefix = `https://globalcalcpro.com/${langFilter}/`;
+      urls = urls.filter((u) => u.startsWith(langPrefix) || u === `https://globalcalcpro.com/${langFilter}`);
+    }
     console.log(`🌐 Filtered to language "${langFilter}": ${urls.length} URLs`);
   }
 

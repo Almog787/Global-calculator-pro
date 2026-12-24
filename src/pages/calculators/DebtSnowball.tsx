@@ -13,6 +13,7 @@ import FAQ from '../../components/FAQ';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
 import { calculateDebtSnowball, DebtItem } from '../../lib/math/finance';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   Chart as ChartJS,
   ArcElement,
@@ -278,7 +279,7 @@ export default function DebtSnowball() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: `/${lang}/category/finance` },
+          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: localizePath('/category/finance', lang) },
           { label: t.title },
         ]}
       />

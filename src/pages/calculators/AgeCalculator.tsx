@@ -13,6 +13,7 @@ import CalculatorCapabilities from '../../components/CalculatorCapabilities';
 import ExpertReviewBox from '../../components/ExpertReviewBox';
 import CalculatorComparison from '../../components/CalculatorComparison';
 import CalculatorBenchmarkCard from '../../components/CalculatorBenchmarkCard';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 export default function AgeCalculator() {
   const { t, lang, guides } = useI18n();
@@ -108,7 +109,7 @@ export default function AgeCalculator() {
           ar: `${age.years} سنة، ${age.months} شهر، ${age.days} يوم`,
           ru: `${age.years} г., ${age.months} мес., ${age.days} дн.`,
         },
-        path: `/${lang}/age-calculator?dob=${encodeURIComponent(dob)}`,
+        path: `${localizePath('/age-calculator', lang)}?dob=${encodeURIComponent(dob)}`,
         badge: `${age.years}Y`,
       }
     : null;
@@ -121,13 +122,13 @@ export default function AgeCalculator() {
 
   return (
     <div className="w-full">
-      <Breadcrumbs items={[{ label: t.catLifestyle || 'Lifestyle', path: `/${lang}/category/lifestyle` }, { label: t.ageTitle }]} />
+      <Breadcrumbs items={[{ label: t.catLifestyle || 'Lifestyle', path: localizePath('/category/lifestyle', lang) }, { label: t.ageTitle }]} />
       <div className="w-full h-full flex flex-col lg:flex-row gap-8 items-start relative">
       
       <SEO
         title={t.ageTitle}
         description={t.ageDesc}
-        canonicalUrl={`/${lang}/age-calculator`}
+        canonicalUrl={localizePath('/age-calculator', lang)}
         type="SoftwareApplication"
         applicationCategory="UtilitiesApplication"
       />

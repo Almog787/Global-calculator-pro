@@ -4,6 +4,7 @@ import { useI18n } from '../../contexts/i18n';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import RelatedCalculators from '../../components/RelatedCalculators';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import ShareActions from '../../components/ShareActions';
 import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
@@ -324,7 +325,7 @@ export default function Vat() {
       <SEO
         title={t.title}
         description={t.description}
-        canonicalUrl={`/${lang}/calculators/vat`}
+        canonicalUrl={localizePath('/calculators/vat', lang)}
         faq={faqList}
         structuredData={{
           '@context': 'https://schema.org',
@@ -340,7 +341,7 @@ export default function Vat() {
         items={[
           {
             label: t.catFinance,
-            path: `/${lang}/category/finance`
+            path: localizePath('/category/finance', lang)
           },
           { label: t.title }
         ]}

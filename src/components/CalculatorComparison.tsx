@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { GitCompare, ArrowRight } from 'lucide-react';
 import { useI18n } from '../contexts/i18n';
+import { localizePath } from '../lib/seo/routesMetadata';
 import { calculators, getCalculatorTitle } from '../data/calculators';
 import calculatorComparisons from '../data/calculatorComparisons.json';
 
@@ -119,7 +120,7 @@ export default function CalculatorComparison({
           {alternatives.map((alt) => (
             <Link
               key={alt.calc.id}
-              to={`/${lang}${alt.calc.path}`}
+              to={localizePath(alt.calc.path, lang)}
               className="group p-3.5 rounded-xl bg-white border border-stone-200 hover:border-indigo-400 hover:shadow-xs transition-all flex flex-col justify-between gap-2"
             >
               <div>

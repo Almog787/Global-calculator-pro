@@ -11,6 +11,7 @@ import ShinyText from '../../components/ShinyText';
 import FAQ from '../../components/FAQ';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
 import Decimal from 'decimal.js';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -272,7 +273,7 @@ export default function DownloadTime() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: `/${lang}/category/science` },
+          { label: lang === 'he' ? 'מדע והנדסה' : 'Science & Math', path: localizePath('/category/tech', lang) },
           { label: t.title },
         ]}
       />

@@ -40,8 +40,9 @@ for (const m of locMatches) {
   const fullUrl = m[1];
   const relPath = m[2].replace(/^\//, "");
   const isRootHome = relPath === "";
-  const langMatch = relPath.match(/^([a-z]{2})\//);
+  const langMatch = relPath.match(/^(he|es|fr|ar|ru)(\/|$)/);
   const lang = langMatch ? langMatch[1] : "en";
+  const unlocalizedRelPath = relPath.replace(/^(he|es|fr|ar|ru)\//, "");
   const expectedDir = lang === "he" || lang === "ar" ? "rtl" : "ltr";
   const htmlFile = isRootHome ? path.join(distDir, "index.html") : path.join(distDir, `${relPath}.html`);
   const indexFile = isRootHome ? null : path.join(distDir, relPath, "index.html");
@@ -78,7 +79,7 @@ for (const m of locMatches) {
     }
   }
   const xDefaultMatch = hreflangMatches.find((x) => x[1] === "x-default");
-  if ((isRootHome || relPath.endsWith("/all")) && xDefaultMatch?.[2] !== "https://globalcalcpro.com/") {
+  if ((isRootHome || unlocalizedRelPath === "all") && xDefaultMatch?.[2] !== "https://globalcalcpro.com/") {
     errors.push(`Inconsistent x-default on ${relPath}: got "${xDefaultMatch?.[2]}", expected "https://globalcalcpro.com/"`);
   }
 
@@ -125,22 +126,22 @@ for (const m of locMatches) {
     try {
       const json = JSON.parse(ldMatches[0][1]);
       const types = (json["@graph"] || []).map((x) => x["@type"]);
-      const isGuide = relPath.includes("/guides/");
+      const isGuide = unlocalizedRelPath.startsWith("guides/");
       const isCalc =
         !isRootHome &&
         !isGuide &&
-        !relPath.endsWith("/all") &&
-        !relPath.includes("/category/") &&
-        !relPath.endsWith("/widgets") &&
-        !relPath.endsWith("/about") &&
-        !relPath.endsWith("/contact") &&
-        !relPath.endsWith("/privacy-policy") &&
-        !relPath.endsWith("/terms-of-service") &&
-        !relPath.endsWith("/suggest");
+        unlocalizedRelPath !== "all" &&
+        !unlocalizedRelPath.startsWith("category/") &&
+        unlocalizedRelPath !== "widgets" &&
+        unlocalizedRelPath !== "about" &&
+        unlocalizedRelPath !== "contact" &&
+        unlocalizedRelPath !== "privacy-policy" &&
+        unlocalizedRelPath !== "terms-of-service" &&
+        unlocalizedRelPath !== "suggest";
       if ((isCalc || isGuide) && !types.includes("FAQPage")) {
         errors.push(`Route missing FAQPage JSON-LD: ${relPath}`);
       }
-      if ((relPath.endsWith("/privacy-policy") || relPath.endsWith("/terms-of-service")) && types.includes("WebApplication")) {
+      if ((unlocalizedRelPath === "privacy-policy" || unlocalizedRelPath === "terms-of-service") && types.includes("WebApplication")) {
         errors.push(`Legal page should not emit WebApplication schema: ${relPath}`);
       }
       const webApp = (json["@graph"] || []).find((x) => x["@type"] === "WebApplication");
@@ -185,13 +186,13 @@ for (const m of locMatches) {
           "calculators/auto-loan",
           "calculators/credit-card-payoff",
         ];
-        if (benchmarkRoutes.some((r) => relPath.endsWith(`/${r}`)) && (!html.includes('data-section="benchmark-table"') || !html.includes("<table"))) {
+        if (benchmarkRoutes.some((r) => unlocalizedRelPath === r) && (!html.includes('data-section="benchmark-table"') || !html.includes("<table"))) {
           errors.push(`Benchmark-enabled route missing static benchmark <table> on ${relPath}`);
         }
         if (
-          (relPath.endsWith("/mortgage-calculator") ||
-            relPath.endsWith("/compound-interest") ||
-            relPath.endsWith("/salary-calculator")) &&
+          (unlocalizedRelPath === "mortgage-calculator" ||
+            unlocalizedRelPath === "compound-interest" ||
+            unlocalizedRelPath === "salary-calculator") &&
           !html.includes('data-section="programmatic-scenarios"')
         ) {
           errors.push(`Scenario-enabled route missing static programmatic scenarios on ${relPath}`);
@@ -211,7 +212,7 @@ for (const m of locMatches) {
   }
 }
 
-// Check noindex pages (/404.html and /{lang}/suggest.html)
+// Check noindex pages (/404.html, /suggest.html, /{lang}/suggest.html, and legacy hub redirects)
 const h404Path = path.join(distDir, "404.html");
 if (!fs.existsSync(h404Path)) {
   errors.push("Missing dist/404.html");
@@ -225,7 +226,29 @@ if (!fs.existsSync(h404Path)) {
   }
 }
 
-for (const lang of ["en", "he", "es", "fr", "ar", "ru"]) {
+{
+  const enSuggestPath = path.join(distDir, "suggest.html");
+  if (fs.existsSync(enSuggestPath)) {
+    const suggestHtml = fs.readFileSync(enSuggestPath, "utf8");
+    if (!suggestHtml.includes("noindex") || suggestHtml.includes('content="index,')) {
+      errors.push("dist/suggest.html must be strictly noindex and not index,follow");
+    }
+  }
+  for (const legacyRootRedirect of [
+    path.join(distDir, "en", "index.html"),
+    path.join(distDir, "en", "all.html"),
+    path.join(distDir, "all.html"),
+  ]) {
+    if (fs.existsSync(legacyRootRedirect)) {
+      const html = fs.readFileSync(legacyRootRedirect, "utf8");
+      if (!html.includes("noindex") || !html.includes("url=/")) {
+        errors.push(`${path.relative(distDir, legacyRootRedirect)} must be a noindex redirect to /`);
+      }
+    }
+  }
+}
+
+for (const lang of ["he", "es", "fr", "ar", "ru"]) {
   const suggestPath = path.join(distDir, lang, "suggest.html");
   if (fs.existsSync(suggestPath)) {
     const suggestHtml = fs.readFileSync(suggestPath, "utf8");

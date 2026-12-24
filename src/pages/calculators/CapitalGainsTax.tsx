@@ -13,6 +13,7 @@ import * as XLSX from 'xlsx';
 import { Receipt, FileSpreadsheet, Sparkles } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { localizePath } from '../../lib/seo/routesMetadata';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -329,9 +330,9 @@ export default function CapitalGainsTax() {
       <div className="w-full max-w-5xl mx-auto space-y-8 animate-fadeIn pb-12">
         <Breadcrumbs
           items={[
-            { label: t.home || 'Home', path: `/${lang}` },
-            { label: d.catFinance, path: `/${lang}/category/finance` },
-            { label: d.title, path: `/${lang}/calculators/capital-gains-tax` },
+            { label: t.home || 'Home', path: localizePath('/all', lang) },
+            { label: d.catFinance, path: localizePath('/category/finance', lang) },
+            { label: d.title, path: localizePath('/calculators/capital-gains-tax', lang) },
           ]}
         />
 

@@ -1,40 +1,21 @@
+import { localizePath } from '../lib/seo/routesMetadata';
+
 /**
  * URL normalization and legacy 301-equivalent redirect resolver.
- * Maps legacy URLs (WordPress blog posts, .html extensions, trailing slashes, unlocalized routes)
- * to their current clean canonical destinations.
+ * Maps legacy URLs (WordPress blog posts, .html extensions, trailing slashes, /en/* prefixed URLs)
+ * to their current clean canonical destinations (with English unprefixed at root).
  */
 
 const VALID_LANGS = ['en', 'he', 'es', 'fr', 'ar', 'ru'] as const;
 type ValidLang = (typeof VALID_LANGS)[number];
 
-const KNOWN_BASE_ROUTES = [
-  'all',
-  'mortgage-calculator',
-  'car-tco-calculator',
-  'compound-interest',
-  'percentage-finder',
-  'unit-converter',
-  'bmi-calculator',
-  'tip-calculator',
-  'salary-calculator',
-  'age-calculator',
-  'contact',
-  'privacy-policy',
-  'terms-of-service',
-  'about',
-  'suggest',
-  'widgets',
-];
-
-export function getCanonicalRedirect(pathname: string, currentLang: string = 'en'): string | null {
+export function getCanonicalRedirect(pathname: string, _currentLang: string = 'en'): string | null {
   if (!pathname || pathname === '/') return null;
 
-  // 1. Clean path: remove trailing slash, lowercase check
   let raw = pathname.trim();
-  
-  // Ignore external or asset links
+
+  // Strip .html / .htm extensions; ignore static asset paths
   if (raw.startsWith('/assets/') || raw.startsWith('/images/') || raw.includes('.')) {
-    // If it has .html or .htm extension, strip it
     if (raw.endsWith('.html') || raw.endsWith('.htm')) {
       raw = raw.replace(/\.html?$/i, '');
     } else {
@@ -47,119 +28,123 @@ export function getCanonicalRedirect(pathname: string, currentLang: string = 'en
     raw = raw.slice(0, -1);
   }
 
-  // 2. Extract potential language prefix
   const parts = raw.split('/').filter(Boolean);
-  let lang: ValidLang = (VALID_LANGS.includes(currentLang as ValidLang) ? currentLang : 'en') as ValidLang;
+  let lang: ValidLang = 'en';
   let subPathParts = parts;
+  let hadLangPrefix = false;
 
   if (parts.length > 0 && VALID_LANGS.includes(parts[0] as ValidLang)) {
     lang = parts[0] as ValidLang;
     subPathParts = parts.slice(1);
+    hadLangPrefix = true;
   }
 
   const subPath = subPathParts.join('/');
   const subPathLower = subPath.toLowerCase();
 
-  // 3. Match legacy blog posts / date-based URLs from WordPress / Search Console
+  // Legacy WordPress / date-based URLs
   if (raw.includes('/2026/') || raw.startsWith('/2026') || subPath.startsWith('2026/') || subPathLower.includes('insights/')) {
     if (subPathLower.includes('percentage') || subPathLower.includes('mental-math') || subPathLower.includes('happiness-roi')) {
-      return `/${lang}/percentage-finder`;
+      return localizePath('/percentage-finder', lang);
     }
     if (subPathLower.includes('compound-interest') || subPathLower.includes('savings-illusion') || subPathLower.includes('high-yield')) {
-      return `/${lang}/compound-interest`;
+      return localizePath('/compound-interest', lang);
     }
     if (subPathLower.includes('shrinkflation') || subPathLower.includes('iran-negotiations') || subPathLower.includes('inflation')) {
-      return `/${lang}/calculators/inflation`;
+      return localizePath('/calculators/inflation', lang);
     }
     if (subPathLower.includes('tech-as-your-personal-time-machine') || subPathLower.includes('download-time') || subPathLower.includes('time-machine')) {
-      return `/${lang}/calculators/download-time`;
+      return localizePath('/calculators/download-time', lang);
     }
     if (subPathLower.includes('hormuz') || subPathLower.includes('gas-prices') || subPathLower.includes('fuel')) {
-      return `/${lang}/calculators/fuel-split`;
+      return localizePath('/calculators/fuel-split', lang);
     }
     if (subPathLower.includes('silver-tax') || subPathLower.includes('severance')) {
-      return `/${lang}/calculators/severance-pay`;
+      return localizePath('/calculators/severance-pay', lang);
     }
     if (subPathLower.includes('wallet-feels-the-squeeze') || subPathLower.includes('finances') || subPathLower.includes('reskilling')) {
-      return `/${lang}/category/finance`;
+      return localizePath('/category/finance', lang);
     }
-    // Default blog fallback to library
-    return `/${lang}/all`;
+    return localizePath('/all', lang);
   }
 
-  // 4. Exact legacy single-slug mappings
+  // Exact legacy single-slug mappings
   const legacyAliases: Record<string, string> = {
-    'percentage': 'percentage-finder',
-    'percent': 'percentage-finder',
-    'percent-finder': 'percentage-finder',
-    'percentage-calculator': 'percentage-finder',
-    'percentages': 'percentage-finder',
-    'mortgage': 'mortgage-calculator',
-    'compound': 'compound-interest',
-    'interest': 'compound-interest',
-    'bmi': 'bmi-calculator',
-    'tip': 'tip-calculator',
-    'tips': 'tip-calculator',
-    'salary': 'salary-calculator',
-    'age': 'age-calculator',
-    'pension': 'calculators/retirement-planner',
-    'pension-calculator': 'calculators/retirement-planner',
-    'retirement': 'calculators/retirement-planner',
-    'retirement-planner': 'calculators/retirement-planner',
-    'capital-gains': 'calculators/capital-gains-tax',
-    'capital-gains-tax': 'calculators/capital-gains-tax',
-    'capital-gain': 'calculators/capital-gains-tax',
-    'car-finance': 'calculators/car-finance-lease',
-    'car-finance-lease': 'calculators/car-finance-lease',
-    'car-lease-vs-buy': 'calculators/car-finance-lease',
-    'lease-vs-buy': 'calculators/car-finance-lease',
-    'car-tco': 'car-tco-calculator',
-    'tco': 'car-tco-calculator',
-    'tco-calculator': 'car-tco-calculator',
-    'car-tco-calculator': 'car-tco-calculator',
-    'scientific-units': 'calculators/scientific-unit-engine',
-    'scientific-unit-engine': 'calculators/scientific-unit-engine',
-    'unit-engine': 'calculators/scientific-unit-engine',
-    'pressure-converter': 'calculators/scientific-unit-engine',
-    'unit': 'unit-converter',
-    'units': 'unit-converter',
-    'privacy': 'privacy-policy',
-    'privacy-policy': 'privacy-policy',
-    'terms': 'terms-of-service',
-    'terms-of-service': 'terms-of-service',
-    'about-us': 'about',
-    'contact-us': 'contact',
-    'suggest-feature': 'suggest',
-    'insights': 'all',
+    'percentage': '/percentage-finder',
+    'percent': '/percentage-finder',
+    'percent-finder': '/percentage-finder',
+    'percentage-calculator': '/percentage-finder',
+    'percentages': '/percentage-finder',
+    'mortgage': '/mortgage-calculator',
+    'compound': '/compound-interest',
+    'interest': '/compound-interest',
+    'bmi': '/bmi-calculator',
+    'tip': '/tip-calculator',
+    'tips': '/tip-calculator',
+    'salary': '/salary-calculator',
+    'age': '/age-calculator',
+    'pension': '/calculators/retirement-planner',
+    'pension-calculator': '/calculators/retirement-planner',
+    'retirement': '/calculators/retirement-planner',
+    'retirement-planner': '/calculators/retirement-planner',
+    'capital-gains': '/calculators/capital-gains-tax',
+    'capital-gains-tax': '/calculators/capital-gains-tax',
+    'capital-gain': '/calculators/capital-gains-tax',
+    'car-finance': '/calculators/car-finance-lease',
+    'car-finance-lease': '/calculators/car-finance-lease',
+    'car-lease-vs-buy': '/calculators/car-finance-lease',
+    'lease-vs-buy': '/calculators/car-finance-lease',
+    'car-tco': '/car-tco-calculator',
+    'tco': '/car-tco-calculator',
+    'tco-calculator': '/car-tco-calculator',
+    'car-tco-calculator': '/car-tco-calculator',
+    'scientific-units': '/calculators/scientific-unit-engine',
+    'scientific-unit-engine': '/calculators/scientific-unit-engine',
+    'unit-engine': '/calculators/scientific-unit-engine',
+    'pressure-converter': '/calculators/scientific-unit-engine',
+    'unit': '/unit-converter',
+    'units': '/unit-converter',
+    'privacy': '/privacy-policy',
+    'privacy-policy': '/privacy-policy',
+    'terms': '/terms-of-service',
+    'terms-of-service': '/terms-of-service',
+    'about-us': '/about',
+    'contact-us': '/contact',
+    'suggest-feature': '/suggest',
+    'insights': '/all',
   };
 
   if (legacyAliases[subPathLower]) {
-    const canonicalSub = legacyAliases[subPathLower];
-    const canonicalTarget = `/${lang}/${canonicalSub}`;
+    const canonicalTarget = localizePath(legacyAliases[subPathLower], lang);
     if (canonicalTarget !== pathname) {
       return canonicalTarget;
     }
   }
 
-  // 5. Handle unlocalized direct calculator routes (e.g. /compound-interest -> /en/compound-interest)
-  if (parts.length > 0 && !VALID_LANGS.includes(parts[0] as ValidLang)) {
-    // If it's a known route like "compound-interest", "calculators/xyz", "category/abc", "guides/slug"
-    if (KNOWN_BASE_ROUTES.includes(parts[0]) || parts[0] === 'calculators' || parts[0] === 'category' || parts[0] === 'guides') {
-      return `/${lang}/${subPath}`;
+  // Strip /en prefix on all English routes (e.g. /en -> /, /en/all -> /, /en/mortgage-calculator -> /mortgage-calculator)
+  if (hadLangPrefix && lang === 'en') {
+    const unprefixed = subPath ? localizePath(`/${subPath}`, 'en') : '/';
+    if (unprefixed !== pathname) {
+      return unprefixed;
     }
   }
 
-  // 5b. Bare language roots (/en, /en/, /he, /he/) should resolve to canonical /<lang>/all (avoids GitHub Pages /en <-> /en/ loop)
-  if (parts.length === 1 && VALID_LANGS.includes(parts[0] as ValidLang)) {
+  // Bare /all redirects to root "/"
+  if (!hadLangPrefix && subPathLower === 'all') {
+    return '/';
+  }
+
+  // Bare non-default language roots (/he, /he/, /ar) resolve to canonical /<lang>/all
+  if (hadLangPrefix && lang !== 'en' && parts.length === 1) {
     return `/${lang}/all`;
   }
 
-  // 6. Trailing slash cleanup on already localized routes (e.g. /en/percentage-finder/ -> /en/percentage-finder)
-  if (pathname.endsWith('/') && pathname !== '/') {
-    const cleaned = pathname.replace(/\/+$/, '');
-    if (cleaned !== pathname) {
-      return cleaned;
-    }
+  // Trailing slash / .html cleanup on already canonical routes
+  const normalizedTarget = hadLangPrefix
+    ? localizePath(subPath ? `/${subPath}` : '/all', lang)
+    : raw;
+  if (normalizedTarget !== pathname) {
+    return normalizedTarget;
   }
 
   return null;

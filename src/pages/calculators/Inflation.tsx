@@ -3,6 +3,7 @@ import { TrendingDown } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import SEO from '../../components/SEO';
 import Breadcrumbs from '../../components/Breadcrumbs';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import CalculatorGuide from '../../components/CalculatorGuide';
 import ScenarioPresets from '../../components/ScenarioPresets';
@@ -323,7 +324,7 @@ export default function Inflation() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: `/${lang}/category/finance` },
+          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: localizePath('/category/finance', lang) },
           { label: t.title },
         ]}
       />

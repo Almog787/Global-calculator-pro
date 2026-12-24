@@ -78,8 +78,7 @@ function parseSitemapLocs(xml) {
 function computeExpectedSitemapCount(langCount) {
   const calcsSrc = readTextSafe('src/data/calculators.ts');
   const dynamicPaths = [...calcsSrc.matchAll(/path:\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
-  const staticPaths = [
-    '/all',
+  const staticNonHomePaths = [
     '/percentage-finder',
     '/compound-interest',
     '/mortgage-calculator',
@@ -103,8 +102,9 @@ function computeExpectedSitemapCount(langCount) {
   const nichePath = path.join(ROOT, 'src/data/programmaticNichePages.json');
   const nichePages = fs.existsSync(nichePath) ? JSON.parse(fs.readFileSync(nichePath, 'utf8')) : [];
   const nichePaths = nichePages.map((p) => `/guides/${p.slug}`);
-  const uniquePaths = new Set([...staticPaths, ...dynamicPaths, ...nichePaths]);
-  return 1 + uniquePaths.size * langCount;
+  const uniquePaths = new Set([...staticNonHomePaths, ...dynamicPaths, ...nichePaths]);
+  // Homepage: "/" (en) + "/{lang}/all" for each non-default language (total = langCount)
+  return (1 + uniquePaths.size) * langCount;
 }
 
 function runNodeScript(relScript) {
@@ -135,12 +135,6 @@ const EXPECTED_MAIN_WORKFLOWS = new Set([
   'sitemap-ping.yml',
   'repomix-snapshot.yml',
   'main-fabric-repair.yml',
-]);
-
-const EXPECTED_TEST_WORKFLOWS = new Set([
-  'test-ci.yml',
-  'test-e2e.yml',
-  'prepare-main-pr.yml',
 ]);
 
 function checkPackageLockSync() {
@@ -232,19 +226,10 @@ function auditWorkflows() {
         issues.push(`${f}: missing explicit main branch guard`);
       }
       if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]test['"]/.test(txt)) {
-        issues.push(`${f}: main workflow must not trigger on push to test`);
-      }
-    } else if (EXPECTED_TEST_WORKFLOWS.has(f)) {
-      const guardsTest =
-        txt.includes('refs/heads/test') || txt.includes("base_ref == 'test'") || txt.includes("head_ref == 'test'");
-      if (!guardsTest) {
-        issues.push(`${f}: missing explicit test branch guard`);
-      }
-      if (/push:\s*\n\s*branches:\s*\[[^\]]*['"]main['"]/.test(txt)) {
-        issues.push(`${f}: test workflow must not trigger on push to main`);
+        issues.push(`${f}: main workflow must not trigger on obsolete test branch`);
       }
     } else {
-      issues.push(`${f}: unclassified workflow outside main/test isolation matrix`);
+      issues.push(`${f}: unexpected or obsolete workflow outside main catalog`);
     }
     let inRun = false;
     let runIndent = 0;
@@ -542,6 +527,15 @@ function main() {
         reason: 'צילומי מסך וייצואי CSV נמצאים בתוך public/ ועלולים להיכלל בפרודקשן (dist/)',
       });
     }
+  }
+
+  if (fs.existsSync(path.join(ROOT, 'bun.lock'))) {
+    needsReview.push({
+      category: 'Lockfile עודף',
+      path: 'bun.lock',
+      risk: 'נמוך',
+      reason: 'הפרויקט משתמש ב-npm ו-package-lock.json בלבד',
+    });
   }
 
   for (const stray of ['dev-dist', 'playwright-report', 'repomix-output']) {

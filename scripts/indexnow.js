@@ -8,6 +8,7 @@ const BASE_URL = `https://${HOST}`;
 const LANGUAGES = ['en', 'he', 'es', 'fr', 'ar', 'ru'];
 
 const STATIC_FILE_MAP = {
+  '/': 'src/pages/AllCalculators.tsx',
   '/all': 'src/pages/AllCalculators.tsx',
   '/widgets': 'src/pages/WidgetsHub.tsx',
   '/about': 'src/pages/AboutUs.tsx',
@@ -112,8 +113,11 @@ function detectChangedUrls(entries) {
 
   if (changedFiles.length > 0) {
     const changedFileSet = new Set(changedFiles);
+    const nonDefaultLangs = LANGUAGES.filter((l) => l !== 'en');
     for (const entry of entries) {
-      const routePath = entry.loc.replace(new RegExp(`^${BASE_URL}/(?:${LANGUAGES.join('|')})`), '');
+      const routePath =
+        entry.loc
+          .replace(new RegExp(`^${BASE_URL}(?:/(?:${nonDefaultLangs.join('|')}))?(?=/|$)`), '') || '/';
       const sourceFile = resolveSourceFileForPath(routePath);
       if (changedFileSet.has(sourceFile)) {
         candidates.add(entry.loc);

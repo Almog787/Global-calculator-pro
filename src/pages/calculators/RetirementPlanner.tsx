@@ -9,6 +9,7 @@ import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
 import { calculateRetirementPlan } from '../../lib/math/pension';
 import { sanitizeExcelRows } from '../../lib/export/excelExport';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import * as XLSX from 'xlsx';
 import { TrendingUp, FileSpreadsheet, Layers, Sparkles } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from 'chart.js';
@@ -355,9 +356,9 @@ export default function RetirementPlanner() {
       <div className="w-full max-w-5xl mx-auto space-y-8 animate-fadeIn pb-12">
         <Breadcrumbs
           items={[
-            { label: t.home || 'Home', path: `/${lang}` },
-            { label: d.catFinance, path: `/${lang}/category/finance` },
-            { label: d.title, path: `/${lang}/calculators/retirement-planner` },
+            { label: t.home || 'Home', path: localizePath('/all', lang) },
+            { label: d.catFinance, path: localizePath('/category/finance', lang) },
+            { label: d.title, path: localizePath('/calculators/retirement-planner', lang) },
           ]}
         />
 

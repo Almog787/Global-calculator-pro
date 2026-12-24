@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { localizePath } from '../lib/seo/routesMetadata';
 
 describe('SEO Schema & Graph Generator Suite', () => {
   const baseUrl = 'https://globalcalcpro.com';
@@ -20,7 +21,7 @@ describe('SEO Schema & Graph Generator Suite', () => {
   it('should build rich WebApplication schema with zero price offer', () => {
     const defaultTitle = 'Mortgage Calculator | Global Calc Pro';
     const description = 'Calculate monthly payments and amortization schedules.';
-    const finalCanonicalUrl = 'https://globalcalcpro.com/en/mortgage-calculator';
+    const finalCanonicalUrl = 'https://globalcalcpro.com/mortgage-calculator';
     const currentLang = 'en';
 
     const softwareSchema = {
@@ -33,7 +34,7 @@ describe('SEO Schema & Graph Generator Suite', () => {
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Requires HTML5.',
       isAccessibleForFree: true,
-      license: `${baseUrl}/${currentLang}/terms-of-service`,
+      license: `${baseUrl}${localizePath('/terms-of-service', currentLang)}`,
       inLanguage: currentLang,
       offers: {
         '@type': 'Offer',
@@ -45,7 +46,7 @@ describe('SEO Schema & Graph Generator Suite', () => {
     expect(softwareSchema.offers.price).toBe('0');
     expect(softwareSchema.isAccessibleForFree).toBe(true);
     expect(softwareSchema.applicationCategory).toBe('FinanceApplication');
-    expect(softwareSchema.license).toBe('https://globalcalcpro.com/en/terms-of-service');
+    expect(softwareSchema.license).toBe('https://globalcalcpro.com/terms-of-service');
   });
 
   it('should generate complete FAQPage schema when items are present', () => {
@@ -56,7 +57,7 @@ describe('SEO Schema & Graph Generator Suite', () => {
 
     const faqSchema = {
       '@type': 'FAQPage',
-      '@id': 'https://globalcalcpro.com/en/mortgage-calculator#faq',
+      '@id': 'https://globalcalcpro.com/mortgage-calculator#faq',
       mainEntity: faqItems.map(item => ({
         '@type': 'Question',
         name: item.question,
@@ -76,10 +77,11 @@ describe('SEO Schema & Graph Generator Suite', () => {
     const subPath = '/mortgage-calculator';
     const hreflangs = validLangs.map(l => ({
       lang: l,
-      url: `${baseUrl}/${l}${subPath}`
+      url: `${baseUrl}${localizePath(subPath, l)}`
     }));
 
     expect(hreflangs.length).toBe(6);
+    expect(hreflangs.find(h => h.lang === 'en')?.url).toBe('https://globalcalcpro.com/mortgage-calculator');
     expect(hreflangs.find(h => h.lang === 'he')?.url).toBe('https://globalcalcpro.com/he/mortgage-calculator');
     expect(hreflangs.find(h => h.lang === 'ar')?.url).toBe('https://globalcalcpro.com/ar/mortgage-calculator');
     expect(hreflangs.find(h => h.lang === 'ru')?.url).toBe('https://globalcalcpro.com/ru/mortgage-calculator');

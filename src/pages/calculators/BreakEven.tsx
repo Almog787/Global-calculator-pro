@@ -13,6 +13,7 @@ import FAQ from '../../components/FAQ';
 import DisclaimerNotice from '../../components/DisclaimerNotice';
 import { useCalculatorState } from '../../hooks/useCalculatorState';
 import Decimal from 'decimal.js';
+import { localizePath } from '../../lib/seo/routesMetadata';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -326,7 +327,7 @@ export default function BreakEven() {
 
       <Breadcrumbs
         items={[
-          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: `/${lang}/category/finance` },
+          { label: lang === 'he' ? 'עסקים ופיננסים' : 'Finance & Business', path: localizePath('/category/finance', lang) },
           { label: t.title },
         ]}
       />
