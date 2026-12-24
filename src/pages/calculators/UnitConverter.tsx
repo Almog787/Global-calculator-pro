@@ -16,6 +16,7 @@ import CalculatorComparison from '../../components/CalculatorComparison';
 import CalculatorBenchmarkCard from '../../components/CalculatorBenchmarkCard';
 import { buildCanonicalUrl, localizePath } from '../../lib/seo/routesMetadata';
 import { ArrowRightLeft, Sparkles } from 'lucide-react';
+import { exportUnitTableToPdf } from '../../lib/export/pdfExport';
 import {
   UNIT_CATEGORIES,
   buildConversionTable,
@@ -306,6 +307,13 @@ export default function UnitConverter() {
               calculatorTitle={t.unitConvTitle}
               calculatorPath="/unit-converter"
               onSaveHistory={handleSaveHistory}
+              onExportPdf={() =>
+                exportUnitTableToPdf({
+                  fromSymbol: fromUnit.symbol,
+                  toSymbol: toUnit.symbol,
+                  rows: tableRows,
+                })
+              }
             />
           </div>
         </div>

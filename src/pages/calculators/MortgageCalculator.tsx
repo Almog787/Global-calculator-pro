@@ -18,6 +18,7 @@ import ScenarioPresets from '../../components/ScenarioPresets';
 import ScenarioComparator, { ComparisonMetric } from '../../components/ScenarioComparator';
 import { calculateMortgage, calculateReverseMortgage, compareMortgages, generateMortgageAmortizationSchedule } from '../../lib/math/finance';
 import { exportMortgageToExcel } from '../../lib/export/excelExport';
+import { exportMortgageToPdf } from '../../lib/export/pdfExport';
 import { useRecordCalculation } from '../../hooks/useRecordCalculation';
 import { MORTGAGE_REGIMES, MortgageRegimeId, detectUserCountry } from '../../lib/regimes/mortgageRegimes';
 import PopularScenarios from '../../components/PopularScenarios';
@@ -772,6 +773,18 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
                 currencySymbol: currentRegime.currencySymbol || (lang === 'he' ? '₪' : '$'),
                 lang,
                 schedule
+              });
+            }}
+            onExportPdf={() => {
+              const schedule = generateMortgageAmortizationSchedule(activePrincipal, rate, years);
+              return exportMortgageToPdf({
+                principal: activePrincipal,
+                rate,
+                years,
+                monthlyPayment: activeMonthlyPayment,
+                totalInterest: activeTotalInterest,
+                currencyCode: currentRegime.currency || 'USD',
+                schedule,
               });
             }}
             shareMessage={

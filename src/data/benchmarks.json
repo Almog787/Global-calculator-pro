@@ -8112,5 +8112,104 @@
       "ar": "استخدم متصفح Chrome أو Edge للحصول على أفضل ترميز WebM VP9/VP8. تبقى لوحة الرسم نشطة في الخلفية عند الانتقال إلى تبويب التسجيل لالتقاطها مباشرة.",
       "ru": "Для стабильного кодирования WebM VP9/VP8 лучше использовать Chrome или Edge. Доска остаётся активной при переключении на вкладку записи, чтобы захватывать её в прямом эфире."
     }
+  },
+  "sun-moon-calculator": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Solar Panel Tilt & Daylight Duration Benchmarks by Latitude",
+      "he": "טבלת השוואת זווית פאנלים סולאריים ואורך יום לפי קו רוחב",
+      "es": "Referencia de Inclinación Solar y Horas de Luz por Latitud",
+      "fr": "Repères d’Inclinaison Solaire et Durée du Jour par Latitude",
+      "ar": "مرجع ميل الألواح الشمسية وطول النهار حسب خط العرض",
+      "ru": "Справочник угла наклона солнечных панелей и длины дня по широте"
+    },
+    "description": {
+      "en": "Typical solstice daylight spans and practical fixed solar-panel tilt guidelines across representative latitudes.",
+      "he": "טווחי שעות אור אופייניים בימי ההיפוך וזוויות הטיה קבועות מומלצות לפאנלים סולאריים בקווי רוחב נבחרים.",
+      "es": "Horas de luz en los solsticios y ángulos fijos recomendados para paneles solares según la latitud.",
+      "fr": "Durées d’ensoleillement aux solstices et inclinaisons recommandées des panneaux solaires selon la latitude.",
+      "ar": "ساعات ضوء النهار في الانقلابين وزوايا الميل الموصى بها للألواح الشمسية عند خطوط عرض مختارة.",
+      "ru": "Продолжительность светового дня в дни солнцестояний и рекомендуемый наклон панелей по широтам."
+    },
+    "directAnswer": {
+      "en": "As a baseline rule, fixed year-round solar panels perform well when tilted near the local latitude angle; summer tilt is about 15° shallower and winter tilt about 15° steeper.",
+      "he": "ככלל אצבע, זווית שנתית קבועה לפאנל סולארי קרובה לקו הרוחב המקומי; בקיץ מנמיכים בכ־15° ובחורף מגביהים בכ־15°.",
+      "es": "Como regla general, la inclinación anual fija se aproxima a la latitud local; en verano se reduce ~15° y en invierno se aumenta ~15°.",
+      "fr": "En règle générale, l’inclinaison annuelle fixe est proche de la latitude locale, moins 15° en été et plus 15° en hiver.",
+      "ar": "كقاعدة عامة، يقارب الميل السنوي الثابت للألواح خط العرض المحلي؛ ويُخفض بنحو 15° صيفاً ويُزاد 15° شتاءً.",
+      "ru": "Базовый ориентир: годовой угол наклона панелей близок к широте местности; летом около −15°, зимой +15°."
+    },
+    "headers": {
+      "en": [
+        "Latitude Band",
+        "Annual Tilt",
+        "Summer / Winter Tilt",
+        "Solstice Daylight"
+      ],
+      "he": [
+        "רצועת קו רוחב",
+        "זווית שנתית",
+        "קיץ / חורף",
+        "שעות אור בהיפוך"
+      ],
+      "es": [
+        "Banda de Latitud",
+        "Inclinación Anual",
+        "Verano / Invierno",
+        "Luz en Solsticios"
+      ],
+      "fr": [
+        "Bande de Latitude",
+        "Inclinaison Annuelle",
+        "Été / Hiver",
+        "Jour aux Solstices"
+      ],
+      "ar": [
+        "نطاق خط العرض",
+        "الميل السنوي",
+        "صيف / شتاء",
+        "ساعات النهار"
+      ],
+      "ru": [
+        "Широта",
+        "Годовой наклон",
+        "Лето / Зима",
+        "Световой день"
+      ]
+    },
+    "rows": [
+      {
+        "label": "0° – 15° (Tropical)",
+        "col1": "5° – 15°",
+        "col2": "0° / 30°",
+        "col3": "11.2h – 13.0h"
+      },
+      {
+        "label": "30° – 35° (e.g., Tel Aviv / LA)",
+        "col1": "27° – 31°",
+        "col2": "15° / 47°",
+        "col3": "10.0h – 14.3h"
+      },
+      {
+        "label": "40° – 45° (e.g., Madrid / NYC)",
+        "col1": "35° – 39°",
+        "col2": "25° / 57°",
+        "col3": "9.0h – 15.2h"
+      },
+      {
+        "label": "50° – 55° (e.g., London / Berlin)",
+        "col1": "43° – 48°",
+        "col2": "35° / 67°",
+        "col3": "7.5h – 16.8h"
+      }
+    ],
+    "expertTip": {
+      "en": "Always pair golden hour planning with local terrain and cloud cover—coastal haze or tall buildings can shorten usable photography light by 10–20 minutes.",
+      "he": "בתכנון צילום בשעת הזהב קחו בחשבון טופוגרפיה ומבנים גבוהים באופק — הם עשויים לקצר את האור השימושי ב־10 עד 20 דקות.",
+      "es": "Ten en cuenta el horizonte real y la nubosidad al planificar la hora dorada, ya que montañas o edificios acortan la luz útil.",
+      "fr": "Tenez compte du relief local et de la couverture nuageuse qui peuvent réduire la lumière utile de 10 à 20 minutes.",
+      "ar": "احرص على مراعاة التضاريس والمباني المحيطة عند التخطيط للساعة الذهبية لأنها قد تقلل وقت الإضاءة المثالية.",
+      "ru": "Учитывайте рельеф и застройку на горизонте: они могут сокращать полезное время золотого часа на 10–20 минут."
+    }
   }
 }

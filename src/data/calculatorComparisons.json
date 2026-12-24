@@ -2626,5 +2626,39 @@
         }
       }
     ]
+  },
+  "sun-moon-calculator": {
+    "currentRole": {
+      "en": "Use to compute astronomical solar timings (sunrise, sunset, golden hour), solar panel tilt angles, and lunar phase data for any date and location.",
+      "he": "מתאים לחישוב זמני שמש אסטרונומיים (זריחה, שקיעה, Golden Hour), זוויות הטיה לפאנלים סולאריים ונתוני מופעי ירח לכל מיקום ותאריך.",
+      "es": "Úsalo para calcular horarios solares astronómicos, la hora dorada, ángulos de inclinación solar y fases lunares.",
+      "fr": "À utiliser pour obtenir les horaires solaires, l’heure dorée, l’inclinaison solaire et les phases de la Lune.",
+      "ar": "استخدمه لحساب مواقيت الشمس الفلكية والساعة الذهبية وزاوية ميل الألواح الشمسية وأطوار القمر.",
+      "ru": "Используйте для расчета астрономического времени солнца, золотого часа, наклона солнечных панелей и фаз Луны."
+    },
+    "alternatives": [
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You want to count total calendar days, weeks, or business working days between two dates.",
+          "he": "ברצונכם לספור ימים קלנדריים, שבועות או ימי עסקים בין שני תאריכים.",
+          "es": "Necesitas contar días calendario o laborables entre dos fechas.",
+          "fr": "Vous souhaitez compter les jours calendaires ou ouvrés entre deux dates.",
+          "ar": "تريد حساب عدد الأيام التقويمية أو أيام العمل بين تاريخين.",
+          "ru": "Вам нужно посчитать календарные или рабочие дни между двумя датами."
+        }
+      },
+      {
+        "targetId": "unit",
+        "whenToUse": {
+          "en": "You need to convert physical units such as degrees, radians, meters, watts, or time intervals.",
+          "he": "צריכים להמיר יחידות מדידה פיזיקליות כמו מעלות, מרחק, הספק או זמן.",
+          "es": "Necesitas convertir unidades físicas como ángulos, longitud, potencia o tiempo.",
+          "fr": "Vous devez convertir des unités physiques comme les angles, distances ou puissances.",
+          "ar": "تحتاج إلى تحويل وحدات القياس الفيزيائية مثل الزوايا والمسافات والقدرة.",
+          "ru": "Нужно перевести физические единицы: углы, расстояния, мощность или время."
+        }
+      }
+    ]
   }
 }

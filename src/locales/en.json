@@ -1756,6 +1756,30 @@
           "answer": "Use Export JSON in the studio header to save your canvas elements, mind map nodes, and Markdown slides to a portable file, then import it anytime on another browser."
         }
       ]
+    },
+    "sun-moon-calculator": {
+      "guideTitle": "How Sun Position, Golden Hour & Moon Phases Are Calculated",
+      "guideDesc": "Astronomical solar and lunar timings derive from Earth’s axial tilt (~23.44°), observer latitude and longitude, and the Julian date. Solar noon occurs when the Sun crosses the local meridian, while golden hour covers the soft-light interval near sunrise and sunset.",
+      "formulaHeading": "Solar Geometry & Tilt Formulas",
+      "formulaLines": [
+        "Daylight Duration = Sunset − Sunrise (hours)",
+        "Recommended Fixed Tilt ≈ |Latitude| × 0.87 (annual guideline)",
+        "Seasonal Tilt ≈ |Latitude| − 15° (summer) | |Latitude| + 15° (winter)"
+      ],
+      "faq": [
+        {
+          "question": "What is photography golden hour?",
+          "answer": "Golden hour is the period shortly after sunrise and before sunset when the Sun sits low near the horizon (roughly below 6° altitude), producing warm, soft, directional light with long shadows."
+        },
+        {
+          "question": "How accurate are solar panel tilt recommendations?",
+          "answer": "Latitude-based tilt rules provide a strong baseline for fixed mounts, while real-world output also depends on roof pitch, azimuth direction, shading, and local weather."
+        },
+        {
+          "question": "Why can moonrise or moonset be missing on a given day?",
+          "answer": "Because the lunar day averages ~24 hours and 50 minutes, a moonrise or moonset occasionally shifts just past midnight into the adjacent calendar date."
+        }
+      ]
     }
   },
   "assistant": {

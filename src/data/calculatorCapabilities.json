@@ -3652,5 +3652,53 @@
         "Редактирует ключевые кадры Smart Zoom после записи и экспортирует WebM, SVG, PNG и JSON локально"
       ]
     }
+  },
+  "sun-moon-calculator": {
+    "bestFor": {
+      "en": "Best for photographers planning golden hour shoots, solar installers sizing panel tilt angles, and astronomers tracking lunar illumination and rise/set times.",
+      "he": "מיועד לצלמים המתכננים צילומי Golden Hour, מתקיני מערכות סולאריות לבדיקת זווית נטייה, וחובבי אסטרונומיה למעקב אחר מופעי ירח.",
+      "es": "Ideal para fotógrafos que planifican la hora dorada, instaladores solares que calculan la inclinación de paneles y observadores lunares.",
+      "fr": "Idéal pour les photographes planifiant l’heure dorée, le dimensionnement solaire et le suivi des phases lunaires.",
+      "ar": "مثالي للمصورين لتخطيط الساعة الذهبية ومهندسي الطاقة الشمسية لحساب ميل الألواح ومتابعة أطوار القمر.",
+      "ru": "Подходит для фотографов, планирующих золотой час, расчета угла наклона солнечных панелей и отслеживания фаз Луны."
+    },
+    "features": {
+      "en": [
+        "Calculates sunrise, sunset, solar noon, civil dawn, and civil dusk for any coordinates",
+        "Computes morning and evening photography golden hour windows and total daylight length",
+        "Provides solar noon altitude, azimuth, and recommended annual/winter/summer panel tilt",
+        "Shows moon illumination percentage, phase classification, and moonrise/moonset times"
+      ],
+      "he": [
+        "מחשב זריחה, שקיעה, חצות השמש ודמדומים אזרחיים לכל קואורדינטה ותאריך",
+        "מציג חלונות שעת הזהב (Golden Hour) בבוקר ובערב ואורך יום מלא",
+        "מספק גובה ואזימוט השמש בחצות וזווית נטייה מומלצת לפאנלים סולאריים",
+        "מציג אחוז הארת ירח, שלב מופע הירח וזמני זריחה ושקיעה של הירח"
+      ],
+      "es": [
+        "Calcula amanecer, atardecer, mediodía solar y crepúsculo civil para cualquier coordenada",
+        "Muestra ventanas de hora dorada matutina y vespertina y duración total de luz diurna",
+        "Ofrece altitud solar, acimut e inclinación recomendada anual, invernal y estival",
+        "Incluye iluminación lunar, fase de la Luna y horarios de salida y puesta lunar"
+      ],
+      "fr": [
+        "Calcule lever, coucher, midi solaire et crépuscule civil pour toute coordonnée",
+        "Affiche les créneaux d’heure dorée du matin et du soir et la durée totale du jour",
+        "Indique altitude, azimut solaire et inclinaison optimale des panneaux solaires",
+        "Présente le pourcentage d’illumination lunaire, la phase et les heures de lever/coucher"
+      ],
+      "ar": [
+        "يحسب الشروق والغروب والظهيرة الشمسية والشفق المدني لأي إحداثيات وتاريخ",
+        "يعرض نوافذ الساعة الذهبية صباحاً ومساءً وإجمالي ساعات ضوء النهار",
+        "يوفر ارتفاع الشمس وزاوية السمت وميل الألواح الشمسية السنوي والموسمي",
+        "يعرض نسبة إضاءة القمر والطور ومواعيد شروق القمر وغروبه"
+      ],
+      "ru": [
+        "Рассчитывает восход, закат, солнечный полдень и гражданские сумерки для любых координат",
+        "Определяет утренний и вечерний золотой час и общую продолжительность светового дня",
+        "Показывает высоту и азимут Солнца в полдень и оптимальный наклон солнечных панелей",
+        "Вычисляет освещенность Луны, фазу и время восхода и заката Луны"
+      ]
+    }
   }
 }

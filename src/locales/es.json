@@ -1706,6 +1706,26 @@
           "answer": "Hasta 4 fuentes simultáneas (pantalla, webcam y pizarra en vivo) usando diseños Focus, PiP, Split o Grid."
         }
       ]
+    },
+    "sun-moon-calculator": {
+      "guideTitle": "Cómo se calculan la posición solar, la hora dorada y las fases lunares",
+      "guideDesc": "Los horarios astronómicos del Sol y la Luna dependen de la inclinación del eje terrestre (~23,44°), las coordenadas del observador y la fecha juliana.",
+      "formulaHeading": "Fórmulas solares e inclinación de paneles",
+      "formulaLines": [
+        "Duración del día = Atardecer − Amanecer (horas)",
+        "Inclinación anual ≈ |Latitud| × 0,87",
+        "Estacional ≈ |Latitud| − 15° (verano) | |Latitud| + 15° (invierno)"
+      ],
+      "faq": [
+        {
+          "question": "¿Qué es la hora dorada en fotografía?",
+          "answer": "Es el intervalo poco después del amanecer y antes del atardecer cuando el Sol está bajo en el horizonte y ofrece una luz cálida y suave."
+        },
+        {
+          "question": "¿Por qué un día puede no mostrar salida o puesta lunar?",
+          "answer": "El día lunar dura unos 24 h 50 min, por lo que ocasionalmente el evento pasa al día calendario siguiente."
+        }
+      ]
     }
   },
   "assistant": {

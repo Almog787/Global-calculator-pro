@@ -131,6 +131,14 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     ar: { title: "حاسبة الفرق بين تاريخين وأيام العمل", description: "احسب بدقة عدد الأيام، الأشهر، السنوات وأيام العمل بين أي تاريخين." },
     ru: { title: "Калькулятор разницы дат и рабочих дней", description: "Точный подсчет количества дней, рабочих дней, недель и месяцев между двумя выбранными датами." },
   },
+  "sun-moon-calculator": {
+    en: { title: "Sun, Golden Hour & Moon Phase Calculator", description: "Calculate sunrise, sunset, photography golden hour, solar panel tilt angles, and moon phases for any location and date." },
+    he: { title: "מחשבון שעות אור, Golden Hour ומופעי ירח", description: "חשב זמני זריחה, שקיעה, שעות זהב לצלמים, זווית שמש לפאנלים סולאריים ומופעי ירח לכל מיקום ותאריך בעולם." },
+    es: { title: "Calculadora de Sol, Hora Dorada y Fase Lunar", description: "Calcula amanecer, atardecer, hora dorada, inclinación solar para paneles y fases de la luna en cualquier lugar." },
+    fr: { title: "Calculateur Soleil, Heure Dorée et Lune", description: "Calculez lever/coucher du soleil, heure dorée photo, inclinaison des panneaux solaires et phases lunaires." },
+    ar: { title: "حاسبة الشمس والساعة الذهبية وأطوار القمر", description: "احسب أوقات الشروق والغروب والساعة الذهبية للتصوير وزوايا الألواح الشمسية وأطوار القمر لأي موقع وتاريخ." },
+    ru: { title: "Калькулятор солнца, золотого часа и фаз луны", description: "Рассчитайте восход, закат, золотой час, углы наклона солнечных панелей и фазы луны для любых координат." },
+  },
   "bill-splitter": {
     en: { title: "Restaurant Bill Splitter & Tip Calculator", description: "Easily split restaurant bills, add customized tip percentages, and calculate each person's exact share." },
     he: { title: "מחשבון פיצול חשבון וטיפ במסעדה", description: "חלק חשבון מסעדה והוסף טיפ בקלות ובהוגנות לפי מספר הסועדים בלחיצת כפתור." },
@@ -677,6 +685,14 @@ export const calculators: CalculatorMeta[] = [
     description: "Calculate the exact number of days between two dates.",
     category: "lifestyle",
     tags: ["date","time","days","calendar","business days"],
+  },
+  {
+    id: "sun-moon-calculator",
+    path: "/calculators/sun-moon-calculator",
+    fallbackTitle: "Sun, Golden Hour & Moon Calculator",
+    description: "Calculate sunrise, sunset, golden hour, solar panel tilt angles, and moon phases worldwide.",
+    category: "lifestyle",
+    tags: ["sun","sunrise","sunset","golden hour","solar","moon","photography"],
   },
   {
     id: "bill-splitter",

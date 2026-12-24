@@ -478,7 +478,7 @@ function SlugCanonicalOrNotFound({ isNested = false }: { isNested?: boolean }) {
     'puzzle-worksheet-generator', 'qr-poster-studio', 'tire-size-comparator',
     'air-fryer-converter', 'ac-btu-estimator',
     'sqlite-csv-explorer', 'data-recipe-studio', 'jwt-decoder', 'hash-encoding-lab',
-    'demo-canvas-studio',
+    'demo-canvas-studio', 'sun-moon-calculator',
   ];
   if (knownDynamic.includes(clean)) {
     return <Navigate to={isNested ? `../calculators/${clean}` : `/calculators/${clean}`} replace />;

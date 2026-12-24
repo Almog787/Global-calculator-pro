@@ -1702,6 +1702,26 @@
           "answer": "Oui, jusqu’à 4 sources simultanées avec les dispositions Focus, PiP, Split et Grid."
         }
       ]
+    },
+    "sun-moon-calculator": {
+      "guideTitle": "Comment calculer le Soleil, l’heure dorée et les phases lunaires",
+      "guideDesc": "Les horaires astronomiques reposent sur l’inclinaison axiale de la Terre (~23,44°), la latitude, la longitude et la date julienne.",
+      "formulaHeading": "Formules solaires et inclinaison",
+      "formulaLines": [
+        "Durée du jour = Coucher − Lever (heures)",
+        "Inclinaison annuelle ≈ |Latitude| × 0,87",
+        "Saisonnière ≈ |Latitude| − 15° (été) | |Latitude| + 15° (hiver)"
+      ],
+      "faq": [
+        {
+          "question": "Qu’est-ce que l’heure dorée ?",
+          "answer": "C’est la période suivant le lever ou précédant le coucher du Soleil lorsque sa lumière est chaude, douce et rasante."
+        },
+        {
+          "question": "Pourquoi le lever de Lune peut-il être absent ?",
+          "answer": "La journée lunaire durant ~24 h 50 min, un lever ou coucher peut se décaler au jour calendaire voisin."
+        }
+      ]
     }
   },
   "assistant": {
