@@ -1,0 +1,172 @@
+name: "SEO: Post-Deploy Verification & Indexing"
+
+on:
+  schedule:
+    # Daily automatic batch rotation so all URLs stay within Google's 200/day quota
+    - cron: '0 6 * * *'
+  workflow_run:
+    workflows: ['Deploy static content to Pages']
+    branches: ['main', 'master']
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'SEO task to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - 'all'
+          - 'indexnow'
+          - 'sitemap-ping'
+          - 'google-indexing'
+      indexnow_mode:
+        description: 'IndexNow streaming mode'
+        required: false
+        default: 'changed'
+        type: choice
+        options:
+          - 'changed'
+          - 'recent'
+          - 'all'
+      indexing_batch_mode:
+        description: 'Google Indexing batch mode (200/day quota)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - 'auto'
+          - 'batch_1'
+          - 'batch_2'
+          - 'batch_3'
+          - 'batch_4'
+          - 'batch_5'
+          - 'all'
+      custom_sitemap_url:
+        description: 'Optional sitemap URL for health check'
+        required: false
+        default: 'https://globalcalcpro.com/sitemap.xml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'seo-post-deploy'
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    name: IndexNow Streaming (Bing/Yandex/Naver)
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'master'))
+      || (github.event_name == 'workflow_dispatch'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        && (github.event.inputs.task == 'all' || github.event.inputs.task == 'indexnow'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository (full history for changed URLs)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stream updated URLs to IndexNow
+        run: npm run indexnow
+        env:
+          INDEXNOW_MODE: ${{ github.event.inputs.indexnow_mode || 'changed' }}
+          INDEXNOW_TARGET: 'all'
+          INDEXNOW_DELAY_MS: '250'
+          INDEXNOW_RECENT_DAYS: '7'
+
+  sitemap-ping:
+    name: Live Sitemap & Robots Health Check
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'master'))
+      || (github.event_name == 'workflow_dispatch'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        && (github.event.inputs.task == 'all' || github.event.inputs.task == 'sitemap-ping'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify live sitemap and ping search engines
+        run: node scripts/ping-sitemap.js
+        env:
+          SITEMAP_URL: ${{ github.event.inputs.custom_sitemap_url || 'https://globalcalcpro.com/sitemap.xml' }}
+
+  google-indexing:
+    name: Google Indexing API Batch Rotation
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'master'))
+      || (github.event_name == 'schedule'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+      || (github.event_name == 'workflow_dispatch'
+        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        && (github.event.inputs.task == 'all' || github.event.inputs.task == 'google-indexing'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check Google Service Account Secret
+        id: check-secret
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Google Indexing API: GOOGLE_SERVICE_ACCOUNT_KEY secret is not configured."
+          fi
+
+      - name: Checkout repository
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install runtime dependencies
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --omit=dev --prefer-offline --no-audit --no-fund
+          else
+            npm install --omit=dev --no-audit --no-fund
+          fi
+
+      - name: Generate sitemap
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
+        run: node scripts/generate-sitemap.js
+
+      - name: Submit URLs to Google Indexing API
+        if: ${{ steps.check-secret.outputs.configured == 'true' }}
+        run: npm run index-site
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          INDEXING_ACTION_TYPE: 'URL_UPDATED'
+          INDEXING_BATCH_MODE: ${{ github.event.inputs.indexing_batch_mode || 'auto' }}
+          INDEXING_LANG_FILTER: 'all'

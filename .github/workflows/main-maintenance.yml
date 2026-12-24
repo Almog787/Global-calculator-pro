@@ -1,22 +1,79 @@
-name: "Main Branch: Fabric Audit & Auto-Repair PR"
+name: "Maintenance: Daily Rates & Weekly Fabric Repair"
 
 on:
   schedule:
-    # Weekly full fabric audit every Monday at 04:00 UTC
+    # Daily exchange rates snapshot refresh (05:15 UTC)
+    - cron: '15 5 * * *'
+    # Weekly full fabric audit & auto-repair PR (Monday 04:00 UTC)
     - cron: '0 4 * * 1'
   workflow_dispatch:
+    inputs:
+      task:
+        description: 'Maintenance task to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - 'all'
+          - 'exchange-rates'
+          - 'fabric-repair'
 
 permissions:
   contents: read
 
 concurrency:
-  group: 'main-fabric-repair'
+  group: 'main-maintenance'
   cancel-in-progress: false
 
 jobs:
-  audit-and-repair:
-    name: Audit Fabric, Apply Safe Fixes & Open/Update Repair PR
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+  update-exchange-rates:
+    name: Daily Exchange Rates Snapshot
+    if: >-
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      && (
+        (github.event_name == 'schedule' && github.event.schedule == '15 5 * * *')
+        || (github.event_name == 'workflow_dispatch'
+          && (github.event.inputs.task == 'all' || github.event.inputs.task == 'exchange-rates'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch daily exchange rates snapshot
+        run: node scripts/update-exchange-rates.js
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if git diff --quiet public/data/rates.json; then
+            echo "No exchange rate snapshot changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/rates.json
+          git commit -m "chore(data): update daily exchange rates snapshot [skip ci]"
+          git push
+
+  fabric-repair:
+    name: Weekly Fabric Audit & Rolling Repair PR
+    if: >-
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      && (
+        (github.event_name == 'schedule' && github.event.schedule == '0 4 * * 1')
+        || (github.event_name == 'workflow_dispatch'
+          && (github.event.inputs.task == 'all' || github.event.inputs.task == 'fabric-repair'))
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

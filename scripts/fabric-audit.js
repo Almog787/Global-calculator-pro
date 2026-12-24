@@ -129,13 +129,10 @@ function collectSourceCorpus() {
 const EXPECTED_MAIN_WORKFLOWS = new Set([
   'deploy.yml',
   'qa.yml',
+  'seo-post-deploy.yml',
+  'main-maintenance.yml',
   'e2e.yml',
-  'google-indexing.yml',
-  'indexnow.yml',
-  'sitemap-ping.yml',
   'repomix-snapshot.yml',
-  'main-fabric-repair.yml',
-  'update-exchange-rates.yml',
 ]);
 
 function checkPackageLockSync() {
