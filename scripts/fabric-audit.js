@@ -135,6 +135,7 @@ const EXPECTED_MAIN_WORKFLOWS = new Set([
   'sitemap-ping.yml',
   'repomix-snapshot.yml',
   'main-fabric-repair.yml',
+  'update-exchange-rates.yml',
 ]);
 
 function checkPackageLockSync() {

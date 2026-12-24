@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import katex from "katex";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,6 +35,27 @@ const programmaticNichePages = fs.existsSync(nichePagesPath)
   : [];
 const nichePagesBySlug = new Map(programmaticNichePages.map((p) => [p.slug, p]));
 const nichePaths = programmaticNichePages.map((p) => `/guides/${p.slug}`);
+const formulaLatexPath = path.resolve(__dirname, "../src/lib/seo/formulaLatexMap.json");
+const formulaLatexMap = fs.existsSync(formulaLatexPath)
+  ? JSON.parse(fs.readFileSync(formulaLatexPath, "utf8"))
+  : {};
+
+function renderStaticFormulaHtml(key) {
+  const tex = key ? formulaLatexMap[key] : null;
+  if (!tex) return "";
+  try {
+    const rendered = katex.renderToString(tex, {
+      displayMode: true,
+      throwOnError: false,
+      trust: false,
+      strict: "ignore",
+      output: "htmlAndMathml",
+    });
+    return `<div dir="ltr" style="margin:12px 0;padding:14px 16px;background:#1c1917;color:#6ee7b7;border:1px solid #292524;border-radius:12px;overflow-x:auto;text-align:center;">${rendered}</div>`;
+  } catch {
+    return "";
+  }
+}
 
 const localeMap = {
   en: "en_US",
@@ -882,6 +904,8 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
     benchmark?.directAnswer?.en ||
     "";
   const formulaLines = guide?.formulaLines || benchmark?.formulaBreakdown?.variables?.[lang] || benchmark?.formulaBreakdown?.variables?.en || [];
+  const matchedCalcForFormula = calculatorsList.find((c) => c.path === unlocalizedPath);
+  const staticFormulaHtml = renderStaticFormulaHtml(meta.guideKey || matchedCalcForFormula?.guideKey || matchedCalcForFormula?.id);
   const faqs = Array.isArray(resolvedFaqs) ? resolvedFaqs : [];
   const nicheHeaders = meta.nicheGuide?.headers?.[lang] || meta.nicheGuide?.headers?.en || [];
   const nicheRows = Array.isArray(meta.nicheGuide?.rows) ? meta.nicheGuide.rows : [];
@@ -1135,7 +1159,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
         ${capsHtml}
         ${benchmarkTableHtml}
         ${scenariosHtml}
-        ${guide?.guideTitle ? `<section style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px 0;">${escapeHtml(guide.guideTitle)}</h2><p style="margin:0;color:#44403c;line-height:1.65;">${escapeHtml(guide.guideDesc || "")}</p>${guide.formulaHeading ? `<h3 style="font-size:1.05rem;font-weight:700;margin:12px 0 6px 0;color:#1c1917;">${escapeHtml(guide.formulaHeading)}</h3>` : ""}${formulaLines.length > 0 ? `<ul style="margin:8px 0 0 0;padding-inline-start:20px;color:#292524;">${formulaLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+        ${guide?.guideTitle ? `<section style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;"><h2 style="font-size:1.25rem;font-weight:700;margin:0 0 8px 0;">${escapeHtml(guide.guideTitle)}</h2><p style="margin:0;color:#44403c;line-height:1.65;">${escapeHtml(guide.guideDesc || "")}</p>${guide.formulaHeading ? `<h3 style="font-size:1.05rem;font-weight:700;margin:12px 0 6px 0;color:#1c1917;">${escapeHtml(guide.formulaHeading)}</h3>` : ""}${staticFormulaHtml}${formulaLines.length > 0 ? `<ul style="margin:8px 0 0 0;padding-inline-start:20px;color:#292524;">${formulaLines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}</section>` : staticFormulaHtml ? `<section style="margin-top:20px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">${staticFormulaHtml}</section>` : ""}
         ${comparisonHtml}
         ${eeatHtml}
         ${faqHtml}

@@ -61,6 +61,21 @@ export default defineConfig({
             },
           },
           {
+            urlPattern: ({ url }) => url.pathname === '/data/rates.json',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'exchange-rates-snapshot-cache',
+              networkTimeoutSeconds: 4,
+              expiration: {
+                maxEntries: 2,
+                maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {

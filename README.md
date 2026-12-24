@@ -4,7 +4,7 @@
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://globalcalcpro.com)
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](https://globalcalcpro.com/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-294%2B%20(38%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-313%2B%20(44%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](https://globalcalcpro.com)
@@ -122,7 +122,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 294+ Vitest unit tests across 38 suites, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: 313+ Vitest unit tests across 44 suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 
@@ -211,7 +211,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Compound Interest & Wealth Planner](https://globalcalcpro.com/compound-interest)** - Forecast investment growth, monthly DCA compounding, and retirement targets.
 - **[Credit Card Payoff Calculator](https://globalcalcpro.com/calculators/credit-card-payoff)** - Calculate your exact credit card payoff timeline, total interest charges, and see how extra monthly payments can save thousands of dollars.
 - **[Daily Water Intake Calculator](https://globalcalcpro.com/calculators/water-intake)** - Free online daily water intake calculator for precise calculations.
-- **[Date Difference Calculator](https://globalcalcpro.com/calculators/date-difference)** - Free online date difference calculator for precise calculations.
+- **[Date Difference & Workdays Calculator](https://globalcalcpro.com/calculators/date-difference)** - Free online date difference & workdays calculator for precise calculations.
 - **[Debt Snowball & Avalanche Calculator](https://globalcalcpro.com/calculators/debt-snowball)** - Compare Debt Snowball (lowest balance first) and Debt Avalanche (highest APR first). See how fast you become debt-free and calculate total interest savings.
 - **[Decode JSON Web Token headers, claims, and expiration timestamps locally without uploading secrets.](https://globalcalcpro.com/calculators/jwt-decoder)** - Free online decode json web token headers, claims, and expiration timestamps locally without uploading secrets. for precise calculations.
 - **[Demo Canvas Studio Calculator](https://globalcalcpro.com/calculators/demo-canvas-studio)** - Free online demo canvas studio calculator for precise calculations.

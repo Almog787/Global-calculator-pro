@@ -1,5 +1,5 @@
 import { useUrlState } from '../../hooks/useUrlState';
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Coins, ArrowRightLeft, RefreshCw, TrendingUp, DollarSign } from 'lucide-react';
 import { useI18n } from '../../contexts/i18n';
 import ShareActions from '../../components/ShareActions';
@@ -8,6 +8,7 @@ import FAQ from '../../components/FAQ';
 import RelatedCalculators from '../../components/RelatedCalculators';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import { localizePath } from '../../lib/seo/routesMetadata';
+import { fetchExchangeRate, type RateSource } from '../../lib/exchangeRates';
 
 export interface CurrencyDetails {
   code: string;
@@ -41,30 +42,13 @@ const CURRENCY_MAP: Record<string, CurrencyDetails> = {
   MXN: { code: 'MXN', symbol: 'Mex$', flag: '🇲🇽', name: { en: 'Mexican Peso', he: 'פסו מקסיקני', es: 'Peso Mexicano', fr: 'Peso Mexicain', ar: 'بيزو مكسيكي', ru: 'Мексиканское песо' } },
   TRY: { code: 'TRY', symbol: '₺', flag: '🇹🇷', name: { en: 'Turkish Lira', he: 'לירה טורקית', es: 'Lira Turca', fr: 'Livre Turque', ar: 'ليرة تركية', ru: 'Турецкая лира' } },
   SGD: { code: 'SGD', symbol: 'S$', flag: '🇸🇬', name: { en: 'Singapore Dollar', he: 'דולר סינגפורי', es: 'Dólar de Singapur', fr: 'Dollar de Singapour', ar: 'دولار سنغافوري', ru: 'Сингапурский доллар' } },
+  BTC: { code: 'BTC', symbol: '₿', flag: '🪙', name: { en: 'Bitcoin', he: 'ביטקוין', es: 'Bitcoin', fr: 'Bitcoin', ar: 'بيتكوين', ru: 'Биткоин' } },
+  ETH: { code: 'ETH', symbol: 'Ξ', flag: '💎', name: { en: 'Ethereum', he: 'אתריום', es: 'Ethereum', fr: 'Ethereum', ar: 'إيثريوم', ru: 'Эфириум' } },
+  XAU: { code: 'XAU', symbol: 'Au', flag: '🥇', name: { en: 'Gold (oz)', he: 'זהב (אונקיה)', es: 'Oro (oz)', fr: 'Or (oz)', ar: 'ذهب (أونصة)', ru: 'Золото (унция)' } },
+  XAG: { code: 'XAG', symbol: 'Ag', flag: '🥈', name: { en: 'Silver (oz)', he: 'כסף (אונקיה)', es: 'Plata (oz)', fr: 'Argent (oz)', ar: 'فضة (أونصة)', ru: 'Серебро (унция)' } },
 };
 
 const commonCurrencies = Object.keys(CURRENCY_MAP);
-
-// Fallback rates relative to USD (1.0)
-const localFallbackRates: Record<string, number> = {
-  USD: 1.0,
-  EUR: 0.92,
-  GBP: 0.78,
-  ILS: 3.65,
-  JPY: 155.0,
-  AUD: 1.52,
-  CAD: 1.38,
-  CHF: 0.90,
-  CNY: 7.25,
-  INR: 83.5,
-  RUB: 97.0,
-  SAR: 3.75,
-  AED: 3.67,
-  BRL: 5.70,
-  MXN: 20.2,
-  TRY: 34.2,
-  SGD: 1.35,
-};
 
 function getDefaultToCurrency(lang: string): string {
   if (typeof window !== 'undefined') {
@@ -87,150 +71,160 @@ function getDefaultToCurrency(lang: string): string {
   }
 }
 
+const sourceLabels: Record<string, Record<RateSource, string>> = {
+  en: { cdn: 'Live CDN feed', 'pages-dev': 'Backup CDN feed', snapshot: 'Daily static snapshot', 'offline-fallback': 'Estimated offline rate' },
+  he: { cdn: 'עדכון יומי (CDN ראשי)', 'pages-dev': 'עדכון יומי (CDN גיבוי)', snapshot: 'צילום יומי מקומי', 'offline-fallback': 'שער משוער (אופליין)' },
+  es: { cdn: 'CDN principal en vivo', 'pages-dev': 'CDN de respaldo', snapshot: 'Instantánea diaria', 'offline-fallback': 'Tasa estimada sin conexión' },
+  fr: { cdn: 'Flux CDN principal', 'pages-dev': 'Flux CDN de secours', snapshot: 'Instantané quotidien', 'offline-fallback': 'Taux estimé hors ligne' },
+  ar: { cdn: 'تغذية CDN الرئيسية', 'pages-dev': 'تغذية CDN الاحتياطية', snapshot: 'لقطة يومية محفوظة', 'offline-fallback': 'سعر تقديري دون إنترنت' },
+  ru: { cdn: 'Основной CDN', 'pages-dev': 'Резервный CDN', snapshot: 'Ежедневный снимок', 'offline-fallback': 'Офлайн-оценка' },
+};
+
 const localDict = {
   en: {
     seoTitle: 'Real-time Currency Converter - Live Exchange Rates',
-    seoDesc: 'Live currency converter with real-time exchange rates, supporting USD, EUR, ILS, GBP, RUB, SAR and major world currencies with instant local symbol formatting.',
+    seoDesc: 'Live currency converter with daily exchange rates, supporting USD, EUR, ILS, GBP, RUB, SAR, Bitcoin, Ethereum, Gold, Silver, and major world currencies.',
     breadcrumb: 'Currency Converter',
     title: 'Real-Time Currency Converter',
-    subtitle: 'Live exchange rates with localized currency symbol formatting',
+    subtitle: 'Daily fiat, crypto, and precious metal rates with multi-tier offline fallback',
     refreshTitle: 'Refresh rates',
     refresh: 'Refresh',
     amountLabel: 'Amount to Convert',
     swapTitle: 'Swap currencies',
     resultLabel: 'Converted Result',
-    liveRateLabel: 'Live Market Exchange Rate:',
-    lastUpdatedPrefix: 'Last updated:',
+    liveRateLabel: 'Exchange Rate:',
+    lastUpdatedPrefix: 'Rate date:',
     estimatedLocal: 'Estimated local rate',
     loadingRates: 'Loading rates...',
     popularPairsTitle: 'Popular Currency Pairs',
-    q1: 'Where are the live exchange rates sourced from?',
-    a1: 'Rates are dynamically retrieved from international foreign exchange feeds and the European Central Bank (ECB), with instant fallback calculations for complete offline reliability.',
+    q1: 'Where are the exchange rates sourced from?',
+    a1: 'Rates are fetched from the open-source currency-api CDN (jsDelivr with Cloudflare Pages fallback), backed by a daily static snapshot stored with the site and an offline table.',
     q2: 'Can I use this currency converter offline?',
-    a2: 'Yes! The calculator includes local fallback exchange rates and works even without an active internet connection.',
-    q3: 'How is local currency detection applied?',
-    a3: 'The calculator automatically adapts to your active locale/language, selecting relevant default local currencies (USD $, EUR €, ILS ₪, GBP £, RUB ₽, etc.).',
+    a2: 'Yes! The site ships a daily static rates snapshot plus built-in fallback rates so conversions work even without an active internet connection.',
+    q3: 'Does it support crypto and precious metals?',
+    a3: 'Yes, alongside major world currencies you can convert Bitcoin (BTC), Ethereum (ETH), Gold (XAU), and Silver (XAG).',
   },
   he: {
     seoTitle: 'מחשבון המרת מט"ח בזמן אמת - שערי חליפין מעודכנים',
-    seoDesc: 'מחשבון המרת מטבע חוץ בזמן אמת עם שערי חליפין מעודכנים, תמיכה בכל המטבעות המובילים (דולר, אירו, שקל, פאונד, רובל, ריאל) וייצוג מקומי מדויק.',
+    seoDesc: 'מחשבון המרת מטבע חוץ, קריפטו ומתכות יקרות עם שערי חליפין יומיים (דולר, אירו, שקל, פאונד, ביטקוין, אתריום, זהב וכסף).',
     breadcrumb: 'מחשבון המרת מט"ח',
     title: 'מחשבון המרת מט"ח בזמן אמת',
-    subtitle: 'שערי חליפין מעודכנים בזמן אמת עם ייצוג מטבע מקומי',
+    subtitle: 'שערי חליפין יומיים למט״ח, קריפטו ומתכות יקרות עם גיבוי מלא לאופליין',
     refreshTitle: 'רענן שערים',
     refresh: 'רענן',
     amountLabel: 'סכום להמרה',
     swapTitle: 'החלף בין המטבעות',
     resultLabel: 'תוצאה שהתקבלה',
-    liveRateLabel: 'שער חליפין ייצוגי מעודכן:',
-    lastUpdatedPrefix: 'עודכן לאחרונה:',
+    liveRateLabel: 'שער חליפין מעודכן:',
+    lastUpdatedPrefix: 'תאריך השער:',
     estimatedLocal: 'שער מקומי משוער',
     loadingRates: 'טוען שערים...',
     popularPairsTitle: 'צמדי מטבעות נפוצים',
     q1: 'מאיפה נלקחים שערי החליפין המעודכנים?',
-    a1: 'שערי החליפין מתעדכנים בזמן אמת ממקורות פיננסיים בינלאומיים רשמיים ומהבנק המרכזי האירופי (ECB), עם גיבוי של חישוב מקומי לזמינות מלאה גם במצב אופליין.',
+    a1: 'השערים נטענים מ-currency-api הפתוח דרך CDN ראשי (jsDelivr) עם fallback אוטומטי ל-Cloudflare Pages, צילום יומי סטטי וטבלת אופליין.',
     q2: 'האם ניתן להשתמש במחשבון המט"ח ללא חיבור לאינטרנט?',
-    a2: 'כן! המערכת שומרת טבלאות המרה מקומיות ומאפשרת חישוב והמרה מלאים גם ללא גישה לרשת.',
-    q3: 'איך מחושב שער המטבע המקומי?',
-    a3: 'המחשבון מזהה את שפת הממשק ומיקום הדפדפן ומציג באופן אוטומטי את המטבע המקומי הרלוונטי (שקל ₪ בישראל, אירו € באירופה, רובל ₽, ריאל סעודי ועוד).',
+    a2: 'כן! האתר שומר צילום יומי של השערים ומאפשר המרה מלאה גם ללא חיבור פעיל לרשת.',
+    q3: 'האם יש תמיכה בקריפטו ובמתכות יקרות?',
+    a3: 'כן, בנוסף למטבעות הפיאט המרכזיים ניתן להמיר ביטקוין (BTC), אתריום (ETH), זהב (XAU) וכסף (XAG).',
   },
   es: {
     seoTitle: 'Conversor de Divisas en Tiempo Real - Tipos de Cambio',
-    seoDesc: 'Conversor de monedas en tiempo real compatible con USD, EUR, ILS, GBP, RUB, SAR y las principales divisas mundiales.',
+    seoDesc: 'Conversor de monedas, criptomonedas y metales preciosos en tiempo real con respaldo diario sin conexión.',
     breadcrumb: 'Conversor de Divisas',
     title: 'Conversor de Divisas en Tiempo Real',
-    subtitle: 'Tipos de cambio actualizados con formato local de moneda',
+    subtitle: 'Tipos diarios para fiat, cripto y metales con respaldo fuera de línea',
     refreshTitle: 'Actualizar tasas',
     refresh: 'Actualizar',
     amountLabel: 'Cantidad a Convertir',
     swapTitle: 'Intercambiar divisas',
     resultLabel: 'Resultado Convertido',
-    liveRateLabel: 'Tipo de Cambio de Mercado:',
-    lastUpdatedPrefix: 'Última actualización:',
+    liveRateLabel: 'Tipo de Cambio:',
+    lastUpdatedPrefix: 'Fecha del tipo:',
     estimatedLocal: 'Tasa local estimada',
     loadingRates: 'Cargando tasas...',
     popularPairsTitle: 'Pares de Divisas Populares',
-    q1: '¿De dónde provienen los tipos de cambio en vivo?',
-    a1: 'Las tasas se obtienen de fuentes cambiarias internacionales y del Banco Central Europeo (BCE), con respaldo local sin conexión.',
+    q1: '¿De dónde provienen los tipos de cambio?',
+    a1: 'Las tasas provienen de currency-api a través de jsDelivr con respaldo en Cloudflare Pages y una instantánea diaria estática.',
     q2: '¿Puedo usar este conversor sin conexión a internet?',
-    a2: 'Sí, la herramienta incluye tablas de referencia locales para seguir calculando incluso sin conexión.',
-    q3: '¿Cómo se selecciona la moneda predeterminada?',
-    a3: 'El conversor detecta automáticamente el idioma activo para sugerir las divisas más habituales.',
+    a2: 'Sí, la herramienta incluye una instantánea diaria local para seguir calculando incluso sin conexión.',
+    q3: '¿Admite criptomonedas y metales preciosos?',
+    a3: 'Sí, incluye Bitcoin (BTC), Ethereum (ETH), Oro (XAU) y Plata (XAG).',
   },
   fr: {
     seoTitle: 'Convertisseur de Devises en Temps Réel - Taux de Change',
-    seoDesc: 'Convertisseur de devises en direct prenant en charge USD, EUR, ILS, GBP, RUB, SAR et les principales monnaies mondiales.',
+    seoDesc: 'Convertisseur de devises, cryptomonnaies et métaux précieux avec instantané quotidien hors ligne.',
     breadcrumb: 'Convertisseur de Devises',
     title: 'Convertisseur de Devises en Temps Réel',
-    subtitle: 'Taux de change actualisés avec formatage local',
+    subtitle: 'Taux quotidiens pour devises, crypto et métaux avec repli hors ligne',
     refreshTitle: 'Actualiser les taux',
     refresh: 'Actualiser',
     amountLabel: 'Montant à Convertir',
     swapTitle: 'Inverser les devises',
     resultLabel: 'Montant Converti',
-    liveRateLabel: 'Taux de Change du Marché :',
-    lastUpdatedPrefix: 'Dernière mise à jour :',
+    liveRateLabel: 'Taux de Change :',
+    lastUpdatedPrefix: 'Date du taux :',
     estimatedLocal: 'Taux local estimé',
     loadingRates: 'Chargement des taux...',
     popularPairsTitle: 'Paires de Devises Populaires',
     q1: 'D\'où proviennent les taux de change ?',
-    a1: 'Les taux sont récupérés depuis des flux financiers internationaux et la Banque Centrale Européenne (BCE), avec repli hors ligne.',
+    a1: 'Les taux proviennent de currency-api via jsDelivr avec repli automatique Cloudflare Pages et un instantané quotidien statique.',
     q2: 'Puis-je utiliser ce convertisseur hors ligne ?',
-    a2: 'Oui, des taux de référence locaux garantissent le bon fonctionnement même sans connexion.',
-    q3: 'Comment la devise par défaut est-elle choisie ?',
-    a3: 'La langue active et le fuseau horaire orientent automatiquement la sélection des devises.',
+    a2: 'Oui, un instantané quotidien et des taux de secours garantissent le fonctionnement hors ligne.',
+    q3: 'Supporte-t-il les cryptomonnaies et les métaux ?',
+    a3: 'Oui, Bitcoin (BTC), Ethereum (ETH), Or (XAU) et Argent (XAG) sont inclus.',
   },
   ar: {
     seoTitle: 'محول العملات المباشر - أسعار الصرف اليومية',
-    seoDesc: 'محول عملات فوري يدعم الدولار واليورو والشيكل والريال السعودي والدرهم والجنيه الإسترليني وأبرز العملات العالمية.',
+    seoDesc: 'محول عملات فوري يدعم العملات العالمية والرقمية والمعادن الثمينة مع نسخة يومية محلية.',
     breadcrumb: 'محول العملات',
     title: 'محول العملات بالوقت الفعلي',
-    subtitle: 'أسعار صرف محدثة مع تنسيق محلي للرموز المالية',
+    subtitle: 'أسعار صرف يومية للعملات والكريبتو والمعادن مع دعم عدم الاتصال',
     refreshTitle: 'تحديث الأسعار',
     refresh: 'تحديث',
     amountLabel: 'المبلغ المراد تحويله',
     swapTitle: 'تبديل العملات',
     resultLabel: 'النتيجة المحولة',
-    liveRateLabel: 'سعر الصرف الفعلي:',
-    lastUpdatedPrefix: 'آخر تحديث:',
+    liveRateLabel: 'سعر الصرف:',
+    lastUpdatedPrefix: 'تاريخ السعر:',
     estimatedLocal: 'سعر محلي تقديري',
     loadingRates: 'جاري تحميل الأسعار...',
     popularPairsTitle: 'أزواج العملات الشائعة',
-    q1: 'من أين يتم جلب أسعار الصرف المباشرة؟',
-    a1: 'يتم جلب الأسعار من مزودي بيانات الصرف الأجنبي العالميين والبنك المركزي الأوروبي مع توفر جدول احتياطي محلي للعمل دون إنترنت.',
+    q1: 'من أين يتم جلب أسعار الصرف؟',
+    a1: 'من currency-api المفتوح عبر jsDelivr مع بديل Cloudflare Pages ونسخة يومية ثابتة.',
     q2: 'هل يمكنني استخدام محول العملات بدون اتصال بالإنترنت؟',
-    a2: 'نعم، يوفر المحول أسعاراً محلية احتياطية تضمن عمل الحسابات في وضع عدم الاتصال.',
-    q3: 'كيف يتم اختيار العملة الافتراضية؟',
-    a3: 'يتكيف المحول تلقائياً مع لغة الواجهة والمنطقة لعرض العملة المناسبة.',
+    a2: 'نعم، تتوفر نسخة يومية ثابتة وجدول احتياطي للعمل دون إنترنت.',
+    q3: 'هل يدعم العملات الرقمية والمعادن الثمينة؟',
+    a3: 'نعم، يدعم بيتكوين (BTC) وإيثريوم (ETH) والذهب (XAU) والفضة (XAG).',
   },
   ru: {
     seoTitle: 'Конвертер валют онлайн - Актуальные курсы обмена',
-    seoDesc: 'Онлайн-конвертер валют с актуальными курсами обмена для USD, EUR, RUB, ILS, GBP, SAR и других мировых валют.',
+    seoDesc: 'Онлайн-конвертер фиатных валют, криптовалют и драгоценных металлов с ежедневным снимком курсов.',
     breadcrumb: 'Конвертер валют',
     title: 'Конвертер валют в реальном времени',
-    subtitle: 'Актуальные обменные курсы с локальным форматированием',
+    subtitle: 'Ежедневные курсы валют, крипто и металлов с офлайн-резервом',
     refreshTitle: 'Обновить курсы',
     refresh: 'Обновить',
     amountLabel: 'Сумма для конвертации',
     swapTitle: 'Поменять валюты местами',
     resultLabel: 'Результат конвертации',
-    liveRateLabel: 'Текущий рыночный курс:',
-    lastUpdatedPrefix: 'Последнее обновление:',
+    liveRateLabel: 'Курс обмена:',
+    lastUpdatedPrefix: 'Дата курса:',
     estimatedLocal: 'Оценочный локальный курс',
     loadingRates: 'Загрузка курсов...',
     popularPairsTitle: 'Популярные валютные пары',
-    q1: 'Откуда берутся актуальные курсы валют?',
-    a1: 'Курсы загружаются из международных финансовых лент и Европейского центрального банка (ЕЦБ) с резервной локальной таблицей.',
+    q1: 'Откуда берутся курсы валют?',
+    a1: 'Курсы загружаются из открытого currency-api (jsDelivr с резервом Cloudflare Pages) и ежедневного статического снимка.',
     q2: 'Работает ли конвертер без интернета?',
-    a2: 'Да, встроенная резервная таблица позволяет выполнять расчеты даже в офлайн-режиме.',
-    q3: 'Как определяется валюта по умолчанию?',
-    a3: 'Калькулятор автоматически подбирает подходящую валюту в зависимости от выбранного языка интерфейса.',
+    a2: 'Да, встроенный ежедневный снимок и резервная таблица позволяют выполнять расчёты офлайн.',
+    q3: 'Поддерживаются ли криптовалюты и металлы?',
+    a3: 'Да: доступны Bitcoin (BTC), Ethereum (ETH), золото (XAU) и серебро (XAG).',
   },
 };
 
 export default function CurrencyConverter() {
   const { lang, t } = useI18n();
   const lt = localDict[lang as keyof typeof localDict] || localDict.en;
+  const activeSourceLabels = sourceLabels[lang] || sourceLabels.en;
   const defaultTo = getDefaultToCurrency(lang);
 
   const [amount, setAmount] = useUrlState<number>('amount', 100);
@@ -239,59 +233,24 @@ export default function CurrencyConverter() {
 
   const [exchangeRate, setExchangeRate] = useState<number | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('');
+  const [rateSource, setRateSource] = useState<RateSource>('cdn');
   const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
 
-  const fetchRate = async () => {
-    if (fromCurrency === toCurrency) {
-      setExchangeRate(1);
-      setLastUpdated(new Date().toISOString().split('T')[0]);
-      return;
-    }
-
+  const loadRate = useCallback(async (forceRefresh: boolean = false) => {
     setLoading(true);
-    setError(null);
     try {
-      // 1. Primary CORS-friendly feed (covers USD, EUR, ILS, RUB, SAR, AED, etc.)
-      const altRes = await fetch(`https://open.er-api.com/v6/latest/${fromCurrency}`);
-      if (altRes.ok) {
-        const altData = await altRes.json();
-        if (altData && altData.rates && altData.rates[toCurrency]) {
-          setExchangeRate(altData.rates[toCurrency]);
-          setLastUpdated(altData.time_last_update_utc ? new Date(altData.time_last_update_utc).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]);
-          setLoading(false);
-          return;
-        }
-      }
-
-      // 2. Fallback to Frankfurter v1 API (CORS-enabled)
-      const response = await fetch(`https://api.frankfurter.dev/v1/latest?base=${fromCurrency}&symbols=${toCurrency}`);
-      if (response.ok) {
-        const data = await response.json();
-        if (data && data.rates && data.rates[toCurrency]) {
-          setExchangeRate(data.rates[toCurrency]);
-          setLastUpdated(data.date);
-          setLoading(false);
-          return;
-        }
-      }
-
-      throw new Error('APIs unavailable');
-    } catch {
-      // 3. Fallback to updated in-memory table
-      const fromBase = localFallbackRates[fromCurrency] || 1;
-      const toBase = localFallbackRates[toCurrency] || 1;
-      const fallbackRate = toBase / fromBase;
-      setExchangeRate(Math.round(fallbackRate * 10000) / 10000);
-      setLastUpdated(lt.estimatedLocal);
+      const result = await fetchExchangeRate(fromCurrency, toCurrency, { forceRefresh });
+      setExchangeRate(result.rate);
+      setRateSource(result.source);
+      setLastUpdated(result.date || lt.estimatedLocal);
     } finally {
       setLoading(false);
     }
-  };
+  }, [fromCurrency, toCurrency, lt.estimatedLocal]);
 
   useEffect(() => {
-    fetchRate();
-  }, [fromCurrency, toCurrency, lang]);
+    loadRate(false);
+  }, [loadRate]);
 
   const handleSwap = () => {
     setFromCurrency(toCurrency);
@@ -305,9 +264,10 @@ export default function CurrencyConverter() {
 
   const formatNumber = (num: number, digits: number = 2) => {
     const locale = lang === 'he' ? 'he-IL' : lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : lang === 'ar' ? 'ar-SA' : lang === 'ru' ? 'ru-RU' : 'en-US';
+    const effectiveDigits = num > 0 && num < 0.01 ? 6 : digits;
     return num.toLocaleString(locale, {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits,
+      minimumFractionDigits: Math.min(2, effectiveDigits),
+      maximumFractionDigits: effectiveDigits,
     });
   };
 
@@ -315,9 +275,9 @@ export default function CurrencyConverter() {
     { from: 'USD', to: 'ILS' },
     { from: 'EUR', to: 'ILS' },
     { from: 'USD', to: 'EUR' },
+    { from: 'BTC', to: 'USD' },
+    { from: 'XAU', to: 'USD' },
     { from: 'GBP', to: 'USD' },
-    { from: 'USD', to: 'SAR' },
-    { from: 'USD', to: 'RUB' },
   ];
 
   return (
@@ -326,7 +286,7 @@ export default function CurrencyConverter() {
         title={lt.seoTitle}
         description={lt.seoDesc}
         canonicalUrl="/calculators/currency-converter"
-        keywords={['currency converter', 'exchange rates', 'מחשבון המרת מטח', 'שערי חליפין', 'דולר לשקל', 'אירו לשקל', 'forex converter']}
+        keywords={['currency converter', 'exchange rates', 'bitcoin converter', 'gold price', 'מחשבון המרת מטח', 'שערי חליפין', 'דולר לשקל', 'אירו לשקל']}
       />
 
       <Breadcrumbs
@@ -353,9 +313,10 @@ export default function CurrencyConverter() {
             </div>
           </div>
           <button
-            onClick={fetchRate}
+            type="button"
+            onClick={() => loadRate(true)}
             disabled={loading}
-            className="flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-xl text-xs font-semibold transition-all border border-border-subtle"
+            className="flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-xl text-xs font-semibold transition-all border border-border-subtle cursor-pointer"
             title={lt.refreshTitle}
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -379,6 +340,7 @@ export default function CurrencyConverter() {
                 onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))}
                 className="w-full bg-transparent text-2xl font-bold text-on-surface focus:outline-none"
                 placeholder="100"
+                dir="ltr"
               />
               <select
                 value={fromCurrency}
@@ -404,8 +366,9 @@ export default function CurrencyConverter() {
           {/* Swap Button */}
           <div className="flex justify-center">
             <button
+              type="button"
               onClick={handleSwap}
-              className="p-4 bg-primary hover:bg-primary/90 text-on-primary rounded-full transition-all shadow-md hover:scale-105 active:scale-95"
+              className="p-4 bg-primary hover:bg-primary/90 text-on-primary rounded-full transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
               title={lt.swapTitle}
             >
               <ArrowRightLeft className="w-5 h-5" />
@@ -446,9 +409,7 @@ export default function CurrencyConverter() {
 
         {/* Live Rate Summary Box */}
         <div className="bg-surface-container-low rounded-2xl p-6 border border-border-subtle text-center space-y-2">
-          {error ? (
-            <p className="text-error font-medium">{error}</p>
-          ) : exchangeRate !== null ? (
+          {exchangeRate !== null ? (
             <>
               <div className="flex items-center justify-center gap-2 text-sm text-on-surface-variant font-medium">
                 <TrendingUp className="w-4 h-4 text-primary" />
@@ -457,8 +418,8 @@ export default function CurrencyConverter() {
               <div className="text-3xl font-extrabold text-primary tracking-tight" dir="ltr">
                 1 {fromCurrency} ({fromInfo.symbol}) = {formatNumber(exchangeRate, 4)} {toCurrency} ({toInfo.symbol})
               </div>
-              <div className="text-xs text-on-surface-variant/70">
-                {lt.lastUpdatedPrefix} {lastUpdated}
+              <div className="text-xs text-on-surface-variant/80">
+                {lt.lastUpdatedPrefix} <span dir="ltr">{lastUpdated}</span> · {activeSourceLabels[rateSource]}
               </div>
             </>
           ) : (
@@ -481,11 +442,12 @@ export default function CurrencyConverter() {
             return (
               <button
                 key={`${pair.from}-${pair.to}`}
+                type="button"
                 onClick={() => {
                   setFromCurrency(pair.from);
                   setToCurrency(pair.to);
                 }}
-                className={`p-3 rounded-2xl border text-center transition-all ${
+                className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                   isActive
                     ? 'bg-primary text-on-primary border-primary shadow-sm font-bold'
                     : 'bg-surface-container-low hover:bg-surface-container-high border-border-subtle text-on-surface font-semibold'
@@ -513,4 +475,3 @@ export default function CurrencyConverter() {
     </div>
   );
 }
-

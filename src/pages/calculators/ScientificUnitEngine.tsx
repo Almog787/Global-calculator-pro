@@ -10,6 +10,7 @@ import {
   UnitCategory,
 } from '../../lib/math/scientificUnits';
 import { Atom, Gauge, Zap, HardDrive, Compass, Thermometer, Binary, ArrowRightLeft, Sparkles } from 'lucide-react';
+import MathExpressionLab from '../../components/MathExpressionLab';
 
 const localDict = {
   en: {
@@ -434,6 +435,9 @@ export default function ScientificUnitEngine() {
           </table>
         </div>
       </div>
+
+      {/* Lazy-Loaded Symbolic Math & Function Plot Lab */}
+      <MathExpressionLab />
 
       {/* FAQ Accordion */}
       <FAQ

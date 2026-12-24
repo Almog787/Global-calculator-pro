@@ -1,0 +1,19 @@
+{
+  "mortgage": "M = P \\cdot \\frac{r(1+r)^{n}}{(1+r)^{n}-1}",
+  "compound": "FV = P\\left(1 + \\frac{r}{n}\\right)^{nt} + PMT \\cdot \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}}",
+  "bmi": "\\text{BMI} = \\frac{W_{\\text{kg}}}{H_{\\text{m}}^{2}}",
+  "pregnancy": "\\text{EDD} = \\text{LMP} + 280\\text{ days} + (C - 28)",
+  "household-budget": "B = I - (H + G + U + T + S)",
+  "auto-loan": "M = \\frac{P \\cdot r}{1 - (1 + r)^{-n}}",
+  "credit-card-payoff": "n = -\\frac{\\ln\\left(1 - \\frac{B \\cdot r}{P}\\right)}{\\ln(1 + r)}",
+  "retirement-planner": "FV = P(1 + r)^{t} + C \\cdot \\frac{(1 + r)^{t} - 1}{r}",
+  "roi": "\\text{ROI} = \\frac{\\text{Gain} - \\text{Cost}}{\\text{Cost}} \\times 100\\%",
+  "margin": "\\text{Margin} = \\frac{P - C}{P} \\times 100\\%",
+  "break-even": "Q_{\\text{BE}} = \\frac{F}{P - V}",
+  "percentage": "\\Delta\\% = \\frac{V_{2} - V_{1}}{V_{1}} \\times 100\\%",
+  "vat": "P_{\\text{gross}} = P_{\\text{net}} \\cdot (1 + r_{\\text{VAT}})",
+  "quadratic": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}",
+  "z-score": "z = \\frac{x - \\mu}{\\sigma}",
+  "bmr": "\\text{BMR} = 10W + 6.25H - 5A + s",
+  "unit": "y = x \\cdot k + c"
+}

@@ -9,6 +9,8 @@ import CalculatorComparison from './CalculatorComparison';
 import { GuideOverrideContext } from '../contexts/SeoOverrideContext';
 import { resolveGuideKey } from '../lib/seo/calculatorFallbackGuide';
 import { localizePath } from '../lib/seo/routesMetadata';
+import FormulaBlock from './FormulaBlock';
+import formulaLatexMap from '../lib/seo/formulaLatexMap.json';
 
 interface CalculatorGuideProps {
   guideKey: string;
@@ -323,10 +325,11 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
             {formulaName || labels.formula}
           </h3>
 
-          {formulaFormula && (
-            <div className="bg-stone-900 text-emerald-400 p-4 sm:p-5 rounded-xl font-mono text-sm sm:text-base tracking-wide overflow-x-auto shadow-inner border border-stone-800" dir="ltr">
-              {formulaFormula}
-            </div>
+          {(formulaFormula || formulaLatexMap[guideKey as keyof typeof formulaLatexMap]) && (
+            <FormulaBlock
+              tex={formulaLatexMap[guideKey as keyof typeof formulaLatexMap] || (matchedCalc ? formulaLatexMap[matchedCalc.id as keyof typeof formulaLatexMap] : undefined)}
+              fallbackText={formulaFormula}
+            />
           )}
 
           {formulaVars.length > 0 && (

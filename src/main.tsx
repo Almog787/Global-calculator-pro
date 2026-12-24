@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.tsx';
 import { I18nProvider } from './contexts/i18n';
 import { HistoryProvider } from './contexts/HistoryContext';
+import 'katex/dist/katex.min.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(

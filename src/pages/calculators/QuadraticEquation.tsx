@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import InteractivePlot from '../../components/InteractivePlot';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
@@ -557,6 +558,17 @@ export default function QuadraticEquation() {
           </div>
         </div>
       </div>
+
+      {/* Interactive Zoom/Pan Graph & Real-Time Derivative (function-plot) */}
+      {solution && (
+        <InteractivePlot
+          expression={`${solution.a}*x^2 + (${solution.b})*x + (${solution.c})`}
+          derivativeExpression={`${2 * solution.a}*x + (${solution.b})`}
+          xDomain={[Math.floor(solution.vertex.x - 6), Math.ceil(solution.vertex.x + 6)]}
+          height={290}
+          title={dict.graphTitle}
+        />
+      )}
 
       {/* SEO FAQs */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200">
