@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link as LinkIcon, Check, Clock, ChevronDown, Code, Printer, Share2, FileSpreadsheet, FileDown } from 'lucide-react';
 import { useI18n } from '../contexts/i18n';
 import EmbedModal from './EmbedModal';
-import ContextualActionCard from './ContextualActionCard';
 import { trackPdfExport, trackShareScenarioCopy } from '../lib/analytics';
 
 interface ShareActionsProps {
@@ -243,8 +242,6 @@ export default function ShareActions({
           </div>
         )}
       </div>
-
-      <ContextualActionCard calculatorPath={calculatorPath} />
 
       <EmbedModal
         isOpen={isEmbedModalOpen}

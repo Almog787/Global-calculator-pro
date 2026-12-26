@@ -29,6 +29,7 @@ import SkeletonLoader from './components/SkeletonLoader';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import ClickSpark from './components/ClickSpark';
+import ContextualActionCard from './components/ContextualActionCard';
 import { getCanonicalRedirect } from './utils/legacyRedirects';
 import { getLangFromPath, localizePath, stripLangPrefix } from './lib/seo/routesMetadata';
 import { trackPageView, trackLanguageChange } from './lib/analytics';
@@ -381,6 +382,7 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          {!isEmbed && <ContextualActionCard calculatorPath={location.pathname} />}
         </main>
 
         {!isEmbed && <Footer />}
@@ -393,7 +395,7 @@ function App() {
             <a
               href={`https://globalcalcpro.com${location.pathname}`}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="text-secondary hover:underline flex items-center gap-1 font-bold"
             >
               <span>{lang === 'he' ? 'פתח במחשבון המלא' : lang === 'es' ? 'Calculadora completa' : lang === 'fr' ? 'Calculatrice complète' : lang === 'ar' ? 'الآلة الحاسبة الكاملة' : lang === 'ru' ? 'Открыть полный калькулятор' : 'Full Calculator'}</span>

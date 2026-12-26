@@ -4,7 +4,7 @@
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://globalcalcpro.com)
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](https://globalcalcpro.com/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-329%2B%20(49%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-330%2B%20(49%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](https://globalcalcpro.com)
@@ -122,7 +122,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 329+ Vitest unit tests across 49 suites, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: 330+ Vitest unit tests across 49 suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 

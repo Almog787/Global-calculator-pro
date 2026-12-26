@@ -44,7 +44,7 @@ import {
   getShadowCss,
   EmbedOptions
 } from '../lib/widgets/widgetsConfig';
-import { trackWidgetInteraction } from '../lib/analytics';
+import { trackWidgetCopyEmbed, trackWidgetInteraction } from '../lib/analytics';
 
 const WIDGET_CATEGORY_LABELS: Record<string, Record<'en' | 'he' | 'es' | 'fr' | 'ar' | 'ru', string>> = {
   'Finance / Real Estate': { en: 'Finance & Real Estate', he: 'פיננסים ונדל״ן', es: 'Finanzas e Inmobiliaria', fr: 'Finances & Immobilier', ar: 'المالية والعقارات', ru: 'Финансы и недвижимость' },
@@ -303,6 +303,7 @@ export default function WidgetsHub() {
   const copyToClipboard = (text: string, formatId: string) => {
     navigator.clipboard.writeText(text);
     trackWidgetInteraction('copy_code', selectedWidget.slug, formatId, theme);
+    trackWidgetCopyEmbed(selectedWidget.slug, formatId, lang, includeBacklink);
     setCopiedTab(formatId);
     setTimeout(() => setCopiedTab(null), 2500);
   };

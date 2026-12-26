@@ -1,6 +1,5 @@
-import { FormEvent } from 'react';
+import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useUrlState } from '../hooks/useUrlState';
 import SEO from '../components/SEO';
 import { useI18n } from '../contexts/i18n';
 import { buildCanonicalUrl, localizePath } from '../lib/seo/routesMetadata';
@@ -8,11 +7,11 @@ import { trackFormSubmission } from '../lib/analytics';
 
 export default function ContactUs() {
   const { t, lang } = useI18n();
-  const [fullName, setFullName] = useUrlState('fullName', '');
-  const [email, setEmail] = useUrlState('email', '');
-  const [subject, setSubject] = useUrlState('subject', '');
-  const [message, setMessage] = useUrlState('message', '');
-  const [isSubmitted, setIsSubmitted] = useUrlState('isSubmitted', false);
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();

@@ -636,43 +636,216 @@ export default function AllCalculators() {
       {/* Language-Focused Tier 1 Topical Authority Clusters (Crawlable internal links, separate Finance vs Pro/Dev clusters) */}
       {activeCategory === "all" && !activeHub && (() => {
         const clusters = getTier1ClustersForLang(lang);
-        const clusterLabels: Record<FocusClusterKey, { title: string; subtitle: string; badge: string }> = {
-          mortgageRealEstate: {
-            title: 'משכנתאות ונדל"ן בישראל',
-            subtitle: 'חישובי החזר, מס רכישה/שבח, מחזור וקנייה מול שכירות',
-            badge: 'מוקד מרכזי · 2026',
+        const clusterUiCopy: Record<string, {
+          ariaLabel: string;
+          embedsNote: string;
+          widgetsLink: string;
+          labels: Record<FocusClusterKey, { title: string; subtitle: string; badge: string }>;
+        }> = {
+          he: {
+            ariaLabel: 'אשכולות ליבה מובילים',
+            embedsNote: 'הטמעות חינמיות בצד הלקוח',
+            widgetsLink: 'ספריית הווידג׳טים',
+            labels: {
+              mortgageRealEstate: {
+                title: 'משכנתאות ונדל"ן בישראל',
+                subtitle: 'חישובי החזר, מס רכישה/שבח, מחזור וקנייה מול שכירות',
+                badge: 'מוקד מרכזי · 2026',
+              },
+              salaryEquityTax: {
+                title: 'שכר, מסים, פיצויים ואופציות',
+                subtitle: 'נטו משכר, עלות מעסיק, פיצויי פיטורים, RSU ורווחי הון',
+                badge: 'מותאם לישראל',
+              },
+              businessVatCar: {
+                title: 'עסקים, מע"מ ועלות רכב',
+                subtitle: 'מע"מ עולמי ואירופי, הכנסת עצמאי ו-TCO לרכב',
+                badge: 'עסקים וצרכנות',
+              },
+              financeVat: {
+                title: 'פיננסים, השקעות ומע"מ אירופי',
+                subtitle: 'שיעורי מע"מ ב-27 מדינות האיחוד, NPV/IRR/XIRR ותשואה',
+                badge: 'אשכול פיננסים',
+              },
+              proDevTools: {
+                title: 'כלי פיתוח ודיזיין מתקדמים',
+                subtitle: 'ניגודיות OKLCH/WCAG/APCA, SQLite WASM ושלטי QR',
+                badge: 'אשכול כלים',
+              },
+            },
           },
-          salaryEquityTax: {
-            title: 'שכר, מסים, פיצויים ואופציות',
-            subtitle: 'נטו משכר, עלות מעסיק, פיצויי פיטורים, RSU ורווחי הון',
-            badge: 'מותאם לישראל',
+          en: {
+            ariaLabel: 'Core Topical Clusters',
+            embedsNote: 'Free client-side embeds',
+            widgetsLink: 'Widgets Hub',
+            labels: {
+              mortgageRealEstate: {
+                title: 'Mortgages & Real Estate',
+                subtitle: 'Repayment, affordability, rent vs buy, refinance & tax',
+                badge: 'Core · 2026',
+              },
+              salaryEquityTax: {
+                title: 'Salary, Tax & Equity',
+                subtitle: 'Net pay, employer cost, severance, RSU & capital gains',
+                badge: 'Tax Suite',
+              },
+              businessVatCar: {
+                title: 'Business, VAT & Vehicles',
+                subtitle: 'Global & EU VAT, freelance net income & car TCO',
+                badge: 'Business',
+              },
+              financeVat: {
+                title: 'Finance, Investments & EU VAT',
+                subtitle: 'EU-27 VAT rates, NPV/IRR/XIRR metrics, compounding & ROI',
+                badge: 'Finance Cluster',
+              },
+              proDevTools: {
+                title: 'Pro & Developer Utilities',
+                subtitle: 'OKLCH/WCAG/APCA color lab, SQLite WASM, QR posters & scientific tools',
+                badge: 'Tools Cluster',
+              },
+            },
           },
-          businessVatCar: {
-            title: 'עסקים, מע"מ ועלות רכב',
-            subtitle: 'מע"מ עולמי ואירופי, הכנסת עצמאי ו-TCO לרכב',
-            badge: 'עסקים וצרכנות',
+          es: {
+            ariaLabel: 'Grupos Temáticos Principales',
+            embedsNote: 'Widgets gratuitos en el navegador',
+            widgetsLink: 'Centro de Widgets',
+            labels: {
+              mortgageRealEstate: {
+                title: 'Hipotecas e Inmobiliaria',
+                subtitle: 'Cuotas, alquiler vs compra, refinanciación e impuestos',
+                badge: 'Clave · 2026',
+              },
+              salaryEquityTax: {
+                title: 'Salario, Impuestos y Equidad',
+                subtitle: 'Sueldo neto, indemnización, RSU y plusvalías',
+                badge: 'Fiscal',
+              },
+              businessVatCar: {
+                title: 'Negocios, IVA y Vehículos',
+                subtitle: 'IVA europeo, ingresos autónomos y coste TCO',
+                badge: 'Negocios',
+              },
+              financeVat: {
+                title: 'Finanzas, Inversiones e IVA UE',
+                subtitle: 'Tipos de IVA UE-27, VAN/TIR/XIRR, interés compuesto y ROI',
+                badge: 'Finanzas',
+              },
+              proDevTools: {
+                title: 'Herramientas Pro y Desarrollo',
+                subtitle: 'Laboratorio OKLCH/WCAG/APCA, SQLite WASM y carteles QR',
+                badge: 'Herramientas',
+              },
+            },
           },
-          financeVat: {
-            title: 'Finance, Investments & EU VAT',
-            subtitle: 'EU-27 VAT rates, NPV/IRR/XIRR metrics, compounding & ROI',
-            badge: 'Finance Cluster',
+          fr: {
+            ariaLabel: 'Pôles Thématiques Principaux',
+            embedsNote: 'Widgets gratuits côté client',
+            widgetsLink: 'Centre des Widgets',
+            labels: {
+              mortgageRealEstate: {
+                title: 'Hypothèques et Immobilier',
+                subtitle: 'Mensualités, louer vs acheter, refinancement et fiscalité',
+                badge: 'Clé · 2026',
+              },
+              salaryEquityTax: {
+                title: 'Salaire, Fiscalité et Équité',
+                subtitle: 'Salaire net, indemnités, RSU et plus-values',
+                badge: 'Fiscalité',
+              },
+              businessVatCar: {
+                title: 'Entreprise, TVA et Véhicules',
+                subtitle: 'TVA européenne, indépendant et coût TCO',
+                badge: 'Business',
+              },
+              financeVat: {
+                title: 'Finance, Investissement et TVA UE',
+                subtitle: 'Taux TVA UE-27, VAN/TRI/XIRR, intérêts composés et ROI',
+                badge: 'Pôle Finance',
+              },
+              proDevTools: {
+                title: 'Outils Pro et Développeurs',
+                subtitle: 'Contraste OKLCH/WCAG/APCA, SQLite WASM et affiches QR',
+                badge: 'Pôle Outils',
+              },
+            },
           },
-          proDevTools: {
-            title: 'Pro & Developer Utilities',
-            subtitle: 'OKLCH/WCAG/APCA color lab, SQLite WASM, QR posters & scientific tools',
-            badge: 'Tools Cluster',
+          ar: {
+            ariaLabel: 'المجموعات الموضوعية الأساسية',
+            embedsNote: 'أدوات تضمين مجانية في المتصفح',
+            widgetsLink: 'مركز الأدوات القابلة للتضمين',
+            labels: {
+              mortgageRealEstate: {
+                title: 'الرهن العقاري والعقارات',
+                subtitle: 'الأقساط، الإيجار مقابل الشراء، إعادة التمويل والضرائب',
+                badge: 'أساسي · 2026',
+              },
+              salaryEquityTax: {
+                title: 'الرواتب والضرائب والأسهم',
+                subtitle: 'صافي الراتب، مكافأة نهاية الخدمة وأرباح رأس المال',
+                badge: 'الضرائب',
+              },
+              businessVatCar: {
+                title: 'الأعمال والضريبة والسيارات',
+                subtitle: 'ضريبة القيمة المضافة الأوروبية ودخل العمل الحر وتكلفة السيارة',
+                badge: 'أعمال',
+              },
+              financeVat: {
+                title: 'المالية والاستثمار وضريبة القيمة المضافة',
+                subtitle: 'نسب ضريبة EU-27، صافي القيمة الحالية ومعدل العائد الداخلي',
+                badge: 'قسم المالية',
+              },
+              proDevTools: {
+                title: 'أدوات المطورين والمحترفين',
+                subtitle: 'مختبر ألوان OKLCH/WCAG/APCA وSQLite WASM وملصقات QR',
+                badge: 'قسم الأدوات',
+              },
+            },
+          },
+          ru: {
+            ariaLabel: 'Основные тематические разделы',
+            embedsNote: 'Бесплатные виджеты на стороне клиента',
+            widgetsLink: 'Каталог виджетов',
+            labels: {
+              mortgageRealEstate: {
+                title: 'Ипотека и недвижимость',
+                subtitle: 'Платежи, аренда или покупка, рефинансирование и налоги',
+                badge: 'Фокус · 2026',
+              },
+              salaryEquityTax: {
+                title: 'Зарплата, налоги и опционы',
+                subtitle: 'Чистая зарплата, выходные пособия, RSU и прирост капитала',
+                badge: 'Налоги',
+              },
+              businessVatCar: {
+                title: 'Бизнес, НДС и авто',
+                subtitle: 'НДС в ЕС, доход фрилансера и стоимость владения авто',
+                badge: 'Бизнес',
+              },
+              financeVat: {
+                title: 'Финансы, инвестиции и НДС ЕС',
+                subtitle: 'Ставки НДС 27 стран ЕС, NPV/IRR/XIRR, сложный процент и ROI',
+                badge: 'Финансы',
+              },
+              proDevTools: {
+                title: 'Инструменты для разработчиков',
+                subtitle: 'Лаборатория цветов OKLCH/WCAG/APCA, SQLite WASM и QR-постеры',
+                badge: 'Инструменты',
+              },
+            },
           },
         };
+        const currClusterUi = clusterUiCopy[lang] || clusterUiCopy.en;
 
         return (
           <section
-            aria-label={lang === 'he' ? 'אשכולות ליבה מובילים' : 'Core Topical Clusters'}
+            aria-label={currClusterUi.ariaLabel}
             data-section="tier1-clusters"
             className="mb-10 sm:mb-12"
           >
             <div className={`grid grid-cols-1 ${clusters.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-4`}>
               {clusters.map((cluster) => {
-                const meta = clusterLabels[cluster.key];
+                const meta = currClusterUi.labels[cluster.key];
                 const clusterCalcs = cluster.ids
                   .map((id) => calculators.find((c) => c.id === id))
                   .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -710,12 +883,12 @@ export default function AllCalculators() {
 
                     {cluster.key === 'proDevTools' && (
                       <div className="pt-3 border-t border-border-subtle/70 flex items-center justify-between">
-                        <span className="text-[11px] font-medium text-text-muted">Free client-side embeds</span>
+                        <span className="text-[11px] font-medium text-text-muted">{currClusterUi.embedsNote}</span>
                         <Link
                           to={localizePath('/widgets', lang)}
                           className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline"
                         >
-                          <span>Widgets Hub</span>
+                          <span>{currClusterUi.widgetsLink}</span>
                           {isRtl ? <ArrowLeft className="w-3 h-3" /> : <ArrowRight className="w-3 h-3" />}
                         </Link>
                       </div>

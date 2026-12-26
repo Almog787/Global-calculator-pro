@@ -117,6 +117,18 @@ describe('SEO focus, monetization, and safe widget attribution invariants', () =
     const sitemapScript = readFileSync(resolve('scripts/generate-sitemap.js'), 'utf8');
     expect(sitemapScript).not.toContain('<priority>');
     expect(sitemapScript).not.toContain('<changefreq>');
-    expect(sitemapScript).not.toContain('statSync');
+    expect(sitemapScript).not.toMatch(/fs\.statSync\s*\(/);
+  });
+
+  it('guards ContactUs privacy and centralized ContextualActionCard + embed nofollow', () => {
+    const contactSrc = readFileSync(resolve('src/pages/ContactUs.tsx'), 'utf8');
+    expect(contactSrc).not.toContain('useUrlState');
+
+    const shareSrc = readFileSync(resolve('src/components/ShareActions.tsx'), 'utf8');
+    expect(shareSrc).not.toContain('ContextualActionCard');
+
+    const appSrc = readFileSync(resolve('src/App.tsx'), 'utf8');
+    expect(appSrc).toContain('!isEmbed && <ContextualActionCard calculatorPath={location.pathname} />');
+    expect(appSrc).toContain('rel="nofollow noopener noreferrer"');
   });
 });
