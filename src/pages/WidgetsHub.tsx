@@ -1412,7 +1412,7 @@ export default function WidgetsHub() {
                   <a
                     href={canonicalUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     style={{ color: primaryColor }}
                     className="underline font-semibold"
                   >

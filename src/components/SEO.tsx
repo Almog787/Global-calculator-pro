@@ -126,12 +126,12 @@ const SEO: React.FC<SEOProps> = ({
   const isExplicitRoot = canonicalUrl === '/' || canonicalUrl === '/all' || canonicalUrl === '/en' || canonicalUrl === '/en/all';
   let finalCanonicalUrl: string;
   if (canonicalUrl && canonicalUrl.startsWith('http')) {
-    finalCanonicalUrl = canonicalUrl;
+    finalCanonicalUrl = canonicalUrl.split('#')[0].split('?')[0];
   } else {
-    const rawTarget = canonicalUrl || currentPath;
+    const rawTarget = (canonicalUrl || currentPath).split('#')[0].split('?')[0];
     const strippedTarget = stripLangPrefix(rawTarget);
     const targetLang = rawTarget.match(/^\/(he|es|fr|ar|ru)(\/|$)/)?.[1] || currentLang;
-    finalCanonicalUrl = buildCanonicalUrl(targetLang, strippedTarget);
+    finalCanonicalUrl = buildCanonicalUrl(targetLang, strippedTarget).split('#')[0].split('?')[0];
   }
 
   const rawPath = finalCanonicalUrl.replace(baseUrl, '') || '/';

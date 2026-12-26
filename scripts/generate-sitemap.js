@@ -49,12 +49,18 @@ const languages = ["en", "he", "es", "fr", "ar", "ru"];
 const baseUrl = "https://globalcalcpro.com";
 
 // Resolve accurate per-file lastmod date (avoids noisy daily date bumps on unchanged pages)
-const FALLBACK_DATE = "2026-04-30";
+const seoFocusPath = path.resolve("src/config/seoFocus.json");
+const seoFocus = fs.existsSync(seoFocusPath)
+  ? JSON.parse(fs.readFileSync(seoFocusPath, "utf8"))
+  : { manualLastUpdated: { default: "2026-04-30" } };
+const manualDates = seoFocus.manualLastUpdated || {};
+const FALLBACK_DATE = manualDates.default || "2026-04-30";
 const gitDateCache = new Map();
 
-function getGitLastMod(relFilePath) {
-  if (gitDateCache.has(relFilePath)) return gitDateCache.get(relFilePath);
-  let date = FALLBACK_DATE;
+function getGitLastMod(relFilePath, fallbackKey) {
+  const cacheKey = `${relFilePath}::${fallbackKey || ""}`;
+  if (gitDateCache.has(cacheKey)) return gitDateCache.get(cacheKey);
+  let date = (fallbackKey && manualDates[fallbackKey]) || FALLBACK_DATE;
   if (fs.existsSync(".git") && fs.existsSync(relFilePath)) {
     try {
       const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", relFilePath], {
@@ -65,34 +71,44 @@ function getGitLastMod(relFilePath) {
         date = out;
       }
     } catch {
-      // keep fallback
+      // keep manual fallback date for CI/shallow clones
     }
   }
-  gitDateCache.set(relFilePath, date);
+  gitDateCache.set(cacheKey, date);
   return date;
 }
 
 const staticFileMap = {
-  "/all": "src/pages/AllCalculators.tsx",
-  "/widgets": "src/pages/WidgetsHub.tsx",
-  "/about": "src/pages/AboutUs.tsx",
-  "/contact": "src/pages/ContactUs.tsx",
-  "/privacy-policy": "src/pages/PrivacyPolicy.tsx",
-  "/terms-of-service": "src/pages/TermsOfService.tsx",
+  "/all": { file: "src/pages/AllCalculators.tsx", key: "home" },
+  "/widgets": { file: "src/pages/WidgetsHub.tsx", key: "widgets" },
+  "/about": { file: "src/pages/AboutUs.tsx", key: "default" },
+  "/contact": { file: "src/pages/ContactUs.tsx", key: "default" },
+  "/privacy-policy": { file: "src/pages/PrivacyPolicy.tsx", key: "default" },
+  "/terms-of-service": { file: "src/pages/TermsOfService.tsx", key: "default" },
+};
+
+const pathToFocusKey = {
+  "/mortgage-calculator": "mortgage",
+  "/salary-calculator": "salary",
+  "/compound-interest": "compound",
+  "/unit-converter": "unit",
 };
 
 function resolveLastModForPath(p) {
-  if (staticFileMap[p]) return getGitLastMod(staticFileMap[p]);
-  if (p.startsWith("/category/")) return getGitLastMod("src/data/categoryHubs.ts");
-  if (p.startsWith("/guides/")) return getGitLastMod("src/data/programmaticNichePages.json");
+  if (staticFileMap[p]) {
+    return getGitLastMod(staticFileMap[p].file, staticFileMap[p].key);
+  }
+  if (p.startsWith("/category/")) return getGitLastMod("src/data/categoryHubs.ts", "default");
+  if (p.startsWith("/guides/")) return getGitLastMod("src/data/programmaticNichePages.json", "default");
   const slug = p.replace(/^\/calculators\//, "").replace(/^\//, "");
+  const focusKey = pathToFocusKey[p] || slug;
   const pascal = slug
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join("");
   const calcFile = `src/pages/calculators/${pascal}.tsx`;
-  if (fs.existsSync(calcFile)) return getGitLastMod(calcFile);
-  return getGitLastMod("src/data/calculators.ts");
+  if (fs.existsSync(calcFile)) return getGitLastMod(calcFile, focusKey);
+  return getGitLastMod("src/data/calculators.ts", focusKey);
 }
 
 function buildLocalizedUrl(lang, p) {

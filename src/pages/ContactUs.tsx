@@ -1,4 +1,5 @@
 import { FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useUrlState } from '../hooks/useUrlState';
 import SEO from '../components/SEO';
 import { useI18n } from '../contexts/i18n';
@@ -121,6 +122,56 @@ export default function ContactUs() {
               placeholder="..."
             ></textarea>
           </div>
+
+          <p className="text-xs text-stone-500 leading-relaxed">
+            {(() => {
+              const privacyNote: Record<string, { before: string; link: string; after: string }> = {
+                he: {
+                  before: 'בשליחת הטופס הנך מאשר/ת שימוש בפרטים לצורך מענה לפנייתך בלבד, בהתאם ל',
+                  link: 'מדיניות הפרטיות',
+                  after: '.',
+                },
+                en: {
+                  before: 'By submitting this form, you agree that we may use your details solely to respond to your inquiry, in accordance with our ',
+                  link: 'Privacy Policy',
+                  after: '.',
+                },
+                es: {
+                  before: 'Al enviar este formulario, aceptas que utilicemos tus datos únicamente para responder a tu consulta, según nuestra ',
+                  link: 'Política de Privacidad',
+                  after: '.',
+                },
+                fr: {
+                  before: 'En envoyant ce formulaire, vous acceptez que vos coordonnées soient utilisées uniquement pour répondre à votre demande, conformément à notre ',
+                  link: 'Politique de Confidentialité',
+                  after: '.',
+                },
+                ar: {
+                  before: 'بإرسال هذا النموذج، فإنك توافق على استخدام بياناتك للرد على استفسارك فقط وفقًا لـ',
+                  link: 'سياسة الخصوصية',
+                  after: '.',
+                },
+                ru: {
+                  before: 'Отправляя форму, вы соглашаетесь на использование указанных данных исключительно для ответа на ваш запрос согласно ',
+                  link: 'Политике конфиденциальности',
+                  after: '.',
+                },
+              };
+              const note = privacyNote[lang] || privacyNote.en;
+              return (
+                <>
+                  {note.before}
+                  <Link
+                    to={localizePath('/privacy-policy', lang)}
+                    className="text-blue-600 hover:underline font-medium"
+                  >
+                    {note.link}
+                  </Link>
+                  {note.after}
+                </>
+              );
+            })()}
+          </p>
 
           <button
             type="submit"

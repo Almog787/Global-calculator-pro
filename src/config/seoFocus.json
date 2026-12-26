@@ -1,0 +1,78 @@
+{
+  "lastReviewed": "2026-12-26",
+  "tier1": {
+    "he": {
+      "mortgageRealEstate": [
+        "mortgage",
+        "mortgage-affordability",
+        "rent-vs-buy",
+        "refinance",
+        "purchase-appreciation-tax"
+      ],
+      "salaryEquityTax": [
+        "salary",
+        "employer-cost",
+        "severance-pay",
+        "stock-options-rsu",
+        "capital-gains-tax",
+        "retirement-planner"
+      ],
+      "businessVatCar": [
+        "vat",
+        "freelance-net-income",
+        "car-tco-calculator",
+        "car-finance-lease"
+      ]
+    },
+    "en": {
+      "financeVat": [
+        "vat",
+        "investment-metrics",
+        "compound",
+        "roi",
+        "currency-converter"
+      ],
+      "proDevTools": [
+        "color-contrast",
+        "sqlite-csv-explorer",
+        "qr-poster-studio",
+        "fitness-macros",
+        "sun-moon-calculator",
+        "unit"
+      ]
+    }
+  },
+  "israeliSpecificIds": [
+    "purchase-appreciation-tax",
+    "severance-pay",
+    "stock-options-rsu",
+    "employer-cost"
+  ],
+  "aliases": [
+    "/mortgage-calculator-old",
+    "/salary-calculator-old"
+  ],
+  "manualLastUpdated": {
+    "default": "2026-04-30",
+    "home": "2026-12-26",
+    "vat": "2026-12-26",
+    "investment-metrics": "2026-12-26",
+    "fitness-macros": "2026-12-26",
+    "color-contrast": "2026-12-26",
+    "sun-moon-calculator": "2026-12-26",
+    "mortgage": "2026-12-26",
+    "salary": "2026-12-26",
+    "purchase-appreciation-tax": "2026-12-26",
+    "severance-pay": "2026-12-26",
+    "stock-options-rsu": "2026-12-26",
+    "employer-cost": "2026-12-26",
+    "car-tco-calculator": "2026-12-26",
+    "car-finance-lease": "2026-12-26",
+    "freelance-net-income": "2026-12-26",
+    "capital-gains-tax": "2026-12-26",
+    "retirement-planner": "2026-12-26",
+    "compound": "2026-12-26",
+    "roi": "2026-12-26",
+    "widgets": "2026-12-26"
+  }
+}

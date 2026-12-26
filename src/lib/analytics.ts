@@ -172,3 +172,74 @@ export function trackFormSubmission(
     status: success ? 'success' : 'failure'
   });
 }
+
+/**
+ * Track contextual CTA clicks on Tier 1 pages
+ */
+export function trackCtaClick(
+  calculatorId: string,
+  cluster: string,
+  destinationHref: string,
+  language: string = 'en',
+  isExternalPartner: boolean = false
+): void {
+  trackEvent('cta_click', {
+    event_category: 'Monetization',
+    calculator_id: calculatorId,
+    cluster,
+    destination_href: destinationHref,
+    is_external_partner: isExternalPartner,
+    language
+  });
+}
+
+/**
+ * Track branded PDF report export
+ */
+export function trackPdfExport(
+  calculatorId: string,
+  language: string = 'en',
+  details: Record<string, any> = {}
+): void {
+  trackEvent('export_pdf', {
+    event_category: 'Export',
+    calculator_id: calculatorId,
+    export_format: 'pdf',
+    language,
+    ...details
+  });
+}
+
+/**
+ * Track copying embed code from EmbedModal or WidgetsHub
+ */
+export function trackWidgetCopyEmbed(
+  widgetSlug: string,
+  format: 'iframe' | 'react' | 'wordpress' | 'webcomponent' | string,
+  language: string = 'en',
+  includeBacklink: boolean = true
+): void {
+  trackEvent('widget_copy_embed', {
+    event_category: 'Widgets',
+    widget_slug: widgetSlug,
+    code_format: format,
+    include_backlink: includeBacklink,
+    language
+  });
+}
+
+/**
+ * Track copying shareable scenario link
+ */
+export function trackShareScenarioCopy(
+  calculatorId: string,
+  language: string = 'en',
+  hasQueryParams: boolean = false
+): void {
+  trackEvent('share_scenario_copy', {
+    event_category: 'Share',
+    calculator_id: calculatorId,
+    has_query_params: hasQueryParams,
+    language
+  });
+}

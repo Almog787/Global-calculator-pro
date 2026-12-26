@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link as LinkIcon, Check, Clock, ChevronDown, Code, Printer, Share2, FileSpreadsheet, FileDown } from 'lucide-react';
 import { useI18n } from '../contexts/i18n';
 import EmbedModal from './EmbedModal';
+import ContextualActionCard from './ContextualActionCard';
+import { trackPdfExport, trackShareScenarioCopy } from '../lib/analytics';
 
 interface ShareActionsProps {
   onSaveHistory?: () => void;
@@ -33,6 +35,8 @@ export default function ShareActions({
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
+    const calcKey = (calculatorPath || window.location.pathname).replace(/^\/(he|es|fr|ar|ru)(?=\/|$)/, '') || '/';
+    trackShareScenarioCopy(calcKey, lang, window.location.search.length > 1);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -151,7 +155,11 @@ export default function ShareActions({
           {onExportPdf && (
             <button
               type="button"
-              onClick={() => void onExportPdf()}
+              onClick={() => {
+                const calcKey = (calculatorPath || window.location.pathname).replace(/^\/(he|es|fr|ar|ru)(?=\/|$)/, '') || '/';
+                trackPdfExport(calcKey, lang);
+                void onExportPdf();
+              }}
               className="flex items-center gap-2 px-3.5 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg transition-colors font-medium text-xs sm:text-sm shadow-xs cursor-pointer"
               title={labels.pdf}
             >
@@ -235,6 +243,8 @@ export default function ShareActions({
           </div>
         )}
       </div>
+
+      <ContextualActionCard calculatorPath={calculatorPath} />
 
       <EmbedModal
         isOpen={isEmbedModalOpen}

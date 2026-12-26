@@ -35,6 +35,22 @@ const seenTitles = new Map();
 const seenDescs = new Map();
 const seenFeatureLists = new Map();
 const expectedHreflangs = ["en", "he", "es", "fr", "ar", "ru", "x-default"];
+const sitemapLocSet = new Set(locMatches.map((m) => m[1]));
+const pageHreflangMap = new Map();
+
+function extractVisibleTextLength(html) {
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const source = bodyMatch ? bodyMatch[1] : html;
+  const stripped = source
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return stripped.length;
+}
 
 for (const m of locMatches) {
   const fullUrl = m[1];
@@ -63,15 +79,31 @@ for (const m of locMatches) {
     errors.push(`HTML lang/dir mismatch on ${relPath}: got lang="${htmlTagMatch?.[1]}" dir="${htmlTagMatch?.[2]}", expected lang="${lang}" dir="${expectedDir}"`);
   }
 
-  // 2. Check exactly 1 canonical matching fullUrl
+  // 2. Check exactly 1 canonical matching fullUrl and zero query params in canonical / og:url
   const canonicalMatches = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]*)"/gi)];
   if (canonicalMatches.length !== 1 || canonicalMatches[0][1] !== fullUrl) {
     errors.push(`Canonical issue on ${relPath}: count=${canonicalMatches.length}, href="${canonicalMatches[0]?.[1]}", expected="${fullUrl}"`);
   }
+  if (canonicalMatches[0]?.[1]?.includes("?")) {
+    errors.push(`Canonical URL contains query params on ${relPath}: "${canonicalMatches[0][1]}"`);
+  }
+  const ogUrlMatch = html.match(/<meta\s+property="og:url"\s+content="([^"]*)"/i);
+  if (ogUrlMatch?.[1]?.includes("?")) {
+    errors.push(`og:url contains query params on ${relPath}: "${ogUrlMatch[1]}"`);
+  }
 
-  // 3. Check all 7 hreflang tags (en, he, es, fr, ar, ru, x-default) with no duplicates
+  // 3. Check all 7 hreflang tags (en, he, es, fr, ar, ru, x-default) with no duplicates & record for symmetry check
   const hreflangMatches = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)];
   const foundLangs = hreflangMatches.map((x) => x[1]);
+  const alternateUrls = new Map();
+  for (const x of hreflangMatches) {
+    alternateUrls.set(x[1], x[2]);
+    if (!sitemapLocSet.has(x[2])) {
+      errors.push(`Hreflang "${x[1]}" on ${relPath} targets non-sitemap URL: "${x[2]}"`);
+    }
+  }
+  pageHreflangMap.set(fullUrl, alternateUrls);
+
   for (const reqLang of expectedHreflangs) {
     const occurrences = foundLangs.filter((l) => l === reqLang).length;
     if (occurrences !== 1) {
@@ -113,9 +145,17 @@ for (const m of locMatches) {
     errors.push(`Sitemap URL ${relPath} contains restrictive directive (noindex/noarchive/nocache/nosnippet)!`);
   }
 
-  // 6. Check visible <h1> in prerendered HTML
+  // 6. Check visible <h1>, prerendered body text (>= 200 chars), and crawlable <a href> before JS
   if (!/<h1\b[^>]*>[\s\S]+?<\/h1>/i.test(html)) {
     errors.push(`Missing visible <h1> in prerendered HTML: ${relPath}`);
+  }
+  const visibleLen = extractVisibleTextLength(html);
+  if (visibleLen < 200) {
+    errors.push(`Prerendered HTML body text too thin (${visibleLen} chars < 200) on ${relPath}`);
+  }
+  const anchorMatches = [...html.matchAll(/<a\s+[^>]*href="([^"]+)"/gi)];
+  if (anchorMatches.length < 1) {
+    errors.push(`Missing crawlable <a href> links in prerendered HTML: ${relPath}`);
   }
 
   // 7. Check JSON-LD schemas
@@ -287,6 +327,22 @@ if (!fs.existsSync(swPath)) {
   }
 }
 
+// Check hreflang symmetry (reciprocal return tags across every language cluster)
+for (const [sourceUrl, alternates] of pageHreflangMap.entries()) {
+  for (const [altLang, targetUrl] of alternates.entries()) {
+    if (altLang === "x-default") continue;
+    const targetAlternates = pageHreflangMap.get(targetUrl);
+    if (!targetAlternates) {
+      errors.push(`Hreflang symmetry broken: ${sourceUrl} -> ${targetUrl} missing in scanned pages`);
+      continue;
+    }
+    const returnMatches = [...targetAlternates.values()].includes(sourceUrl);
+    if (!returnMatches) {
+      errors.push(`Hreflang symmetry broken: ${targetUrl} does not link back to ${sourceUrl}`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`❌ SEO & Link Verification Failed (${errors.length} issues):`);
   errors.slice(0, 25).forEach((e) => console.error(`  - ${e}`));
@@ -294,5 +350,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ Verified ${locMatches.length} sitemap URLs (unique titles/descriptions >=50 chars, canonical, 7 hreflangs, H1, JSON-LD, noindex guards, sw.js & internal links) with 0 errors.`,
+  `✅ Verified ${locMatches.length} sitemap URLs (unique titles/descriptions >=50 chars, clean canonicals, symmetric 7-hreflang matrix, >=200 char prerendered body + crawlable links, H1, JSON-LD, noindex guards, sw.js & internal links) with 0 errors.`,
 );

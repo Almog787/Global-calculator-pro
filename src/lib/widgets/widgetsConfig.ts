@@ -1914,7 +1914,7 @@ export function generateIframeCode(options: EmbedOptions): string {
 ></iframe>${
     includeBacklink
       ? `\n<p style="font-size: 12px; color: ${theme === 'dark' ? '#94a3b8' : '#6b7280'}; margin-top: 8px; text-align: center; font-family: system-ui, sans-serif;">
-  ${poweredByText} <a href="${canonicalUrl}" target="_blank" rel="noopener noreferrer" style="color: ${linkColor}; text-decoration: underline; font-weight: 600;">GlobalCalc Pro</a>
+  ${poweredByText} <a href="${canonicalUrl}" target="_blank" rel="nofollow noopener noreferrer" style="color: ${linkColor}; text-decoration: underline; font-weight: 600;">GlobalCalc Pro</a>
 </p>`
       : ''
   }`;
@@ -1980,7 +1980,7 @@ export function ${componentName}() {
         includeBacklink
           ? `<p style={{ fontSize: '12px', color: '${theme === 'dark' ? '#94a3b8' : '#6b7280'}', marginTop: '8px', textAlign: 'center' }}>
         ${poweredByText}{' '}
-        <a href="${canonicalUrl}" target="_blank" rel="noopener noreferrer" style={{ color: '${linkColor}', fontWeight: 600 }}>
+        <a href="${canonicalUrl}" target="_blank" rel="nofollow noopener noreferrer" style={{ color: '${linkColor}', fontWeight: 600 }}>
           GlobalCalc Pro
         </a>
       </p>`
@@ -2016,7 +2016,7 @@ export function generateWebComponentCode(options: EmbedOptions): string {
     loading="lazy" 
     title="${widgetTitle}">
   </iframe>
-  ${includeBacklink ? `<div style="text-align: center; margin-top: 6px; font-size: 11px; font-family: sans-serif; color: #888;">Powered by <a href="${canonicalUrl}" target="_blank" rel="noopener noreferrer" style="color: ${linkColor}; text-decoration: none; font-weight: bold;">GlobalCalc Pro</a></div>` : ''}
+  ${includeBacklink ? `<div style="text-align: center; margin-top: 6px; font-size: 11px; font-family: sans-serif; color: #888;">Powered by <a href="${canonicalUrl}" target="_blank" rel="nofollow noopener noreferrer" style="color: ${linkColor}; text-decoration: none; font-weight: bold;">GlobalCalc Pro</a></div>` : ''}
 </div>`;
 }
 

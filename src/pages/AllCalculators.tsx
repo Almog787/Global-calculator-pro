@@ -12,6 +12,7 @@ import { useI18n } from "../contexts/i18n";
 import { localizePath } from "../lib/seo/routesMetadata";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { categoryHubsData } from "../data/categoryHubs";
+import { getTier1ClustersForLang, type FocusClusterKey } from "../config/seoFocus";
 import {
   ALGORITHMIC_FAMILIES,
   FEATURED_SUITE_COPY,
@@ -631,6 +632,101 @@ export default function AllCalculators() {
           </div>
         </section>
       )}
+
+      {/* Language-Focused Tier 1 Topical Authority Clusters (Crawlable internal links, separate Finance vs Pro/Dev clusters) */}
+      {activeCategory === "all" && !activeHub && (() => {
+        const clusters = getTier1ClustersForLang(lang);
+        const clusterLabels: Record<FocusClusterKey, { title: string; subtitle: string; badge: string }> = {
+          mortgageRealEstate: {
+            title: 'משכנתאות ונדל"ן בישראל',
+            subtitle: 'חישובי החזר, מס רכישה/שבח, מחזור וקנייה מול שכירות',
+            badge: 'מוקד מרכזי · 2026',
+          },
+          salaryEquityTax: {
+            title: 'שכר, מסים, פיצויים ואופציות',
+            subtitle: 'נטו משכר, עלות מעסיק, פיצויי פיטורים, RSU ורווחי הון',
+            badge: 'מותאם לישראל',
+          },
+          businessVatCar: {
+            title: 'עסקים, מע"מ ועלות רכב',
+            subtitle: 'מע"מ עולמי ואירופי, הכנסת עצמאי ו-TCO לרכב',
+            badge: 'עסקים וצרכנות',
+          },
+          financeVat: {
+            title: 'Finance, Investments & EU VAT',
+            subtitle: 'EU-27 VAT rates, NPV/IRR/XIRR metrics, compounding & ROI',
+            badge: 'Finance Cluster',
+          },
+          proDevTools: {
+            title: 'Pro & Developer Utilities',
+            subtitle: 'OKLCH/WCAG/APCA color lab, SQLite WASM, QR posters & scientific tools',
+            badge: 'Tools Cluster',
+          },
+        };
+
+        return (
+          <section
+            aria-label={lang === 'he' ? 'אשכולות ליבה מובילים' : 'Core Topical Clusters'}
+            data-section="tier1-clusters"
+            className="mb-10 sm:mb-12"
+          >
+            <div className={`grid grid-cols-1 ${clusters.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-4`}>
+              {clusters.map((cluster) => {
+                const meta = clusterLabels[cluster.key];
+                const clusterCalcs = cluster.ids
+                  .map((id) => calculators.find((c) => c.id === id))
+                  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+                return (
+                  <div
+                    key={cluster.key}
+                    className="rounded-2xl bg-surface-container-lowest border border-border-subtle p-5 shadow-xs flex flex-col justify-between gap-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <h2 className="text-base sm:text-lg font-extrabold text-primary-container tracking-tight">
+                          {meta.title}
+                        </h2>
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-secondary/10 text-secondary border border-secondary/20 shrink-0">
+                          {meta.badge}
+                        </span>
+                      </div>
+                      <p className="text-xs text-on-surface-variant leading-relaxed mb-3.5">
+                        {meta.subtitle}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {clusterCalcs.map((calcObj) => (
+                          <Link
+                            key={calcObj.id}
+                            to={localizePath(calcObj.path, lang)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container-low hover:bg-secondary/10 text-on-surface hover:text-secondary border border-border-subtle/80 hover:border-secondary/40 transition-colors"
+                          >
+                            <span>{getCalculatorTitle(calcObj, t, lang)}</span>
+                            {isRtl ? <ArrowLeft className="w-3 h-3 opacity-60" /> : <ArrowRight className="w-3 h-3 opacity-60" />}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
+                    {cluster.key === 'proDevTools' && (
+                      <div className="pt-3 border-t border-border-subtle/70 flex items-center justify-between">
+                        <span className="text-[11px] font-medium text-text-muted">Free client-side embeds</span>
+                        <Link
+                          to={localizePath('/widgets', lang)}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline"
+                        >
+                          <span>Widgets Hub</span>
+                          {isRtl ? <ArrowLeft className="w-3 h-3" /> : <ArrowRight className="w-3 h-3" />}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Layer 0: Visual Print, QR & Everyday Micro-Niche Spotlight */}
       {activeCategory === "all" && !activeHub && (() => {
