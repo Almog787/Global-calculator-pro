@@ -9,11 +9,108 @@ import ShareActions from '../../components/ShareActions';
 import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
 import ShinyText from '../../components/ShinyText';
-import { Calculator, PlusCircle, MinusCircle, FileText, Plus, Trash2 } from 'lucide-react';
+import { Calculator, PlusCircle, MinusCircle, FileText, Plus, Trash2, Globe, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, Tooltip as ChartTooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
+import { checkVatIdFormat, getVatDatasetVersion, listEuropeanVatRates } from '../../lib/euVat';
 
 ChartJS.register(ArcElement, ChartTooltip, Legend);
+
+const EUROPEAN_VAT_RATES = listEuropeanVatRates(false);
+const VAT_DATASET_VERSION = getVatDatasetVersion();
+
+const euLabels = {
+  en: {
+    sectionTitle: 'Official European & EU-27 VAT Rates (Offline Dataset)',
+    countryLabel: 'Select European Country',
+    chooseCountry: '— Choose country (auto-fills rate) —',
+    standard: 'Standard',
+    reduced: 'Reduced',
+    superReduced: 'Super-reduced',
+    vatIdLabel: 'Validate EU / European VAT ID Format',
+    vatIdPlaceholder: 'e.g. DE123456789, FR40303265045, ATU12345678',
+    vatValid: 'Valid format',
+    vatInvalid: 'Format does not match expected pattern',
+    updated: 'EC TEDB dataset',
+    euBadge: 'EU-27',
+    nonEuBadge: 'Europe',
+  },
+  he: {
+    sectionTitle: 'שיעורי מע"מ רשמיים באירופה ובאיחוד האירופי (27 מדינות, אופליין)',
+    countryLabel: 'בחר מדינה באירופה',
+    chooseCountry: '— בחר מדינה (ממלא שיעור אוטומטית) —',
+    standard: 'שיעור רגיל',
+    reduced: 'מופחת',
+    superReduced: 'מופחת מאוד',
+    vatIdLabel: 'אימות פורמט מספר מע"מ אירופי (VAT ID)',
+    vatIdPlaceholder: 'למשל DE123456789, FR40303265045, ATU12345678',
+    vatValid: 'פורמט תקין',
+    vatInvalid: 'הפורמט אינו תואם לתבנית המדינה',
+    updated: 'מאגר EC TEDB מעודכן ל',
+    euBadge: 'איחוד אירופי',
+    nonEuBadge: 'אירופה',
+  },
+  es: {
+    sectionTitle: 'Tipos Oficiales de IVA en Europa y UE-27 (Sin conexión)',
+    countryLabel: 'Seleccionar país europeo',
+    chooseCountry: '— Elige un país (aplica el tipo automáticamente) —',
+    standard: 'General',
+    reduced: 'Reducido',
+    superReduced: 'Superreducido',
+    vatIdLabel: 'Validar formato de NIF-IVA europeo',
+    vatIdPlaceholder: 'ej. ESB12345678, DE123456789',
+    vatValid: 'Formato válido',
+    vatInvalid: 'El formato no coincide con el patrón esperado',
+    updated: 'Datos EC TEDB',
+    euBadge: 'UE-27',
+    nonEuBadge: 'Europa',
+  },
+  fr: {
+    sectionTitle: 'Taux Officiels de TVA en Europe et UE-27 (Hors ligne)',
+    countryLabel: 'Choisir un pays européen',
+    chooseCountry: '— Choisir un pays (remplit le taux) —',
+    standard: 'Normal',
+    reduced: 'Réduit',
+    superReduced: 'Super-réduit',
+    vatIdLabel: 'Valider le format du numéro de TVA européen',
+    vatIdPlaceholder: 'ex. FR40303265045, DE123456789',
+    vatValid: 'Format valide',
+    vatInvalid: 'Le format ne correspond pas au modèle attendu',
+    updated: 'Données EC TEDB',
+    euBadge: 'UE-27',
+    nonEuBadge: 'Europe',
+  },
+  ar: {
+    sectionTitle: 'نسب ضريبة القيمة المضافة الرسمية في أوروبا والاتحاد الأوروبي (بدون إنترنت)',
+    countryLabel: 'اختر دولة أوروبية',
+    chooseCountry: '— اختر دولة (تطبيق النسبة تلقائياً) —',
+    standard: 'أساسية',
+    reduced: 'مخفضة',
+    superReduced: 'مخفضة جداً',
+    vatIdLabel: 'التحقق من صيغة الرقم الضريبي الأوروبي (VAT ID)',
+    vatIdPlaceholder: 'مثال: DE123456789, FR40303265045',
+    vatValid: 'صيغة صحيحة',
+    vatInvalid: 'الصيغة لا تطابق النمط المتوقع',
+    updated: 'بيانات EC TEDB',
+    euBadge: 'الاتحاد الأوروبي',
+    nonEuBadge: 'أوروبا',
+  },
+  ru: {
+    sectionTitle: 'Официальные ставки НДС в Европе и ЕС-27 (Офлайн база)',
+    countryLabel: 'Выберите европейскую страну',
+    chooseCountry: '— Выберите страну (подставит ставку) —',
+    standard: 'Стандартная',
+    reduced: 'Сниженная',
+    superReduced: 'Сверхсниженная',
+    vatIdLabel: 'Проверка формата европейского VAT ID',
+    vatIdPlaceholder: 'напр. DE123456789, FR40303265045',
+    vatValid: 'Корректный формат',
+    vatInvalid: 'Формат не соответствует шаблону страны',
+    updated: 'Данные EC TEDB',
+    euBadge: 'ЕС-27',
+    nonEuBadge: 'Европа',
+  },
+};
 
 const localDict = {
   en: {
@@ -223,6 +320,11 @@ export default function Vat() {
   const [amount, setAmount] = useUrlState<number>('amount', 1000);
   const [rate, setRate] = useUrlState<number>('rate', 18);
   const [calculationMode, setCalculationMode] = useState<'add' | 'subtract'>('add');
+  const [selectedEuCode, setSelectedEuCode] = useState<string>('');
+  const [vatIdInput, setVatIdInput] = useState<string>('');
+  const euText = euLabels[lang as keyof typeof euLabels] || euLabels.en;
+  const selectedEuCountry = EUROPEAN_VAT_RATES.find((c) => c.code === selectedEuCode) || null;
+  const vatIdCheck = vatIdInput.trim().length > 0 ? checkVatIdFormat(vatIdInput) : null;
 
   // Invoice Batch Items
   const [invoiceItems, setInvoiceItems] = useState<InvoiceLine[]>([
@@ -461,6 +563,110 @@ export default function Vat() {
                 >
                   {t.presetSpain}
                 </button>
+              </div>
+            </div>
+
+            {/* EU-27 & European Official VAT Rates */}
+            <div className="pt-4 border-t border-border-subtle space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="eu-vat-country" className="text-xs sm:text-sm font-semibold text-on-surface flex items-center gap-1.5">
+                  <Globe className="w-4 h-4 text-sky-600" />
+                  <span>{euText.sectionTitle}</span>
+                </label>
+                <span className="text-[11px] font-mono text-on-surface-variant">
+                  {euText.updated}: {VAT_DATASET_VERSION}
+                </span>
+              </div>
+
+              <select
+                id="eu-vat-country"
+                value={selectedEuCode}
+                onChange={(e) => {
+                  const code = e.target.value;
+                  setSelectedEuCode(code);
+                  const found = EUROPEAN_VAT_RATES.find((c) => c.code === code);
+                  if (found) setRate(found.standard);
+                }}
+                className="w-full bg-surface-container-low border border-border-subtle rounded-xl px-4 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+              >
+                <option value="">{euText.chooseCountry}</option>
+                {EUROPEAN_VAT_RATES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.flag} {c.country} ({c.vatAbbr}) — {c.standard}%{c.euMember ? ' [EU]' : ''}
+                  </option>
+                ))}
+              </select>
+
+              {selectedEuCountry && (
+                <div className="bg-sky-50/70 dark:bg-sky-900/15 border border-sky-100 dark:border-sky-900/40 rounded-2xl p-3.5 space-y-2.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-bold text-on-surface">
+                      {selectedEuCountry.flag} {selectedEuCountry.country} — {selectedEuCountry.vatName} ({selectedEuCountry.vatAbbr})
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-sky-600/10 text-sky-700 dark:text-sky-300 font-semibold">
+                      {selectedEuCountry.euMember ? euText.euBadge : euText.nonEuBadge} · {selectedEuCountry.currency}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setRate(selectedEuCountry.standard)}
+                      className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${rate === selectedEuCountry.standard ? 'bg-sky-600 text-white' : 'bg-surface-container-lowest border border-border-subtle text-on-surface hover:bg-surface-container-high'}`}
+                    >
+                      {euText.standard}: {selectedEuCountry.standard}%
+                    </button>
+                    {selectedEuCountry.reduced.map((red) => (
+                      <button
+                        key={red}
+                        type="button"
+                        onClick={() => setRate(red)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${rate === red ? 'bg-sky-600 text-white' : 'bg-surface-container-lowest border border-border-subtle text-on-surface hover:bg-surface-container-high'}`}
+                      >
+                        {euText.reduced}: {red}%
+                      </button>
+                    ))}
+                    {selectedEuCountry.superReduced !== null && (
+                      <button
+                        type="button"
+                        onClick={() => setRate(selectedEuCountry.superReduced as number)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${rate === selectedEuCountry.superReduced ? 'bg-sky-600 text-white' : 'bg-surface-container-lowest border border-border-subtle text-on-surface hover:bg-surface-container-high'}`}
+                      >
+                        {euText.superReduced}: {selectedEuCountry.superReduced}%
+                      </button>
+                    )}
+                  </div>
+                  {selectedEuCountry.format && (
+                    <div className="text-[11px] text-on-surface-variant font-mono">
+                      VAT ID: {selectedEuCountry.format}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Offline VAT ID Format Validator */}
+              <div className="space-y-1.5 pt-1">
+                <label htmlFor="eu-vat-id-input" className="block text-xs font-medium text-on-surface-variant">
+                  {euText.vatIdLabel}
+                </label>
+                <input
+                  id="eu-vat-id-input"
+                  type="text"
+                  dir="ltr"
+                  value={vatIdInput}
+                  onChange={(e) => setVatIdInput(e.target.value)}
+                  placeholder={euText.vatIdPlaceholder}
+                  className="w-full bg-surface-container-low border border-border-subtle rounded-xl px-3.5 py-2 text-xs sm:text-sm font-mono text-on-surface focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                />
+                {vatIdCheck && (
+                  <div className={`flex items-center gap-1.5 text-xs font-medium ${vatIdCheck.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                    {vatIdCheck.valid ? <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> : <AlertCircle className="w-3.5 h-3.5 shrink-0" />}
+                    <span>
+                      {vatIdCheck.valid
+                        ? `${euText.vatValid}${vatIdCheck.country ? ` (${vatIdCheck.country.flag} ${vatIdCheck.country.country})` : ''}`
+                        : `${euText.vatInvalid}${vatIdCheck.country?.format ? ` (${vatIdCheck.country.format})` : ''}`}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

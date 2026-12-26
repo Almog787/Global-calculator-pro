@@ -15,58 +15,60 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [results, setResults] = useState<CalculatorMeta[]>([]);
+  const [activeIndex, setActiveIndex] = useState<number>(-1);
   const ref = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { t, lang } = useI18n();
 
   const trendingTagsMap: Record<string, Array<{ label: string; path: string }>> = {
     he: [
       { label: 'משכנתא', path: '/mortgage-calculator' },
+      { label: 'מע"מ אירופה 27', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'מאקרו ו-1RM', path: '/calculators/fitness-macros' },
+      { label: 'ניגודיות WCAG', path: '/calculators/color-contrast' },
       { label: 'ברוטו לנטו', path: '/salary-calculator' },
-      { label: 'עלות מעסיק', path: '/calculators/employer-cost' },
-      { label: 'אופציות RSU', path: '/calculators/stock-options-rsu' },
-      { label: 'פיצויי פיטורים', path: '/calculators/severance-pay' },
-      { label: 'מע"מ 18%', path: '/calculators/vat' },
     ],
     en: [
       { label: 'Mortgage', path: '/mortgage-calculator' },
-      { label: 'Salary Gross-Net', path: '/salary-calculator' },
-      { label: 'Employer Cost', path: '/calculators/employer-cost' },
-      { label: 'RSU & Options', path: '/calculators/stock-options-rsu' },
-      { label: 'Severance Pay', path: '/calculators/severance-pay' },
-      { label: 'VAT 18%', path: '/calculators/vat' },
+      { label: 'EU VAT', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'Macros & 1RM', path: '/calculators/fitness-macros' },
+      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
+      { label: 'Salary', path: '/salary-calculator' },
     ],
     es: [
       { label: 'Hipoteca', path: '/mortgage-calculator' },
+      { label: 'IVA UE', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'Macros y 1RM', path: '/calculators/fitness-macros' },
+      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'Salario Neto', path: '/salary-calculator' },
-      { label: 'Coste Empresa', path: '/calculators/employer-cost' },
-      { label: 'Interés Compuesto', path: '/compound-interest' },
-      { label: 'Indemnización', path: '/calculators/severance-pay' },
-      { label: 'IVA', path: '/calculators/vat' },
     ],
     fr: [
       { label: 'Prêt Immobilier', path: '/mortgage-calculator' },
+      { label: 'TVA UE', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'Macros & 1RM', path: '/calculators/fitness-macros' },
+      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'Salaire Brut/Net', path: '/salary-calculator' },
-      { label: 'Coût Employeur', path: '/calculators/employer-cost' },
-      { label: 'Intérêts Composés', path: '/compound-interest' },
-      { label: 'Indemnité Rupture', path: '/calculators/severance-pay' },
-      { label: 'TVA', path: '/calculators/vat' },
     ],
     ar: [
       { label: 'الرهن العقاري', path: '/mortgage-calculator' },
+      { label: 'ضريبة أوروبا VAT', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'الماكروز و 1RM', path: '/calculators/fitness-macros' },
+      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'الراتب الصافي', path: '/salary-calculator' },
-      { label: 'تكلفة الموظף', path: '/calculators/employer-cost' },
-      { label: 'الفائدة المركبة', path: '/compound-interest' },
-      { label: 'مكافأة نهاية الخدمة', path: '/calculators/severance-pay' },
-      { label: 'ضريبة القيمة المضافة', path: '/calculators/vat' },
     ],
     ru: [
       { label: 'Ипотека', path: '/mortgage-calculator' },
+      { label: 'НДС ЕС', path: '/calculators/vat' },
+      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
+      { label: 'Макросы и 1RM', path: '/calculators/fitness-macros' },
+      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'Зарплата Net', path: '/salary-calculator' },
-      { label: 'Расходы работодателя', path: '/calculators/employer-cost' },
-      { label: 'Сложный процент', path: '/compound-interest' },
-      { label: 'Выходное пособие', path: '/calculators/severance-pay' },
-      { label: 'НДС', path: '/calculators/vat' },
     ],
   };
 
@@ -110,24 +112,64 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
   }, []);
 
   useEffect(() => {
+    const handleGlobalKey = (event: KeyboardEvent) => {
+      if (isHero) return;
+      const target = event.target as HTMLElement | null;
+      const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        inputRef.current?.focus();
+      } else if (!isTyping && event.key === '/') {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleGlobalKey);
+    return () => document.removeEventListener('keydown', handleGlobalKey);
+  }, [isHero]);
+
+  useEffect(() => {
     if (query.trim().length > 1) {
       setResults(searchCalculators(query, t, lang));
+      setActiveIndex(-1);
       setIsOpen(true);
     } else {
+      setResults([]);
+      setActiveIndex(-1);
       setIsOpen(false);
     }
   }, [query, t, lang]);
 
   const handleSelect = (path: string) => {
     setQuery("");
+    setActiveIndex(-1);
     setIsOpen(false);
     if (onSelect) onSelect();
     navigate(localizePath(path, lang));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") {
+      setIsOpen(false);
+      setActiveIndex(-1);
+      return;
+    }
+    if (e.key === "ArrowDown" && isOpen && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % results.length);
+      return;
+    }
+    if (e.key === "ArrowUp" && isOpen && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? results.length - 1 : prev - 1));
+      return;
+    }
     if (e.key === "Enter" && query.trim().length > 0) {
       e.preventDefault();
+      if (isOpen && activeIndex >= 0 && results[activeIndex]) {
+        handleSelect(results[activeIndex].path);
+        return;
+      }
       setIsOpen(false);
       if (onSelect) onSelect();
       navigate(`${localizePath('/all', lang)}?q=${encodeURIComponent(query.trim())}`);
@@ -144,9 +186,11 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
             search
           </span>
           <input
+            ref={inputRef}
             id="hero-search-input"
             aria-label={defaultPlaceholder}
-            type="text"
+            type="search"
+            autoComplete="off"
             className="w-full bg-transparent border-none py-4 pr-14 pl-14 rtl:pr-14 rtl:pl-4 ltr:pl-14 ltr:pr-4 text-base sm:text-lg text-on-surface placeholder:text-text-muted focus:outline-none focus:ring-0 rounded-2xl"
             placeholder={defaultPlaceholder}
             value={query}
@@ -184,15 +228,20 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
           <div className="absolute z-50 mt-2 w-full bg-surface-container-lowest rounded-xl shadow-xl border border-border-subtle overflow-hidden max-h-[350px] overflow-y-auto text-right rtl:text-right ltr:text-left">
             {results.length > 0 ? (
               <ul className="py-2 divide-y divide-border-subtle/50">
-                {results.map((calc) => (
+                {results.map((calc, idx) => (
                   <li key={calc.id}>
                     <button
                       onClick={() => handleSelect(calc.path)}
-                      className="w-full px-5 py-3 hover:bg-surface-container-low transition-colors cursor-pointer flex items-center justify-between group text-right rtl:text-right ltr:text-left"
+                      className={`w-full px-5 py-3 transition-colors cursor-pointer flex items-center justify-between group text-right rtl:text-right ltr:text-left ${idx === activeIndex ? 'bg-secondary/10' : 'hover:bg-surface-container-low'}`}
                     >
-                      <div>
-                        <div className="font-label-bold text-headline-md text-primary-container group-hover:text-secondary transition-colors">
-                          {getCalculatorTitle(calc, t, lang)}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-label-bold text-headline-md text-primary-container group-hover:text-secondary transition-colors truncate">
+                            {getCalculatorTitle(calc, t, lang)}
+                          </span>
+                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant shrink-0">
+                            {calc.category}
+                          </span>
                         </div>
                         <div className="font-body-md text-sm text-on-surface-variant truncate max-w-md mt-0.5">
                           {getCalculatorDescription(calc, t, lang)}
@@ -223,10 +272,12 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
           <span className="material-symbols-outlined text-[18px]">search</span>
         </span>
         <input
+          ref={inputRef}
           id="header-search-input"
           aria-label={defaultPlaceholder}
-          type="text"
-          className="w-full pr-10 pl-10 rtl:pr-10 rtl:pl-3 ltr:pl-10 ltr:pr-3 py-2 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all h-10 placeholder:text-text-muted"
+          type="search"
+          autoComplete="off"
+          className="w-full pr-10 pl-10 rtl:pr-10 rtl:pl-14 ltr:pl-10 ltr:pr-14 py-2 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all h-10 placeholder:text-text-muted"
           placeholder={defaultPlaceholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -235,20 +286,28 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
             if (query.trim().length > 1) setIsOpen(true);
           }}
         />
+        <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-text-muted border border-border-subtle rounded absolute top-1/2 -translate-y-1/2 ltr:right-2.5 rtl:left-2.5 pointer-events-none">
+          ⌘K
+        </kbd>
       </div>
 
       {isOpen && (
         <div className="absolute z-50 mt-1 w-full bg-surface-container-lowest rounded-xl shadow-lg border border-border-subtle overflow-hidden max-h-[300px] overflow-y-auto">
           {results.length > 0 ? (
             <ul className="py-1">
-              {results.map((calc) => (
+              {results.map((calc, idx) => (
                 <li key={calc.id}>
                   <button
                     onClick={() => handleSelect(calc.path)}
-                    className="w-full text-left rtl:text-right px-4 py-2 hover:bg-surface-container-low focus:bg-surface-container-low outline-none flex flex-col gap-0.5 transition-colors cursor-pointer"
+                    className={`w-full text-left rtl:text-right px-4 py-2 outline-none flex flex-col gap-0.5 transition-colors cursor-pointer ${idx === activeIndex ? 'bg-secondary/10' : 'hover:bg-surface-container-low focus:bg-surface-container-low'}`}
                   >
-                    <span className="font-label-bold text-sm text-primary-container">
-                      {getCalculatorTitle(calc, t, lang)}
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="font-label-bold text-sm text-primary-container truncate">
+                        {getCalculatorTitle(calc, t, lang)}
+                      </span>
+                      <span className="text-[10px] font-mono uppercase text-text-muted shrink-0">
+                        {calc.category}
+                      </span>
                     </span>
                     <span className="font-label-sm text-xs text-text-muted truncate">
                       {getCalculatorDescription(calc, t, lang)}

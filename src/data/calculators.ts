@@ -139,6 +139,30 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     ar: { title: "حاسبة الشمس والساعة الذهبية وأطوار القمر", description: "احسب أوقات الشروق والغروب والساعة الذهبية للتصوير وزوايا الألواح الشمسية وأطوار القمر لأي موقع وتاريخ." },
     ru: { title: "Калькулятор солнца, золотого часа и фаз луны", description: "Рассчитайте восход, закат, золотой час, углы наклона солнечных панелей и фазы луны для любых координат." },
   },
+  "investment-metrics": {
+    en: { title: "Investment Metrics Calculator (NPV, IRR, XIRR, WACC & CAGR)", description: "Calculate NPV, IRR, XIRR for irregular dates, CAGR, WACC, CAPM, Payback Period, Profitability Index, Rule of 72, and real return." },
+    he: { title: "מחשבון מדדי השקעה (NPV, IRR, XIRR, WACC ו-CAGR)", description: "חשב NPV, IRR, XIRR לתאריכים לא סדירים, CAGR, WACC, CAPM, תקופת החזר, מדד רווחיות, כלל 72 ותשואה ריאלית." },
+    es: { title: "Calculadora de Inversión (NPV, IRR, XIRR, WACC y CAGR)", description: "Calcula VAN (NPV), TIR (IRR), XIRR, CAGR, WACC, CAPM, periodo de recuperación y retorno real ajustado a inflación." },
+    fr: { title: "Calculateur d’Investissement (VAN, TRI, XIRR, WACC & CAGR)", description: "Calculez NPV, IRR, XIRR, CAGR, WACC, CAPM, délai de récupération, règle des 72 et rendement réel." },
+    ar: { title: "حاسبة مؤشرات الاستثمار (NPV, IRR, XIRR, WACC, CAGR)", description: "احسب صافي القيمة الحالية ومعدل العائد الداخلي وXIRR وCAGR وتكلفة رأس المال WACC وCAPM والعائد الحقيقي." },
+    ru: { title: "Калькулятор инвестиций (NPV, IRR, XIRR, WACC и CAGR)", description: "Рассчитывайте NPV, IRR, XIRR, CAGR, WACC, CAPM, срок окупаемости, правило 72 и реальную доходность." },
+  },
+  "fitness-macros": {
+    en: { title: "Fitness Macros, Body Fat (US Navy) & 1RM Calculator", description: "Calculate TDEE, Keto/Balanced macros, US Navy body fat %, ideal weight, 7-formula 1RM strength max, and MET calories burned." },
+    he: { title: "מחשבון מאקרו, קיטו, אחוזי שומן (US Navy) ו-1RM", description: "חשב TDEE, תפריט מאקרו/קיטו, אחוזי שומן לפי היקפים, משקל אידיאלי, 1RM לפי 7 נוסחאות ושריפת קלוריות." },
+    es: { title: "Calculadora de Macros, Grasa Corporal (US Navy) y 1RM", description: "Calcula TDEE, dieta keto/equilibrada, grasa corporal US Navy, peso ideal, 1RM con 7 fórmulas y calorías MET." },
+    fr: { title: "Calculateur Macros, Masse Grasse (US Navy) & 1RM", description: "Calculez TDEE, macros keto/équilibrées, masse grasse US Navy, poids idéal, 1RM (7 formules) et calories MET." },
+    ar: { title: "حاسبة الماكروز ونسبة الدهون (US Navy) وأقصى تكرار 1RM", description: "احسب TDEE والماكروز ونسبة الدهون بطريقة US Navy والوزن المثالي و1RM بـ7 معادلات وحرق السعرات." },
+    ru: { title: "Калькулятор макросов, процента жира (US Navy) и 1RM", description: "Рассчитайте TDEE, кето/макросы, процент жира US Navy, идеальный вес, 1RM по 7 формулам и расход калорий MET." },
+  },
+  "color-contrast": {
+    en: { title: "Color Contrast Checker (WCAG / APCA) & OKLCH Converter", description: "Convert HEX, RGB, HSL, OKLAB, and OKLCH, verify WCAG 2.x AA/AAA & APCA readability, and build 50–950 tonal scales." },
+    he: { title: "מחשבון ניגודיות צבעים (WCAG / APCA) וממיר HEX ל-OKLCH", description: "המרת צבעים בין HEX, RGB, HSL, OKLAB ו-OKLCH, בדיקת ניגודיות AA/AAA ו-APCA ויצירת פלטת גוונים 50–950." },
+    es: { title: "Verificador de Contraste (WCAG / APCA) y Conversor OKLCH", description: "Convierte HEX, RGB, HSL, OKLAB y OKLCH, valida WCAG AA/AAA y APCA y genera escalas tonales 50–950." },
+    fr: { title: "Vérificateur de Contraste (WCAG / APCA) & Convertisseur OKLCH", description: "Convertissez HEX, RGB, HSL, OKLAB et OKLCH et testez le contraste WCAG 2.x AA/AAA & APCA." },
+    ar: { title: "فاحص تباين الألوان (WCAG / APCA) ومحول OKLCH", description: "حوّل بين HEX وRGB وHSL وOKLAB وOKLCH وتحقق من تباين WCAG وAPCA وأنشئ تدرجات 50–950." },
+    ru: { title: "Проверка контраста (WCAG / APCA) и конвертер OKLCH", description: "Конвертируйте HEX, RGB, HSL, OKLAB и OKLCH, проверяйте WCAG AA/AAA и APCA и создавайте шкалы 50–950." },
+  },
   "bill-splitter": {
     en: { title: "Restaurant Bill Splitter & Tip Calculator", description: "Easily split restaurant bills, add customized tip percentages, and calculate each person's exact share." },
     he: { title: "מחשבון פיצול חשבון וטיפ במסעדה", description: "חלק חשבון מסעדה והוסף טיפ בקלות ובהוגנות לפי מספר הסועדים בלחיצת כפתור." },
@@ -693,6 +717,30 @@ export const calculators: CalculatorMeta[] = [
     description: "Calculate sunrise, sunset, golden hour, solar panel tilt angles, and moon phases worldwide.",
     category: "lifestyle",
     tags: ["sun","sunrise","sunset","golden hour","solar","moon","photography"],
+  },
+  {
+    id: "investment-metrics",
+    path: "/calculators/investment-metrics",
+    fallbackTitle: "Investment Metrics (NPV, IRR, XIRR, WACC & CAGR)",
+    description: "Calculate NPV, IRR, XIRR, CAGR, WACC, CAPM, payback period, Rule of 72, and inflation-adjusted real return.",
+    category: "finance",
+    tags: ["npv","irr","xirr","cagr","wacc","capm","investment","cash flow","finance","real return","rule of 72"],
+  },
+  {
+    id: "fitness-macros",
+    path: "/calculators/fitness-macros",
+    fallbackTitle: "Fitness Macros, Body Fat & 1RM Calculator",
+    description: "Calculate TDEE, keto/balanced macros, US Navy body fat %, ideal weight, 1RM strength (7 formulas), and MET calories.",
+    category: "health",
+    tags: ["macros","keto","tdee","1rm","one rep max","body fat","us navy","fitness","calories","met","protein"],
+  },
+  {
+    id: "color-contrast",
+    path: "/calculators/color-contrast",
+    fallbackTitle: "Color Contrast (WCAG / APCA) & OKLCH Converter",
+    description: "Convert HEX, RGB, HSL, OKLAB, and OKLCH, verify WCAG 2.x AA/AAA & APCA contrast, and build 50–950 scales.",
+    category: "tech",
+    tags: ["color","contrast","wcag","apca","oklch","oklab","hex","rgb","hsl","accessibility","palette","design"],
   },
   {
     id: "bill-splitter",
@@ -1288,27 +1336,37 @@ export function searchCalculators(query: string, t?: any, lang?: string) {
     .filter(Boolean);
   if (tokens.length === 0) return calculators;
 
-  return calculators.filter((c) => {
-    const title = (t && lang) ? getCalculatorTitle(c, t, lang) : c.fallbackTitle;
-    const desc = (t && lang) ? getCalculatorDescription(c, t, lang) : c.description;
+  const fullQuery = tokens.join(' ');
+  const scored: Array<{ calc: CalculatorMeta; score: number }> = [];
+
+  for (const c of calculators) {
+    const title = ((t && lang) ? getCalculatorTitle(c, t, lang) : c.fallbackTitle).toLowerCase();
+    const desc = ((t && lang) ? getCalculatorDescription(c, t, lang) : c.description).toLowerCase();
     const dynAll = Object.values(dynamicTranslations[c.id] || {})
       .map((entry) => `${entry?.title || ''} ${entry?.description || ''}`)
-      .join(' ');
-    const haystack = [
-      title,
-      desc,
-      c.fallbackTitle,
-      c.description,
-      c.id,
-      c.category,
-      c.tags.join(' '),
-      dynAll,
-    ]
       .join(' ')
       .toLowerCase();
+    const tagsStr = c.tags.join(' ').toLowerCase();
+    const idLower = c.id.toLowerCase();
+    const fallbackLower = c.fallbackTitle.toLowerCase();
+    const haystack = `${title} ${desc} ${fallbackLower} ${c.description.toLowerCase()} ${idLower} ${c.category.toLowerCase()} ${tagsStr} ${dynAll}`;
 
-    return tokens.every((tok) => haystack.includes(tok));
-  });
+    if (!tokens.every((tok) => haystack.includes(tok))) continue;
+
+    let score = 1;
+    if (title === fullQuery || idLower === fullQuery) score += 100;
+    else if (title.startsWith(fullQuery) || idLower.startsWith(fullQuery)) score += 60;
+    else if (title.includes(fullQuery) || fallbackLower.includes(fullQuery)) score += 40;
+    for (const tok of tokens) {
+      if (title.includes(tok) || fallbackLower.includes(tok)) score += 12;
+      if (c.tags.some((tg) => tg.toLowerCase() === tok)) score += 10;
+      else if (tagsStr.includes(tok)) score += 6;
+      if (idLower.includes(tok)) score += 5;
+    }
+    scored.push({ calc: c, score });
+  }
+
+  return scored.sort((a, b) => b.score - a.score).map((entry) => entry.calc);
 }
 
 export function getRelatedCalculators(currentId: string, limit: number = 3) {
@@ -1366,6 +1424,9 @@ export function getRelatedCalculators(currentId: string, limit: number = 3) {
     'jwt-decoder': ['data-recipe-studio', 'hash-encoding-lab', 'text-diff-tool'],
     'hash-encoding-lab': ['data-recipe-studio', 'jwt-decoder', 'base-converter'],
     'demo-canvas-studio': ['qr-poster-studio', 'image-compressor-resizer', 'print-label-layout'],
+    'investment-metrics': ['compound-interest', 'roi', 'inflation', 'capital-gains-tax'],
+    'fitness-macros': ['bmr', 'bmi-calculator', 'water-intake', 'sleep-calculator'],
+    'color-contrast': ['image-palette-extractor', 'qr-poster-studio', 'print-label-layout'],
   };
 
   const directClusterIds = curatedClusters[current.id] || curatedClusters[current.id.replace('calc-', '')] || [];

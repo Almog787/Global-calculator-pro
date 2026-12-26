@@ -8211,5 +8211,302 @@
       "ar": "احرص على مراعاة التضاريس والمباني المحيطة عند التخطيط للساعة الذهبية لأنها قد تقلل وقت الإضاءة المثالية.",
       "ru": "Учитывайте рельеф и застройку на горизонте: они могут сокращать полезное время золотого часа на 10–20 минут."
     }
+  },
+  "investment-metrics": {
+    "category": "finance",
+    "title": {
+      "en": "Rule of 72 & Long-Term Compounding Benchmarks",
+      "he": "טבלת השוואת כלל 72 וצמיחה שנתית מורכבת (CAGR)",
+      "es": "Referencia de la Regla del 72 y Rentabilidad Compuesta",
+      "fr": "Repères Règle des 72 et Croissance Composée (CAGR)",
+      "ar": "مرجع قاعدة 72 والنمو السنوي المركب (CAGR)",
+      "ru": "Справочник правила 72 и сложной доходности (CAGR)"
+    },
+    "description": {
+      "en": "Approximate years to double capital and 10-year growth multiples across common annual return rates.",
+      "he": "מספר שנים משוער להכפלת ההון ומכפיל צמיחה ל־10 שנים לפי שיעורי תשואה נפוצים.",
+      "es": "Años aproximados para duplicar el capital y crecimiento a 10 años según la tasa anual.",
+      "fr": "Nombre approximatif d’années pour doubler un capital et multiplicateur sur 10 ans.",
+      "ar": "السنوات التقريبية لمضاعفة رأس المال ومضاعف النمو خلال 10 سنوات.",
+      "ru": "Примерный срок удвоения капитала и рост за 10 лет при разных ставках."
+    },
+    "directAnswer": {
+      "en": "At an 8% annual return, capital doubles roughly every 9 years (72 ÷ 8), growing ~2.16× over 10 years before inflation and taxes.",
+      "he": "בתשואה שנתית של 8%, ההון מוכפל בערך כל 9 שנים (72 ÷ 8) וגדל פי ~2.16 בתוך 10 שנים לפני מס ואינפלציה.",
+      "es": "Con un 8% anual, el capital se duplica aproximadamente cada 9 años y se multiplica por ~2,16 en 10 años.",
+      "fr": "À 8% par an, le capital double environ tous les 9 ans et atteint ~2,16× en 10 ans.",
+      "ar": "بعائد سنوي 8%، يتضاعف رأس المال كل 9 سنوات تقريباً (72 ÷ 8).",
+      "ru": "При доходности 8% годовых капитал удваивается примерно каждые 9 лет."
+    },
+    "headers": {
+      "en": [
+        "Annual Return",
+        "Rule of 72",
+        "10-Year Multiple",
+        "Real Return (3% Infl.)"
+      ],
+      "he": [
+        "תשואה שנתית",
+        "כלל 72 (שנים)",
+        "מכפיל ל־10 שנים",
+        "ריאלית (אינפלציה 3%)"
+      ],
+      "es": [
+        "Tasa Anual",
+        "Regla del 72",
+        "Múltiplo 10 Años",
+        "Real (3% Infl.)"
+      ],
+      "fr": [
+        "Rendement",
+        "Règle des 72",
+        "Multiple 10 ans",
+        "Réel (3% infl.)"
+      ],
+      "ar": [
+        "العائد السنوي",
+        "قاعدة 72",
+        "مضاعف 10 سنوات",
+        "العائد الحقيقي"
+      ],
+      "ru": [
+        "Ставка",
+        "Правило 72",
+        "Множитель 10 лет",
+        "Реальная (инфл. 3%)"
+      ]
+    },
+    "rows": [
+      {
+        "label": "4% (Bonds / Deposits)",
+        "col1": "18.0 yrs",
+        "col2": "1.48×",
+        "col3": "0.97%"
+      },
+      {
+        "label": "7% (Real Historical Eq.)",
+        "col1": "10.3 yrs",
+        "col2": "1.97×",
+        "col3": "3.88%"
+      },
+      {
+        "label": "10% (Nominal Equity Avg.)",
+        "col1": "7.2 yrs",
+        "col2": "2.59×",
+        "col3": "6.80%"
+      },
+      {
+        "label": "12% (High Growth Target)",
+        "col1": "6.0 yrs",
+        "col2": "3.11×",
+        "col3": "8.74%"
+      }
+    ],
+    "expertTip": {
+      "en": "Always prefer XIRR over standard IRR when contributions or withdrawals happen on irregular calendar dates.",
+      "he": "כאשר ההפקדות והמשיכות מתרחשות בתאריכים לא קבועים, העדיפו תמיד XIRR על פני IRR רגיל.",
+      "es": "Prefiere XIRR sobre IRR siempre que los flujos ocurran en fechas irregulares.",
+      "fr": "Privilégiez XIRR plutôt que IRR dès que les flux sont irréguliers.",
+      "ar": "اعتمد على XIRR بدلاً من IRR عند وجود تدفقات نقدية بتواريخ غير منتظمة.",
+      "ru": "Всегда используйте XIRR вместо IRR при нерегулярных датах платежей."
+    }
+  },
+  "fitness-macros": {
+    "category": "health",
+    "title": {
+      "en": "Popular Macro Diet Ratios & 1RM Rep Benchmarks",
+      "he": "טבלת יחסי מאקרו נפוצים ואחוזי עבודה מ־1RM",
+      "es": "Referencia de Macros por Dieta y Porcentajes de 1RM",
+      "fr": "Repères Ratios de Macros et Pourcentages 1RM",
+      "ar": "مرجع نسب الماكروز الشائعة ومستويات 1RM",
+      "ru": "Справочник профилей макросов и процентов от 1RM"
+    },
+    "description": {
+      "en": "Standard protein, carbohydrate, and fat calorie splits used in balanced, high-protein, low-carb, and ketogenic plans.",
+      "he": "חלוקת קלוריות סטנדרטית בין חלבון, פחמימות ושומן בתפריטים מאוזנים, עתירי חלבון וקטוגניים.",
+      "es": "Distribución estándar de proteínas, carbohidratos y grasas para distintos objetivos.",
+      "fr": "Répartition calorique standard entre protéines, glucides et lipides.",
+      "ar": "توزيع السعرات الحرارية بين البروتين والكربوهيدرات والدهون.",
+      "ru": "Стандартное распределение белков, углеводов и жиров по типам питания."
+    },
+    "directAnswer": {
+      "en": "Balanced plans commonly split calories 30% protein / 40% carbs / 30% fat, while keto shifts sharply to 30% protein / 5% carbs / 65% fat.",
+      "he": "תפריט מאוזן מחלק לרוב 30% חלבון, 40% פחמימה ו־30% שומן; בקיטו עוברים ל־30% חלבון, 5% פחמימה ו־65% שומן.",
+      "es": "Un plan equilibrado suele usar 30/40/30, mientras que keto usa 30% proteína, 5% carbos y 65% grasa.",
+      "fr": "Un plan équilibré utilise 30/40/30, tandis que le keto passe à 30% protéines / 5% glucides / 65% lipides.",
+      "ar": "النظام المتوازن يعتمد 30/40/30 بينما الكيتو يعتمد 30% بروتين و5% كربوهيدرات و65% دهون.",
+      "ru": "Сбалансированный рацион: 30/40/30, кето-диета: 30% белков / 5% углеводов / 65% жиров."
+    },
+    "headers": {
+      "en": [
+        "Macro Preset",
+        "Protein %",
+        "Carbs %",
+        "Fat %"
+      ],
+      "he": [
+        "תבנית מאקרו",
+        "חלבון",
+        "פחמימה",
+        "שומן"
+      ],
+      "es": [
+        "Perfil",
+        "Proteína",
+        "Carbos",
+        "Grasa"
+      ],
+      "fr": [
+        "Profil",
+        "Protéines",
+        "Glucides",
+        "Lipides"
+      ],
+      "ar": [
+        "النظام",
+        "بروتين",
+        "كربوهيدرات",
+        "دهون"
+      ],
+      "ru": [
+        "Профиль",
+        "Белки",
+        "Углеводы",
+        "Жиры"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Balanced / Zone",
+        "col1": "30%",
+        "col2": "40%",
+        "col3": "30%"
+      },
+      {
+        "label": "High Protein",
+        "col1": "40%",
+        "col2": "35%",
+        "col3": "25%"
+      },
+      {
+        "label": "Low Carb",
+        "col1": "40%",
+        "col2": "20%",
+        "col3": "40%"
+      },
+      {
+        "label": "Ketogenic (Keto)",
+        "col1": "30%",
+        "col2": "5%",
+        "col3": "65%"
+      }
+    ],
+    "expertTip": {
+      "en": "For strength training, keep most working sets between 70%–85% of your estimated 1RM and recalculate every 4–6 weeks.",
+      "he": "באימוני כוח מקובל לעבוד ברוב הסטים סביב 70%–85% מה-1RM המשוער ולעדכן את החישוב כל 4–6 שבועות.",
+      "es": "Entrena la mayoría de tus series entre el 70% y el 85% de tu 1RM estimado.",
+      "fr": "Gardez la majorité de vos séries entre 70 % et 85 % de votre 1RM estimé.",
+      "ar": "نفذ معظم مجموعات القوة بين 70% و85% من أقصى تكرار تقديري 1RM.",
+      "ru": "Выполняйте рабочие подходы в диапазоне 70–85% от расчетного 1RM."
+    }
+  },
+  "color-contrast": {
+    "category": "tech",
+    "title": {
+      "en": "WCAG 2.x & APCA (WCAG 3.0) Contrast Threshold Benchmarks",
+      "he": "טבלת ספי ניגודיות ונגישות WCAG 2.x ו-APCA",
+      "es": "Referencia de Umbrales de Contraste WCAG 2.x y APCA",
+      "fr": "Repères de Seuils de Contraste WCAG 2.x & APCA",
+      "ar": "مرجع حدود التباين WCAG 2.x وAPCA",
+      "ru": "Справочник порогов контраста WCAG 2.x и APCA"
+    },
+    "description": {
+      "en": "Minimum contrast ratios required for accessible body text, headings, and UI components under WCAG 2.1/2.2 and APCA guidelines.",
+      "he": "יחסי ניגודיות מזעריים לטקסט רץ, כותרות ורכיבי ממשק לפי תקני הנגישות WCAG 2.1/2.2 ו-APCA.",
+      "es": "Ratios mínimos de contraste para texto normal, títulos y componentes de interfaz.",
+      "fr": "Ratios de contraste minimaux pour textes courants, titres et composants UI.",
+      "ar": "الحد الأدنى لنسب التباين للنصوص العادية والكبيرة وعناصر الواجهة.",
+      "ru": "Минимальные требования к контрастности текста и элементов интерфейса."
+    },
+    "directAnswer": {
+      "en": "WCAG 2.x AA requires at least 4.5:1 for normal text and 3:1 for large text (18pt+/24px+ or 14pt bold); AAA raises normal text to 7:1.",
+      "he": "תקן WCAG 2.x AA דורש לפחות 4.5:1 לטקסט רגיל ו־3:1 לטקסט גדול; רמת AAA דורשת 7:1 לטקסט רגיל.",
+      "es": "WCAG 2.x AA exige 4.5:1 para texto normal y 3:1 para texto grande; AAA eleva a 7:1.",
+      "fr": "WCAG 2.x AA impose 4,5:1 pour le texte normal et 3:1 pour le grand texte ; AAA monte à 7:1.",
+      "ar": "يتطلب WCAG 2.x AA نسبة 4.5:1 للنص العادي و3:1 للنص الكبير، وAAA يتطلب 7:1.",
+      "ru": "WCAG 2.x AA требует 4.5:1 для обычного текста и 3:1 для крупного; AAA — 7:1."
+    },
+    "headers": {
+      "en": [
+        "Content Level",
+        "WCAG AA Min",
+        "WCAG AAA Min",
+        "APCA Lc Guide"
+      ],
+      "he": [
+        "סוג תוכן",
+        "WCAG AA",
+        "WCAG AAA",
+        "ציון APCA"
+      ],
+      "es": [
+        "Nivel",
+        "WCAG AA",
+        "WCAG AAA",
+        "Guía APCA"
+      ],
+      "fr": [
+        "Niveau",
+        "WCAG AA",
+        "WCAG AAA",
+        "Repère APCA"
+      ],
+      "ar": [
+        "المستوى",
+        "WCAG AA",
+        "WCAG AAA",
+        "دليل APCA"
+      ],
+      "ru": [
+        "Уровень",
+        "WCAG AA",
+        "WCAG AAA",
+        "Ориентир APCA"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Body Copy (14–16px)",
+        "col1": "4.5:1",
+        "col2": "7.0:1",
+        "col3": "Lc 75+"
+      },
+      {
+        "label": "Fluent Text / Subhead",
+        "col1": "4.5:1",
+        "col2": "7.0:1",
+        "col3": "Lc 60+"
+      },
+      {
+        "label": "Large Text (24px+)",
+        "col1": "3.0:1",
+        "col2": "4.5:1",
+        "col3": "Lc 45+"
+      },
+      {
+        "label": "UI Icons / Spot Text",
+        "col1": "3.0:1",
+        "col2": "4.5:1",
+        "col3": "Lc 30+"
+      }
+    ],
+    "expertTip": {
+      "en": "Prefer OKLCH when creating UI color ramps—equal lightness steps look perceptually uniform across hues.",
+      "he": "עבדו ב-OKLCH בעת בניית סקאלת גוונים — צעדי בהירות שווים נראים אחידים לעין האנושית בכל גוון.",
+      "es": "Usa OKLCH al crear rampas de color para obtener saltos de luminosidad uniformes.",
+      "fr": "Utilisez OKLCH pour créer des palettes dont la luminosité perçue est réellement uniforme.",
+      "ar": "استخدم OKLCH عند بناء التدرجات اللونية للحصول على سطوع بصري متوازن.",
+      "ru": "Используйте OKLCH для создания палитр с равномерной воспринимаемой яркостью."
+    }
   }
 }

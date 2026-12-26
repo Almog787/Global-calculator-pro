@@ -1722,6 +1722,51 @@
           "answer": "La journée lunaire durant ~24 h 50 min, un lever ou coucher peut se décaler au jour calendaire voisin."
         }
       ]
+    },
+    "investment-metrics": {
+      "guideTitle": "Guide NPV, IRR, XIRR, WACC & Rendement Réel",
+      "guideDesc": "La valorisation financière actualise les flux futurs pour comparer objectivement les projets.",
+      "formulaHeading": "Formules clés",
+      "formulaLines": [
+        "NPV = Σ CF_t ÷ (1 + r)^t",
+        "CAGR = (Final ÷ Initial)^(1 ÷ n) − 1"
+      ],
+      "faq": [
+        {
+          "question": "Différence entre IRR et XIRR ?",
+          "answer": "XIRR prend en compte les dates exactes des flux irréguliers."
+        }
+      ]
+    },
+    "fitness-macros": {
+      "guideTitle": "Comprendre TDEE, Macros, US Navy & 1RM",
+      "guideDesc": "Le TDEE calcule la dépense énergétique quotidienne totale répartie en protéines, glucides et lipides.",
+      "formulaHeading": "Formules clés",
+      "formulaLines": [
+        "TDEE = BMR × Facteur",
+        "Epley 1RM = Charge × (1 + Reps ÷ 30)"
+      ],
+      "faq": [
+        {
+          "question": "Quelle formule 1RM choisir ?",
+          "answer": "Epley et Brzycki sont les plus utilisées."
+        }
+      ]
+    },
+    "color-contrast": {
+      "guideTitle": "WCAG 2.x, APCA (WCAG 3.0) et OKLCH expliqués",
+      "guideDesc": "WCAG 2.x compare la luminance relative tandis qu’APCA évalue la lisibilité perçue et OKLCH stabilise la luminosité.",
+      "formulaHeading": "Formules",
+      "formulaLines": [
+        "WCAG = (L1 + 0.05) ÷ (L2 + 0.05)",
+        "OKLCH = (L, C, H)"
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi OKLCH ?",
+          "answer": "La luminosité perçue reste cohérente d’une teinte à l’autre."
+        }
+      ]
     }
   },
   "assistant": {

@@ -52,8 +52,42 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Companion Open-Source Engineering & PCB Tools (External Links) */}
+      <div className="max-w-container-max mx-auto mt-6 pt-5 border-t border-border-subtle/60 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-on-surface-variant">
+        <span className="font-semibold text-on-surface">
+          {lang === 'he'
+            ? 'כלי קוד פתוח משלימים (אלקטרוניקה ו-PCB — קישורים חיצוניים):'
+            : lang === 'es'
+            ? 'Herramientas Open-Source externas (PCB y SPICE):'
+            : lang === 'fr'
+            ? 'Outils Open-Source externes (PCB & SPICE) :'
+            : lang === 'ar'
+            ? 'أدوات مفتوحة المصدر خارجية (PCB وSPICE):'
+            : lang === 'ru'
+            ? 'Внешние Open-Source инструменты (PCB и SPICE):'
+            : 'Companion Open-Source Web Tools (PCB & SPICE):'}
+        </span>
+        {[
+          { label: 'Tracespace (Gerber)', href: 'https://tracespace.io/view/' },
+          { label: 'KiCanvas (KiCad)', href: 'https://kicanvas.org/' },
+          { label: 'Qucs-S Web (SPICE)', href: 'https://telmomm.github.io/qucs-s-web/' },
+          { label: 'Repath Sim (WASM)', href: 'https://github.com/repath-sim/repath' },
+          { label: 'PCB ReTrace', href: 'https://github.com/dev-lab/pcb-retrace' },
+        ].map((ext) => (
+          <a
+            key={ext.href}
+            href={ext.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-secondary hover:underline transition-colors"
+          >
+            {ext.label} ↗
+          </a>
+        ))}
+      </div>
+
       {/* Global Comprehensive Disclaimer */}
-      <div className="max-w-container-max mx-auto mt-6 pt-6 border-t border-border-subtle/80 text-[11px] sm:text-xs text-on-surface-variant/80 leading-relaxed space-y-1.5">
+      <div className="max-w-container-max mx-auto mt-5 pt-5 border-t border-border-subtle/80 text-[11px] sm:text-xs text-on-surface-variant/80 leading-relaxed space-y-1.5">
         <p className="font-bold text-on-surface-variant">
           {lang === 'he'
             ? 'הבהרה משפטית, רפואית וכלכלית חשובה:'

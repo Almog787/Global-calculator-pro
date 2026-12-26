@@ -1780,6 +1780,64 @@
           "answer": "Because the lunar day averages ~24 hours and 50 minutes, a moonrise or moonset occasionally shifts just past midnight into the adjacent calendar date."
         }
       ]
+    },
+    "investment-metrics": {
+      "guideTitle": "Understanding NPV, IRR, XIRR, WACC & Real Return",
+      "guideDesc": "Institutional investment evaluation discounts future cash flows to today’s value using a hurdle rate (often WACC). Positive NPV creates value; IRR and XIRR reveal annualized efficiency.",
+      "formulaHeading": "Core Valuation Formulas",
+      "formulaLines": [
+        "NPV = Σ CF_t ÷ (1 + r)^t",
+        "CAGR = (Ending ÷ Beginning)^(1 ÷ n) − 1",
+        "Real Return = ((1 + Nominal) ÷ (1 + Inflation)) − 1"
+      ],
+      "faq": [
+        {
+          "question": "What is the difference between IRR and XIRR?",
+          "answer": "IRR assumes evenly spaced cash-flow periods (annual/monthly), whereas XIRR incorporates exact calendar dates for irregular deposits and exits."
+        },
+        {
+          "question": "When is a project viable by NPV and PI?",
+          "answer": "A positive NPV (> 0) and a Profitability Index above 1.0 indicate the project generates returns exceeding the chosen discount rate."
+        }
+      ]
+    },
+    "fitness-macros": {
+      "guideTitle": "How TDEE, Macros, US Navy Body Fat & 1RM Work",
+      "guideDesc": "Total Daily Energy Expenditure (TDEE) multiplies resting BMR by an activity factor. Macro presets divide those calories into grams of protein (4 kcal/g), carbs (4 kcal/g), and fat (9 kcal/g).",
+      "formulaHeading": "Energy & Strength Formulas",
+      "formulaLines": [
+        "TDEE = BMR × Activity Factor",
+        "Epley 1RM = Weight × (1 + Reps ÷ 30)"
+      ],
+      "faq": [
+        {
+          "question": "Which 1RM formula is most common?",
+          "answer": "Epley and Brzycki are the most widely used for 1–10 rep sets; comparing all 7 formulas gives a reliable strength band."
+        },
+        {
+          "question": "How accurate is the US Navy body fat method?",
+          "answer": "When waist, neck, and (for women) hip circumferences are measured consistently, it typically tracks within ~3–4% of DEXA scans."
+        }
+      ]
+    },
+    "color-contrast": {
+      "guideTitle": "WCAG 2.x Contrast, APCA (WCAG 3.0) & OKLCH Explained",
+      "guideDesc": "WCAG 2.x compares relative luminance on a 1:1 to 21:1 scale, while APCA models human perceptual contrast with polarity awareness. OKLCH keeps perceived brightness consistent across hues.",
+      "formulaHeading": "Contrast Formulas",
+      "formulaLines": [
+        "WCAG Ratio = (L1 + 0.05) ÷ (L2 + 0.05)",
+        "OKLCH = (Lightness L, Chroma C, Hue H)"
+      ],
+      "faq": [
+        {
+          "question": "Why is APCA different from WCAG 2.x?",
+          "answer": "APCA accounts for polarity—light text on dark backgrounds behaves differently perceptually than dark text on light backgrounds."
+        },
+        {
+          "question": "Why use OKLCH instead of HSL?",
+          "answer": "In HSL, yellow and blue at 50% lightness look drastically different in brightness; OKLCH fixes this perceptually."
+        }
+      ]
     }
   },
   "assistant": {

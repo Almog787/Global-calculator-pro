@@ -1726,6 +1726,51 @@
           "answer": "El día lunar dura unos 24 h 50 min, por lo que ocasionalmente el evento pasa al día calendario siguiente."
         }
       ]
+    },
+    "investment-metrics": {
+      "guideTitle": "Guía de NPV, IRR, XIRR, WACC y Retorno Real",
+      "guideDesc": "El análisis profesional descuenta flujos futuros al valor presente para medir rentabilidad ajustada al tiempo y la inflación.",
+      "formulaHeading": "Fórmulas principales",
+      "formulaLines": [
+        "NPV = Σ CF_t ÷ (1 + r)^t",
+        "CAGR = (Final ÷ Inicial)^(1 ÷ n) − 1"
+      ],
+      "faq": [
+        {
+          "question": "¿Diferencia entre IRR y XIRR?",
+          "answer": "IRR supone periodos iguales; XIRR usa fechas exactas."
+        }
+      ]
+    },
+    "fitness-macros": {
+      "guideTitle": "Cómo funcionan TDEE, Macros, US Navy y 1RM",
+      "guideDesc": "El TDEE estima las calorías diarias totales y los presets dividen la energía en proteína, carbohidratos y grasa.",
+      "formulaHeading": "Fórmulas clave",
+      "formulaLines": [
+        "TDEE = BMR × Factor",
+        "Epley 1RM = Peso × (1 + Reps ÷ 30)"
+      ],
+      "faq": [
+        {
+          "question": "¿Qué fórmula 1RM usar?",
+          "answer": "Epley y Brzycki son el estándar para 1–10 repeticiones."
+        }
+      ]
+    },
+    "color-contrast": {
+      "guideTitle": "WCAG 2.x, APCA (WCAG 3.0) y OKLCH explicados",
+      "guideDesc": "WCAG 2.x mide luminancia relativa mientras APCA modela el contraste perceptual humano y OKLCH unifica la claridad.",
+      "formulaHeading": "Fórmulas",
+      "formulaLines": [
+        "WCAG = (L1 + 0.05) ÷ (L2 + 0.05)",
+        "OKLCH = (L, C, H)"
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué usar OKLCH?",
+          "answer": "Mantiene el brillo percibido uniforme entre distintos matices."
+        }
+      ]
     }
   },
   "assistant": {

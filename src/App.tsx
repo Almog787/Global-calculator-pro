@@ -478,7 +478,7 @@ function SlugCanonicalOrNotFound({ isNested = false }: { isNested?: boolean }) {
     'puzzle-worksheet-generator', 'qr-poster-studio', 'tire-size-comparator',
     'air-fryer-converter', 'ac-btu-estimator',
     'sqlite-csv-explorer', 'data-recipe-studio', 'jwt-decoder', 'hash-encoding-lab',
-    'demo-canvas-studio', 'sun-moon-calculator',
+    'demo-canvas-studio', 'sun-moon-calculator', 'investment-metrics', 'fitness-macros', 'color-contrast',
   ];
   if (knownDynamic.includes(clean)) {
     return <Navigate to={isNested ? `../calculators/${clean}` : `/calculators/${clean}`} replace />;

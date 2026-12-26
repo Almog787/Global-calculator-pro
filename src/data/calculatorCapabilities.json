@@ -3700,5 +3700,149 @@
         "Вычисляет освещенность Луны, фазу и время восхода и заката Луны"
       ]
     }
+  },
+  "investment-metrics": {
+    "bestFor": {
+      "en": "Best for investors, CFOs, and founders evaluating capital projects with NPV, IRR, XIRR, WACC, CAPM, CAGR, and inflation-adjusted returns.",
+      "he": "מיועד למשקיעים, אנליסטים ובעלי עסקים להערכת כדאיות פרויקטים באמצעות NPV, IRR, XIRR, WACC, CAPM, CAGR ותשואה ריאלית.",
+      "es": "Ideal para inversores y analistas que evalúan proyectos con VAN (NPV), TIR (IRR), XIRR, WACC, CAPM y CAGR.",
+      "fr": "Idéal pour investisseurs et analystes évaluant des projets avec NPV, IRR, XIRR, WACC, CAPM et CAGR.",
+      "ar": "مثالي للمستثمرين والمحللين الماليين لتقييم المشاريع عبر NPV وIRR وXIRR وWACC وCAPM وCAGR.",
+      "ru": "Подходит для инвесторов и аналитиков для оценки проектов через NPV, IRR, XIRR, WACC, CAPM и CAGR."
+    },
+    "features": {
+      "en": [
+        "Computes NPV, IRR, Profitability Index, and Payback Period for multi-year cash flows",
+        "Calculates XIRR for irregular real-world investment dates",
+        "Models WACC and CAPM expected return alongside CAGR, Rule of 72, and real return",
+        "Exports clean PDF investment summaries completely offline in the browser"
+      ],
+      "he": [
+        "מחשב NPV, IRR, מדד רווחיות (PI) ותקופת החזר לתזרימי מזומנים רב-שנתיים",
+        "מחשב XIRR מדויק לתאריכי השקעה ותקבולים לא סדירים",
+        "כולל מודלי WACC ו-CAPM לצד CAGR, כלל 72 ותשואה ריאלית אחרי אינפלציה",
+        "תומך בייצוא דוח PDF נקי ישירות מהדפדפן ללא שרת"
+      ],
+      "es": [
+        "Calcula NPV, IRR, índice de rentabilidad y periodo de recuperación",
+        "Incluye XIRR para flujos de caja en fechas irregulares",
+        "Modela WACC, CAPM, CAGR, Regla del 72 y retorno real",
+        "Exporta informes PDF profesionales localmente"
+      ],
+      "fr": [
+        "Calcule NPV, IRR, indice de profitabilité et délai de récupération",
+        "Prend en charge XIRR pour des flux à dates irrégulières",
+        "Inclut WACC, CAPM, CAGR, règle des 72 et rendement réel",
+        "Export PDF hors ligne directement depuis le navigateur"
+      ],
+      "ar": [
+        "يحسب صافي القيمة الحالية NPV والعائد الداخلي IRR ومؤشر الربحية وفترة الاسترداد",
+        "يدعم حساب XIRR للتدفقات النقدية بتواريخ غير منتظمة",
+        "يوفر نماذج WACC وCAPM وCAGR وقاعدة 72 والعائد الحقيقي",
+        "تصدير تقرير PDF محلياً دون خادم خارجي"
+      ],
+      "ru": [
+        "Рассчитывает NPV, IRR, индекс рентабельности и срок окупаемости",
+        "Поддерживает XIRR для нерегулярных дат денежных потоков",
+        "Включает модели WACC, CAPM, CAGR, правило 72 и реальную доходность",
+        "Экспорт отчета в PDF локально в браузере"
+      ]
+    }
+  },
+  "fitness-macros": {
+    "bestFor": {
+      "en": "Best for athletes, lifters, and nutrition planners calculating TDEE, keto or balanced macros, US Navy body fat %, 1RM strength, and MET calories.",
+      "he": "מיועד למתאמנים ותזונאים לחישוב TDEE, תפריטי מאקרו וקיטו, אחוזי שומן (US Navy), כוח מרבי 1RM ושריפת קלוריות לפי MET.",
+      "es": "Ideal para deportistas que calculan TDEE, macros keto/equilibrados, grasa US Navy, fuerza 1RM y calorías MET.",
+      "fr": "Idéal pour sportifs calculant TDEE, macros keto/équilibrées, masse grasse US Navy, 1RM et calories MET.",
+      "ar": "مثالي للرياضيين لحساب TDEE والماكروز والكيتو ونسبة الدهون US Navy وأقصى تكرار 1RM وحرق السعرات.",
+      "ru": "Подходит для спортсменов для расчета TDEE, кето/макросов, жира US Navy, максимума 1RM и калорий MET."
+    },
+    "features": {
+      "en": [
+        "Splits TDEE into cutting, maintenance, and bulking macros with 6 diet presets including Keto",
+        "Estimates body fat percentage, fat mass, and lean mass via US Navy tape measurements",
+        "Compares 7 industry-standard 1RM strength formulas (Epley, Brzycki, Lombardi, and more)",
+        "Computes workout calorie burn using 30+ MET activity coefficients and ideal weight average"
+      ],
+      "he": [
+        "מחלק TDEE לחיטוב, שמירה ועלייה במסה עם 6 תבניות כולל קיטו ועתיר חלבון",
+        "מחשב אחוזי שומן, מסת שומן ומסת גוף רזה לפי מדידות היקף (US Navy)",
+        "משווה 7 נוסחאות 1RM מקצועיות (Epley, Brzycki, Lombardi ועוד)",
+        "מחשב שריפת קלוריות לפי מעל 30 פעילויות MET ומשקל אידיאלי ממוצע"
+      ],
+      "es": [
+        "Calcula macros para definición, mantenimiento y volumen con 6 perfiles incluyendo Keto",
+        "Estima grasa corporal y masa magra mediante el método US Navy",
+        "Compara 7 fórmulas científicas de fuerza máxima 1RM",
+        "Calcula calorías quemadas con más de 30 actividades MET"
+      ],
+      "fr": [
+        "Répartit le TDEE pour sèche, maintien et prise de masse avec 6 profils dont Keto",
+        "Estime la masse grasse et la masse maigre via la méthode US Navy",
+        "Compare 7 formules de force maximale 1RM",
+        "Calcule les calories brûlées via plus de 30 activités MET"
+      ],
+      "ar": [
+        "يقسم السعرات للتنشيف والتثبيت والتضخيم مع 6 أنظمة تشمل الكيتو",
+        "يقدر نسبة الدهون والكتلة العضلية بطريقة US Navy",
+        "يقارن 7 معادلات علمية لحساب 1RM",
+        "يحسب السعرات المحروقة لأكثر من 30 نشاطاً رياضياً"
+      ],
+      "ru": [
+        "Рассчитывает макросы для сушки, поддержания и набора с 6 профилями включая кето",
+        "Оценивает процент жира и сухую массу по методу US Navy",
+        "Сравнивает 7 формул силового максимума 1RM",
+        "Определяет расход калорий для 30+ активностей MET"
+      ]
+    }
+  },
+  "color-contrast": {
+    "bestFor": {
+      "en": "Best for UI/UX designers and front-end engineers checking WCAG 2.x AA/AAA and APCA contrast, converting HEX to OKLCH, and building 50–950 scales.",
+      "he": "מיועד למעצבי UI/UX ומפתחי פרונטאנד לבדיקת ניגודיות WCAG 2.x ו-APCA, המרת HEX ל-OKLCH והפקת סקאלת צבעים 50–950.",
+      "es": "Ideal para diseñadores UI/UX y desarrolladores que validan WCAG/APCA, convierten a OKLCH y crean escalas 50–950.",
+      "fr": "Idéal pour designers UI/UX et développeurs vérifiant WCAG/APCA, convertissant en OKLCH et générant des échelles 50–950.",
+      "ar": "مثالي لمصممي الواجهات والمطورين لفحص تباين WCAG وAPCA وتحويل HEX إلى OKLCH وإنشاء تدرجات 50–950.",
+      "ru": "Подходит для UI/UX-дизайнеров и разработчиков для проверки WCAG/APCA, конвертации в OKLCH и генерации шкал 50–950."
+    },
+    "features": {
+      "en": [
+        "Converts colors seamlessly between HEX, RGB, HSL, OKLAB, and OKLCH with one-click copy",
+        "Tests foreground/background compliance for WCAG 2.x Normal & Large AA/AAA thresholds",
+        "Computes perceptual APCA (WCAG 3.0) Lc contrast score and suggests best readable text color",
+        "Generates an 11-step perceptual 50–950 tonal scale ready for Tailwind and design systems"
+      ],
+      "he": [
+        "ממיר צבעים בין HEX, RGB, HSL, OKLAB ו-OKLCH עם העתקה בלחיצה",
+        "בודק תאימות WCAG 2.x AA/AAA לטקסט רגיל וגדול בזמן אמת",
+        "מחשב ציון ניגודיות תפיסתי APCA (WCAG 3.0) וממליץ על צבע טקסט קריא אוטומטית",
+        "מפיק סקאלת גוונים 50–950 תפיסתית המתאימה ל-Tailwind ולמערכות עיצוב"
+      ],
+      "es": [
+        "Convierte colores entre HEX, RGB, HSL, OKLAB y OKLCH con copia rápida",
+        "Valida umbrales WCAG 2.x AA/AAA para texto normal y grande",
+        "Calcula el índice perceptual APCA (WCAG 3.0) Lc y sugiere texto legible",
+        "Genera una escala tonal 50–950 lista para sistemas de diseño"
+      ],
+      "fr": [
+        "Convertit HEX, RGB, HSL, OKLAB et OKLCH avec copie en un clic",
+        "Vérifie les seuils WCAG 2.x AA/AAA pour texte normal et grand",
+        "Calcule le score APCA (WCAG 3.0) Lc et recommande un texte lisible",
+        "Génère une échelle tonale 50–950 pour vos systèmes de design"
+      ],
+      "ar": [
+        "يحول الألوان بين HEX وRGB وHSL وOKLAB وOKLCH مع نسخ فوري",
+        "يتحقق من معايير WCAG 2.x AA/AAA للنص العادي والكبير",
+        "يحسب درجة APCA (WCAG 3.0) ويقترح أفضل لون نص مقروء",
+        "ينشئ تدرجاً لونياً 50–950 جاهزاً لأنظمة التصميم"
+      ],
+      "ru": [
+        "Конвертирует HEX, RGB, HSL, OKLAB и OKLCH с копированием в один клик",
+        "Проверяет соответствие WCAG 2.x AA/AAA для обычного и крупного текста",
+        "Вычисляет оценку APCA (WCAG 3.0) Lc и подбирает читаемый текст",
+        "Строит перцептивную шкалу 50–950 для Tailwind и дизайн-систем"
+      ]
+    }
   }
 }

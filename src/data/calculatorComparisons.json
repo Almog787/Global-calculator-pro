@@ -2660,5 +2660,107 @@
         }
       }
     ]
+  },
+  "investment-metrics": {
+    "currentRole": {
+      "en": "Use to evaluate multi-period investments and capital projects using NPV, IRR, XIRR, WACC, CAPM, CAGR, and real inflation-adjusted return.",
+      "he": "מתאים להערכת השקעות ופרויקטים רב-שנתיים בעזרת NPV, IRR, XIRR, WACC, CAPM, CAGR ותשואה ריאלית.",
+      "es": "Úsalo para analizar inversiones con NPV, IRR, XIRR, WACC, CAPM, CAGR y rentabilidad real.",
+      "fr": "À utiliser pour évaluer des investissements via NPV, IRR, XIRR, WACC, CAPM et CAGR.",
+      "ar": "استخدمه لتقييم الاستثمارات عبر NPV وIRR وXIRR وWACC وCAPM وCAGR والعائد الحقيقي.",
+      "ru": "Используйте для оценки инвестиций через NPV, IRR, XIRR, WACC, CAPM, CAGR и реальную доходность."
+    },
+    "alternatives": [
+      {
+        "targetId": "compound",
+        "whenToUse": {
+          "en": "You want simple recurring deposit compound growth forecasts without custom cash-flow dates.",
+          "he": "רוצים תחזית ריבית דריבית פשוטה עם הפקדות חודשיות קבועות.",
+          "es": "Buscas proyectar interés compuesto con aportes periódicos simples.",
+          "fr": "Vous voulez projeter des intérêts composés avec versements réguliers.",
+          "ar": "تريد حساب الفائدة المركبة البسيطة مع إيداعات دورية منتظمة.",
+          "ru": "Нужен простой прогноз сложного процента с регулярными пополнениями."
+        }
+      },
+      {
+        "targetId": "roi",
+        "whenToUse": {
+          "en": "You only have a single initial cost and final gain and need a quick ROI percentage.",
+          "he": "יש לכם עלות התחלתית ורווח סופי יחידים לחישוב ROI מהיר.",
+          "es": "Solo necesitas calcular un porcentaje rápido de retorno sobre inversión.",
+          "fr": "Vous souhaitez simplement un calcul rapide du ROI global.",
+          "ar": "لديك تكلفة أولية وعائد نهائي فقط لحساب نسبة ROI سريعة.",
+          "ru": "Вам нужен быстрый расчет общей рентабельности ROI по одной сделке."
+        }
+      }
+    ]
+  },
+  "fitness-macros": {
+    "currentRole": {
+      "en": "Use to plan daily macronutrients (including keto), estimate US Navy body fat percentage, compute 1RM strength max across 7 formulas, and track MET workout burn.",
+      "he": "מתאים לתכנון מאקרו וקיטו יומי, חישוב אחוזי שומן (US Navy), כוח מרבי 1RM ושריפת קלוריות באימון.",
+      "es": "Úsalo para planificar macros diarios, grasa corporal US Navy, fuerza 1RM y gasto calórico MET.",
+      "fr": "À utiliser pour planifier vos macros, masse grasse US Navy, 1RM et calories brûlées.",
+      "ar": "استخدمه لتخطيط الماكروز ونسبة الدهون US Navy وأقصى تكرار 1RM وحرق السعرات.",
+      "ru": "Используйте для расчета макросов, жира US Navy, максимума 1RM и калорий MET."
+    },
+    "alternatives": [
+      {
+        "targetId": "bmr",
+        "whenToUse": {
+          "en": "You only need a quick basal metabolic rate (BMR) resting calorie estimate.",
+          "he": "צריכים רק הערכה מהירה של קצב חילוף החומרים הבסיסי (BMR).",
+          "es": "Solo necesitas estimar tu tasa metabólica basal en reposo.",
+          "fr": "Vous voulez uniquement calculer votre métabolisme de base (BMR).",
+          "ar": "تحتاج فقط إلى تقدير معدل الأيض الأساسي (BMR) في وقت الراحة.",
+          "ru": "Нужен только быстрый расчет базового обмена веществ (BMR)."
+        }
+      },
+      {
+        "targetId": "bmi",
+        "whenToUse": {
+          "en": "You want a fast Body Mass Index screening based only on height and weight.",
+          "he": "רוצים בדיקת מדד מסת גוף (BMI) מהירה לפי גובה ומשקל בלבד.",
+          "es": "Quieres comprobar rápidamente tu Índice de Masa Corporal (IMC).",
+          "fr": "Vous souhaitez simplement vérifier votre indice de masse corporelle (IMC).",
+          "ar": "تريد فحص مؤشر كتلة الجسم (BMI) بسرعة بالوزن والطول فقط.",
+          "ru": "Нужна быстрая проверка индекса массы тела (ИМТ) по росту и весу."
+        }
+      }
+    ]
+  },
+  "color-contrast": {
+    "currentRole": {
+      "en": "Use to check WCAG 2.x AA/AAA and APCA (WCAG 3.0) text contrast, convert colors to OKLCH/OKLAB, and generate 50–950 tonal scales.",
+      "he": "מתאים לבדיקת ניגודיות ונגישות WCAG 2.x ו-APCA, המרת צבעים ל-OKLCH והפקת פלטת גוונים 50–950.",
+      "es": "Úsalo para verificar contraste WCAG/APCA, convertir a OKLCH y generar escalas 50–950.",
+      "fr": "À utiliser pour tester le contraste WCAG/APCA, convertir vers OKLCH et créer des palettes 50–950.",
+      "ar": "استخدمه لفحص تباين WCAG وAPCA وتحويل الألوان إلى OKLCH وبناء تدرجات 50–950.",
+      "ru": "Используйте для проверки контраста WCAG/APCA, конвертации в OKLCH и генерации шкал 50–950."
+    },
+    "alternatives": [
+      {
+        "targetId": "image-palette-extractor",
+        "whenToUse": {
+          "en": "You want to extract dominant hex colors directly from an uploaded photo or screenshot.",
+          "he": "רוצים לחלץ פלטת צבעים דומיננטיים מתוך תמונה או צילום מסך.",
+          "es": "Quieres extraer colores dominantes directamente desde una imagen.",
+          "fr": "Vous voulez extraire les couleurs dominantes depuis une photo.",
+          "ar": "تريد استخراج الألوان السائدة مباشرة من صورة أو لقطة شاشة.",
+          "ru": "Нужно извлечь доминирующие цвета прямо из изображения."
+        }
+      },
+      {
+        "targetId": "qr-poster-studio",
+        "whenToUse": {
+          "en": "You are designing printable QR code posters and flyers with custom brand colors.",
+          "he": "אתם מעצבים פוסטרי QR להדפסה בצבעי המותג שלכם.",
+          "es": "Estás diseñando carteles imprimibles con códigos QR personalizados.",
+          "fr": "Vous créez des affiches imprimables avec QR code personnalisé.",
+          "ar": "تصمم ملصقات قابلة للطباعة برمز QR وألوان علامتك التجارية.",
+          "ru": "Вы создаете печатные постеры с QR-кодами в фирменных цветах."
+        }
+      }
+    ]
   }
 }
