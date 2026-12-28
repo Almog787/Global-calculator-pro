@@ -4,7 +4,7 @@
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://globalcalcpro.com)
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](https://globalcalcpro.com/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-330%2B%20(49%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-338%2B%20(50%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](https://globalcalcpro.com)
@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (80 Calculators)](#-full-seo-sitemap-catalog-80-calculators)
+- [🔗 Full SEO Sitemap Catalog (82 Calculators)](#-full-seo-sitemap-catalog-82-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -122,7 +122,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 330+ Vitest unit tests across 49 suites, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: 338+ Vitest unit tests across 50 suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 
@@ -189,7 +189,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 
 ---
 
-## 🔗 Full SEO Sitemap Catalog (80 Calculators)
+## 🔗 Full SEO Sitemap Catalog (82 Calculators)
 
 - **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
@@ -228,6 +228,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Goal Savings Calculator](https://globalcalcpro.com/calculators/goal-savings)** - Calculate your required monthly savings contribution to reach your financial goal on time. Model compound interest, starting balance, and growth timelines.
 - **[Inflation & Purchasing Power Calculator](https://globalcalcpro.com/calculators/inflation)** - Calculate how inflation erodes your money’s buying power over time. Compare future costs, real value vs nominal value, and historical inflation curves.
 - **[Instrument Tuner & Audio Frequency Spectrum (FFT)](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Free online instrument tuner & audio frequency spectrum (fft) for precise calculations.
+- **[International Phone Formatter, Validator & WhatsApp Link Generator](https://globalcalcpro.com/calculators/phone-formatter)** - Free online international phone formatter, validator & whatsapp link generator for precise calculations.
 - **[Investment Metrics Calculator (NPV, IRR, XIRR, WACC & CAGR)](https://globalcalcpro.com/calculators/investment-metrics)** - Free online investment metrics calculator (npv, irr, xirr, wacc & cagr) for precise calculations.
 - **[Linear Regression & Correlation Calculator](https://globalcalcpro.com/calculators/linear-regression)** - Free online linear regression calculator. Enter bivariate data points (X, Y) to find the best fit line equation y = mx + b, Pearson correlation coefficient (r), coefficient of determination (R²), and scatter plot graph.
 - **[Margin & Markup Calculator](https://globalcalcpro.com/calculators/margin)** - Quickly calculate your gross profit margin and markup from cost and revenue. Or calculate target selling price based on your desired profit margin.
@@ -238,6 +239,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Mortgage Affordability Calculator](https://globalcalcpro.com/calculators/mortgage-affordability)** - Free online mortgage affordability calculator for precise calculations.
 - **[Mortgage Refinance Calculator](https://globalcalcpro.com/calculators/refinance)** - Free online mortgage refinance calculator for precise calculations.
 - **[Multi-Stop Route & TSP Courier Optimizer](https://globalcalcpro.com/calculators/multi-stop-route-planner)** - Free online multi-stop route & tsp courier optimizer for precise calculations.
+- **[PDF Toolkit — Merge, Split, Rotate, Watermark & Metadata](https://globalcalcpro.com/calculators/pdf-toolkit)** - Free online pdf toolkit — merge, split, rotate, watermark & metadata for precise calculations.
 - **[Peltier Cooling & TEC Calculator](https://globalcalcpro.com/calculators/peltier-cooling)** - Calculate the expected heat pumping capacity, power consumption, and Coefficient of Performance (COP) of a Peltier module (TEC1-12706, TEC1-12710, etc.) under real temperature differentials.
 - **[Percentage & Discount Calculator](https://globalcalcpro.com/percentage-finder)** - Solve complex percentage calculations, discounts, price markups, and differences.
 - **[Pregnancy Calculator Calculator](https://globalcalcpro.com/calculators/pregnancy-calculator)** - Free online pregnancy calculator calculator for precise calculations.
@@ -352,7 +354,7 @@ npm run build
 │   │   ├── math/            # Financial, algebraic, geometric, and fuzzing engines
 │   │   └── widgets/         # Widgets catalog and code generation utilities
 │   ├── pages/               # Top-level view controllers and Widgets Hub
-│   │   └── calculators/     # 80 precision calculator implementations
+│   │   └── calculators/     # 82 precision calculator implementations
 │   └── locales/             # Multilingual dictionaries (EN, HE, ES, FR, AR, RU)
 └── public/                  # Manifest, icons, sitemaps, and robots.txt
 ```

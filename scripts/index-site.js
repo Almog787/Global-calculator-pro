@@ -80,8 +80,7 @@ async function indexSite() {
     'https://globalcalcpro.com/contact',
     'https://globalcalcpro.com/privacy-policy',
     'https://globalcalcpro.com/terms-of-service',
-    'https://globalcalcpro.com/about',
-    'https://globalcalcpro.com/suggest'
+    'https://globalcalcpro.com/about'
   ];
 
   try {
@@ -102,8 +101,20 @@ async function indexSite() {
     // fallback to predefined list
   }
 
-  // Deduplicate URLs
-  urls = [...new Set(urls)];
+  // Deduplicate URLs and exclude noindex / legacy redirect paths
+  urls = [...new Set(urls)].filter((u) => {
+    try {
+      const parsed = new URL(u);
+      const p = parsed.pathname;
+      if (parsed.search) return false;
+      if (p.includes('/suggest')) return false;
+      if (p === '/all' || p === '/en' || p === '/en/' || p.startsWith('/en/')) return false;
+      if (/^\/(he|es|fr|ar|ru)\/?$/.test(p)) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  });
 
   // Optional language filter (e.g. 'he', 'en', 'ar', etc.)
   const langFilter = (process.env.INDEXING_LANG_FILTER || 'all').toLowerCase().trim();

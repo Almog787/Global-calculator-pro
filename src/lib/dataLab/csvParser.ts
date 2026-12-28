@@ -1,7 +1,9 @@
 /**
- * RFC-4180 CSV parser & SQLite identifier/type helpers for client-side SQLite Explorer.
- * Supports UTF-8 BOM, auto delimiter detection (, ; \t), quoted fields, and type inference.
+ * RFC-4180 CSV parser (powered by Papa Parse) & SQLite identifier/type helpers
+ * for client-side SQLite Explorer. Supports UTF-8 BOM, auto delimiter detection
+ * (, ; \t |), quoted commas, multiline fields, and malformed input warnings.
  */
+import Papa from 'papaparse';
 
 export type SqliteColumnType = 'INTEGER' | 'REAL' | 'TEXT';
 
@@ -10,11 +12,12 @@ export interface ParsedTable {
   types: SqliteColumnType[];
   rows: (string | number | null)[][];
   delimiter: string;
+  warnings?: string[];
 }
 
 export function detectDelimiter(text: string): string {
   const firstLine = text.split(/\r?\n/, 1)[0] || '';
-  const candidates = [',', ';', '\t'];
+  const candidates = [',', ';', '\t', '|'];
   let best = ',';
   let maxCount = -1;
   for (const delim of candidates) {
@@ -73,59 +76,28 @@ export function inferColumnType(values: string[]): SqliteColumnType {
 
 export function parseCsvToTable(rawInput: string, forcedDelimiter?: string): ParsedTable {
   const text = rawInput.replace(/^\uFEFF/, '');
-  const delimiter = forcedDelimiter || detectDelimiter(text);
+  const result = Papa.parse<string[]>(text, {
+    delimiter: forcedDelimiter || '',
+    delimitersToGuess: [',', ';', '\t', '|'],
+    header: false,
+    skipEmptyLines: 'greedy',
+    dynamicTyping: false,
+  });
 
-  const matrix: string[][] = [];
-  let row: string[] = [];
-  let cell = '';
-  let inQuotes = false;
+  const delimiter = forcedDelimiter || result.meta?.delimiter || detectDelimiter(text);
+  const warnings = (result.errors || [])
+    .slice(0, 5)
+    .map((e) => (typeof e.row === 'number' ? `Row ${e.row + 1}: ${e.message}` : e.message));
 
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const next = text[i + 1];
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === delimiter) {
-      row.push(cell);
-      cell = '';
-    } else if (ch === '\r' && next === '\n') {
-      row.push(cell);
-      matrix.push(row);
-      row = [];
-      cell = '';
-      i++;
-    } else if (ch === '\n' || ch === '\r') {
-      row.push(cell);
-      matrix.push(row);
-      row = [];
-      cell = '';
-    } else {
-      cell += ch;
-    }
-  }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell);
-    matrix.push(row);
-  }
-
-  const nonEmpty = matrix.filter((r) => r.some((v) => v.trim().length > 0));
+  const nonEmpty = (result.data || []).filter((r) => Array.isArray(r) && r.some((v) => String(v ?? '').trim().length > 0));
   if (nonEmpty.length === 0) {
-    return { columns: [], types: [], rows: [], delimiter };
+    return { columns: [], types: [], rows: [], delimiter, warnings: warnings.length > 0 ? warnings : undefined };
   }
 
   // Deduplicate sanitized column names
   const seenNames = new Map<string, number>();
   const columns = nonEmpty[0].map((rawName, idx) => {
-    const base = sanitizeIdentifier(rawName, `col_${idx + 1}`);
+    const base = sanitizeIdentifier(String(rawName ?? ''), `col_${idx + 1}`);
     const count = seenNames.get(base.toLowerCase()) || 0;
     seenNames.set(base.toLowerCase(), count + 1);
     return count === 0 ? base : `${base}_${count + 1}`;
@@ -134,22 +106,29 @@ export function parseCsvToTable(rawInput: string, forcedDelimiter?: string): Par
   const dataRows = nonEmpty.slice(1);
   const sampleRows = dataRows.slice(0, 200);
   const types = columns.map((_, colIdx) =>
-    inferColumnType(sampleRows.map((r) => r[colIdx] ?? ''))
+    inferColumnType(sampleRows.map((r) => String(r[colIdx] ?? '')))
   );
 
   const rows: (string | number | null)[][] = dataRows.map((r) =>
     columns.map((_, colIdx) => {
-      const raw = (r[colIdx] ?? '').trim();
+      const cell = r[colIdx] === undefined || r[colIdx] === null ? '' : String(r[colIdx]);
+      const raw = cell.trim();
       if (raw === '' || raw.toLowerCase() === 'null') return null;
       if (types[colIdx] === 'INTEGER' || types[colIdx] === 'REAL') {
         const n = Number(raw);
         return Number.isFinite(n) ? n : raw;
       }
-      return r[colIdx] ?? '';
+      return cell;
     })
   );
 
-  return { columns, types, rows, delimiter };
+  return {
+    columns,
+    types,
+    rows,
+    delimiter,
+    warnings: warnings.length > 0 ? warnings : undefined,
+  };
 }
 
 export function jsonArrayToTable(items: Record<string, unknown>[]): ParsedTable {

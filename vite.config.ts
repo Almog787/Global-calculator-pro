@@ -14,7 +14,7 @@ export default defineConfig({
         id: '/',
         name: 'Global Calculator Pro',
         short_name: 'GlobalCalc',
-        description: '80 multi-lingual financial, EU VAT, investment (NPV/IRR/XIRR), health/1RM, color contrast, math, and algorithmic calculators across 6 languages with offline PWA support.',
+        description: '82 multi-lingual financial, EU VAT, investment (NPV/IRR/XIRR), PDF toolkit, phone formatter, QR scanner, health/1RM, color contrast, math, and algorithmic calculators across 6 languages with offline PWA support.',
         theme_color: '#2563eb',
         background_color: '#fafaf9',
         display: 'standalone',
@@ -115,7 +115,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3000,
-    allowedHosts: 'all' as any
+    allowedHosts: true,
   },
   build: {
     target: 'esnext',

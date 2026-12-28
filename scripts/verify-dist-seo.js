@@ -91,6 +91,12 @@ for (const m of locMatches) {
   if (ogUrlMatch?.[1]?.includes("?")) {
     errors.push(`og:url contains query params on ${relPath}: "${ogUrlMatch[1]}"`);
   }
+  if (ogUrlMatch?.[1] && ogUrlMatch[1] !== fullUrl) {
+    errors.push(`og:url mismatch on ${relPath}: got "${ogUrlMatch[1]}", expected "${fullUrl}"`);
+  }
+  if (/http-equiv="refresh"|window\.location\.replace/i.test(html)) {
+    errors.push(`Sitemap URL ${relPath} contains redirect directive (meta refresh or location.replace)!`);
+  }
 
   // 3. Check all 7 hreflang tags (en, he, es, fr, ar, ru, x-default) with no duplicates & record for symmetry check
   const hreflangMatches = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)];
@@ -243,11 +249,20 @@ for (const m of locMatches) {
     }
   }
 
-  // 8. Check internal links
+  // 8. Check internal links (existence + never link to redirecting legacy paths)
   for (const linkMatch of html.matchAll(/<a\s+[^>]*href="([^"]*)"/gi)) {
     const href = linkMatch[1];
     if (href.startsWith("/") && !href.startsWith("//") && !distPathExists(href)) {
       errors.push(`Broken internal link "${href}" inside ${relPath}.html`);
+    }
+    if (
+      href === "/all" ||
+      href === "/en" ||
+      href === "/en/" ||
+      href.startsWith("/en/") ||
+      /^\/(he|es|fr|ar|ru)\/?$/.test(href)
+    ) {
+      errors.push(`Internal link points to redirecting URL "${href}" inside ${relPath}.html`);
     }
   }
 }
@@ -263,6 +278,9 @@ if (!fs.existsSync(h404Path)) {
   }
   if (h404.includes('rel="canonical"')) {
     errors.push("dist/404.html must not contain a canonical link");
+  }
+  if (h404.includes('property="og:url"') || h404.includes('href="/all"')) {
+    errors.push("dist/404.html must not leak homepage og:url or link to redirecting /all");
   }
 }
 
@@ -284,6 +302,9 @@ if (!fs.existsSync(h404Path)) {
       if (!html.includes("noindex") || !html.includes("url=/")) {
         errors.push(`${path.relative(distDir, legacyRootRedirect)} must be a noindex redirect to /`);
       }
+      if (html.includes('rel="canonical"')) {
+        errors.push(`${path.relative(distDir, legacyRootRedirect)} mixes noindex with rel="canonical"`);
+      }
     }
   }
 }
@@ -301,6 +322,9 @@ for (const lang of ["he", "es", "fr", "ar", "ru"]) {
     const langIndexHtml = fs.readFileSync(langIndexPath, "utf8");
     if (!langIndexHtml.includes("noindex") || !langIndexHtml.includes(`url=/${lang}/all`)) {
       errors.push(`dist/${lang}/index.html must be a noindex redirect to /${lang}/all`);
+    }
+    if (langIndexHtml.includes('rel="canonical"')) {
+      errors.push(`dist/${lang}/index.html mixes noindex with rel="canonical"`);
     }
   }
 }

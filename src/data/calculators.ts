@@ -163,6 +163,22 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
     ar: { title: "فاحص تباين الألوان (WCAG / APCA) ومحول OKLCH", description: "حوّل بين HEX وRGB وHSL وOKLAB وOKLCH وتحقق من تباين WCAG وAPCA وأنشئ تدرجات 50–950." },
     ru: { title: "Проверка контраста (WCAG / APCA) и конвертер OKLCH", description: "Конвертируйте HEX, RGB, HSL, OKLAB и OKLCH, проверяйте WCAG AA/AAA и APCA и создавайте шкалы 50–950." },
   },
+  "pdf-toolkit": {
+    en: { title: "PDF Toolkit — Merge, Split, Rotate, Watermark & Metadata", description: "Merge multiple PDFs, extract page ranges, rotate pages, add ASCII watermarks, and edit PDF metadata 100% locally in your browser." },
+    he: { title: "ערכת כלי PDF — מיזוג, פיצול, סיבוב, חותמת מים ומטא-דאטה", description: "מזגו קובצי PDF, חלצו טווחי עמודים, סובבו דפים, הוסיפו חותמת מים וערכו מטא-דאטה מקומית בדפדפן ללא העלאה לשרת." },
+    es: { title: "Suite PDF — Unir, Dividir, Rotar, Marca de Agua y Metadatos", description: "Une varios archivos PDF, extrae páginas, rota, aplica marcas de agua y edita metadatos 100% en tu navegador sin subir archivos." },
+    fr: { title: "Boîte à outils PDF — Fusionner, Diviser, Pivoter, Filigrane & Métadonnées", description: "Fusionnez plusieurs PDF, extrayez des pages, pivotez, ajoutez un filigrane et modifiez les métadonnées 100 % en local." },
+    ar: { title: "أدوات PDF — دمج، تقسيم، تدوير، علامة مائية وبيانات وصفية", description: "ادمج ملفات PDF واستخرج الصفحات ودوّرها وأضف علامة مائية وعدّل البيانات الوصفية محلياً بالكامل دون رفع للمخدم." },
+    ru: { title: "PDF-инструменты — Объединение, Разделение, Поворот, Водяной знак", description: "Объединяйте PDF, извлекайте диапазоны страниц, поворачивайте, ставьте водяные знаки и меняйте метаданные локально в браузере." },
+  },
+  "phone-formatter": {
+    en: { title: "International Phone Formatter, Validator & WhatsApp Link Generator", description: "Validate and format phone numbers to E.164, build tel: and WhatsApp (wa.me) links, and extract numbers from bulk text locally." },
+    he: { title: "פורמט ואימות טלפונים בינלאומיים ומחולל קישור וואטסאפ", description: "אמתו והמירו מספרי טלפון לתקן E.164, צרו קישורי tel: ו-WhatsApp (wa.me), וחלצו מספרים מטקסט חופשי ישירות בדפדפן." },
+    es: { title: "Validador y Formateador de Teléfonos E.164 y Enlaces WhatsApp", description: "Valida y convierte teléfonos a E.164, genera enlaces tel: y WhatsApp (wa.me) y extrae números de texto masivo localmente." },
+    fr: { title: "Validateur et Formateur Téléphone E.164 & Lien WhatsApp", description: "Validez et formatez des numéros au format E.164, créez des liens tel:/WhatsApp et extrayez des numéros d'un texte en local." },
+    ar: { title: "مدقق ومنسق أرقام الهواتف الدولية ومولد روابط واتساب", description: "تحقق من أرقام الهواتف ونسقها بصيغة E.164 وأنشئ روابط tel: وواتساب واستخرج الأرقام من النصوص محلياً داخل المتصفح." },
+    ru: { title: "Валидатор и форматер телефонов E.164 и ссылок WhatsApp", description: "Проверяйте и форматируйте номера в E.164, создавайте ссылки tel:/WhatsApp и извлекайте телефоны из текста локально." },
+  },
   "bill-splitter": {
     en: { title: "Restaurant Bill Splitter & Tip Calculator", description: "Easily split restaurant bills, add customized tip percentages, and calculate each person's exact share." },
     he: { title: "מחשבון פיצול חשבון וטיפ במסעדה", description: "חלק חשבון מסעדה והוסף טיפ בקלות ובהוגנות לפי מספר הסועדים בלחיצת כפתור." },
@@ -741,6 +757,22 @@ export const calculators: CalculatorMeta[] = [
     description: "Convert HEX, RGB, HSL, OKLAB, and OKLCH, verify WCAG 2.x AA/AAA & APCA contrast, and build 50–950 scales.",
     category: "tech",
     tags: ["color","contrast","wcag","apca","oklch","oklab","hex","rgb","hsl","accessibility","palette","design"],
+  },
+  {
+    id: "pdf-toolkit",
+    path: "/calculators/pdf-toolkit",
+    fallbackTitle: "PDF Toolkit (Merge, Split, Rotate, Watermark)",
+    description: "Merge, split, rotate, watermark, and edit PDF metadata 100% locally in your browser with zero uploads.",
+    category: "tech",
+    tags: ["pdf","merge","split","extract","rotate","watermark","metadata","privacy","offline","document","tools"],
+  },
+  {
+    id: "phone-formatter",
+    path: "/calculators/phone-formatter",
+    fallbackTitle: "International Phone Formatter & WhatsApp Link",
+    description: "Validate and format phone numbers to E.164, create tel:/WhatsApp links, and extract numbers from text locally.",
+    category: "tech",
+    tags: ["phone","e164","whatsapp","wa.me","validator","formatter","international","extractor","csv","tel"],
   },
   {
     id: "bill-splitter",
@@ -1427,6 +1459,8 @@ export function getRelatedCalculators(currentId: string, limit: number = 3) {
     'investment-metrics': ['compound-interest', 'roi', 'inflation', 'capital-gains-tax'],
     'fitness-macros': ['bmr', 'bmi-calculator', 'water-intake', 'sleep-calculator'],
     'color-contrast': ['image-palette-extractor', 'qr-poster-studio', 'print-label-layout'],
+    'pdf-toolkit': ['image-compressor-resizer', 'print-label-layout', 'sqlite-csv-explorer'],
+    'phone-formatter': ['qr-poster-studio', 'list-deduplicator', 'sqlite-csv-explorer'],
   };
 
   const directClusterIds = curatedClusters[current.id] || curatedClusters[current.id.replace('calc-', '')] || [];

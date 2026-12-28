@@ -9,7 +9,7 @@ This guide documents the repository SEO settings, keywords, topics, and backlink
 Configure these settings in the **About** section (gear icon on the top right of the GitHub repo page):
 
 - **Description (under 160 characters for Google snippet truncation):**
-  > `🧮 High-performance open-source online calculator suite & 36+ free embeddable widgets. Decimal.js precision, offline PWA, 6 languages (EN/HE/ES/FR/AR/RU).`
+  > `🧮 Open-source multilingual suite of 82 calculators & free embeddable widgets. Decimal.js precision, offline PWA, 6 languages (EN/HE/ES/FR/AR/RU).`
 
 - **Website URL:**
   > `https://globalcalcpro.com`
@@ -42,10 +42,10 @@ seo-optimization, calculators, calculator, embeddable-widgets, widgets, financia
 Every link from GitHub's high-DA domain (`DA 96+`) passes valuable SEO juice to `globalcalcpro.com`. We use varied, high-intent anchor text:
 
 - `[Global Calc Pro](https://globalcalcpro.com)` (Brand match)
-- `[Mortgage & Loan Amortization Calculator](https://globalcalcpro.com/en/mortgage-calculator)` (Keyword exact match)
-- `[Free Embeddable Calculator Widgets](https://globalcalcpro.com/en/widgets)` (Feature intent)
-- `[Compound Interest & Wealth Planner](https://globalcalcpro.com/en/compound-interest)` (Finance intent)
-- `[VAT & Sales Tax Calculator](https://globalcalcpro.com/en/calculators/vat)` (Tax intent)
+- `[Mortgage & Loan Amortization Calculator](https://globalcalcpro.com/mortgage-calculator)` (Keyword exact match)
+- `[Free Embeddable Calculator Widgets](https://globalcalcpro.com/widgets)` (Feature intent)
+- `[Compound Interest & Wealth Planner](https://globalcalcpro.com/compound-interest)` (Finance intent)
+- `[VAT & Sales Tax Calculator](https://globalcalcpro.com/calculators/vat)` (Tax intent)
 
 ---
 

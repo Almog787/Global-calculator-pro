@@ -3844,5 +3844,101 @@
         "Строит перцептивную шкалу 50–950 для Tailwind и дизайн-систем"
       ]
     }
+  },
+  "pdf-toolkit": {
+    "bestFor": {
+      "en": "Best for anyone merging, splitting, rotating, watermarking, or editing PDF metadata securely in the browser without uploading files to a cloud server.",
+      "he": "מיועד לכל מי שצריך למזג, לפצל, לסובב, להוסיף חותמת מים או לערוך מטא-דאטה של קובצי PDF ישירות בדפדפן בלי להעלות מסמכים לשרת.",
+      "es": "Ideal para unir, dividir, rotar, aplicar marcas de agua o editar metadatos PDF de forma privada en el navegador.",
+      "fr": "Idéal pour fusionner, diviser, pivoter, ajouter un filigrane ou éditer les métadonnées PDF sans aucun envoi vers un serveur.",
+      "ar": "مثالي لدمج ملفات PDF وتقسيمها وتدويرها وإضافة علامة مائية وتعديل البيانات الوصفية بخصوصية كاملة داخل المتصفح.",
+      "ru": "Подходит для локального объединения, разделения, поворота, нанесения водяных знаков и редактирования метаданных PDF."
+    },
+    "features": {
+      "en": [
+        "Merges multiple local PDF files with custom reordering and instant page counts",
+        "Extracts specific page ranges (e.g., 1-3, 5, 7-9) into a clean standalone PDF",
+        "Rotates all or selected PDF pages by 90°, 180°, or 270° client-side",
+        "Applies diagonal ASCII text watermarks and edits title, author, subject, and keywords"
+      ],
+      "he": [
+        "ממזג מספר קובצי PDF מקומיים עם סידור מחדש והצגת מספר עמודים לכל קובץ",
+        "מחלץ טווחי עמודים מדויקים (למשל 1-3, 5, 7-9) לקובץ PDF עצמאי חדש",
+        "מסובב את כל העמודים או עמודים נבחרים ב־90°, 180° או 270° מקומית בדפדפן",
+        "מוסיף חותמת מים אלכסונית (ASCII/אנגלית) ומאפשר עריכת כותרת, מחבר, נושא ומילות מפתח"
+      ],
+      "es": [
+        "Combina varios archivos PDF locales con reordenamiento y conteo de páginas",
+        "Extrae rangos específicos (ej. 1-3, 5, 7-9) en un PDF independiente",
+        "Rota todas las páginas o un subconjunto 90°, 180° o 270° sin servidor",
+        "Aplica marcas de agua ASCII diagonales y edita título, autor, asunto y palabras clave"
+      ],
+      "fr": [
+        "Fusionne plusieurs PDF locaux avec réorganisation et compteur de pages",
+        "Extrait des plages de pages précises (ex. 1-3, 5, 7-9) dans un nouveau fichier",
+        "Pivote les pages sélectionnées ou tout le document à 90°, 180° ou 270°",
+        "Ajoute un filigrane ASCII en diagonale et modifie titre, auteur, sujet et mots-clés"
+      ],
+      "ar": [
+        "يدمج عدة ملفات PDF محلية مع إعادة ترتيب الصفحات وعرض عددها",
+        "يستخرج نطاقات صفحات محددة (مثل 1-3, 5, 7-9) في ملف PDF مستقل",
+        "يدوّر جميع الصفحات أو صفحات مختارة بزوايا 90° أو 180° أو 270° محلياً",
+        "يضيف علامة مائية مائلة (ASCII) ويعدّل العنوان والمؤلف والموضوع والكلمات المفتاحية"
+      ],
+      "ru": [
+        "Объединяет несколько локальных PDF с изменением порядка и подсчетом страниц",
+        "Извлекает заданные диапазоны страниц (напр., 1-3, 5, 7-9) в отдельный файл",
+        "Поворачивает все или выбранные страницы на 90°, 180° или 270° в браузере",
+        "Добавляет диагональный ASCII-водяной знак и редактирует заголовок, автора и ключевые слова"
+      ]
+    }
+  },
+  "phone-formatter": {
+    "bestFor": {
+      "en": "Best for marketers, support teams, and developers validating international numbers, normalizing CRM lists to E.164, and generating WhatsApp or tel: links.",
+      "he": "מיועד לאנשי שיווק, תמיכה ומפתחים לאימות מספרים בינלאומיים, המרת רשימות לתקן E.164 ויצירת קישורי WhatsApp ו-tel:.",
+      "es": "Ideal para equipos de soporte, marketing y desarrolladores que normalizan teléfonos a E.164 y generan enlaces de WhatsApp.",
+      "fr": "Idéal pour valider des numéros internationaux, normaliser des contacts en E.164 et créer des liens WhatsApp ou tel:.",
+      "ar": "مثالي لفرق التسويق والدعم والمطورين لتدقيق الأرقام الدولية وتوحيدها بصيغة E.164 وإنشاء روابط واتساب.",
+      "ru": "Подходит для маркетологов, поддержки и разработчиков для валидации E.164 и создания ссылок WhatsApp/tel:."
+    },
+    "features": {
+      "en": [
+        "Validates phone numbers against regional rules and detects country and calling code",
+        "Formats instantly to E.164, International, National, and RFC 3966 tel: URI standards",
+        "Generates clickable WhatsApp wa.me links with optional pre-filled message encoding",
+        "Extracts unique phone numbers from bulk pasted text with one-click copy and CSV export"
+      ],
+      "he": [
+        "מאמת מספרי טלפון לפי כללי מדינה ומזהה אוטומטית את הקידומת והמדינה",
+        "ממיר מיידית לתקני E.164, בינלאומי, מקומי ו־RFC 3966 (tel:)",
+        "יוצר קישורי WhatsApp (wa.me) לחיצים כולל הודעה מוכנה מראש",
+        "מחלץ מספרים ייחודיים מטקסט חופשי עם העתקה מרוכזת וייצוא CSV"
+      ],
+      "es": [
+        "Valida números según reglas regionales y detecta país y prefijo telefónico",
+        "Formatea al instante a E.164, internacional, nacional y RFC 3966 (tel:)",
+        "Genera enlaces de WhatsApp wa.me con mensaje predefinido opcional",
+        "Extrae teléfonos únicos desde texto pegado con copia rápida y exportación CSV"
+      ],
+      "fr": [
+        "Vérifie la validité selon les règles nationales et détecte l’indicatif pays",
+        "Formate instantanément en E.164, international, national et RFC 3966 (tel:)",
+        "Crée des liens WhatsApp wa.me avec message pré-rempli optionnel",
+        "Extrait les numéros uniques depuis un texte collé avec copie groupée et export CSV"
+      ],
+      "ar": [
+        "يتحقق من صحة الأرقام وفق قواعد الدول ويكتشف رمز الدولة تلقائياً",
+        "ينسّق فوراً بصيغ E.164 والدولي والمحلي وRFC 3966 (tel:)",
+        "ينشئ روابط واتساب wa.me جاهزة للنقر مع رسالة مسبقة اختيارية",
+        "يستخرج الأرقام الفريدة من النصوص الطويلة مع نسخ جماعي وتصدير CSV"
+      ],
+      "ru": [
+        "Проверяет корректность номеров по правилам стран и определяет код страны",
+        "Мгновенно форматирует в E.164, международный, национальный и RFC 3966 (tel:)",
+        "Генерирует ссылки WhatsApp wa.me с необязательным предзаполненным текстом",
+        "Извлекает уникальные номера из вставленного текста с копированием и экспортом в CSV"
+      ]
+    }
   }
 }

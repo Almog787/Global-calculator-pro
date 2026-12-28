@@ -36,6 +36,8 @@
         "color-contrast",
         "sqlite-csv-explorer",
         "qr-poster-studio",
+        "pdf-toolkit",
+        "phone-formatter",
         "fitness-macros",
         "sun-moon-calculator",
         "unit"
@@ -73,6 +75,10 @@
     "retirement-planner": "2026-12-26",
     "compound": "2026-12-26",
     "roi": "2026-12-26",
-    "widgets": "2026-12-26"
+    "widgets": "2026-12-26",
+    "pdf-toolkit": "2026-12-28",
+    "phone-formatter": "2026-12-28",
+    "qr-poster-studio": "2026-12-28",
+    "sqlite-csv-explorer": "2026-12-28"
   }
 }

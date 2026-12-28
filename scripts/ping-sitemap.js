@@ -18,11 +18,6 @@ async function pingSitemaps() {
       url: ROBOTS_URL,
       strict: true,
     },
-    {
-      name: 'Bing Sitemap Ping',
-      url: `https://www.bing.com/ping?sitemap=${encodeURIComponent(SITEMAP_URL)}`,
-      strict: false,
-    },
   ];
 
   let hasError = false;

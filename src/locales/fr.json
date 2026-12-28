@@ -1767,6 +1767,36 @@
           "answer": "La luminosité perçue reste cohérente d’une teinte à l’autre."
         }
       ]
+    },
+    "pdf-toolkit": {
+      "guideTitle": "Guide PDF Local — Fusionner, Diviser, Pivoter & Métadonnées",
+      "guideDesc": "Modifiez vos fichiers PDF directement dans la mémoire du navigateur avec pdf-lib sans envoi serveur. Fusionnez, extrayez, pivotez, filigranez en ASCII et mettez à jour les métadonnées.",
+      "formulaHeading": "Pipeline local",
+      "formulaLines": [
+        "PDF local → ArrayBuffer en mémoire (zéro envoi)",
+        "Sortie = PDFDocument recompilé → Téléchargement Blob"
+      ],
+      "faq": [
+        {
+          "question": "Mes PDF sont-ils envoyés vers un serveur ?",
+          "answer": "Non. Toutes les opérations s’effectuent 100 % dans votre navigateur."
+        }
+      ]
+    },
+    "phone-formatter": {
+      "guideTitle": "Guide de Validation Téléphone E.164 & Liens WhatsApp",
+      "guideDesc": "Validez vos numéros internationaux, convertissez-les en E.164, générez des liens tel:/wa.me et extrayez des numéros depuis un texte en local.",
+      "formulaHeading": "Règles de format",
+      "formulaLines": [
+        "E.164 = +[IndicatifPays][NuméroNational]",
+        "WhatsApp = https://wa.me/[ChiffresUniquement]?text=[Message]"
+      ],
+      "faq": [
+        {
+          "question": "Quel format utiliser pour un lien wa.me ?",
+          "answer": "Uniquement des chiffres avec l’indicatif pays, sans + ni espaces ni tirets."
+        }
+      ]
     }
   },
   "assistant": {

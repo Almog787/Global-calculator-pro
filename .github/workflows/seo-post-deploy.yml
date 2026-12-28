@@ -1,9 +1,6 @@
 name: "SEO: Post-Deploy Verification & Indexing"
 
 on:
-  schedule:
-    # Daily automatic batch rotation so all URLs stay within Google's 200/day quota
-    - cron: '0 6 * * *'
   workflow_run:
     workflows: ['Deploy static content to Pages']
     branches: ['main', 'master']
@@ -112,16 +109,11 @@ jobs:
           SITEMAP_URL: ${{ github.event.inputs.custom_sitemap_url || 'https://globalcalcpro.com/sitemap.xml' }}
 
   google-indexing:
-    name: Google Indexing API Batch Rotation
+    name: Google Indexing API Batch Rotation (Manual)
     if: >-
-      (github.event_name == 'workflow_run'
-        && github.event.workflow_run.conclusion == 'success'
-        && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'master'))
-      || (github.event_name == 'schedule'
-        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
-      || (github.event_name == 'workflow_dispatch'
-        && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-        && (github.event.inputs.task == 'all' || github.event.inputs.task == 'google-indexing'))
+      github.event_name == 'workflow_dispatch'
+      && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+      && (github.event.inputs.task == 'all' || github.event.inputs.task == 'google-indexing')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

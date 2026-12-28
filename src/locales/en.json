@@ -1838,6 +1838,44 @@
           "answer": "In HSL, yellow and blue at 50% lightness look drastically different in brightness; OKLCH fixes this perceptually."
         }
       ]
+    },
+    "pdf-toolkit": {
+      "guideTitle": "Local PDF Merge, Split, Rotate, Watermark & Metadata Guide",
+      "guideDesc": "Edit existing PDF files directly inside browser memory with pdf-lib. Merge multiple documents, extract page ranges, rotate sideways scans, apply diagonal ASCII watermarks, and edit document metadata with zero cloud uploads.",
+      "formulaHeading": "Processing Pipeline",
+      "formulaLines": [
+        "Input PDF(s) → Local ArrayBuffer in browser memory (zero upload)",
+        "Output = Reassembled PDFDocument bytes → Instant Blob download"
+      ],
+      "faq": [
+        {
+          "question": "Are my PDF files uploaded to a server?",
+          "answer": "No. All merging, splitting, rotating, watermarking, and metadata edits run 100% locally inside your browser."
+        },
+        {
+          "question": "Which languages work in the built-in watermark font?",
+          "answer": "The built-in standard PDF Helvetica font covers Latin/English letters, digits, and basic ASCII symbols. Non-Latin scripts require an embedded custom TTF font."
+        }
+      ]
+    },
+    "phone-formatter": {
+      "guideTitle": "E.164 Validation, Formatting & WhatsApp Link Guide",
+      "guideDesc": "Normalize messy phone numbers into international E.164, RFC 3966 tel: URIs, and clickable WhatsApp wa.me links, or extract unique numbers from pasted text and export to CSV locally.",
+      "formulaHeading": "Format Rules",
+      "formulaLines": [
+        "E.164 = +[CountryCode][NationalNumber] (max 15 digits)",
+        "WhatsApp = https://wa.me/[DigitsOnly]?text=[URIEncodedMessage]"
+      ],
+      "faq": [
+        {
+          "question": "How should a WhatsApp wa.me phone number be formatted?",
+          "answer": "Use digits only with the country code and no leading trunk zero, plus sign, spaces, or dashes (for example 972501234567)."
+        },
+        {
+          "question": "Is validation performed locally?",
+          "answer": "Yes. Parsing, validation, and bulk text extraction run completely offline in your browser using libphonenumber-js."
+        }
+      ]
     }
   },
   "assistant": {

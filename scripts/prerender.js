@@ -1181,7 +1181,6 @@ function buildRedirectHtml(targetPath, lang = "en") {
   <meta name="googlebot" content="noindex, follow">
   <title>Redirecting to ${targetPath}...</title>
   <meta http-equiv="refresh" content="0; url=${targetPath}">
-  <link rel="canonical" href="${targetUrl}">
   <script>window.location.replace('${targetPath}');</script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding: 50px;">
@@ -1306,6 +1305,10 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
 
   // 5. Update Twitter tags
   customHtml = customHtml.replace(
+    /<meta name="twitter:url" content="[^"]*"/i,
+    `<meta name="twitter:url" content="${canonicalUrl}"`,
+  );
+  customHtml = customHtml.replace(
     /<meta name="twitter:title" content="[^"]*"/i,
     `<meta name="twitter:title" content="${safeTitle}"`,
   );
@@ -1428,10 +1431,17 @@ const rootShellMeta = {
 const rootSemanticShell = buildSemanticShell("/", "en", rootShellMeta, null, null, [], null, []);
 
 let rootHtml = baseHtml;
+const rootKeywords = escapeHtml(rootShellMeta.keywords.join(", "));
 rootHtml = rootHtml.replace(/<html[^>]*>/i, `<html lang="en" dir="ltr">`);
 rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(rootTitle)}</title>`);
 rootHtml = rootHtml.replace(/<meta name="description" content="[^"]*"/i, `<meta name="description" content="${escapeHtml(rootDesc)}"`);
+rootHtml = rootHtml.replace(/<meta name="keywords" content="[^"]*"/i, `<meta name="keywords" content="${rootKeywords}"`);
+rootHtml = rootHtml.replace(/<meta property="og:title" content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(rootTitle)}"`);
+rootHtml = rootHtml.replace(/<meta property="og:description" content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(rootDesc)}"`);
 rootHtml = rootHtml.replace(/<meta property="og:url" content="[^"]*"/i, `<meta property="og:url" content="https://globalcalcpro.com/"`);
+rootHtml = rootHtml.replace(/<meta name="twitter:url" content="[^"]*"/i, `<meta name="twitter:url" content="https://globalcalcpro.com/"`);
+rootHtml = rootHtml.replace(/<meta name="twitter:title" content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(rootTitle)}"`);
+rootHtml = rootHtml.replace(/<meta name="twitter:description" content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(rootDesc)}"`);
 rootHtml = rootHtml.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="https://globalcalcpro.com/" />`);
 rootHtml = rootHtml.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/gi, "");
 const rootHreflangs = languages
@@ -1453,15 +1463,23 @@ rootHtml = rootHtml.replace(
 );
 fs.writeFileSync(baseHtmlPath, rootHtml);
 
-// Generate clean dist/404.html (strictly noindex, nofollow, no canonical/hreflang) for GitHub Pages SPA fallback
+// Generate clean dist/404.html (strictly noindex, nofollow, no canonical/hreflang/og homepage leaks) for GitHub Pages SPA fallback
 let notFoundHtml = baseHtml;
 notFoundHtml = notFoundHtml.replace(
   /<meta name="(robots|googlebot|bingbot)" content="[^"]*"/gi,
   `<meta name="$1" content="noindex, nofollow"`,
 );
+notFoundHtml = notFoundHtml.replace(/<title>[^<]*<\/title>/i, `<title>Page Not Found | GlobalCalc Pro</title>`);
+notFoundHtml = notFoundHtml.replace(/<meta name="description" content="[^"]*"/i, `<meta name="description" content="The requested page could not be found on GlobalCalc Pro."`);
 notFoundHtml = notFoundHtml.replace(/<link rel="canonical"[^>]*>\s*/gi, "");
 notFoundHtml = notFoundHtml.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/gi, "");
+notFoundHtml = notFoundHtml.replace(/<meta property="og:[^"]*"[^>]*>\s*/gi, "");
+notFoundHtml = notFoundHtml.replace(/<meta name="twitter:[^"]*"[^>]*>\s*/gi, "");
 notFoundHtml = notFoundHtml.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, "");
+notFoundHtml = notFoundHtml.replace(
+  /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b[^>]*type="module"|<\/body>)/i,
+  `<div id="root">\n      <main style="max-width:42rem;margin:80px auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;text-align:center;">\n        <h1 style="font-size:2rem;font-weight:800;margin-bottom:12px;">404 – Page Not Found</h1>\n        <p style="color:#57534e;margin-bottom:20px;">The page you requested does not exist or has moved.</p>\n        <a href="/" style="display:inline-block;padding:10px 18px;background:#0f766e;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;">Return to GlobalCalc Pro</a>\n      </main>\n    </div>\n    `,
+);
 fs.writeFileSync(path.join(distPath, "404.html"), notFoundHtml);
 
 // Generate static redirect entry points for legacy URLs (.html, trailing slashes, old blog posts)

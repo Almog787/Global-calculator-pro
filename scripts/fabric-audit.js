@@ -23,10 +23,6 @@ playwright-report/
 test-results/
 lychee/
 
-# Snapshots & temp tooling
-repomix-output/
-.custom_repomix/
-
 # Environment & secrets
 .env
 .env.local
@@ -131,8 +127,6 @@ const EXPECTED_MAIN_WORKFLOWS = new Set([
   'qa.yml',
   'seo-post-deploy.yml',
   'main-maintenance.yml',
-  'e2e.yml',
-  'repomix-snapshot.yml',
 ]);
 
 function checkPackageLockSync() {
@@ -213,9 +207,6 @@ function auditWorkflows() {
           issues.push(`${f}: workflow_run references unknown workflow "${ref}"`);
         }
       }
-    }
-    if (/\bnpx\s+repomix\b/.test(txt)) {
-      issues.push(`${f}: uses "npx repomix" without "--yes" (can hang in CI)`);
     }
     if (EXPECTED_MAIN_WORKFLOWS.has(f)) {
       const guardsMain =
@@ -536,7 +527,7 @@ function main() {
     });
   }
 
-  for (const stray of ['dev-dist', 'playwright-report', 'repomix-output']) {
+  for (const stray of ['dev-dist', 'playwright-report']) {
     if (fs.existsSync(path.join(ROOT, stray))) {
       needsReview.push({
         category: 'תיקיית פלט זמנית',

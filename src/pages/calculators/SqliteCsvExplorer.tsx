@@ -94,7 +94,7 @@ const copyByLang: Record<
     bridgeDesc: 'Need full Python/Datasette faceted UI or Parquet support? Launch a public CORS-enabled file URL in Datasette Lite (privacy flag analytics=off included).',
     bridgeOpen: 'Open in Datasette Lite',
     bridgeWarning: 'Note: Datasette Lite downloads Pyodide (tens of MB) in a new tab. Only use public HTTPS URLs — private local files stay in this browser.',
-    attribution: 'Powered locally by sql.js (MIT). Optional external bridge to simonw/datasette-lite (Apache-2.0).',
+    attribution: 'Powered locally by sql.js (MIT) & Papa Parse (MIT). Optional external bridge to simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'Clean / Transform Data in Recipe Studio',
     modifiedRows: 'Rows modified',
   },
@@ -124,7 +124,7 @@ const copyByLang: Record<
     bridgeDesc: 'רוצים ממשק Datasette/Python מלא או תמיכה בקובצי Parquet? פתחו קובץ ציבורי תומך CORS ישירות ב־Datasette Lite (כולל דגל פרטיות analytics=off).',
     bridgeOpen: 'פתח ב־Datasette Lite',
     bridgeWarning: 'שימו לב: Datasette Lite טוען סביבת Pyodide מלאה (עשרות MB) בלשונית חדשה. השתמשו רק בקישורי HTTPS ציבוריים.',
-    attribution: 'מופעל מקומית באמצעות sql.js (MIT). גשר חיצוני אופציונלי ל־simonw/datasette-lite (Apache-2.0).',
+    attribution: 'מופעל מקומית באמצעות sql.js (MIT) ו־Papa Parse (MIT). גשר חיצוני אופציונלי ל־simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'ניקוי והמרת נתונים בסטודיו המתכונים',
     modifiedRows: 'שורות ששונו',
   },
@@ -154,7 +154,7 @@ const copyByLang: Record<
     bridgeDesc: '¿Necesitas interfaz Python/Datasette completa o soporte Parquet? Abre una URL pública CORS con analytics=off.',
     bridgeOpen: 'Abrir en Datasette Lite',
     bridgeWarning: 'Datasette Lite descarga Pyodide (decenas de MB) en una nueva pestaña. Usa solo URLs HTTPS públicas.',
-    attribution: 'Motor local: sql.js (MIT). Puente opcional a simonw/datasette-lite (Apache-2.0).',
+    attribution: 'Motor local: sql.js (MIT) y Papa Parse (MIT). Puente opcional a simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'Transformar datos en Recipe Studio',
     modifiedRows: 'Filas modificadas',
   },
@@ -184,7 +184,7 @@ const copyByLang: Record<
     bridgeDesc: 'Besoin de l’interface Python/Datasette complète ou du format Parquet ? Ouvrez une URL publique CORS avec analytics=off.',
     bridgeOpen: 'Ouvrir dans Datasette Lite',
     bridgeWarning: 'Datasette Lite télécharge Pyodide (dizaines de Mo). Utilisez uniquement des URL HTTPS publiques.',
-    attribution: 'Moteur local : sql.js (MIT). Passerelle optionnelle vers simonw/datasette-lite (Apache-2.0).',
+    attribution: 'Moteur local : sql.js (MIT) & Papa Parse (MIT). Passerelle optionnelle vers simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'Transformer les données dans Recipe Studio',
     modifiedRows: 'Lignes modifiées',
   },
@@ -214,7 +214,7 @@ const copyByLang: Record<
     bridgeDesc: 'هل تحتاج واجهة Python/Datasette الكاملة أو ملفات Parquet؟ افتح رابطاً عاماً يدعم CORS مع analytics=off.',
     bridgeOpen: 'فتح في Datasette Lite',
     bridgeWarning: 'يقوم Datasette Lite بتحميل Pyodide (عشرات الميجابايت). استخدم روابط HTTPS عامة فقط.',
-    attribution: 'يعمل محلياً عبر sql.js (MIT). جسر اختياري إلى simonw/datasette-lite (Apache-2.0).',
+    attribution: 'يعمل محلياً عبر sql.js (MIT) وPapa Parse (MIT). جسر اختياري إلى simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'تنظيف وتحويل البيانات في استودיו الوصفات',
     modifiedRows: 'الصفوف المعدّلة',
   },
@@ -244,7 +244,7 @@ const copyByLang: Record<
     bridgeDesc: 'Нужен полный интерфейс Python/Datasette или поддержка Parquet? Откройте публичный CORS-URL с analytics=off.',
     bridgeOpen: 'Открыть в Datasette Lite',
     bridgeWarning: 'Datasette Lite загружает Pyodide (десятки МБ). Используйте только публичные HTTPS-ссылки.',
-    attribution: 'Локальный движок: sql.js (MIT). Внешний мост к simonw/datasette-lite (Apache-2.0).',
+    attribution: 'Локальный движок: sql.js (MIT) и Papa Parse (MIT). Внешний мост к simonw/datasette-lite (Apache-2.0).',
     toRecipeLink: 'Очистить данные в Recipe Studio',
     modifiedRows: 'Изменено строк',
   },
@@ -282,6 +282,7 @@ export default function SqliteCsvExplorer() {
   const [sqlText, setSqlText] = useState(SAMPLE_DATASETS[0].defaultQuery);
   const [queryResult, setQueryResult] = useState<QueryResultPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [csvWarnings, setCsvWarnings] = useState<string[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const [sortCol, setSortCol] = useState<number | null>(null);
@@ -387,6 +388,7 @@ export default function SqliteCsvExplorer() {
     if (!client) return;
     setBusy(true);
     setError(null);
+    setCsvWarnings([]);
     setStatusMessage(null);
     try {
       const ext = file.name.split('.').pop()?.toLowerCase() || '';
@@ -460,9 +462,11 @@ export default function SqliteCsvExplorer() {
         return;
       }
 
-      // Default: CSV / TSV / TXT
       const text = await file.text();
       const parsed = parseCsvToTable(text, ext === 'tsv' ? '\t' : undefined);
+      if (parsed.warnings && parsed.warnings.length > 0) {
+        setCsvWarnings(parsed.warnings);
+      }
       if (parsed.columns.length === 0) throw new Error('No columns or rows detected in CSV file.');
       const nextTables = await client.importTable({
         tableName: baseName,
@@ -478,7 +482,7 @@ export default function SqliteCsvExplorer() {
       setQueryResult(res);
       setPage(0);
       setSortCol(null);
-      setStatusMessage(`Imported ${parsed.rows.length} rows into "${baseName}"`);
+      setStatusMessage(`Imported ${parsed.rows.length} rows into "${baseName}" (delim: ${parsed.delimiter === '\t' ? 'TAB' : parsed.delimiter})`);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -834,6 +838,17 @@ export default function SqliteCsvExplorer() {
             <div className="rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-rose-800 dark:text-rose-200">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span dir="ltr" className="font-mono-num break-words">{error}</span>
+            </div>
+          )}
+
+          {csvWarnings.length > 0 && (
+            <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-3.5 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <ul className="space-y-0.5 font-mono-num" dir="ltr">
+                {csvWarnings.map((w, i) => (
+                  <li key={i}>{w}</li>
+                ))}
+              </ul>
             </div>
           )}
 

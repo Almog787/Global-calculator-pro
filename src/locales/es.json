@@ -1771,6 +1771,36 @@
           "answer": "Mantiene el brillo percibido uniforme entre distintos matices."
         }
       ]
+    },
+    "pdf-toolkit": {
+      "guideTitle": "Guía de Edición PDF Local — Unir, Dividir, Rotar y Metadatos",
+      "guideDesc": "Edita archivos PDF en tu navegador con pdf-lib sin subirlos a ningún servidor. Combina documentos, extrae rangos, rota páginas, aplica marcas ASCII y edita metadatos.",
+      "formulaHeading": "Flujo local",
+      "formulaLines": [
+        "PDF local → ArrayBuffer en memoria (sin servidor)",
+        "Salida = Nuevo PDFDocument → Descarga Blob instantánea"
+      ],
+      "faq": [
+        {
+          "question": "¿Se suben mis archivos PDF a un servidor?",
+          "answer": "No. Todo se procesa al 100% dentro de tu navegador."
+        }
+      ]
+    },
+    "phone-formatter": {
+      "guideTitle": "Guía de Formato Telefónico E.164 y Enlaces WhatsApp",
+      "guideDesc": "Valida números internacionales, normalízalos a E.164, genera enlaces tel: y wa.me de WhatsApp y extrae teléfonos de texto masivo localmente.",
+      "formulaHeading": "Reglas de formato",
+      "formulaLines": [
+        "E.164 = +[CódigoPaís][NúmeroNacional]",
+        "WhatsApp = https://wa.me/[SoloDígitos]?text=[Mensaje]"
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se formatea un número para wa.me?",
+          "answer": "Solo dígitos con prefijo de país, sin el signo +, espacios ni guiones."
+        }
+      ]
     }
   },
   "assistant": {

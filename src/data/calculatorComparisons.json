@@ -2762,5 +2762,73 @@
         }
       }
     ]
+  },
+  "pdf-toolkit": {
+    "currentRole": {
+      "en": "Use to merge, split, rotate, watermark, or edit metadata of existing PDF files locally without uploading documents.",
+      "he": "מתאים למיזוג, פיצול, סיבוב, חותמת מים ועריכת מטא-דאטה של קובצי PDF קיימים מקומית בדפדפן.",
+      "es": "Úsalo para unir, dividir, rotar, aplicar marcas de agua o editar metadatos de PDFs existentes localmente.",
+      "fr": "À utiliser pour fusionner, diviser, pivoter, filigraner ou éditer les métadonnées de fichiers PDF en local.",
+      "ar": "استخدمه لدمج وتقسيم وتدوير ملفات PDF الحالية وإضافة علامة مائية وتعديل بياناتها محلياً.",
+      "ru": "Используйте для локального объединения, разделения, поворота и редактирования метаданных готовых PDF."
+    },
+    "alternatives": [
+      {
+        "targetId": "print-label-layout",
+        "whenToUse": {
+          "en": "You need to lay out shipping labels, badges, or stickers on A4/Letter sheets before printing.",
+          "he": "רוצים לסדר מדבקות משלוח, תגים או סטיקרים על דף A4 מוכן להדפסה.",
+          "es": "Necesitas maquetar etiquetas o adhesivos en hojas A4/Carta para imprimir.",
+          "fr": "Vous devez mettre en page des étiquettes ou badges sur des feuilles A4.",
+          "ar": "تحتاج إلى تنسيق ملصقات الشحن أو البطاقات على ورق A4 للطباعة.",
+          "ru": "Нужно разместить этикетки или наклейки на листах A4 перед печатью."
+        }
+      },
+      {
+        "targetId": "image-compressor-resizer",
+        "whenToUse": {
+          "en": "You want to resize or compress PNG/JPEG/WebP images before embedding or sharing them.",
+          "he": "רוצים להקטין נפח או לשנות רזולוציה של תמונות PNG/JPEG/WebP.",
+          "es": "Quieres comprimir o redimensionar imágenes PNG/JPEG/WebP localmente.",
+          "fr": "Vous souhaitez compresser ou redimensionner des images PNG/JPEG/WebP.",
+          "ar": "تريد ضغط أو تغيير حجم صور PNG/JPEG/WebP محلياً.",
+          "ru": "Нужно сжать или изменить размер изображений PNG/JPEG/WebP."
+        }
+      }
+    ]
+  },
+  "phone-formatter": {
+    "currentRole": {
+      "en": "Use to validate international phone numbers, standardize them to E.164, build WhatsApp/tel: links, and extract numbers from text.",
+      "he": "מתאים לאימות מספרי טלפון בינלאומיים, המרה לתקן E.164, יצירת קישורי וואטסאפ וחילוץ מספרים מטקסט.",
+      "es": "Úsalo para validar teléfonos internacionales, formatear a E.164, crear enlaces WhatsApp y extraer números.",
+      "fr": "À utiliser pour valider des téléphones internationaux, formater en E.164 et extraire des numéros d'un texte.",
+      "ar": "استخدمه لتدقيق الأرقام الدولية وتنسيقها بصيغة E.164 وإنشاء روابط واتساب واستخراجها من النصوص.",
+      "ru": "Используйте для проверки телефонов, приведения к E.164, создания ссылок WhatsApp и извлечения из текста."
+    },
+    "alternatives": [
+      {
+        "targetId": "qr-poster-studio",
+        "whenToUse": {
+          "en": "You want to turn your WhatsApp link or vCard contact details into a printable QR poster or scan existing codes.",
+          "he": "רוצים להפוך את קישור הוואטסאפ או כרטיס הביקור לשלט QR להדפסה או לסרוק קודים קיימים.",
+          "es": "Quieres convertir tu enlace de WhatsApp en un póster QR imprimible o escanear códigos.",
+          "fr": "Vous voulez transformer un lien WhatsApp en affiche QR imprimable ou scanner un code.",
+          "ar": "تريد تحويل رابط واتساب أو بطاقة الاتصال إلى ملصق QR للطباعة أو مسح رمز.",
+          "ru": "Нужно превратить ссылку WhatsApp в печатный QR-постер или отсканировать код."
+        }
+      },
+      {
+        "targetId": "list-deduplicator",
+        "whenToUse": {
+          "en": "You need to clean, compare, sort, or deduplicate general text lists beyond phone numbers.",
+          "he": "רוצים לנקות, להשוות או להסיר כפילויות מרשימות טקסט כלליות (לא רק טלפונים).",
+          "es": "Necesitas limpiar, comparar o eliminar duplicados en listas generales de texto.",
+          "fr": "Vous devez nettoyer ou dédupliquer des listes textuelles générales.",
+          "ar": "تحتاج إلى تنظيف قوائم نصية عامة أو إزالة التكرارات منها.",
+          "ru": "Нужно очистить, сравнить или удалить дубликаты в произвольных списках текста."
+        }
+      }
+    ]
   }
 }
