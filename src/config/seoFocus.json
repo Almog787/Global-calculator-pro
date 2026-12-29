@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-12-26",
+  "lastReviewed": "2026-12-29",
   "tier1": {
     "he": {
       "mortgageRealEstate": [
@@ -38,6 +38,9 @@
         "qr-poster-studio",
         "pdf-toolkit",
         "phone-formatter",
+        "text-diff-tool",
+        "readability-analyzer",
+        "timezone-meeting-planner",
         "fitness-macros",
         "sun-moon-calculator",
         "unit"
@@ -56,7 +59,7 @@
   ],
   "manualLastUpdated": {
     "default": "2026-04-30",
-    "home": "2026-12-26",
+    "home": "2026-12-29",
     "vat": "2026-12-26",
     "investment-metrics": "2026-12-26",
     "fitness-macros": "2026-12-26",
@@ -79,6 +82,9 @@
     "pdf-toolkit": "2026-12-28",
     "phone-formatter": "2026-12-28",
     "qr-poster-studio": "2026-12-28",
-    "sqlite-csv-explorer": "2026-12-28"
+    "sqlite-csv-explorer": "2026-12-28",
+    "text-diff-tool": "2026-12-29",
+    "readability-analyzer": "2026-12-29",
+    "timezone-meeting-planner": "2026-12-29"
   }
 }

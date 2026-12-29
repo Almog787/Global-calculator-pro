@@ -35,6 +35,18 @@ const programmaticNichePages = fs.existsSync(nichePagesPath)
   : [];
 const nichePagesBySlug = new Map(programmaticNichePages.map((p) => [p.slug, p]));
 const nichePaths = programmaticNichePages.map((p) => `/guides/${p.slug}`);
+const seoFocusPath = path.resolve(__dirname, "../src/config/seoFocus.json");
+const seoFocusConfig = fs.existsSync(seoFocusPath)
+  ? JSON.parse(fs.readFileSync(seoFocusPath, "utf8"))
+  : { manualLastUpdated: { default: "2026-04-30" } };
+const manualDatesMap = seoFocusConfig.manualLastUpdated || {};
+function resolveDateModified(unlocalizedPath, calc) {
+  if (unlocalizedPath === "/" || unlocalizedPath === "/all") return manualDatesMap.home || manualDatesMap.default || "2026-12-29";
+  if (unlocalizedPath === "/widgets") return manualDatesMap.widgets || manualDatesMap.default || "2026-12-29";
+  if (calc?.id && manualDatesMap[calc.id]) return manualDatesMap[calc.id];
+  const slug = unlocalizedPath.replace(/^\/calculators\//, "").replace(/^\//, "");
+  return manualDatesMap[slug] || manualDatesMap.default || "2026-04-30";
+}
 const formulaLatexPath = path.resolve(__dirname, "../src/lib/seo/formulaLatexMap.json");
 const formulaLatexMap = fs.existsSync(formulaLatexPath)
   ? JSON.parse(fs.readFileSync(formulaLatexPath, "utf8"))
@@ -607,6 +619,7 @@ function createSchemaJsonLd(
   keywords = [],
   faqs = [],
   featureList = [],
+  dateModified = null,
 ) {
   const isApp = schemaType === "WebApplication" || schemaType === "SoftwareApplication";
   const siteName = "Global Calc Pro";
@@ -667,6 +680,7 @@ function createSchemaJsonLd(
       name: title,
       description: description,
       inLanguage: lang,
+      ...(dateModified ? { dateModified } : {}),
       ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
       isPartOf: {
         "@id": `${baseUrl}/#website`,
@@ -705,6 +719,7 @@ function createSchemaJsonLd(
       isAccessibleForFree: true,
       license: `${baseUrl}${localizePath("/terms-of-service", lang)}`,
       inLanguage: lang,
+      softwareVersion: "2.0.0",
       ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
       ...(Array.isArray(featureList) && featureList.length > 0 ? { featureList } : {}),
       offers: {
@@ -947,13 +962,18 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
             </section>`
           : "")
       : "";
-  const featuredGuidesHtml =
+  const nicheGuideListForPage =
     unlocalizedPath === "/" || unlocalizedPath === "/all"
+      ? programmaticNichePages
+      : meta.isCategoryHub && meta.category
+        ? programmaticNichePages.filter((ng) => ng.category === meta.category)
+        : [];
+  const featuredGuidesHtml =
+    nicheGuideListForPage.length > 0
       ? `<section data-section="niche-guides-hub" style="margin-top:24px;padding:16px;background:#fff;border:1px solid #e7e5e4;border-radius:12px;">
-          <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;">${escapeHtml(lang === "he" ? "מדריכים והשוואות מהירות" : "Popular Reference Charts & Comparisons")}</h2>
+          <h2 style="font-size:1.15rem;font-weight:700;margin:0 0 10px 0;">${escapeHtml(lang === "he" ? "מדריכים והשוואות מהירות" : "Reference Charts, Benchmarks & Comparisons")}</h2>
           <ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;list-style:none;padding:0;margin:0;">
-            ${programmaticNichePages
-              .slice(0, 12)
+            ${nicheGuideListForPage
               .map(
                 (ng) => `<li style="padding:8px 10px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
                   <a href="${localizePath(`/guides/${escapeHtml(ng.slug)}`, lang)}" style="font-weight:700;color:#0f766e;text-decoration:none;display:block;">${escapeHtml(ng.title?.[lang] || ng.title?.en || ng.slug)}</a>
@@ -1342,6 +1362,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
   // 7. Inject or Replace Schema.org JSON-LD Structured Data
   const calcCaps = meta.calc?.id ? calculatorCapabilities[meta.calc.id] : null;
   const calcFeatures = calcCaps?.features?.[lang] || calcCaps?.features?.en || [];
+  const pageDateModified = resolveDateModified(unlocalizedPath, meta.calc);
   const jsonLdContent = createSchemaJsonLd(
     meta.title,
     meta.description,
@@ -1353,6 +1374,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
     meta.keywords,
     faqs,
     calcFeatures,
+    pageDateModified,
   );
   const jsonLdScript = `  <script id="prerender-ld-json" type="application/ld+json">\n${jsonLdContent}\n  </script>`;
 
@@ -1418,6 +1440,8 @@ const rootJsonLd = createSchemaJsonLd(
   null,
   ["Global Calculator Pro", "calculators", "qr poster studio", "tire size comparator", "air fryer converter", "mortgage calculator", "math"],
   [],
+  [],
+  resolveDateModified("/all", null),
 );
 
 const rootShellMeta = {

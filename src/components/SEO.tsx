@@ -6,6 +6,7 @@ import { SeoOverrideContext } from '../contexts/SeoOverrideContext';
 import { Language, useOptionalI18n } from '../contexts/i18n';
 import { buildCalculatorFallbackFaqs, FaqEntry, resolveGuideKey } from '../lib/seo/calculatorFallbackGuide';
 import { buildCanonicalUrl, getLangFromPath, localizePath, stripLangPrefix } from '../lib/seo/routesMetadata';
+import { getManualLastUpdated } from '../config/seoFocus';
 import calculatorCapabilities from '../data/calculatorCapabilities.json';
 
 interface CapabilityRecord {
@@ -105,7 +106,11 @@ const SEO: React.FC<SEOProps> = ({
   // Determine current pathname safely (unprefixed English default)
   const currentPath = location ? location.pathname : '/';
   const searchStr = location?.search || '';
-  const hasSearchParams = searchStr.includes('search=') || searchStr.includes('q=') || searchStr.includes('embed=true');
+  const hasSearchParams =
+    searchStr.includes('search=') ||
+    searchStr.includes('q=') ||
+    searchStr.includes('embed=true') ||
+    searchStr.includes('z=');
   const isNoIndex = noindex || hasSearchParams;
 
   // Extract language (unprefixed defaults to 'en')
@@ -222,6 +227,9 @@ const SEO: React.FC<SEOProps> = ({
   };
 
   // WebPage Schema
+  const resolvedDateModified = getManualLastUpdated(
+    matchedCalc?.id || (isExplicitRoot || normalizedPath === '/' || normalizedPath === '/all' ? 'home' : normalizedPath === '/widgets' ? 'widgets' : 'default')
+  );
   const webPageSchema = {
     '@type': 'WebPage',
     '@id': `${finalCanonicalUrl}#webpage`,
@@ -229,6 +237,7 @@ const SEO: React.FC<SEOProps> = ({
     name: defaultTitle,
     description: effectiveDescription,
     inLanguage: currentLang,
+    dateModified: resolvedDateModified,
     ...(effectiveKeywords.length > 0 ? { keywords: effectiveKeywords.join(', ') } : {}),
     isPartOf: {
       '@id': `${baseUrl}/#website`

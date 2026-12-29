@@ -4,7 +4,7 @@
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://globalcalcpro.com)
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](https://globalcalcpro.com/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-338%2B%20(50%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-348%2B%20(51%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](https://globalcalcpro.com)
@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (82 Calculators)](#-full-seo-sitemap-catalog-82-calculators)
+- [🔗 Full SEO Sitemap Catalog (84 Calculators)](#-full-seo-sitemap-catalog-84-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -122,7 +122,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 338+ Vitest unit tests across 50 suites, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: 348+ Vitest unit tests across 51 suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 
@@ -189,7 +189,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 
 ---
 
-## 🔗 Full SEO Sitemap Catalog (82 Calculators)
+## 🔗 Full SEO Sitemap Catalog (84 Calculators)
 
 - **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
@@ -250,6 +250,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Purchasing Power Calculator](https://globalcalcpro.com/calculators/purchasing-power)** - Free online purchasing power calculator for precise calculations.
 - **[QR Poster, Wi-Fi Sign & vCard Print Studio](https://globalcalcpro.com/calculators/qr-poster-studio)** - Free online qr poster, wi-fi sign & vcard print studio for precise calculations.
 - **[Quadratic Equation Solver (ax² + bx + c = 0)](https://globalcalcpro.com/calculators/quadratic-equation)** - Free quadratic formula calculator. Solves quadratic equations step-by-step with real or complex numbers, discriminant analysis, factored form, and interactive parabola curve graph.
+- **[Readability Score & Syllable Grade-Level Analyzer](https://globalcalcpro.com/calculators/readability-analyzer)** - Free online readability score & syllable grade-level analyzer for precise calculations.
 - **[Real Estate Purchase & Appreciation Tax Calculator](https://globalcalcpro.com/calculators/purchase-appreciation-tax)** - Calculate official Israel real estate purchase tax brackets (single home vs additional investor home) and linear property appreciation tax with deductible expenses and exemptions.
 - **[Real-Time Currency Converter](https://globalcalcpro.com/calculators/currency-converter)** - Free online real-time currency converter for precise calculations.
 - **[Rent vs Buy Calculator](https://globalcalcpro.com/calculators/rent-vs-buy)** - Compare the financial costs of renting versus buying a home over 10 years.
@@ -270,6 +271,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Triangle Solver & Trigonometry Calculator](https://globalcalcpro.com/calculators/triangle-solver)** - Comprehensive triangle calculator. Solve triangles using SSS (3 sides) or SAS (2 sides & angle), finding all angles, area, heights, and inscribed/circumscribed circle radii.
 - **[Universal Unit Converter](https://globalcalcpro.com/unit-converter)** - High-precision conversion across length, weight, volume, temperature, and speed.
 - **[VAT & Sales Tax Calculator](https://globalcalcpro.com/calculators/vat)** - Calculate Value Added Tax (VAT) online: Add VAT to net amount, remove VAT from gross price, batch invoice itemization, and official tax rates for Israel (18%), UK, EU, and US.
+- **[World Timezone Overlap & Recurring Schedule (.ics) Planner](https://globalcalcpro.com/calculators/timezone-meeting-planner)** - Free online world timezone overlap & recurring schedule (.ics) planner for precise calculations.
 - **[Z-Score & Normal Distribution Calculator](https://globalcalcpro.com/calculators/zscore)** - Free online Z-score calculator. Compute standard scores (Z), cumulative normal probabilities P(Z < z), two-tailed p-values, percentiles, and inverse raw scores with an interactive Gaussian bell curve.
 - **[חישוב שקוף ומדויק 100% בדפדפן של העלות החודשית, העלות לק"מ, ירידת הערך ונקודת האיזון לאורך תקופת ההחזקה.](https://globalcalcpro.com/calculators/car-tco-calculator)** - Free online חישוב שקוף ומדויק 100% בדפדפן של העלות החודשית, העלות לק"מ, ירידת הערך ונקודת האיזון לאורך תקופת ההחזקה. for precise calculations.
 - **[מחשבון תקציב משק בית](https://globalcalcpro.com/calculators/household-budget)** - מחשבון תקציב משק בית פשוט ואינטראקטיבי: הזינו הכנסה חודשית, דיור, מצרכים, שירותים, תחבורה וחסכונות וקבלו מיד את הסכום שנותר לאחר הוצאות עם גרף חלוקה והשוואה לכלל 50/30/20.
@@ -354,7 +356,7 @@ npm run build
 │   │   ├── math/            # Financial, algebraic, geometric, and fuzzing engines
 │   │   └── widgets/         # Widgets catalog and code generation utilities
 │   ├── pages/               # Top-level view controllers and Widgets Hub
-│   │   └── calculators/     # 82 precision calculator implementations
+│   │   └── calculators/     # 84 precision calculator implementations
 │   └── locales/             # Multilingual dictionaries (EN, HE, ES, FR, AR, RU)
 └── public/                  # Manifest, icons, sitemaps, and robots.txt
 ```

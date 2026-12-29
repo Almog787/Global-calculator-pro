@@ -1876,6 +1876,44 @@
           "answer": "Yes. Parsing, validation, and bulk text extraction run completely offline in your browser using libphonenumber-js."
         }
       ]
+    },
+    "readability-analyzer": {
+      "guideTitle": "Readability Scoring, Syllable Counting & Grade Level Guide",
+      "guideDesc": "Analyze English prose across six standardized readability formulas—Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau, and ARI—using exact dictionary-backed syllable counting in the browser.",
+      "formulaHeading": "Readability Equations",
+      "formulaLines": [
+        "Flesch Reading Ease = 206.835 − 1.015 × (Words / Sentences) − 84.6 × (Syllables / Words)",
+        "Flesch-Kincaid Grade = 0.39 × (Words / Sentences) + 11.8 × (Syllables / Words) − 15.59"
+      ],
+      "faq": [
+        {
+          "question": "What Flesch Reading Ease score is best for web content and SEO?",
+          "answer": "Most clear web articles and landing pages score between 60 and 75, matching a 7th-to-9th grade reading level for fast scanning."
+        },
+        {
+          "question": "How are syllables counted privately without an API?",
+          "answer": "The words/syllable engine runs purely in JavaScript inside your browser using phonetic heuristics and exception lookups."
+        }
+      ]
+    },
+    "timezone-meeting-planner": {
+      "guideTitle": "DST-Aware Timezone Overlap & RFC 5545 RRULE Calendar Guide",
+      "guideDesc": "Coordinate meetings across distant cities with live Daylight Saving Time awareness via @lbd-sh/date-tz, and build recurring meeting or payment schedules with rrule-temporal and instant .ics calendar exports.",
+      "formulaHeading": "Scheduling & Recurrence Standards",
+      "formulaLines": [
+        "Core Business Window = 09:00–17:59 Local City Time (after automatic DST offset adjustment)",
+        "RFC 5545 Recurrence = DTSTART + RRULE:FREQ=...;INTERVAL=...;COUNT=... → VCALENDAR (.ics)"
+      ],
+      "faq": [
+        {
+          "question": "Does this planner handle seasonal Daylight Saving Time changes?",
+          "answer": "Yes. Both the 24-hour overlap grid and the Temporal-backed recurrence generator adjust automatically for DST transitions per city."
+        },
+        {
+          "question": "Where can I import the downloaded .ics file?",
+          "answer": "You can open or import standard .ics files directly in Google Calendar, Apple Calendar, Microsoft Outlook, and Notion Calendar."
+        }
+      ]
     }
   },
   "assistant": {

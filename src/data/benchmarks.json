@@ -8706,5 +8706,203 @@
       "ar": "تتطلب روابط واتساب wa.me أرقاماً فقط دون علامة + أو شرطات.",
       "ru": "Ссылки WhatsApp wa.me требуют только цифры — без знака +, дефисов и ведущего нуля."
     }
+  },
+  "readability-analyzer": {
+    "category": "tech",
+    "title": {
+      "en": "Flesch Reading Ease & Target Audience Benchmarks",
+      "he": "מדד Flesch Reading Ease ורמות קריאות מומלצות לפי קהל יעד",
+      "es": "Referencia de Puntuación Flesch Reading Ease por Audiencia",
+      "fr": "Repères Flesch Reading Ease selon le Public Cible",
+      "ar": "مرجع درجات Flesch Reading Ease حسب الفئة المستهدفة",
+      "ru": "Ориентиры Flesch Reading Ease для разной аудитории"
+    },
+    "description": {
+      "en": "How Flesch Reading Ease scores correspond to US school grade levels and recommended content formats.",
+      "he": "כיצד ציון Flesch Reading Ease מתורגם לרמת כיתה ומהו הטווח המומלץ לאתרי תוכן ו-SEO.",
+      "es": "Cómo se relaciona el índice Flesch Reading Ease con la facilidad de lectura y formatos digitales.",
+      "fr": "Correspondance entre le score Flesch Reading Ease, le niveau scolaire et les formats éditoriaux.",
+      "ar": "كيف ترتبط درجات Flesch Reading Ease بالمستوى التعليمي وأفضل تنسيق للمحتوى الرقمي.",
+      "ru": "Как шкала Flesch Reading Ease соотносится со школьными классами и целями SEO-контента."
+    },
+    "directAnswer": {
+      "en": "Aim for a Flesch Reading Ease score of 60–75 (around Grade 7–9) for high-converting web copy, SaaS landing pages, and SEO guides.",
+      "he": "עבור עמודי נחיתה, בלוגים ומאמרי SEO באנגלית, מומלץ לכוון לציון Flesch של 60–75 (רמת קריאה של כיתות ז׳–ט׳).",
+      "es": "Para páginas web y artículos SEO en inglés, apunta a un Flesch Reading Ease de 60–75 (nivel claro y accesible).",
+      "fr": "Visez un score Flesch de 60 à 75 pour des pages web SEO et articles facilement lisibles par le grand public.",
+      "ar": "استهدف درجة 60 إلى 75 على مقياس Flesch لمقالات الويب وصفحات الهبوط لضمان وضوح عالٍ.",
+      "ru": "Для веб-страниц и SEO-статей на английском оптимален индекс Flesch Reading Ease 60–75 (уровень 7–9 классов)."
+    },
+    "headers": {
+      "en": [
+        "Flesch Score",
+        "Reading Level",
+        "Grade Level",
+        "Best Content Fit"
+      ],
+      "he": [
+        "ציון Flesch",
+        "רמת קושי",
+        "רמת כיתה",
+        "סוג תוכן מתאים"
+      ],
+      "es": [
+        "Puntuación Flesch",
+        "Dificultad",
+        "Nivel Escolar",
+        "Uso Ideal"
+      ],
+      "fr": [
+        "Score Flesch",
+        "Difficulté",
+        "Niveau",
+        "Usage Conseillé"
+      ],
+      "ar": [
+        "درجة Flesch",
+        "المستوى",
+        "الصف الدراسي",
+        "أفضل استخدام"
+      ],
+      "ru": [
+        "Индекс Flesch",
+        "Сложность",
+        "Класс",
+        "Формат контента"
+      ]
+    },
+    "rows": [
+      {
+        "label": "90 – 100",
+        "col1": "Very Easy",
+        "col2": "5th Grade",
+        "col3": "Short alerts, microcopy"
+      },
+      {
+        "label": "60 – 75",
+        "col1": "Plain English (Optimal)",
+        "col2": "7th – 9th Grade",
+        "col3": "SEO blogs & landing pages"
+      },
+      {
+        "label": "30 – 50",
+        "col1": "Difficult",
+        "col2": "College",
+        "col3": "Technical specs & finance"
+      },
+      {
+        "label": "0 – 30",
+        "col1": "Very Difficult",
+        "col2": "Postgraduate",
+        "col3": "Academic papers & legal"
+      }
+    ],
+    "expertTip": {
+      "en": "Splitting long 28+ word sentences into two concise sentences improves Flesch and Gunning Fog scores faster than replacing every technical term.",
+      "he": "פיצול משפטים ארוכים (מעל 25 מילים) לשני משפטים קצרים משפר את מדד הקריאות מהר יותר מהחלפת כל מונח מקצועי.",
+      "es": "Dividir frases de más de 25 palabras en dos oraciones claras mejora la legibilidad más rápido que cambiar palabras técnicas.",
+      "fr": "Scinder les phrases de plus de 25 mots améliore la lisibilité plus vite que de supprimer chaque terme technique.",
+      "ar": "تقسيم الجمل الطويلة إلى جملتين قصيرتين يرفع درجة سهولة القراءة أسرع من تغيير المصطلحات.",
+      "ru": "Разбиение длинных предложений (25+ слов) на два коротких улучшает индекс быстрее замены терминов."
+    }
+  },
+  "timezone-meeting-planner": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Global Business-Hour Overlap & DST Shift Reference",
+      "he": "טבלת חפיפת שעות עבודה בין אזורי זמן וייצוא .ics",
+      "es": "Referencia de Solapamiento Horario Global y Horario de Verano (DST)",
+      "fr": "Repères de Chevauchement Horaire & Changements d'Heure (DST)",
+      "ar": "مرجع تداخل ساعات العمل العالمية والتوقيت الصيفي (DST)",
+      "ru": "Справочник пересечения рабочих часов и смены DST по регионам"
+    },
+    "description": {
+      "en": "Typical business-hour overlap windows between major global hubs accounting for seasonal daylight saving shifts.",
+      "he": "חלונות זמן חופפים נפוצים בין מרכזי עסקים מובילים בעולם כולל התייחסות לפערי שעון קיץ/חורף.",
+      "es": "Ventanas típicas de coincidencia laboral entre centros globales teniendo en cuenta los cambios estacionales.",
+      "fr": "Créneaux types de collaboration entre grands pôles mondiaux avec prise en charge des changements d’heure.",
+      "ar": "نوافذ التداخل المعتادة بين مراكز الأعمال العالمية مع مراعاة فروق التوقيت الصيفي والشتوي.",
+      "ru": "Типовые рабочие окна пересечения между крупными городами мира с учетом переходов на летнее время."
+    },
+    "directAnswer": {
+      "en": "New York, London, and Tel Aviv overlap cleanly between 09:00–12:00 EST (16:00–19:00 IST), shifting by 1 hour during March/November DST transition weeks.",
+      "he": "חלון החפיפה הטוב ביותר בין תל אביב, לונדון וניו יורק הוא 16:00–18:30 שעון ישראל (09:00–11:30 בניו יורק), עם תזוזה של שעה בשבועות מעבר לשעון קיץ.",
+      "es": "Nueva York, Londres y Tel Aviv coinciden en horario laboral entre las 09:00 y 11:30 EST, variando 1 hora en semanas de cambio DST.",
+      "fr": "New York, Londres et Tel Aviv se recoupent entre 09h00 et 11h30 EST, avec un décalage d'une heure lors des transitions DST.",
+      "ar": "تتقاطع ساعات العمل بين نيويورك ولندن وتل أبيب بين 09:00 و11:30 صباحاً بتوقيت نيويورك مع تغير ساعة واحدة عند انتقال DST.",
+      "ru": "Нью-Йорк, Лондон и Тель-Авив удобно пересекаются с 09:00 до 11:30 EST, смещаясь на 1 час в недели перехода DST."
+    },
+    "headers": {
+      "en": [
+        "Team Corridor",
+        "Overlap Window",
+        "UTC Anchor",
+        "Recurring Standard"
+      ],
+      "he": [
+        "ציר ערים",
+        "חלון חפיפה",
+        "שעות UTC",
+        "תקן יומן"
+      ],
+      "es": [
+        "Corredor",
+        "Franja Común",
+        "Horario UTC",
+        "Estándar ICS"
+      ],
+      "fr": [
+        "Axe",
+        "Créneau Commun",
+        "Plage UTC",
+        "Standard ICS"
+      ],
+      "ar": [
+        "المسار",
+        "نافذة التداخل",
+        "توقيت UTC",
+        "معيار التقويم"
+      ],
+      "ru": [
+        "Регионы",
+        "Окно пересечения",
+        "Время UTC",
+        "Стандарт ICS"
+      ]
+    },
+    "rows": [
+      {
+        "label": "NYC ↔ London ↔ Tel Aviv",
+        "col1": "09:00–11:30 EST",
+        "col2": "14:00–16:30 UTC",
+        "col3": "RFC 5545 + VCALENDAR"
+      },
+      {
+        "label": "London ↔ Berlin ↔ Dubai",
+        "col1": "09:00–14:00 GMT",
+        "col2": "09:00–14:00 UTC",
+        "col3": "RFC 5545 + VCALENDAR"
+      },
+      {
+        "label": "Berlin ↔ Tel Aviv ↔ Singapore",
+        "col1": "09:00–12:00 CET",
+        "col2": "08:00–11:00 UTC",
+        "col3": "RFC 5545 + VCALENDAR"
+      },
+      {
+        "label": "San Francisco ↔ Tokyo",
+        "col1": "16:00–18:00 PST",
+        "col2": "00:00–02:00 UTC",
+        "col3": "RFC 5545 + VCALENDAR"
+      }
+    ],
+    "expertTip": {
+      "en": "The US switches DST 2–3 weeks earlier than Europe and Israel in March, so exporting TZID-aware UTC-anchored .ics files prevents calendar drift.",
+      "he": "ארה״ב עוברת לשעון קיץ כשבועיים–שלושה לפני אירופה וישראל בחודש מרץ; שימוש בקובצי .ics מעוגני UTC מונע בלבול של שעה ביומן.",
+      "es": "EE. UU. cambia al horario de verano 2–3 semanas antes que Europa; exportar eventos .ics anclados en UTC evita errores de una hora.",
+      "fr": "Les États-Unis changent d'heure 2 à 3 semaines avant l'Europe : l'export .ics ancré en UTC évite les décalages de réunion.",
+      "ar": "تنتقل الولايات المتحدة للتوقيت الصيفي قبل أوروبا بأسبوعين إلى ثلاثة؛ تصدير ملفات .ics المعتمدة على UTC يمنع أخطاء الساعة.",
+      "ru": "США переходят на летнее время на 2–3 недели раньше Европы, поэтому экспорт .ics в формате UTC защищает встречи от сдвига на час."
+    }
   }
 }

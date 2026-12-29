@@ -12,7 +12,8 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 - **High-Precision Decimal Engine**: Elimination of IEEE 754 floating-point inaccuracies over long-term (20-30 year) schedules using Decimal.js arbitrary arithmetic.
 - **Offline Progressive Web App (PWA)**: 100% client-side operation with zero latency and full offline support when installed on desktop, iOS, or Android devices.
 - **Side-by-Side Scenario Comparison**: Interactive Plan A vs Plan B comparisons for Mortgages and Compound Interest with instant differential calculation.
-- **Embeddable Widgets Hub**: Customizable iframe, WordPress, and React widget snippets across all 66 calculators with dark/light themes and 6 languages.
+- **Embeddable Widgets Hub**: Customizable iframe, WordPress, and React widget snippets across all 84 calculators with dark/light themes and 6 languages.
+- **Compressed Shareable Calculator Snapshots (`?z=`)**: Instant URL-safe lz-string state sharing (`noindex` canonical-protected) so teams can share scenarios directly via links.
 
 ## Supported Languages & Base URLs
 
@@ -61,7 +62,8 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 - [Fuel Cost & Trip Splitter](https://globalcalcpro.com/calculators/fuel-split): Gasoline costs and carpool expense splitting.
 - [Pregnancy & Due Date Calculator](https://globalcalcpro.com/calculators/pregnancy-calculator): Calculate gestational age, estimated due date (EDD), current trimester, fetal growth metrics, and clinical prenatal milestones by LMP, conception, or IVF transfer date.
 - [Cooking & Meat Roasting Timer](https://globalcalcpro.com/calculators/cooking-timer): Oven roasting times and temperatures by meat weight.
-- [Embeddable Widgets Hub](https://globalcalcpro.com/widgets): Free customizable iframe, WordPress, and React widgets across all 66 calculators for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 6 languages.
+- [World Timezone Overlap & Recurring (.ics) Planner](https://globalcalcpro.com/calculators/timezone-meeting-planner): DST-aware multi-city working-hour overlap finder and RFC 5545 recurring schedule builder with one-click .ics calendar export.
+- [Embeddable Widgets Hub](https://globalcalcpro.com/widgets): Free customizable iframe, WordPress, and React widgets across all 84 calculators for blogs, financial websites, and portals. Supports responsive sizing, dark/light themes, and 6 languages.
 
 ## Math & Tech Calculators
 
@@ -82,7 +84,8 @@ GlobalCalc Pro is engineered for human users and AI engines (ChatGPT Search, Per
 
 ### Family 2: Smart Search & Local Text Intelligence
 - [CSV & List Deduplicator (Levenshtein)](https://globalcalcpro.com/calculators/list-deduplicator): Group exact and fuzzy near-duplicate rows locally using normalized Levenshtein distance threshold and export clean Excel (.xlsx) or CSV datasets.
-- [Private Text & Code Diff Tool](https://globalcalcpro.com/calculators/text-diff-tool): Client-side Myers LCS line-by-line and inline word diff viewer (side-by-side or unified) with zero server uploads.
+- [Private Text & Code Diff Tool](https://globalcalcpro.com/calculators/text-diff-tool): Client-side Myers LCS line-by-line diff, semantic character diff highlighting, similarity score, unified `.patch` export, and compressed snapshot links.
+- [Readability Score & Syllable Analyzer](https://globalcalcpro.com/calculators/readability-analyzer): Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau & ARI analysis with exact syllable counting, reading time, and complex-word alerts.
 - [TextRank & TF-IDF Article Summarizer](https://globalcalcpro.com/calculators/textrank-summarizer): Deterministic extractive summarization and keyword scoring with native 6-language stopword support (`en`, `he`, `es`, `fr`, `ar`, `ru`).
 
 ### Family 3: Graph Theory & Route Optimization

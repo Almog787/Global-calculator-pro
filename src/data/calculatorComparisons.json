@@ -2830,5 +2830,73 @@
         }
       }
     ]
+  },
+  "readability-analyzer": {
+    "currentRole": {
+      "en": "Use to audit English text readability scores (Flesch-Kincaid, Gunning Fog, SMOG, ARI), count exact syllables, and spot long sentences.",
+      "he": "מתאים למדידת קריאות של טקסטים באנגלית (Flesch-Kincaid, Gunning Fog, SMOG), ספירת הברות מדויקת וזיהוי משפטים ארוכים.",
+      "es": "Úsalo para evaluar la legibilidad de textos en inglés (Flesch, Gunning Fog, SMOG), contar sílabas y detectar frases largas.",
+      "fr": "À utiliser pour mesurer la lisibilité d’un texte anglais (Flesch, Gunning Fog, SMOG), compter les syllabes et repérer les phrases longues.",
+      "ar": "استخدمه لقياس سهولة قراءة النصوص الإنجليزية (Flesch وSMOG) وحساب المقاطع وتحديد الجمل الطويلة.",
+      "ru": "Используйте для оценки читабельности текстов (Flesch, Gunning Fog, SMOG), подсчета слогов и поиска длинных фраз."
+    },
+    "alternatives": [
+      {
+        "targetId": "textrank-summarizer",
+        "whenToUse": {
+          "en": "You want to condense a long article into its top extracted key sentences and TF-IDF keywords.",
+          "he": "רוצים לתמצת מאמר ארוך למשפטי מפתח ומילות נושא מרכזיות.",
+          "es": "Quieres resumir un artículo largo en sus oraciones clave y palabras principales.",
+          "fr": "Vous voulez condenser un long article en phrases clés et mots-clés TF-IDF.",
+          "ar": "تريد تلخيص مقال طويل إلى أهم جمله والكلمات المفتاحية.",
+          "ru": "Нужно сократить длинную статью до ключевых предложений и слов TF-IDF."
+        }
+      },
+      {
+        "targetId": "text-diff-tool",
+        "whenToUse": {
+          "en": "You want to compare an edited draft against the original version line-by-line or character-by-character.",
+          "he": "רוצים להשוות בין טיוטה ערוכה למסמך המקור ברמת שורה ותו.",
+          "es": "Quieres comparar un borrador editado frente a su versión original.",
+          "fr": "Vous voulez comparer un brouillon révisé avec sa version d’origine.",
+          "ar": "تريد مقارنة مسودة معدلة مع النسخة الأصلية سطراً بسطر.",
+          "ru": "Нужно сравнить отредактированный черновик с исходной версией."
+        }
+      }
+    ]
+  },
+  "timezone-meeting-planner": {
+    "currentRole": {
+      "en": "Use to find DST-accurate overlapping business hours across global cities and export RFC 5545 recurring series to .ics calendars.",
+      "he": "מתאים למציאת שעות עבודה חופפות בין ערים בעולם עם התחשבות בשעון קיץ וייצוא פגישות או תשלומים חוזרים לקובץ .ics.",
+      "es": "Úsalo para encontrar franjas laborales compatibles con horario de verano entre ciudades y exportar series recurrentes .ics.",
+      "fr": "À utiliser pour repérer des créneaux compatibles DST entre villes mondiales et exporter des séries récurrentes en .ics.",
+      "ar": "استخدمه للعثور على ساعات العمل المشتركة عبر المدن مع مراعاة التوقيت الصيفي وتصدير مواعيد متكررة .ics.",
+      "ru": "Используйте для поиска рабочих часов пересечения между городами с учетом DST и экспорта серий встреч в .ics."
+    },
+    "alternatives": [
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You only need exact calendar day counts, weeks, or business days between two fixed dates.",
+          "he": "רוצים לחשב רק מספר ימים מדויק או ימי עסקים בין שני תאריכים בלוח השנה.",
+          "es": "Solo necesitas calcular días calendario exactos o días hábiles entre dos fechas.",
+          "fr": "Vous devez seulement calculer le nombre exact de jours ou jours ouvrés entre deux dates.",
+          "ar": "تحتاج فقط إلى حساب عدد الأيام أو أيام العمل بين تاريخين محددين.",
+          "ru": "Нужно просто посчитать точное число дней или рабочих дней между двумя датами."
+        }
+      },
+      {
+        "targetId": "shift-roster-scheduler",
+        "whenToUse": {
+          "en": "You want to assign team members fairly across rotating shifts with unavailability constraints.",
+          "he": "רוצים לשבץ צוות עובדים למשמרות שבועיות הוגנות לפי אילוצים וזמינות.",
+          "es": "Quieres asignar turnos rotativos de forma justa respetando indisponibilidades del equipo.",
+          "fr": "Vous voulez planifier des gardes ou rotations d’équipe équitables selon les disponibilités.",
+          "ar": "تريد توزيع المناوبات بشكل عادل على أعضاء الفريق حسب التفرغ.",
+          "ru": "Нужно распределить сменный график сотрудников с учетом доступности."
+        }
+      }
+    ]
   }
 }

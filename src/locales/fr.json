@@ -1797,6 +1797,44 @@
           "answer": "Uniquement des chiffres avec l’indicatif pays, sans + ni espaces ni tirets."
         }
       ]
+    },
+    "readability-analyzer": {
+      "guideTitle": "Guide de Lisibilité Flesch-Kincaid, Gunning Fog & Syllabes",
+      "guideDesc": "Évaluez vos textes anglais avec six indices reconnus (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau et ARI) et comptage syllabique local dans le navigateur.",
+      "formulaHeading": "Formules de lisibilité",
+      "formulaLines": [
+        "Flesch Reading Ease = 206.835 − 1.015 × (Mots / Phrases) − 84.6 × (Syllabes / Mots)",
+        "Flesch-Kincaid Grade = 0.39 × (Mots / Phrases) + 11.8 × (Syllabes / Mots) − 15.59"
+      ],
+      "faq": [
+        {
+          "question": "Quel score Flesch viser pour le SEO et le web ?",
+          "answer": "Un score entre 60 et 75 garantit une lecture fluide et claire pour le grand public."
+        },
+        {
+          "question": "Le texte est-il envoyé sur un serveur ?",
+          "answer": "Non, le comptage des syllabes et toutes les formules tournent 100 % en local."
+        }
+      ]
+    },
+    "timezone-meeting-planner": {
+      "guideTitle": "Guide Fuseaux Horaires DST & Séries Récurrentes (.ics)",
+      "guideDesc": "Repérez les plages horaires communes entre équipes internationales avec gestion automatique de l’heure d’été et créez des séries RFC 5545 exportables en .ics.",
+      "formulaHeading": "Règles de planification",
+      "formulaLines": [
+        "Heures ouvrées = 09h00–17h59 locales ajustées automatiquement selon le DST",
+        "Récurrence RFC 5545 = DTSTART + RRULE:FREQ=...;INTERVAL=...;COUNT=..."
+      ],
+      "faq": [
+        {
+          "question": "Les changements d’heure d’été sont-ils pris en compte ?",
+          "answer": "Oui, chaque ville applique automatiquement son décalage DST exact à la date choisie."
+        },
+        {
+          "question": "Où importer le fichier .ics téléchargé ?",
+          "answer": "Directement dans Google Calendar, Outlook, Apple Calendar ou tout agenda compatible iCalendar."
+        }
+      ]
     }
   },
   "assistant": {

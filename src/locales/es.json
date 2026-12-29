@@ -1801,6 +1801,44 @@
           "answer": "Solo dígitos con prefijo de país, sin el signo +, espacios ni guiones."
         }
       ]
+    },
+    "readability-analyzer": {
+      "guideTitle": "Guía de Legibilidad Flesch-Kincaid, Gunning Fog y Sílabas",
+      "guideDesc": "Evalúa textos en inglés con seis fórmulas reconocidas (Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau y ARI) con conteo exacto de sílabas en tu navegador.",
+      "formulaHeading": "Fórmulas de legibilidad",
+      "formulaLines": [
+        "Flesch Reading Ease = 206.835 − 1.015 × (Palabras / Oraciones) − 84.6 × (Sílabas / Palabras)",
+        "Flesch-Kincaid Grade = 0.39 × (Palabras / Oraciones) + 11.8 × (Sílabas / Palabras) − 15.59"
+      ],
+      "faq": [
+        {
+          "question": "¿Qué puntuación Flesch es ideal para textos web SEO?",
+          "answer": "Una puntuación entre 60 y 75 ofrece una lectura ágil y clara para la mayoría de los lectores online."
+        },
+        {
+          "question": "¿El análisis se realiza sin enviar texto a servidores?",
+          "answer": "Sí. Tanto el conteo de sílabas como los índices se calculan localmente en el navegador."
+        }
+      ]
+    },
+    "timezone-meeting-planner": {
+      "guideTitle": "Guía de Husos Horarios con Horario de Verano y Exportación .ics",
+      "guideDesc": "Encuentra franjas laborales compartidas entre ciudades de todo el mundo con cálculo exacto de DST y crea series recurrentes RFC 5545 descargables en formato .ics.",
+      "formulaHeading": "Lógica horaria y RRULE",
+      "formulaLines": [
+        "Ventana laboral central = 09:00–17:59 en la hora local ajustada por DST",
+        "Recurrencia RFC 5545 = DTSTART + RRULE:FREQ=...;INTERVAL=...;COUNT=..."
+      ],
+      "faq": [
+        {
+          "question": "¿Tiene en cuenta los cambios de horario de verano (DST)?",
+          "answer": "Sí. Calcula automáticamente los desfases de verano e invierno para cada ciudad y fecha."
+        },
+        {
+          "question": "¿Con qué calendarios funciona el archivo .ics?",
+          "answer": "Es compatible con Google Calendar, Outlook, Apple Calendar y cualquier gestor estándar."
+        }
+      ]
     }
   },
   "assistant": {

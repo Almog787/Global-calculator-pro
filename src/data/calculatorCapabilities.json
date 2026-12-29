@@ -3940,5 +3940,101 @@
         "Извлекает уникальные номера из вставленного текста с копированием и экспортом в CSV"
       ]
     }
+  },
+  "readability-analyzer": {
+    "bestFor": {
+      "en": "Best for SEO writers, content editors, educators, and marketers optimizing English landing pages and articles for clear readability and reading time.",
+      "he": "מיועד לכותבי SEO, עורכי תוכן באנגלית, מורים ומשווקים לשיפור קריאות דפי נחיתה, מאמרים וזיהוי משפטים ארוכים.",
+      "es": "Ideal para redactores SEO, editores, docentes y especialistas de marketing que optimizan textos en inglés para mejorar su claridad.",
+      "fr": "Idéal pour les rédacteurs SEO, éditeurs et enseignants qui optimisent la clarté et le niveau de lecture de textes en anglais.",
+      "ar": "مثالي لكتّاب السيو والمحررين والمعلمين لتحسين وضوح النصوص الإنجليزية وضبط مستوى القراءة والزمن المتوقع.",
+      "ru": "Подходит для SEO-авторов, редакторов и преподавателей для оценки читабельности и сложности англоязычных текстов."
+    },
+    "features": {
+      "en": [
+        "Computes 6 formulas: Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau & ARI",
+        "Counts exact English syllables per word locally via the words/syllable engine",
+        "Flags long sentences (>20 words) and lists top polysyllabic (3+ syllable) complex words",
+        "Estimates silent reading and speaking durations with compressed shareable links"
+      ],
+      "he": [
+        "מחשב 6 מדדי קריאות תקניים: Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau ו-ARI",
+        "סופר הברות מדויקות באנגלית ישירות בדפדפן באמצעות מנוע words/syllable",
+        "מאתר משפטים ארוכים (מעל 20 מילים) ומציג רשימת מילים מורכבות (3+ הברות)",
+        "מחשב זמן קריאה ודיבור משוער ומאפשר שיתוף תוצאות בקישור דחוס"
+      ],
+      "es": [
+        "Calcula 6 fórmulas estándar: Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau y ARI",
+        "Cuenta sílabas exactas en inglés localmente mediante el motor words/syllable",
+        "Detecta oraciones largas (>20 palabras) y enumera palabras polisilábicas complejas",
+        "Estima tiempo de lectura y exposición oral con enlace de análisis comprimido"
+      ],
+      "fr": [
+        "Calcule 6 formules standard : Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau et ARI",
+        "Compte précisément les syllabes anglaises en local via le moteur words/syllable",
+        "Signale les phrases longues (>20 mots) et liste les mots complexes de 3+ syllabes",
+        "Estime la durée de lecture et d’élocution avec lien de partage compressé"
+      ],
+      "ar": [
+        "يحسب 6 معادلات معيارية: Flesch Reading Ease وFlesch-Kincaid وGunning Fog وSMOG وColeman-Liau وARI",
+        "يعدّ المقاطع الصوتية الإنجليزية بدقة محلياً عبر محرك words/syllable",
+        "يكتشف الجمل الطويلة (>20 كلمة) ويعرض أكثر الكلمات المعقدة متعددة المقاطع",
+        "يقدّر وقت القراءة والتحدث مع رابط مضغوط لمشاركة التحليل"
+      ],
+      "ru": [
+        "Рассчитывает 6 формул: Flesch Reading Ease, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau и ARI",
+        "Точный локальный подсчет английских слогов с помощью движка words/syllable",
+        "Находит длинные предложения (>20 слов) и сложные многосложные слова",
+        "Оценивает время чтения и выступления, сохраняя состояние в сжатой ссылке"
+      ]
+    }
+  },
+  "timezone-meeting-planner": {
+    "bestFor": {
+      "en": "Best for distributed remote teams, international founders, and project managers scheduling cross-timezone meetings and recurring calendar series.",
+      "he": "מיועד לצוותים גלובליים, יזמים בינלאומיים ומנהלי פרויקטים לתכנון חלון פגישות נוח ויצירת לוח מועדים חוזר ביומן (.ics).",
+      "es": "Ideal para equipos remotos globales y gestores de proyectos que coordinan horarios internacionales y calendarios recurrentes.",
+      "fr": "Idéal pour les équipes distribuées et chefs de projet qui coordonnent des créneaux internationaux et séries récurrentes.",
+      "ar": "مثالي للفرق الموزعة عالمياً ومديري المشاريع لتنسيق الاجتماعات عبر المناطق الزمنية وإنشاء جداول متكررة.",
+      "ru": "Подходит для распределенных команд и менеджеров проектов для подбора удобных слотов встреч и генерации серий .ics."
+    },
+    "features": {
+      "en": [
+        "Displays a 24-hour DST-aware overlap grid across global participant timezones using @lbd-sh/date-tz",
+        "Highlights core business windows (09:00–17:59) and stretch hours across every city",
+        "Builds RFC 5545 recurring series (daily, weekly weekdays, monthly, yearly) via rrule-temporal",
+        "Exports ready-to-import .ics calendar files and compressed share links offline"
+      ],
+      "he": [
+        "מציג טבלת 24 שעות מודעת שעון קיץ (DST) להשוואת אזורי זמן של משתתפים ברחבי העולם",
+        "מדגיש אוטומטית חלונות שעות עבודה חופפים (09:00–17:59) ושעות גמישות לכל עיר",
+        "בונה סדרות אירועים או תשלומים חוזרים לפי תקן RFC 5545 (RRULE)",
+        "מייצא קובץ יומן .ics מוכן לייבוא ל-Google Calendar / Outlook וקישור שיתוף דחוס"
+      ],
+      "es": [
+        "Muestra una matriz de 24 horas con horario de verano (DST) entre ciudades usando @lbd-sh/date-tz",
+        "Resalta franjas laborales óptimas (09:00–17:59) y horas flexibles en cada ubicación",
+        "Genera series recurrentes RFC 5545 (diarias, semanales, mensuales o anuales) con rrule-temporal",
+        "Exporta archivos de calendario .ics listos para importar y enlaces comprimidos sin servidor"
+      ],
+      "fr": [
+        "Affiche une grille 24h compatible DST multi-villes propulsée par @lbd-sh/date-tz",
+        "Met en évidence les plages ouvrées communes (09h–18h) et horaires étendus",
+        "Crée des récurrences RFC 5545 (quotidiennes, hebdo, mensuelles, annuelles) via rrule-temporal",
+        "Exporte un fichier calendrier .ics prêt à l’emploi et un lien de partage compressé"
+      ],
+      "ar": [
+        "يعرض مصفوفة 24 ساعة تراعي التوقيت الصيفي (DST) بين مدن العالم عبر @lbd-sh/date-tz",
+        "يميز أوقات العمل المثالية المشتركة (09:00–17:59) وساعات المرونة لكل مدينة",
+        "ينشئ جداول متكررة وفق معيار RFC 5545 عبر rrule-temporal",
+        "يصدّر ملف تقويم .ics جاهزاً للاستيراد مع رابط مشاركة مضغوط محلياً"
+      ],
+      "ru": [
+        "Строит 24-часовую сетку пересечения городов с учетом DST на базе @lbd-sh/date-tz",
+        "Выделяет оптимальные рабочие окна (09:00–17:59) и пограничные часы для всех участников",
+        "Генерирует повторяющиеся серии RFC 5545 (RRULE) с помощью rrule-temporal",
+        "Экспортирует готовые файлы календаря .ics и сжатые ссылки на расписание"
+      ]
+    }
   }
 }

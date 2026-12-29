@@ -3,6 +3,7 @@ import { Link as LinkIcon, Check, Clock, ChevronDown, Code, Printer, Share2, Fil
 import { useI18n } from '../contexts/i18n';
 import EmbedModal from './EmbedModal';
 import { trackPdfExport, trackShareScenarioCopy } from '../lib/analytics';
+import { buildCompressedShareUrl } from '../lib/urlCompression';
 
 interface ShareActionsProps {
   onSaveHistory?: () => void;
@@ -11,6 +12,7 @@ interface ShareActionsProps {
   calculatorTitle?: string;
   calculatorPath?: string;
   shareMessage?: string;
+  shareState?: unknown;
   onExportExcel?: () => void;
   onExportPdf?: () => void | Promise<void>;
 }
@@ -22,6 +24,7 @@ export default function ShareActions({
   calculatorTitle,
   calculatorPath,
   shareMessage,
+  shareState,
   onExportExcel,
   onExportPdf,
 }: ShareActionsProps) {
@@ -32,37 +35,47 @@ export default function ShareActions({
 
   const isRtl = t.dir === 'rtl';
 
+  const getShareUrl = () => {
+    const rawUrl = window.location.href;
+    if (shareState === undefined || shareState === null) return rawUrl;
+    return buildCompressedShareUrl(rawUrl, shareState);
+  };
+
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    const shareUrl = getShareUrl();
+    navigator.clipboard.writeText(shareUrl);
     const calcKey = (calculatorPath || window.location.pathname).replace(/^\/(he|es|fr|ar|ru)(?=\/|$)/, '') || '/';
-    trackShareScenarioCopy(calcKey, lang, window.location.search.length > 1);
+    trackShareScenarioCopy(calcKey, lang, shareUrl.includes('?'));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleWhatsAppShare = () => {
+    const shareUrl = getShareUrl();
     const text = shareMessage
-      ? `${shareMessage}\n\n${window.location.href}`
-      : `${calculatorTitle || 'GlobalCalc Pro'}\n${window.location.href}`;
+      ? `${shareMessage}\n\n${shareUrl}`
+      : `${calculatorTitle || 'GlobalCalc Pro'}\n${shareUrl}`;
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleTelegramShare = () => {
+    const shareUrl = getShareUrl();
     const text = shareMessage
       ? `${shareMessage}`
       : `${calculatorTitle || 'GlobalCalc Pro'}`;
-    const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+    const url = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleNativeShare = async () => {
+    const shareUrl = getShareUrl();
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title: calculatorTitle || 'GlobalCalc Pro',
           text: shareMessage || calculatorTitle || 'GlobalCalc Pro',
-          url: window.location.href,
+          url: shareUrl,
         });
       } catch {
         // User dismissed share dialog
