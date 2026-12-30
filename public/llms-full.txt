@@ -4,9 +4,9 @@
 
 ## Platform Details
 - **Website**: https://globalcalcpro.com
-- **Supported Languages**: `en` (English), `he` (Hebrew), `es` (Spanish), `fr` (French), `ar` (Arabic)
+- **Supported Languages**: `en` (English), `he` (Hebrew), `es` (Spanish), `fr` (French), `ar` (Arabic), `ru` (Russian)
 - **Precision Engine**: Decimal.js arbitrary-precision floating point arithmetic
-- **Export Formats**: Excel (.xlsx) multi-sheet workbooks with localized amortization schedules and executive summaries
+- **Export Formats**: Excel (.xlsx) multi-sheet workbooks, PDF reports, .ics calendar files, GeoJSON, and multi-file ZIP report packs (JSZip) generated client-side
 - **Architecture**: Client-side, fast hydration, Progressive Web App (PWA) with full offline calculation, WebMCP ready, SEO/GEO structured metadata
 
 ---
@@ -22,7 +22,7 @@
 - Multi-sheet architecture:
   - **Executive Summary Sheet**: Formatted table of loan/investment parameters, interest totals, and key outcomes.
   - **Full Amortization / Growth Schedule Sheet**: Detailed monthly or annual payment breakdowns with auto-fitted column widths.
-  - **Full Localized Headers & Filenames**: In Hebrew (`דוח_משכנתא_...xlsx`), English (`Mortgage_Report_...xlsx`), Spanish (`Hipoteca_...xlsx`), French (`Pret_Immobilier_...xlsx`), and Arabic (`تقرير_الرهن_العقاري_...xlsx`).
+  - **Full Localized Headers & Filenames**: In Hebrew (`דוח_משכנתא_...xlsx`), English (`Mortgage_Report_...xlsx`), Spanish (`Hipoteca_...xlsx`), French (`Pret_Immobilier_...xlsx`), Arabic (`تقرير_الرهن_العقاري_...xlsx`), and Russian (`Отчет_Ипотека_...xlsx`).
 
 ### 3. Offline Progressive Web App (PWA)
 - Full service worker caching allows zero-latency calculations and 100% functionality with no active internet connection.
@@ -212,9 +212,17 @@
 - **Project Dependency & Critical Path (`/{lang}/calculators/dependency-topo-planner`)**: Inputs task nodes (`id`, `duration`, `dependencies[]`). Runs Kahn topological sort, cycle detection, and CPM forward/backward slack pass.
 - **Image Color Palette Extractor (`/{lang}/calculators/image-palette-extractor`)**: Inputs uploaded image and color count `k`. Runs K-Means clustering on Canvas pixel samples to extract HEX/RGB/HSL and CSS variables.
 - **Private Image Compressor & Resizer (`/{lang}/calculators/image-compressor-resizer`)**: Inputs local image, max width/height, quality, and output format (`webp` | `jpeg` | `png`, with Safari WebP fallback handling). Outputs compressed blob & size savings.
-- **FFT Instrument & Pitch Tuner (`/{lang}/calculators/fft-instrument-tuner`)**: Uses Web Audio API `AnalyserNode` (`fftSize` 4096) and autocorrelation to measure pitch Hz, musical note, cents deviation, and A4 reference calibration.
+- **FFT Instrument & Pitch Tuner (`/{lang}/calculators/fft-instrument-tuner`)**: Uses Web Audio API `AnalyserNode` (`fftSize` 4096) and autocorrelation to measure pitch Hz, musical note, cents deviation, and A4 reference calibration, upgraded with a lazy-loaded Tone.js BPM metronome (3/4, 4/4, 6/8) and playable chord synthesis.
 - **Fair Shift Roster Scheduler (`/{lang}/calculators/shift-roster-scheduler`)**: Inputs workers, horizon days, shifts/day, unavailability constraints, and consecutive limits. Solves fair schedule via CSP backtracking and exports to Excel (.xlsx).
 - **Sudoku & Word Search Generator (`/{lang}/calculators/puzzle-worksheet-generator`)**: Generates unique-solution 9x9 Sudoku boards (unique-check backtracking) or multilingual word search grids (`he`, `en`, `es`, `fr`, `ar`, `ru`) with printable A4 answer keys.
+
+### 16. Text, Scheduling, GIS, Aviation, Calendar & OCR Utilities
+- **Readability & Syllable Analyzer (`/{lang}/calculators/readability-analyzer`)**: Calculates Flesch Reading Ease, Flesch-Kincaid Grade Level, Gunning Fog, SMOG, syllable counts, reading/speaking times, and keyword density completely client-side.
+- **Timezone & Recurring Meeting Planner (`/{lang}/calculators/timezone-meeting-planner`)**: Compares global time zones with DST-aware offsets (`@lbd-sh/date-tz` + `rrule-temporal`), generates RFC 5545 recurring schedules, and exports `.ics`, `.csv`, and multi-file `.zip` packs.
+- **GIS Polygon Area & Buffer Calculator (`/{lang}/calculators/geo-area-distance`)**: Modular `@turf/*` spatial engine computing polygon area (m², dunam, hectares, acres, sq ft), perimeter, edge lengths, centroid, bounding box, buffer zones, GeoJSON export, and ZIP packs.
+- **Flight Distance, Duration & CO₂ Calculator (`/{lang}/calculators/flight-distance-calculator`)**: Great-circle distance calculator across 48 curated major international airports with east/west jetstream duration adjustments, DST-aware timezone differences, economy CO₂ estimates, SVG route map, and ZIP packs.
+- **Chinese Lunar & Zodiac Calendar Converter (`/{lang}/calculators/lunar-zodiac-calendar`)**: Bidirectional Gregorian ↔ Chinese Lunar converter (1901–2099) powered by `lunar-typescript` with Zodiac animal, Five Elements, Yin/Yang, BaZi pillars, and 24 Solar Terms (`JieQi`).
+- **Private Image OCR & Receipt Extractor (`/{lang}/calculators/image-ocr-reader`)**: Client-side image-to-text extraction via lazy-loaded `tesseract.js` Web Worker supporting `eng`, `heb`, `eng+heb`, `spa`, `fra`, `ara`, and `rus`, with deterministic receipt amount/date/email extraction and ZIP pack export.
 
 ---
 

@@ -8,8 +8,7 @@ import ShareActions from '../../components/ShareActions';
 import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
 import { calculateCapitalGains } from '../../lib/math/capitalGains';
-import { sanitizeExcelRows } from '../../lib/export/excelExport';
-import * as XLSX from 'xlsx';
+import { downloadExcelWorkbook } from '../../lib/export/xlsxCore';
 import { Receipt, FileSpreadsheet, Sparkles } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
@@ -304,11 +303,10 @@ export default function CapitalGainsTax() {
       ['Effective Tax Rate', `${results.effectiveTaxRatePercent}%`],
     ];
 
-    const sanitized = sanitizeExcelRows(rows);
-    const ws = XLSX.utils.aoa_to_sheet(sanitized);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Capital Gains Tax');
-    XLSX.writeFile(wb, `Capital_Gains_Tax_${buyPrice}_to_${sellPrice}.xlsx`);
+    void downloadExcelWorkbook(
+      [{ name: 'Capital Gains Tax', rows }],
+      `Capital_Gains_Tax_${buyPrice}_to_${sellPrice}.xlsx`
+    );
   };
 
   return (

@@ -8,9 +8,8 @@ import ShareActions from '../../components/ShareActions';
 import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
 import { calculateRetirementPlan } from '../../lib/math/pension';
-import { sanitizeExcelRows } from '../../lib/export/excelExport';
+import { downloadExcelWorkbook } from '../../lib/export/xlsxCore';
 import { localizePath } from '../../lib/seo/routesMetadata';
-import * as XLSX from 'xlsx';
 import { TrendingUp, FileSpreadsheet, Layers, Sparkles } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from 'chart.js';
 import { Line } from 'react-chartjs-2';
@@ -328,11 +327,10 @@ export default function RetirementPlanner() {
       Math.round(b.realEndingBalance),
     ]);
 
-    const sanitized = sanitizeExcelRows([headers, ...rows]);
-    const ws = XLSX.utils.aoa_to_sheet(sanitized);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Retirement Projection');
-    XLSX.writeFile(wb, `Retirement_Plan_${currentAge}_to_${retirementAge}.xlsx`);
+    void downloadExcelWorkbook(
+      [{ name: 'Retirement Projection', rows: [headers, ...rows] }],
+      `Retirement_Plan_${currentAge}_to_${retirementAge}.xlsx`
+    );
   };
 
   const currencySymbol = lang === 'he' ? '₪' : lang === 'fr' || lang === 'es' ? '€' : lang === 'ru' ? '₽' : '$';

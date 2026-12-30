@@ -10,10 +10,9 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Global Calculator Pro – Free Financial, Mortgage & Math Suite</title>
+    <title>GlobalCalc Pro – Free Financial, Mortgage & Math Suite</title>
     <meta name="description" content="Multi-lingual financial, mortgage, compound interest, health, and math online calculators with high-precision Decimal math, Excel export, offline PWA, and embeddable widgets." />
-    <meta name="keywords" content="calculators, mortgage calculator, compound interest, percentage calculator, bmi calculator, unit converter, finance, math" />
-    <meta name="author" content="Global Calculator Pro" />
+    <meta name="author" content="GlobalCalc Pro" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -31,17 +30,19 @@
 
     <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Global Calculator Pro" />
+    <meta property="og:site_name" content="GlobalCalc Pro" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Global Calculator Pro – Free Financial, Mortgage & Math Suite" />
+    <meta property="og:title" content="GlobalCalc Pro – Free Financial, Mortgage & Math Suite" />
     <meta property="og:description" content="Multi-lingual financial, mortgage, compound interest, health, and math online calculators with high-precision Decimal math, Excel export, offline PWA, and embeddable widgets." />
     <meta property="og:url" content="https://globalcalcpro.com/" />
     <meta property="og:image" content="https://globalcalcpro.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://globalcalcpro.com/" />
-    <meta name="twitter:title" content="Global Calculator Pro – Free Financial, Mortgage & Math Suite" />
+    <meta name="twitter:title" content="GlobalCalc Pro – Free Financial, Mortgage & Math Suite" />
     <meta name="twitter:description" content="Multi-lingual financial, mortgage, compound interest, health, and math online calculators with high-precision Decimal math, Excel export, offline PWA, and embeddable widgets." />
     <meta name="twitter:image" content="https://globalcalcpro.com/og-image.jpg" />
 
@@ -57,10 +58,8 @@
           "name": "GlobalCalc Pro",
           "description": "Multi-lingual financial, mortgage, compound interest, health, and math online calculators.",
           "inLanguage": ["en", "he", "es", "fr", "ar", "ru"],
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://globalcalcpro.com/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
+          "publisher": {
+            "@id": "https://globalcalcpro.com/#organization"
           }
         },
         {
@@ -82,7 +81,12 @@
           "@id": "https://globalcalcpro.com/#organization",
           "name": "GlobalCalc Pro",
           "url": "https://globalcalcpro.com/",
-          "logo": "https://globalcalcpro.com/favicon.svg"
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://globalcalcpro.com/icon-512.jpg",
+            "width": 512,
+            "height": 512
+          }
         }
       ]
     }
@@ -96,18 +100,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VBS74DCCQ8"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-VBS74DCCQ8', {
-        send_page_view: true,
-        cookie_flags: 'SameSite=None;Secure'
-      });
-    </script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -119,8 +111,10 @@
         <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #e7e5e4;">
           <a href="/" style="font-weight:800;font-size:1.25rem;color:#1c1917;text-decoration:none;">GlobalCalc Pro</a>
           <nav aria-label="Main navigation" style="display:flex;flex-wrap:wrap;gap:14px;">
-            <a href="/calculators/vat" style="color:#0f766e;text-decoration:none;font-weight:600;">EU VAT Calculator</a>
-            <a href="/calculators/investment-metrics" style="color:#0f766e;text-decoration:none;font-weight:600;">NPV / IRR / XIRR</a>
+            <a href="/mortgage-calculator" style="color:#0f766e;text-decoration:none;font-weight:600;">Mortgage</a>
+            <a href="/compound-interest" style="color:#0f766e;text-decoration:none;font-weight:600;">Compound Interest</a>
+            <a href="/calculators/vat" style="color:#0f766e;text-decoration:none;font-weight:600;">EU VAT</a>
+            <a href="/calculators/investment-metrics" style="color:#0f766e;text-decoration:none;font-weight:600;">NPV / IRR</a>
             <a href="/calculators/fitness-macros" style="color:#0f766e;text-decoration:none;font-weight:600;">Macros &amp; 1RM</a>
             <a href="/calculators/color-contrast" style="color:#0f766e;text-decoration:none;font-weight:600;">WCAG &amp; OKLCH</a>
             <a href="/" style="color:#0f766e;text-decoration:none;font-weight:600;">All Tools</a>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import * as XLSX from 'xlsx';
+import { downloadExcelWorkbook, readFirstXlsxSheet } from '../../lib/export/xlsxCore';
 import {
   AlertCircle,
   ArrowLeft,
@@ -412,12 +412,13 @@ export default function SqliteCsvExplorer() {
         return;
       }
 
-      if (ext === 'xlsx' || ext === 'xls') {
+      if (ext === 'xls') {
+        throw new Error('Legacy binary .xls files are disabled for security. Please save as .xlsx or .csv and re-upload.');
+      }
+
+      if (ext === 'xlsx') {
         const buffer = await file.arrayBuffer();
-        const wb = XLSX.read(buffer, { type: 'array' });
-        const sheetName = wb.SheetNames[0];
-        const sheet = wb.Sheets[sheetName];
-        const rowsObj = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: null });
+        const rowsObj = await readFirstXlsxSheet(buffer);
         const parsed = jsonArrayToTable(rowsObj);
         if (parsed.columns.length === 0) throw new Error('No tabular data found in the first worksheet.');
         const nextTables = await client.importTable({
@@ -540,10 +541,7 @@ export default function SqliteCsvExplorer() {
       queryResult.columns.map((c) => sanitizeExcelCell(c)),
       ...queryResult.values.map((r) => r.map((v) => (typeof v === 'number' ? v : sanitizeExcelCell(formatCellValue(v))))),
     ];
-    const ws = XLSX.utils.aoa_to_sheet(safeRows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Results');
-    XLSX.writeFile(wb, 'query-results.xlsx');
+    void downloadExcelWorkbook([{ name: 'Results', rows: safeRows }], 'query-results.xlsx');
   };
 
   const handleExportJson = () => {

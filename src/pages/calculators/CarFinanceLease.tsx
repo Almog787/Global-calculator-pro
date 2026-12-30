@@ -5,8 +5,7 @@ import SEO from '../../components/SEO';
 import FAQ from '../../components/FAQ';
 import CountUp from '../../components/CountUp';
 import { calculateCarFinanceComparison } from '../../lib/math/carFinance';
-import { sanitizeExcelRows } from '../../lib/export/excelExport';
-import * as XLSX from 'xlsx';
+import { downloadExcelWorkbook } from '../../lib/export/xlsxCore';
 import { Car, DollarSign, Download, CheckCircle2, TrendingDown, Percent, Sparkles, Scale } from 'lucide-react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
@@ -329,7 +328,7 @@ export default function CarFinanceLease() {
     };
   }, [results, d]);
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     setIsExporting(true);
     try {
       const summaryRows = [
@@ -353,13 +352,13 @@ export default function CarFinanceLease() {
         row.vehicleValue,
       ]);
 
-      const wb = XLSX.utils.book_new();
-      const wsSummary = XLSX.utils.aoa_to_sheet(sanitizeExcelRows(summaryRows));
-      const wsSchedule = XLSX.utils.aoa_to_sheet(sanitizeExcelRows([scheduleHeaders, ...scheduleRows]));
-
-      XLSX.utils.book_append_sheet(wb, wsSummary, 'Comparison Summary');
-      XLSX.utils.book_append_sheet(wb, wsSchedule, 'Amortization & Value');
-      XLSX.writeFile(wb, `GlobalCalcPro_CarFinanceVsLease_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      await downloadExcelWorkbook(
+        [
+          { name: 'Comparison Summary', rows: summaryRows },
+          { name: 'Amortization & Value', rows: [scheduleHeaders, ...scheduleRows] },
+        ],
+        `GlobalCalcPro_CarFinanceVsLease_${new Date().toISOString().slice(0, 10)}.xlsx`
+      );
     } finally {
       setIsExporting(false);
     }

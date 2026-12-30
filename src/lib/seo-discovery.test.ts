@@ -119,10 +119,14 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
     const indexPath = path.join(rootDir, 'index.html');
     const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
-    it('should synchronize app name in metadata.json and index.html', () => {
+    it('should keep metadata.json intact and unify GlobalCalc Pro brand across index.html SEO tags', () => {
       expect(metadata.name).toBe('Global Calculator Pro');
-      expect(indexHtml).toContain(`<title>${metadata.name} – Free Financial, Mortgage & Math Suite</title>`);
-      expect(indexHtml).toContain(`<meta property="og:title" content="${metadata.name} – Free Financial, Mortgage & Math Suite" />`);
+      expect(indexHtml).toContain('<title>GlobalCalc Pro – Free Financial, Mortgage & Math Suite</title>');
+      expect(indexHtml).toContain('<meta property="og:title" content="GlobalCalc Pro – Free Financial, Mortgage & Math Suite" />');
+      expect(indexHtml).toContain('<meta property="og:site_name" content="GlobalCalc Pro" />');
+      expect(indexHtml).toContain('"url": "https://globalcalcpro.com/icon-512.jpg"');
+      expect(indexHtml).not.toContain('name="keywords"');
+      expect(indexHtml).not.toContain('"SearchAction"');
     });
 
     it('should synchronize meta description in metadata.json and index.html', () => {

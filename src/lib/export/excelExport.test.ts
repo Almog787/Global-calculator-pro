@@ -1,5 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
-import * as XLSX from 'xlsx';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   exportMortgageToExcel,
   exportCompoundToExcel,
@@ -7,24 +6,21 @@ import {
   sanitizeExcelCell,
   sanitizeExcelRows,
 } from './excelExport';
+import { buildXlsxBytes, downloadExcelWorkbook, readFirstXlsxSheet } from './xlsxCore';
 
-vi.mock('xlsx', () => {
-  const writeFileMock = vi.fn();
-  const bookNewMock = vi.fn(() => ({ SheetNames: [], Sheets: {} }));
-  const aoaToSheetMock = vi.fn((data) => ({ data }));
-  const bookAppendSheetMock = vi.fn();
-
+vi.mock('./xlsxCore', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./xlsxCore')>();
   return {
-    writeFile: writeFileMock,
-    utils: {
-      book_new: bookNewMock,
-      aoa_to_sheet: aoaToSheetMock,
-      book_append_sheet: bookAppendSheetMock,
-    },
+    ...actual,
+    downloadExcelWorkbook: vi.fn().mockResolvedValue(undefined),
   };
 });
 
 describe('Excel Export Utility & Formula Injection Security', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   describe('Security Sanitization (CWE-1236 Formula Injection)', () => {
     it('should sanitize dangerous leading formula characters', () => {
       expect(sanitizeExcelCell('=SUM(A1:A10)')).toBe("'=SUM(A1:A10)");
@@ -56,7 +52,41 @@ describe('Excel Export Utility & Formula Injection Security', () => {
     });
   });
 
-  it('should generate and write mortgage excel file with summary and schedule sheets', () => {
+  describe('Pure JSZip OOXML .xlsx Round-Trip', () => {
+    it('writes and reads back Hebrew, numbers, booleans, XML chars, and blocks unsafe keys', async () => {
+      const bytes = await buildXlsxBytes([
+        {
+          name: 'Summary: 2026/Q4',
+          rows: [
+            ['Name', 'Amount', 'Active', '__proto__'],
+            ['משכנתא & ביטוח <A>', 5558, true, '=EVIL()'],
+            ['Savings', 12000.5, false, 'Safe'],
+          ],
+          colWidths: [25, 15, 10, 18],
+        },
+        {
+          name: 'Summary: 2026/Q4',
+          rows: [['Duplicate sheet name handled']],
+        },
+      ]);
+
+      expect(bytes.byteLength).toBeGreaterThan(200);
+      const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+      const rows = await readFirstXlsxSheet(ab);
+
+      expect(rows).toHaveLength(2);
+      expect(rows[0].Name).toBe('משכנתא & ביטוח <A>');
+      expect(rows[0].Amount).toBe(5558);
+      expect(rows[0].Active).toBe(true);
+      expect(rows[0].col_4).toBe("'=EVIL()");
+      expect(Object.prototype.hasOwnProperty.call(rows[0], '__proto__')).toBe(false);
+      expect(rows[1].Name).toBe('Savings');
+      expect(rows[1].Amount).toBe(12000.5);
+      expect(rows[1].Active).toBe(false);
+    });
+  });
+
+  it('should generate and download mortgage excel file with summary and schedule sheets', () => {
     exportMortgageToExcel({
       principal: 1000000,
       rate: 4.5,
@@ -68,16 +98,16 @@ describe('Excel Export Utility & Formula Injection Security', () => {
       schedule: [
         { period: 1, payment: 5558, principal: 1808, interest: 3750, balance: 998192, cumulativeInterest: 3750 },
         { period: 2, payment: 5558, principal: 1815, interest: 3743, balance: 996377, cumulativeInterest: 7493 },
-      ]
+      ],
     });
 
-    expect(XLSX.writeFile).toHaveBeenCalled();
-    const calls = vi.mocked(XLSX.writeFile).mock.calls;
-    const lastCall = calls[calls.length - 1];
-    expect(lastCall[1]).toContain('דוח_משכנתא_1000000');
+    expect(downloadExcelWorkbook).toHaveBeenCalledTimes(1);
+    const [sheets, filename] = vi.mocked(downloadExcelWorkbook).mock.calls[0];
+    expect(sheets).toHaveLength(2);
+    expect(filename).toContain('דוח_משכנתא_1000000');
   });
 
-  it('should generate and write compound interest excel file', () => {
+  it('should generate and download compound interest excel file', () => {
     exportCompoundToExcel({
       principal: 50000,
       rate: 8,
@@ -90,29 +120,35 @@ describe('Excel Export Utility & Formula Injection Security', () => {
       lang: 'en',
       schedule: [
         { year: 1, contributions: 68000, interest: 4500, total: 72500 },
-        { year: 2, contributions: 86000, interest: 10200, total: 96200 }
-      ]
+        { year: 2, contributions: 86000, interest: 10200, total: 96200 },
+      ],
     });
 
-    expect(XLSX.writeFile).toHaveBeenCalled();
-    const calls = vi.mocked(XLSX.writeFile).mock.calls;
-    const lastCall = calls[calls.length - 1];
-    expect(lastCall[1]).toContain('Compound_Interest_15Y');
+    expect(downloadExcelWorkbook).toHaveBeenCalledTimes(1);
+    const [sheets, filename] = vi.mocked(downloadExcelWorkbook).mock.calls[0];
+    expect(sheets).toHaveLength(2);
+    expect(filename).toContain('Compound_Interest_15Y');
   });
 
-  it('should export generic tabular data to excel with sanitization', () => {
+  it('should export generic tabular data to excel via xlsxCore', () => {
     exportTableToExcel(
       ['Header 1', 'Header 2'],
       [['=calc()', 100], ['Row 2 Col 1', 200]],
       'CustomReport.xlsx'
     );
 
-    expect(XLSX.writeFile).toHaveBeenCalled();
-    expect(XLSX.utils.aoa_to_sheet).toHaveBeenCalledWith([
-      ['Header 1', 'Header 2'],
-      ["'=calc()", 100],
-      ['Row 2 Col 1', 200],
-    ]);
+    expect(downloadExcelWorkbook).toHaveBeenCalledWith(
+      [
+        {
+          name: 'Sheet1',
+          rows: [
+            ['Header 1', 'Header 2'],
+            ['=calc()', 100],
+            ['Row 2 Col 1', 200],
+          ],
+        },
+      ],
+      'CustomReport.xlsx'
+    );
   });
 });
-

@@ -659,7 +659,12 @@ function createSchemaJsonLd(
       "@id": `${baseUrl}/#organization`,
       name: siteName,
       url: baseUrl,
-      logo: `${baseUrl}/favicon.svg`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/icon-512.jpg`,
+        width: 512,
+        height: 512,
+      },
     },
     {
       "@type": "WebSite",
@@ -667,11 +672,7 @@ function createSchemaJsonLd(
       url: baseUrl,
       name: siteName,
       inLanguage: ["en", "he", "es", "fr", "ar", "ru"],
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${baseUrl}${localizePath("/all", lang)}?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
+      publisher: { "@id": `${baseUrl}/#organization` },
     },
     {
       "@type": "WebPage",
@@ -1276,19 +1277,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
     );
   }
 
-  if (safeKeywords) {
-    if (customHtml.includes('<meta name="keywords"')) {
-      customHtml = customHtml.replace(
-        /<meta name="keywords" content="[^"]*"/i,
-        `<meta name="keywords" content="${safeKeywords}"`,
-      );
-    } else {
-      customHtml = customHtml.replace(
-        "</head>",
-        `  <meta name="keywords" content="${safeKeywords}" />\n</head>`,
-      );
-    }
-  }
+  // Deprecated meta name="keywords" intentionally omitted (ignored by modern search engines)
 
   // Handle noindex pages (like /suggest)
   if (meta.noindex) {
@@ -1427,7 +1416,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
 }
 
 // Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
-const rootTitle = "Global Calculator Pro – Free Financial, Mortgage & Math Suite";
+const rootTitle = "GlobalCalc Pro – Free Financial, Mortgage & Math Suite";
 const rootDesc =
   "Multi-lingual financial, mortgage, QR poster, tire size, air fryer, health, and math calculators running 100% locally in your browser with Decimal.js precision and offline PWA.";
 const rootJsonLd = createSchemaJsonLd(
@@ -1438,7 +1427,7 @@ const rootJsonLd = createSchemaJsonLd(
   "CollectionPage",
   "/all",
   null,
-  ["Global Calculator Pro", "calculators", "qr poster studio", "tire size comparator", "air fryer converter", "mortgage calculator", "math"],
+  ["GlobalCalc Pro", "calculators", "qr poster studio", "tire size comparator", "air fryer converter", "mortgage calculator", "math"],
   [],
   [],
   resolveDateModified("/all", null),
@@ -1455,11 +1444,9 @@ const rootShellMeta = {
 const rootSemanticShell = buildSemanticShell("/", "en", rootShellMeta, null, null, [], null, []);
 
 let rootHtml = baseHtml;
-const rootKeywords = escapeHtml(rootShellMeta.keywords.join(", "));
 rootHtml = rootHtml.replace(/<html[^>]*>/i, `<html lang="en" dir="ltr">`);
 rootHtml = rootHtml.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(rootTitle)}</title>`);
 rootHtml = rootHtml.replace(/<meta name="description" content="[^"]*"/i, `<meta name="description" content="${escapeHtml(rootDesc)}"`);
-rootHtml = rootHtml.replace(/<meta name="keywords" content="[^"]*"/i, `<meta name="keywords" content="${rootKeywords}"`);
 rootHtml = rootHtml.replace(/<meta property="og:title" content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(rootTitle)}"`);
 rootHtml = rootHtml.replace(/<meta property="og:description" content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(rootDesc)}"`);
 rootHtml = rootHtml.replace(/<meta property="og:url" content="[^"]*"/i, `<meta property="og:url" content="https://globalcalcpro.com/"`);

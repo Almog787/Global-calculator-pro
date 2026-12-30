@@ -43,9 +43,62 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: null,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
+        globPatterns: [
+          'index.html',
+          'manifest.webmanifest',
+          'assets/index-*.{js,css}',
+          'assets/vendor-icons-*.js',
+          'favicon.svg',
+          'apple-touch-icon.jpg',
+          'icon-192.jpg',
+          'icon-512.jpg',
+        ],
         globIgnores: ['**/wasm/**'],
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/assets/') && /\.(js|css)$/i.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'lazy-assets-cache',
+              expiration: {
+                maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/fonts/') && /\.(woff2?|ttf)$/i.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'local-fonts-cache',
+              expiration: {
+                maxEntries: 40,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
+            urlPattern: ({ url }) =>
+              (url.pathname.startsWith('/images/') || /\.(jpg|jpeg|png|webp|svg)$/i.test(url.pathname)) &&
+              !url.pathname.includes('og-image'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'local-images-cache',
+              expiration: {
+                maxEntries: 40,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/wasm/') && url.pathname.endsWith('.wasm'),
             handler: 'CacheFirst',
@@ -128,9 +181,6 @@ export default defineConfig({
           }
           if (id.includes('node_modules/recharts') || id.includes('node_modules/chart.js') || id.includes('node_modules/react-chartjs-2')) {
             return 'vendor-charts';
-          }
-          if (id.includes('node_modules/xlsx')) {
-            return 'vendor-excel';
           }
           if (id.includes('node_modules/lucide-react')) {
             return 'vendor-icons';

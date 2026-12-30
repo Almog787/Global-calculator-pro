@@ -205,10 +205,15 @@ const SEO: React.FC<SEOProps> = ({
     '@id': `${baseUrl}/#organization`,
     name: siteName,
     url: baseUrl,
-    logo: `${baseUrl}/favicon.svg`
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/icon-512.jpg`,
+      width: 512,
+      height: 512
+    }
   };
 
-  // WebSite Schema with Sitelinks Searchbox
+  // WebSite Schema
   const websiteSchema = {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
@@ -218,12 +223,7 @@ const SEO: React.FC<SEOProps> = ({
     publisher: {
       '@id': `${baseUrl}/#organization`
     },
-    inLanguage: validLangs,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${buildCanonicalUrl(currentLang, '/all')}?q={search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    }
+    inLanguage: validLangs
   };
 
   // WebPage Schema

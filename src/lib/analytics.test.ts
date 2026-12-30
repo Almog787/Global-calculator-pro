@@ -36,15 +36,14 @@ describe('Google Analytics 4 & GTM Tracking Suite', () => {
       expect(GTM_ID).toBe('GTM-P88SNBVB');
     });
 
-    it('should have GTM and gtag.js scripts present in index.html', () => {
+    it('should load GTM as the single analytics loader in index.html without duplicate gtag.js', () => {
       const indexPath = path.join(process.cwd(), 'index.html');
       const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
       expect(indexHtml).toContain(GTM_ID);
-      expect(indexHtml).toContain(GA_MEASUREMENT_ID);
       expect(indexHtml).toContain('https://www.googletagmanager.com/gtm.js');
-      expect(indexHtml).toContain('https://www.googletagmanager.com/gtag/js');
       expect(indexHtml).toContain('https://www.googletagmanager.com/ns.html?id=GTM-P88SNBVB');
+      expect(indexHtml).not.toContain('https://www.googletagmanager.com/gtag/js');
     });
   });
 

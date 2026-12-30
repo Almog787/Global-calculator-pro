@@ -1,30 +1,11 @@
-import * as XLSX from 'xlsx';
+import {
+  downloadExcelWorkbook,
+  sanitizeExcelCell,
+  sanitizeExcelRows,
+  type ExcelSheetInput,
+} from './xlsxCore';
 
-/**
- * Sanitizes any cell value to prevent CSV / Formula Injection (CWE-1236).
- * If a string begins with dangerous formula trigger characters (=, +, -, @, |, \t, \r),
- * it is safely prepended with a single quote (') so spreadsheet engines treat it as plain text.
- */
-export function sanitizeExcelCell<T>(value: T): T {
-  if (typeof value !== 'string') return value;
-  const trimmed = value.trimStart();
-  if (
-    trimmed.startsWith('=') ||
-    trimmed.startsWith('+') ||
-    trimmed.startsWith('-') ||
-    trimmed.startsWith('@') ||
-    trimmed.startsWith('|') ||
-    trimmed.startsWith('\t') ||
-    trimmed.startsWith('\r')
-  ) {
-    return `'${value}` as unknown as T;
-  }
-  return value;
-}
-
-export function sanitizeExcelRows(rows: (string | number | boolean | null | undefined)[][]): (string | number | boolean | null | undefined)[][] {
-  return rows.map(row => row.map(cell => sanitizeExcelCell(cell)));
-}
+export { sanitizeExcelCell, sanitizeExcelRows };
 
 export interface ExportMortgageOptions {
   principal: number;
@@ -216,24 +197,19 @@ export function exportMortgageToExcel(options: ExportMortgageOptions): void {
     Math.round(row.cumulativeInterest)
   ]);
 
-  // Create workbook
-  const wb = XLSX.utils.book_new();
-
-  // Create Summary worksheet
-  const wsSummary = XLSX.utils.aoa_to_sheet(sanitizeExcelRows(summaryRows));
-  wsSummary['!cols'] = [{ wch: 32 }, { wch: 25 }];
-  XLSX.utils.book_append_sheet(wb, wsSummary, l.summarySheet);
-
-  // Create Schedule worksheet
+  const sheets: ExcelSheetInput[] = [
+    { name: l.summarySheet, rows: summaryRows, colWidths: [32, 25] },
+  ];
   if (scheduleRows.length > 0) {
-    const wsSchedule = XLSX.utils.aoa_to_sheet(sanitizeExcelRows([l.scheduleHeaders, ...scheduleRows]));
-    wsSchedule['!cols'] = [{ wch: 10 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 20 }];
-    XLSX.utils.book_append_sheet(wb, wsSchedule, l.scheduleSheet);
+    sheets.push({
+      name: l.scheduleSheet,
+      rows: [l.scheduleHeaders, ...scheduleRows],
+      colWidths: [10, 18, 18, 18, 20, 20],
+    });
   }
 
-  // Trigger download
   const filename = `${l.filePrefix}_GlobalCalcPro.xlsx`;
-  XLSX.writeFile(wb, filename);
+  void downloadExcelWorkbook(sheets, filename);
 }
 
 /**
@@ -300,27 +276,22 @@ export function exportCompoundToExcel(options: ExportCompoundOptions): void {
     Math.round(row.total)
   ]);
 
-  // Create workbook
-  const wb = XLSX.utils.book_new();
-
-  // Create Summary worksheet
-  const wsSummary = XLSX.utils.aoa_to_sheet(sanitizeExcelRows(summaryRows));
-  wsSummary['!cols'] = [{ wch: 32 }, { wch: 25 }];
-  XLSX.utils.book_append_sheet(wb, wsSummary, isHe ? 'תחזית השקעה' : 'Investment Summary');
-
-  // Create Schedule worksheet
+  const sheets: ExcelSheetInput[] = [
+    { name: isHe ? 'תחזית השקעה' : 'Investment Summary', rows: summaryRows, colWidths: [32, 25] },
+  ];
   if (scheduleRows.length > 0) {
-    const wsSchedule = XLSX.utils.aoa_to_sheet(sanitizeExcelRows([scheduleHeaders, ...scheduleRows]));
-    wsSchedule['!cols'] = [{ wch: 10 }, { wch: 22 }, { wch: 25 }, { wch: 25 }];
-    XLSX.utils.book_append_sheet(wb, wsSchedule, isHe ? 'טבלת צמיחה שנתית' : 'Yearly Growth Table');
+    sheets.push({
+      name: isHe ? 'טבלת צמיחה שנתית' : 'Yearly Growth Table',
+      rows: [scheduleHeaders, ...scheduleRows],
+      colWidths: [10, 22, 25, 25],
+    });
   }
 
-  // Trigger download
   const filename = isHe
     ? `דוח_ריבית_דריבית_${years}שנים_GlobalCalcPro.xlsx`
     : `Compound_Interest_${years}Y_GlobalCalcPro.xlsx`;
 
-  XLSX.writeFile(wb, filename);
+  void downloadExcelWorkbook(sheets, filename);
 }
 
 /**
@@ -332,9 +303,8 @@ export function exportTableToExcel(
   filename: string,
   sheetName: string = 'Sheet1'
 ): void {
-  const wb = XLSX.utils.book_new();
-  const sanitizedRows = sanitizeExcelRows([headers, ...rows]);
-  const ws = XLSX.utils.aoa_to_sheet(sanitizedRows);
-  XLSX.utils.book_append_sheet(wb, ws, sheetName);
-  XLSX.writeFile(wb, filename.endsWith('.xlsx') ? filename : `${filename}.xlsx`);
+  void downloadExcelWorkbook(
+    [{ name: sheetName, rows: [headers, ...rows] }],
+    filename.endsWith('.xlsx') ? filename : `${filename}.xlsx`
+  );
 }
