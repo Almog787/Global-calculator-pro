@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-12-29",
+  "lastReviewed": "2026-12-30",
   "tier1": {
     "he": {
       "mortgageRealEstate": [
@@ -41,6 +41,10 @@
         "text-diff-tool",
         "readability-analyzer",
         "timezone-meeting-planner",
+        "geo-area-distance",
+        "flight-distance-calculator",
+        "lunar-zodiac-calendar",
+        "image-ocr-reader",
         "fitness-macros",
         "sun-moon-calculator",
         "unit"
@@ -59,7 +63,7 @@
   ],
   "manualLastUpdated": {
     "default": "2026-04-30",
-    "home": "2026-12-29",
+    "home": "2026-12-30",
     "vat": "2026-12-26",
     "investment-metrics": "2026-12-26",
     "fitness-macros": "2026-12-26",
@@ -85,6 +89,11 @@
     "sqlite-csv-explorer": "2026-12-28",
     "text-diff-tool": "2026-12-29",
     "readability-analyzer": "2026-12-29",
-    "timezone-meeting-planner": "2026-12-29"
+    "timezone-meeting-planner": "2026-12-30",
+    "fft-instrument-tuner": "2026-12-30",
+    "geo-area-distance": "2026-12-30",
+    "flight-distance-calculator": "2026-12-30",
+    "lunar-zodiac-calendar": "2026-12-30",
+    "image-ocr-reader": "2026-12-30"
   }
 }

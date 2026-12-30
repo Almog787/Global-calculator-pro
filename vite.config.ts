@@ -14,7 +14,7 @@ export default defineConfig({
         id: '/',
         name: 'Global Calculator Pro',
         short_name: 'GlobalCalc',
-        description: '84 multi-lingual financial, EU VAT, investment (NPV/IRR/XIRR), PDF toolkit, phone formatter, readability analyzer, timezone & .ics planner, QR scanner, health/1RM, color contrast, math, and algorithmic calculators across 6 languages with offline PWA support.',
+        description: '88 multi-lingual financial, EU VAT, investment (NPV/IRR/XIRR), GIS polygon area, flight distance, OCR reader, Chinese lunar calendar, PDF toolkit, readability analyzer, timezone & .ics planner, and algorithmic calculators across 6 languages with offline PWA support.',
         theme_color: '#2563eb',
         background_color: '#fafaf9',
         display: 'standalone',

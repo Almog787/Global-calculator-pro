@@ -8,7 +8,8 @@ import {
   generateRecurringOccurrences,
 } from '../../lib/time/timezonePlanner';
 import { buildCompressedShareUrl, decodeCompressedState } from '../../lib/urlCompression';
-import { Globe2, CalendarClock, Download, Share2, Check, Plus, X } from 'lucide-react';
+import { downloadZipBundle } from '../../lib/export/zipBundle';
+import { Globe2, CalendarClock, Download, Share2, Check, Plus, X, FileArchive } from 'lucide-react';
 
 const dict = {
   en: {
@@ -302,6 +303,25 @@ export default function TimezoneMeetingPlanner() {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const handleDownloadZip = async () => {
+    const csvHeader = ['index', 'isoInstant', ...Array.from(new Set([baseTz, ...cities]))].join(',');
+    const csvRows = recurrence.occurrences.map((occ) =>
+      [occ.index, occ.isoInstant, ...occ.participantTimes.map((pt) => `"${pt.formatted}"`)].join(',')
+    );
+    await downloadZipBundle('schedule-pack-globalcalcpro.zip', [
+      { filename: 'schedule.ics', content: recurrence.icsContent },
+      { filename: 'occurrences.csv', content: [csvHeader, ...csvRows].join('\n') },
+      {
+        filename: 'summary.json',
+        content: JSON.stringify(
+          { eventTitle, baseTz, cities, freq, interval, count, startTime, rrule: recurrence.rruleString },
+          null,
+          2
+        ),
+      },
+    ]);
+  };
+
   return (
     <div className="max-w-5xl mx-auto px-3 sm:px-4 py-4 space-y-6">
       <header className="space-y-2">
@@ -528,14 +548,24 @@ export default function TimezoneMeetingPlanner() {
             <CalendarClock className="w-5 h-5 text-teal-600" />
             <h2 className="text-base sm:text-lg font-bold text-on-surface">{c.rruleHeading}</h2>
           </div>
-          <button
-            type="button"
-            onClick={handleDownloadIcs}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
-          >
-            <Download className="w-4 h-4" />
-            <span>{c.downloadIcs}</span>
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadZip}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border-subtle bg-surface-container-low hover:bg-surface-container text-on-surface text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <FileArchive className="w-4 h-4" />
+              <span>ZIP Pack</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadIcs}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span>{c.downloadIcs}</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">

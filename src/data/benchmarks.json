@@ -8904,5 +8904,401 @@
       "ar": "تنتقل الولايات المتحدة للتوقيت الصيفي قبل أوروبا بأسبوعين إلى ثلاثة؛ تصدير ملفات .ics المعتمدة على UTC يمنع أخطاء الساعة.",
       "ru": "США переходят на летнее время на 2–3 недели раньше Европы, поэтому экспорт .ics в формате UTC защищает встречи от сдвига на час."
     }
+  },
+  "geo-area-distance": {
+    "category": "real-estate",
+    "title": {
+      "en": "Land Area Unit Conversion Reference",
+      "he": "טבלת המרת יחידות שטח למגרשים וחקלאות",
+      "es": "Referencia de Conversión de Unidades de Superficie",
+      "fr": "Repères de Conversion des Unités de Surface",
+      "ar": "مرجع تحويل وحدات مساحة الأراضي",
+      "ru": "Справочник единиц измерения площади земли"
+    },
+    "description": {
+      "en": "Standard conversions between square meters, dunams, hectares, acres, and square feet.",
+      "he": "המרות מדויקות בין מ״ר, דונם, הקטר, אקר ורגל רבוע.",
+      "es": "Equivalencias entre metros cuadrados, dunams, hectáreas, acres y pies cuadrados.",
+      "fr": "Équivalences entre m², dunams, hectares, acres et pieds carrés.",
+      "ar": "التحويلات الدقيقة بين المتر المربع والدونم والهكتار والفدان والقدم المربع.",
+      "ru": "Соотношения между м², дунамами, гектарами, акрами и кв. футами."
+    },
+    "directAnswer": {
+      "en": "1 metric dunam = 1,000 m² = 0.1 hectare ≈ 0.2471 acres ≈ 10,763.9 sq ft.",
+      "he": "1 דונם מטרי = 1,000 מ״ר = 0.1 הקטר ≈ 0.2471 אקר ≈ 10,763.9 רגל רבוע.",
+      "es": "1 dunam métrico = 1.000 m² = 0,1 ha ≈ 0,2471 acres ≈ 10.763,9 pies².",
+      "fr": "1 dunam métrique = 1 000 m² = 0,1 ha ≈ 0,2471 acre ≈ 10 763,9 sq ft.",
+      "ar": "1 دونم متري = 1,000 م² = 0.1 هكتار ≈ 0.2471 أيكر ≈ 10,763.9 قدم².",
+      "ru": "1 метрический дунам = 1 000 м² = 0,1 га ≈ 0,2471 акра ≈ 10 763,9 кв. футов."
+    },
+    "headers": {
+      "en": [
+        "Unit",
+        "Square Meters",
+        "Dunams",
+        "Acres / Hectares"
+      ],
+      "he": [
+        "יחידה",
+        "מ״ר",
+        "דונם",
+        "אקר / הקטר"
+      ],
+      "es": [
+        "Unidad",
+        "m²",
+        "Dunams",
+        "Acres / Hectáreas"
+      ],
+      "fr": [
+        "Unité",
+        "m²",
+        "Dunams",
+        "Acres / Hectares"
+      ],
+      "ar": [
+        "الوحدة",
+        "متر مربع",
+        "دونم",
+        "أيكر / هكتار"
+      ],
+      "ru": [
+        "Единица",
+        "м²",
+        "Дунамы",
+        "Акры / Гектары"
+      ]
+    },
+    "rows": [
+      {
+        "label": "1 Dunam",
+        "col1": "1,000 m²",
+        "col2": "1.0",
+        "col3": "0.247 ac / 0.1 ha"
+      },
+      {
+        "label": "1 Acre",
+        "col1": "4,046.9 m²",
+        "col2": "4.047",
+        "col3": "1.0 ac / 0.405 ha"
+      },
+      {
+        "label": "1 Hectare",
+        "col1": "10,000 m²",
+        "col2": "10.0",
+        "col3": "2.471 ac / 1.0 ha"
+      },
+      {
+        "label": "1 km²",
+        "col1": "1,000,000 m²",
+        "col2": "1,000",
+        "col3": "247.1 ac / 100 ha"
+      }
+    ],
+    "expertTip": {
+      "en": "Enter polygon vertices in perimeter order (clockwise or counter-clockwise) to avoid self-intersecting bowtie shapes.",
+      "he": "הזינו את קודקודי הפוליגון לפי סדר ההיקף (עם או נגד כיוון השעון) כדי למנוע חיתוך עצמי של הצורה.",
+      "es": "Introduce los vértices siguiendo el contorno para evitar cruces de líneas.",
+      "fr": "Saisissez les sommets dans l’ordre du périmètre pour éviter un polygone croisé.",
+      "ar": "أدخل نقاط المضلع بالترتيب حول المحيط لتجنب تقاطع الأضلاع.",
+      "ru": "Вводите вершины последовательно по контуру, чтобы избежать самопересечений."
+    }
+  },
+  "flight-distance-calculator": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Popular International Flight Corridors",
+      "he": "טבלת מרחקים וזמני טיסה בקווים מרכזיים",
+      "es": "Rutas Aéreas Internacionales de Referencia",
+      "fr": "Lignes Aériennes Internationales de Référence",
+      "ar": "مرجع مسارات الطيران الدولية الشائعة",
+      "ru": "Популярные международные авиамаршруты"
+    },
+    "description": {
+      "en": "Approximate great-circle distances and typical nonstop durations between major hubs.",
+      "he": "מרחקים אוויריים משוערים וזמני טיסה ישירים טיפוסיים בין מרכזי תעופה בעולם.",
+      "es": "Distancias ortodrómicas y tiempos de vuelo directos entre grandes capitales.",
+      "fr": "Distances orthodromiques et durées typiques de vols directs.",
+      "ar": "المسافات الجوية ومدة الطيران المباشر التقريبية بين أبرز المطارات.",
+      "ru": "Ориентировочные расстояния и длительность прямых перелетов."
+    },
+    "directAnswer": {
+      "en": "TLV–JFK spans ~9,117 km (~4,923 NM); eastbound flights are typically 1 hour shorter than westbound due to high-altitude jetstreams.",
+      "he": "הקו TLV–JFK עומד על כ-9,117 ק״מ; טיסה מזרחה קצרה לרוב בכשעה מטיסה מערבה בזכות רוחות הסילון.",
+      "es": "TLV–JFK abarca ~9.117 km (~4.923 NM), con vuelos al este ~1 hora más cortos por la corriente en chorro.",
+      "fr": "TLV–JFK couvre ~9 117 km (~4 923 NM), avec un gain d’environ 1 h vers l’est.",
+      "ar": "تبلغ مسافة TLV–JFK نحو 9,117 كم وتكون الرحلة شرقاً أقصر بساعة تقريباً بفعل التيار النفاث.",
+      "ru": "Маршрут TLV–JFK составляет ~9 117 км; перелет на восток обычно короче на ~1 час из-за ветров."
+    },
+    "headers": {
+      "en": [
+        "Route",
+        "Great-Circle km",
+        "Nautical Miles",
+        "Typical Nonstop"
+      ],
+      "he": [
+        "קו טיסה",
+        "מרחק ק״מ",
+        "מייל ימי",
+        "זמן טיסה ממוצע"
+      ],
+      "es": [
+        "Ruta",
+        "Distancia km",
+        "Millas náuticas",
+        "Duración típica"
+      ],
+      "fr": [
+        "Ligne",
+        "Distance km",
+        "Milles nautiques",
+        "Durée moyenne"
+      ],
+      "ar": [
+        "المسار",
+        "المسافة كم",
+        "ميل بحري",
+        "المدة المعتادة"
+      ],
+      "ru": [
+        "Маршрут",
+        "Расстояние км",
+        "Морские мили",
+        "Обычное время"
+      ]
+    },
+    "rows": [
+      {
+        "label": "TLV ↔ LHR",
+        "col1": "3,589 km",
+        "col2": "1,938 NM",
+        "col3": "4h 50m – 5h 15m"
+      },
+      {
+        "label": "TLV ↔ JFK",
+        "col1": "9,117 km",
+        "col2": "4,923 NM",
+        "col3": "10h 30m – 11h 45m"
+      },
+      {
+        "label": "LHR ↔ DXB",
+        "col1": "5,499 km",
+        "col2": "2,969 NM",
+        "col3": "6h 45m – 7h 30m"
+      },
+      {
+        "label": "JFK ↔ LAX",
+        "col1": "3,974 km",
+        "col2": "2,146 NM",
+        "col3": "5h 15m – 6h 10m"
+      }
+    ],
+    "expertTip": {
+      "en": "Always verify arrival clocks across March and November DST transition weeks, when US and European offsets shift temporarily by 1 hour.",
+      "he": "בשבועות המעבר לשעון קיץ/חורף במרץ ונובמבר הפער בין ארה״ב, אירופה וישראל זז זמנית בשעה.",
+      "es": "Verifica las horas locales durante marzo y noviembre por los cambios DST.",
+      "fr": "Vérifiez l’heure locale en mars et novembre lors des changements d’heure DST.",
+      "ar": "تحقق من التوقيت المحلي في مارس ونوفمبر بسبب انتقال التوقيت الصيفي.",
+      "ru": "Проверяйте местное время в марте и ноябре в недели смены летнего времени."
+    }
+  },
+  "lunar-zodiac-calendar": {
+    "category": "lifestyle",
+    "title": {
+      "en": "Chinese Zodiac 12-Year Animal Cycle",
+      "he": "מחזור 12 השנים של המזלות הסיניים",
+      "es": "Ciclo de 12 Años del Zodíaco Chino",
+      "fr": "Cycle de 12 Ans du Zodiaque Chinois",
+      "ar": "دورة الأبراج الصينية لمدة 12 عاماً",
+      "ru": "12-летний цикл китайского зодиака"
+    },
+    "description": {
+      "en": "Reference mapping between recent Gregorian birth years and the Chinese Lunar Zodiac animals.",
+      "he": "מיפוי שנות לידה עיקריות אל חיות המזל הסיניות וחמשת היסודות.",
+      "es": "Equivalencia entre años recientes y los signos del zodíaco chino.",
+      "fr": "Correspondance entre années récentes et animaux du zodiaque chinois.",
+      "ar": "جدول مرجعي بين السنوات الميلادية والأبراج الصينية.",
+      "ru": "Соответствие лет рождения животным китайского гороскопа."
+    },
+    "directAnswer": {
+      "en": "The Chinese Lunar New Year typically falls between January 21 and February 20; births before that date belong to the prior zodiac year.",
+      "he": "ראש השנה הסיני חל בין 21 בינואר ל־20 בפברואר; ימי הולדת לפני תאריך זה שייכים לשנת המזל הקודמת.",
+      "es": "El Año Nuevo Chino cae entre el 21 de enero y el 20 de febrero.",
+      "fr": "Le Nouvel An chinois tombe entre le 21 janvier et le 20 février.",
+      "ar": "يقع رأس السنة الصينية بين 21 يناير و20 فبراير من كل عام.",
+      "ru": "Китайский Новый год наступает между 21 января и 20 февраля."
+    },
+    "headers": {
+      "en": [
+        "Zodiac",
+        "Recent Years",
+        "Stem Cycle",
+        "Polarity"
+      ],
+      "he": [
+        "מזל",
+        "שנים אחרונות",
+        "יסודות",
+        "קוטביות"
+      ],
+      "es": [
+        "Signo",
+        "Años recientes",
+        "Elementos",
+        "Polaridad"
+      ],
+      "fr": [
+        "Signe",
+        "Années récentes",
+        "Éléments",
+        "Polarité"
+      ],
+      "ar": [
+        "البرج",
+        "السنوات الأخيرة",
+        "العناصر",
+        "القطبية"
+      ],
+      "ru": [
+        "Знак",
+        "Недавние годы",
+        "Стихии",
+        "Полярность"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Dragon (龙)",
+        "col1": "2000 · 2012 · 2024",
+        "col2": "Wood/Water/Metal",
+        "col3": "Yang"
+      },
+      {
+        "label": "Snake (蛇)",
+        "col1": "2001 · 2013 · 2025",
+        "col2": "Wood/Water/Metal",
+        "col3": "Yin"
+      },
+      {
+        "label": "Horse (马)",
+        "col1": "2002 · 2014 · 2026",
+        "col2": "Fire/Wood/Water",
+        "col3": "Yang"
+      },
+      {
+        "label": "Goat (羊)",
+        "col1": "2003 · 2015 · 2027",
+        "col2": "Fire/Wood/Water",
+        "col3": "Yin"
+      }
+    ],
+    "expertTip": {
+      "en": "Enter the exact Gregorian birthday rather than just the birth year to avoid January/February zodiac boundary mistakes.",
+      "he": "הזינו תאריך לידה מלא ולא רק שנה כדי לא לטעות בילידי ינואר ופברואר.",
+      "es": "Usa la fecha exacta para evitar errores en enero y febrero.",
+      "fr": "Indiquez la date exacte pour éviter les erreurs de janvier/février.",
+      "ar": "أدخل تاريخ الميلاد الكامل لتفادي أخطاء شهري يناير وفبراير.",
+      "ru": "Указывайте точную дату рождения для января и февраля."
+    }
+  },
+  "image-ocr-reader": {
+    "category": "tech",
+    "title": {
+      "en": "Client-Side OCR Accuracy & Best-Practice Guide",
+      "he": "טיפים לדיוק מרבי בסריקת טקסט מתמונות (OCR)",
+      "es": "Guía de Precisión OCR en el Navegador",
+      "fr": "Guide de Précision OCR dans le Navigateur",
+      "ar": "دليل تحسين دقة استخراج النص (OCR)",
+      "ru": "Рекомендации по точности локального OCR"
+    },
+    "description": {
+      "en": "How image resolution, lighting, and language selection affect browser WebAssembly OCR results.",
+      "he": "כיצד רזולוציה, תאורה ובחירת מודל השפה משפיעות על איכות זיהוי הטקסט בדפדפן.",
+      "es": "Cómo la resolución, el contraste y el idioma influyen en la lectura OCR local.",
+      "fr": "Impact de la résolution, du contraste et de la langue sur la précision OCR.",
+      "ar": "كيف تؤثر دقة الصورة والإضاءة واختيار اللغة على جودة التعرف الضوئي.",
+      "ru": "Влияние разрешения, контраста и выбора языка на точность распознавания."
+    },
+    "directAnswer": {
+      "en": "High-contrast upright screenshots at ~300 DPI regularly achieve 95%+ recognition accuracy with Tesseract.js LSTM models.",
+      "he": "צילומי מסך חדים ומוארים היטב משיגים לרוב מעל 95% דיוק בזיהוי טקסט באמצעות מנוע Tesseract.js.",
+      "es": "Capturas nítidas con buen contraste suelen superar el 95% de precisión con Tesseract.js.",
+      "fr": "Des captures nettes et bien contrastées dépassent souvent 95 % de précision.",
+      "ar": "الصور الواضحة وعالية التباين تحقق عادة دقة تتجاوز 95% مع Tesseract.js.",
+      "ru": "Четкие контрастные снимки обычно дают точность распознавания выше 95%."
+    },
+    "headers": {
+      "en": [
+        "Input Type",
+        "Recommended Lang",
+        "Expected Accuracy",
+        "Privacy"
+      ],
+      "he": [
+        "סוג מסמך",
+        "שפה מומלצת",
+        "דיוק משוער",
+        "פרטיות"
+      ],
+      "es": [
+        "Tipo",
+        "Idioma",
+        "Precisión",
+        "Privacidad"
+      ],
+      "fr": [
+        "Document",
+        "Langue",
+        "Précision",
+        "Confidentialité"
+      ],
+      "ar": [
+        "النوع",
+        "اللغة",
+        "الدقة",
+        "الخصوصية"
+      ],
+      "ru": [
+        "Тип файла",
+        "Язык",
+        "Точность",
+        "Приватность"
+      ]
+    },
+    "rows": [
+      {
+        "label": "Digital Screenshot",
+        "col1": "eng / heb",
+        "col2": "95% – 99%",
+        "col3": "100% Local"
+      },
+      {
+        "label": "Printed Receipt",
+        "col1": "eng+heb",
+        "col2": "85% – 95%",
+        "col3": "100% Local"
+      },
+      {
+        "label": "Invoice PDF Image",
+        "col1": "eng / spa / fra",
+        "col2": "92% – 98%",
+        "col3": "100% Local"
+      },
+      {
+        "label": "Angled Phone Photo",
+        "col1": "Single lang",
+        "col2": "70% – 85%",
+        "col3": "100% Local"
+      }
+    ],
+    "expertTip": {
+      "en": "Select \"English + Hebrew\" for Israeli receipts so SKU numbers, USD/EUR symbols, and Hebrew item descriptions parse cleanly together.",
+      "he": "לקבלות וחשבוניות מישראל מומלץ לבחור \"English + עברית\" כדי לפענח היטב גם מספרים, סכומים ומוצרים באנגלית.",
+      "es": "Selecciona un solo idioma cuando sea posible para acelerar el procesamiento.",
+      "fr": "Choisissez une seule langue si possible pour accélérer la reconnaissance.",
+      "ar": "اختر اللغة المناسبة للمستند لزيادة السرعة وتقليل الأخطاء.",
+      "ru": "Выбирайте один язык для ускорения обработки, если текст одноязычный."
+    }
   }
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link as LinkIcon, Check, Clock, ChevronDown, Code, Printer, Share2, FileSpreadsheet, FileDown } from 'lucide-react';
+import { Link as LinkIcon, Check, Clock, ChevronDown, Code, Printer, Share2, FileSpreadsheet, FileDown, FileArchive } from 'lucide-react';
 import { useI18n } from '../contexts/i18n';
 import EmbedModal from './EmbedModal';
 import { trackPdfExport, trackShareScenarioCopy } from '../lib/analytics';
@@ -15,6 +15,7 @@ interface ShareActionsProps {
   shareState?: unknown;
   onExportExcel?: () => void;
   onExportPdf?: () => void | Promise<void>;
+  onExportZip?: () => void | Promise<void>;
 }
 
 export default function ShareActions({
@@ -27,6 +28,7 @@ export default function ShareActions({
   shareState,
   onExportExcel,
   onExportPdf,
+  onExportZip,
 }: ShareActionsProps) {
   const { t, lang } = useI18n();
   const [copied, setCopied] = useState(false);
@@ -93,13 +95,13 @@ export default function ShareActions({
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const labels = {
-    en: { copyLink: 'Copy Link', shareNative: 'Share Result', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Print', excel: 'Export to Excel', pdf: 'Download PDF', embed: 'Embed Widget', saveResult: 'Save Result', history: 'Recent Calculations' },
-    he: { copyLink: 'העתק קישור', shareNative: 'שתף תוצאה', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'הדפס', excel: 'ייצוא ל-Excel', pdf: 'הורד דוח PDF', embed: 'הטמע באתר (Embed)', saveResult: 'שמור חישוב', history: 'היסטוריית חישובים' },
-    es: { copyLink: 'Copiar Enlace', shareNative: 'Compartir', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Imprimir', excel: 'Exportar a Excel', pdf: 'Descargar PDF', embed: 'Insertar Widget', saveResult: 'Guardar Resultado', history: 'Cálculos Recientes' },
-    fr: { copyLink: 'Copier le Lien', shareNative: 'Partager', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Imprimer', excel: 'Exporter vers Excel', pdf: 'Télécharger PDF', embed: 'Intégrer le Widget', saveResult: 'Sauvegarder', history: 'Historique des Calculs' },
-    ar: { copyLink: 'نسخ الرابط', shareNative: 'مشاركة', whatsapp: 'واتساب', telegram: 'تيليجرام', print: 'طباعة', excel: 'تصدير إلى Excel', pdf: 'تنزيل PDF', embed: 'تضمين في موقعك', saveResult: 'حفظ الحساب', history: 'سجل الحسابات' },
-    ru: { copyLink: 'Скопировать ссылку', shareNative: 'Поделиться', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Печать', excel: 'Экспорт в Excel', pdf: 'Скачать PDF', embed: 'Встроить виджет', saveResult: 'Сохранить результат', history: 'История расчетов' },
-  }[lang] || { copyLink: 'Copy Link', shareNative: 'Share Result', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Print', excel: 'Export to Excel', pdf: 'Download PDF', embed: 'Embed Widget', saveResult: 'Save Result', history: 'Recent Calculations' };
+    en: { copyLink: 'Copy Link', shareNative: 'Share Result', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Print', excel: 'Export to Excel', pdf: 'Download PDF', zip: 'Download ZIP Pack', embed: 'Embed Widget', saveResult: 'Save Result', history: 'Recent Calculations' },
+    he: { copyLink: 'העתק קישור', shareNative: 'שתף תוצאה', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'הדפס', excel: 'ייצוא ל-Excel', pdf: 'הורד דוח PDF', zip: 'הורד חבילת ZIP', embed: 'הטמע באתר (Embed)', saveResult: 'שמור חישוב', history: 'היסטוריית חישובים' },
+    es: { copyLink: 'Copiar Enlace', shareNative: 'Compartir', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Imprimir', excel: 'Exportar a Excel', pdf: 'Descargar PDF', zip: 'Descargar ZIP', embed: 'Insertar Widget', saveResult: 'Guardar Resultado', history: 'Cálculos Recientes' },
+    fr: { copyLink: 'Copier le Lien', shareNative: 'Partager', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Imprimer', excel: 'Exporter vers Excel', pdf: 'Télécharger PDF', zip: 'Télécharger ZIP', embed: 'Intégrer le Widget', saveResult: 'Sauvegarder', history: 'Historique des Calculs' },
+    ar: { copyLink: 'نسخ الرابط', shareNative: 'مشاركة', whatsapp: 'واتساب', telegram: 'تيليجرام', print: 'طباعة', excel: 'تصدير إلى Excel', pdf: 'تنزيل PDF', zip: 'تنزيل حزمة ZIP', embed: 'تضمين في موقعك', saveResult: 'حفظ الحساب', history: 'سجل الحسابات' },
+    ru: { copyLink: 'Скопировать ссылку', shareNative: 'Поделиться', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Печать', excel: 'Экспорт в Excel', pdf: 'Скачать PDF', zip: 'Скачать ZIP', embed: 'Встроить виджет', saveResult: 'Сохранить результат', history: 'История расчетов' },
+  }[lang] || { copyLink: 'Copy Link', shareNative: 'Share Result', whatsapp: 'WhatsApp', telegram: 'Telegram', print: 'Print', excel: 'Export to Excel', pdf: 'Download PDF', zip: 'Download ZIP Pack', embed: 'Embed Widget', saveResult: 'Save Result', history: 'Recent Calculations' };
 
   return (
     <>
@@ -177,6 +179,21 @@ export default function ShareActions({
             >
               <FileDown className="w-4 h-4 text-rose-100" />
               <span>{labels.pdf}</span>
+            </button>
+          )}
+
+          {/* Multi-file ZIP Report Bundle (JSZip) */}
+          {onExportZip && (
+            <button
+              type="button"
+              onClick={() => {
+                void onExportZip();
+              }}
+              className="flex items-center gap-2 px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg transition-colors font-medium text-xs sm:text-sm shadow-xs cursor-pointer"
+              title={labels.zip}
+            >
+              <FileArchive className="w-4 h-4 text-slate-200" />
+              <span>{labels.zip}</span>
             </button>
           )}
 

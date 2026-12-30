@@ -2898,5 +2898,141 @@
         }
       }
     ]
+  },
+  "geo-area-distance": {
+    "currentRole": {
+      "en": "Use to measure land, roof, or field polygon areas, edge lengths, centroids, and safety buffers from GPS coordinates with GeoJSON/ZIP export.",
+      "he": "מתאים למדידת שטח מגרש, גג או שדה חקלאי, אורכי צלעות, היקף ורדיוס ביטחון לפי קואורדינטות GPS עם ייצוא GeoJSON ו־ZIP.",
+      "es": "Úsalo para medir terrenos, techos o parcelas, lados, perímetro y zonas buffer desde coordenadas GPS.",
+      "fr": "À utiliser pour mesurer des surfaces de terrain ou toiture, périmètres et zones tampons GPS.",
+      "ar": "استخدمه لحساب مساحات الأراضي والمباني والمحيط ونطاقات الأمان من إحداثيات GPS.",
+      "ru": "Используйте для расчета площади участков и крыш, периметра, сторон и буферных зон по GPS."
+    },
+    "alternatives": [
+      {
+        "targetId": "flight-distance-calculator",
+        "whenToUse": {
+          "en": "You want straight-line air distance, estimated flight duration, and timezone offset between global airports.",
+          "he": "רוצים לחשב מרחק טיסה, זמן טיסה והפרש שעות בין שדות תעופה בעולם.",
+          "es": "Quieres calcular distancia aérea, duración y cambio horario entre aeropuertos.",
+          "fr": "Vous voulez calculer la distance, la durée et le décalage horaire entre aéroports.",
+          "ar": "تريد حساب المسافة الجوية ومدة الرحلة وفارق التوقيت بين المطارات.",
+          "ru": "Нужно рассчитать расстояние, время перелета и сдвиг времени между аэропортами."
+        }
+      },
+      {
+        "targetId": "multi-stop-route-planner",
+        "whenToUse": {
+          "en": "You want to optimize the visit order across multiple delivery or road-trip stops.",
+          "he": "רוצים למצוא סדר עצירות אופטימלי למסלול משלוחים או טיול רב־תחנות.",
+          "es": "Quieres optimizar el orden de visitas entre varias paradas.",
+          "fr": "Vous voulez optimiser l’ordre d’un itinéraire multi-arrêts.",
+          "ar": "تريد تحسين ترتيب الزيارات بين عدة محطات توصيل أو سفر.",
+          "ru": "Нужно оптимизировать порядок объезда нескольких точек маршрута."
+        }
+      }
+    ]
+  },
+  "flight-distance-calculator": {
+    "currentRole": {
+      "en": "Use to calculate great-circle distance, jetstream-adjusted flight duration, CO₂, and DST timezone shift between major global airports.",
+      "he": "מתאים לחישוב מרחק אווירי, זמן טיסה משוער, פליטת CO₂ והפרש שעות מודע שעון קיץ בין שדות תעופה מרכזיים.",
+      "es": "Úsalo para calcular distancia aérea, duración estimada, CO₂ y cambio horario entre aeropuertos.",
+      "fr": "À utiliser pour estimer distance aérienne, durée, CO₂ et décalage horaire entre aéroports.",
+      "ar": "استخدمه لحساب مسافة الطيران والمدة التقديرية وانبعاثات الكربون وفارق التوقيت.",
+      "ru": "Используйте для оценки дистанции полета, времени, CO₂ и разницы часовых поясов."
+    },
+    "alternatives": [
+      {
+        "targetId": "timezone-meeting-planner",
+        "whenToUse": {
+          "en": "You need a 24-hour multi-city working-hour overlap grid and recurring .ics calendar exports.",
+          "he": "רוצים טבלת חפיפת שעות עבודה של 24 שעות בין ערים וייצוא פגישות חוזרות ל־.ics.",
+          "es": "Necesitas una matriz de 24 horas entre varias ciudades y exportación recurrente .ics.",
+          "fr": "Vous avez besoin d’une grille 24h multi-villes et d’exports .ics récurrents.",
+          "ar": "تحتاج إلى مصفوفة 24 ساعة لتنسيق الاجتماعات وتصدير تقويم .ics متكرر.",
+          "ru": "Нужна 24-часовая сетка пересечения рабочих часов и экспорт .ics."
+        }
+      },
+      {
+        "targetId": "geo-area-distance",
+        "whenToUse": {
+          "en": "You want polygon land area, perimeter, and custom GPS coordinate buffers.",
+          "he": "רוצים למדוד שטח מגרש או פוליגון לפי נקודות GPS.",
+          "es": "Quieres medir el área de un polígono desde coordenadas GPS.",
+          "fr": "Vous souhaitez mesurer une surface polygonale depuis des coordonnées GPS.",
+          "ar": "تريد قياس مساحة مضلع أو قطعة أرض من إحداثيات GPS.",
+          "ru": "Нужно измерить площадь участка по GPS-координатам."
+        }
+      }
+    ]
+  },
+  "lunar-zodiac-calendar": {
+    "currentRole": {
+      "en": "Use for bidirectional Gregorian and Chinese Lunar date conversion, Zodiac animal, Five Elements, BaZi pillars, and 24 Solar Terms.",
+      "he": "מתאים להמרת תאריכים דו־כיוונית בין הלוח הגרגוריאני ללוח הירח הסיני, מזלות, חמשת היסודות ועונות השמש.",
+      "es": "Úsalo para convertir fechas entre el calendario gregoriano y lunar chino con signo y términos solares.",
+      "fr": "À utiliser pour convertir dates grégoriennes et lunaires chinoises avec signe et termes solaires.",
+      "ar": "استخدمه للتحويل بين الميلادي والقمري الصيني واكتشاف البرج والعناصر والفصول الشمسية.",
+      "ru": "Используйте для перевода дат между григорианским и лунным китайским календарем."
+    },
+    "alternatives": [
+      {
+        "targetId": "date-difference",
+        "whenToUse": {
+          "en": "You want exact day counts or working business days between two standard calendar dates.",
+          "he": "רוצים לחשב רק מספר ימים או ימי עסקים בין שני תאריכים.",
+          "es": "Quieres contar días exactos o laborables entre dos fechas.",
+          "fr": "Vous voulez compter les jours exacts ou ouvrés entre deux dates.",
+          "ar": "تريد حساب عدد الأيام أو أيام العمل بين تاريخين.",
+          "ru": "Нужно посчитать точное число дней или рабочих дней между датами."
+        }
+      },
+      {
+        "targetId": "sun-moon-calculator",
+        "whenToUse": {
+          "en": "You want astronomical sunrise, sunset, golden hour, and lunar phase illumination for any city.",
+          "he": "רוצים זמני זריחה, שקיעה, שעת זהב ומופעי ירח אסטרונומיים.",
+          "es": "Buscas amanecer, atardecer, hora dorada y fase lunar exacta.",
+          "fr": "Vous cherchez lever/coucher du soleil, heure dorée et phase de lune.",
+          "ar": "تريد أوقات الشروق والغروب والساعة الذهبية وأطوار القمر.",
+          "ru": "Нужны точные данные восхода, заката, золотого часа и фазы луны."
+        }
+      }
+    ]
+  },
+  "image-ocr-reader": {
+    "currentRole": {
+      "en": "Use to extract raw text, receipt amounts, dates, and emails from local photos and screenshots privately via browser OCR.",
+      "he": "מתאים לחילוץ טקסט, סכומים מקבלות, תאריכים ודוא״ל מצילומי מסך ותמונות באופן מקומי בפרטיות מלאה.",
+      "es": "Úsalo para extraer texto, importes, fechas y correos de capturas y facturas de forma privada.",
+      "fr": "À utiliser pour extraire texte, montants, dates et e-mails de photos et reçus en local.",
+      "ar": "استخدمه لاستخراج النص ومبالغ الفواتير والتواريخ من الصور محلياً بخصوصية كاملة.",
+      "ru": "Используйте для локального извлечения текста, сумм и дат с фото и чеков."
+    },
+    "alternatives": [
+      {
+        "targetId": "pdf-toolkit",
+        "whenToUse": {
+          "en": "You already have PDF files and want to merge, split, rotate, watermark, or edit metadata.",
+          "he": "יש לכם כבר קובצי PDF ורוצים למזג, לפצל, לסובב או להוסיף חותמת מים.",
+          "es": "Ya tienes archivos PDF y quieres unirlos, dividirlos o rotarlos.",
+          "fr": "Vous avez déjà des PDF à fusionner, extraire, pivoter ou filigraner.",
+          "ar": "لديك ملفات PDF جاهزة وتريد دمجها أو تقسيمها أو تدويرها.",
+          "ru": "У вас уже есть PDF-файлы для объединения, разделения или поворота."
+        }
+      },
+      {
+        "targetId": "readability-analyzer",
+        "whenToUse": {
+          "en": "You want to audit extracted English prose across Flesch-Kincaid, Gunning Fog, SMOG, and reading time.",
+          "he": "רוצים לבדוק קריאות, רמת כיתה וספירת הברות בטקסט באנגלית שחולץ.",
+          "es": "Quieres medir la legibilidad y el tiempo de lectura del texto extraído.",
+          "fr": "Vous souhaitez évaluer la lisibilité du texte extrait.",
+          "ar": "تريد تحليل سهولة قراءة النص الإنجليزي المستخرج.",
+          "ru": "Нужно проверить читабельность и уровень сложности извлеченного текста."
+        }
+      }
+    ]
   }
 }

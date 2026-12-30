@@ -1914,6 +1914,82 @@
           "answer": "You can open or import standard .ics files directly in Google Calendar, Apple Calendar, Microsoft Outlook, and Notion Calendar."
         }
       ]
+    },
+    "geo-area-distance": {
+      "guideTitle": "GIS Polygon Area, Perimeter & Safety Buffer Guide",
+      "guideDesc": "Calculate exact geodesic land, roof, and field areas from latitude/longitude coordinates using modular @turf/* geometry packages without uploading spatial data.",
+      "formulaHeading": "Geodesic Measurement Methods",
+      "formulaLines": [
+        "Area computed on the WGS84 reference ellipsoid in square meters, dunams (1,000 m²), hectares, acres, and sq ft",
+        "Buffer expands polygon boundaries outward by a fixed metric radius and exports valid RFC 7946 GeoJSON"
+      ],
+      "faq": [
+        {
+          "question": "How large is one metric dunam?",
+          "answer": "One metric dunam equals exactly 1,000 square meters (0.1 hectare or approximately 0.2471 acres)."
+        },
+        {
+          "question": "Are my GPS coordinates sent to any server?",
+          "answer": "No. Every area, distance, centroid, and buffer calculation runs locally in browser memory."
+        }
+      ]
+    },
+    "flight-distance-calculator": {
+      "guideTitle": "Great-Circle Flight Distance, Duration & Timezone Guide",
+      "guideDesc": "Estimate geodesic air distance, jetstream-adjusted flight duration, DST-aware timezone offset, and economy CO₂ emissions across 48 major international hubs.",
+      "formulaHeading": "Aviation Estimation Formulas",
+      "formulaLines": [
+        "Great-circle distance calculated with @turf/distance in km, statute miles, and nautical miles (NM)",
+        "Flight time = (Distance ÷ Cruise Speed) × Wind Factor + Climb/Descent overhead (~25–35 min)"
+      ],
+      "faq": [
+        {
+          "question": "Why are westbound flights often longer than eastbound flights?",
+          "answer": "Prevailing mid-latitude jetstreams blow west-to-east, creating tailwinds eastward and headwinds westward."
+        },
+        {
+          "question": "Why does the airport selector list 48 major hubs?",
+          "answer": "Keeping a curated ~5 KB dataset guarantees instant loading and fast offline PWA caching instead of a 10 MB raw airport dump."
+        }
+      ]
+    },
+    "lunar-zodiac-calendar": {
+      "guideTitle": "Chinese Lunar Calendar, Zodiac & 24 Solar Terms Guide",
+      "guideDesc": "Convert dates between the Gregorian and Chinese Lunar calendars (1901–2099) with Zodiac animals, Five Elements, BaZi pillars, and astronomical Solar Terms.",
+      "formulaHeading": "Calendar Mechanics",
+      "formulaLines": [
+        "Chinese months begin on the astronomical new moon; leap months synchronize the lunar cycle with the solar year",
+        "The 60-year Sexagenary cycle combines 10 Heavenly Stems (Elements + Yin/Yang) with 12 Earthly Branches (Zodiac)"
+      ],
+      "faq": [
+        {
+          "question": "Does a January birthday belong to the new Chinese Zodiac year?",
+          "answer": "Usually no. Lunar New Year falls between January 21 and February 20, so earlier dates belong to the previous zodiac year."
+        },
+        {
+          "question": "What are the 24 Solar Terms (JieQi)?",
+          "answer": "They divide the Sun’s ecliptic path into 24 equal 15-degree segments historically used for agriculture and seasonal tracking."
+        }
+      ]
+    },
+    "image-ocr-reader": {
+      "guideTitle": "Private Browser OCR & Receipt Amount Extraction Guide",
+      "guideDesc": "Extract editable text, monetary amounts, dates, and emails from receipts, invoices, and screenshots inside a local Web Worker powered by Tesseract.js.",
+      "formulaHeading": "Local Processing Pipeline",
+      "formulaLines": [
+        "Image bytes stay in browser memory → Web Worker LSTM recognition (no cloud upload)",
+        "Deterministic regex parser isolates currency totals, dates, and email addresses for quick bookkeeping"
+      ],
+      "faq": [
+        {
+          "question": "Are my receipts or screenshots uploaded to a server?",
+          "answer": "No. Images are processed locally on your device. Only the language model file is fetched on first run and cached."
+        },
+        {
+          "question": "Does it support Hebrew and English on the same image?",
+          "answer": "Yes. Choose \"English + Hebrew\" in the language menu before running OCR."
+        }
+      ]
     }
   },
   "assistant": {

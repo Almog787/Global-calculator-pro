@@ -7,7 +7,7 @@ import {
   NotePitchInfo,
 } from '../../lib/algorithms/mediaAudio';
 import { trackCalculation } from '../../lib/analytics';
-import { AudioWaveform, Mic, MicOff, Volume2 } from 'lucide-react';
+import { AudioWaveform, Mic, MicOff, Volume2, Play, Square, Music2 } from 'lucide-react';
 
 const dict = {
   en: {
@@ -132,6 +132,13 @@ export default function FftInstrumentTuner() {
   const [a4Hz, setA4Hz] = useUrlState('a4Hz', 440);
   const [pitch, setPitch] = useState<NotePitchInfo | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
+  const [bpm, setBpm] = useState(120);
+  const [beatsPerBar, setBeatsPerBar] = useState(4);
+  const [metronomeOn, setMetronomeOn] = useState(false);
+  const [activeBeat, setActiveBeat] = useState(0);
+  const toneRef = useRef<{
+    stop: () => void;
+  } | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -152,7 +159,72 @@ export default function FftInstrumentTuner() {
     setListening(false);
   };
 
-  useEffect(() => stopMic, []);
+  useEffect(() => {
+    return () => {
+      stopMic();
+      toneRef.current?.stop();
+    };
+  }, []);
+
+  const toggleMetronome = async () => {
+    if (metronomeOn) {
+      toneRef.current?.stop();
+      toneRef.current = null;
+      setMetronomeOn(false);
+      setActiveBeat(0);
+      return;
+    }
+    try {
+      const Tone = await import('tone');
+      await Tone.start();
+      const synth = new Tone.MembraneSynth({
+        octaves: 3,
+        envelope: { attack: 0.001, decay: 0.08, sustain: 0 },
+      }).toDestination();
+      let step = 0;
+      const transport = Tone.getTransport();
+      transport.bpm.value = Math.max(40, Math.min(240, bpm));
+      const loop = new Tone.Loop((time) => {
+        const currentBeat = (step % beatsPerBar) + 1;
+        step += 1;
+        synth.triggerAttackRelease(currentBeat === 1 ? 'C5' : 'G4', '16n', time, currentBeat === 1 ? 0.85 : 0.45);
+        Tone.getDraw().schedule(() => {
+          setActiveBeat(currentBeat);
+        }, time);
+      }, '4n');
+      loop.start(0);
+      transport.start();
+      toneRef.current = {
+        stop: () => {
+          loop.stop();
+          loop.dispose();
+          transport.stop();
+          synth.dispose();
+        },
+      };
+      setMetronomeOn(true);
+      trackCalculation('fft-instrument-tuner', { mode: 'metronome', bpm, beatsPerBar });
+    } catch {
+      setMicError('Audio synthesizer could not start in this browser context.');
+    }
+  };
+
+  const playChord = async (label: string, notes: string[]) => {
+    try {
+      const Tone = await import('tone');
+      await Tone.start();
+      const poly = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'triangle' },
+        envelope: { attack: 0.02, decay: 0.25, sustain: 0.3, release: 0.8 },
+      }).toDestination();
+      poly.volume.value = -10;
+      poly.triggerAttackRelease(notes, '2n');
+      setTimeout(() => poly.dispose(), 1600);
+      trackCalculation('fft-instrument-tuner', { mode: 'chord', chord: label });
+    } catch {
+      // Audio playback blocked
+    }
+  };
 
   const startMic = async () => {
     setMicError(null);
@@ -340,9 +412,97 @@ export default function FftInstrumentTuner() {
               key={note.label}
               type="button"
               onClick={() => playReferenceTone(note.hz)}
-              className="px-3.5 py-2 rounded-xl border border-border-subtle bg-surface-container-low hover:border-sky-500 text-xs font-mono font-bold text-on-surface"
+              className="px-3.5 py-2 rounded-xl border border-border-subtle bg-surface-container-low hover:border-sky-500 text-xs font-mono font-bold text-on-surface cursor-pointer"
             >
               {note.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Tone.js Metronome & Chord Synth (Lazy-Loaded) */}
+      <section className="bg-surface-container-lowest border border-border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm font-bold text-on-surface">
+            <Music2 className="w-4 h-4 text-sky-600" />
+            <h2>BPM Metronome & Chord Synth (Tone.js)</h2>
+          </div>
+          <button
+            type="button"
+            onClick={toggleMetronome}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer ${
+              metronomeOn ? 'bg-red-600 hover:bg-red-700' : 'bg-sky-600 hover:bg-sky-700'
+            }`}
+          >
+            {metronomeOn ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+            <span>{metronomeOn ? 'Stop' : 'Start Metronome'}</span>
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
+            <span>BPM:</span>
+            <input
+              type="number"
+              min={40}
+              max={240}
+              value={bpm}
+              onChange={(e) => setBpm(Math.max(40, Math.min(240, Number(e.target.value) || 120)))}
+              className="w-20 px-2.5 py-1.5 rounded-lg border border-border-subtle bg-surface-container-low font-mono text-on-surface text-center"
+            />
+          </label>
+          <label className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
+            <span>Meter:</span>
+            <select
+              value={beatsPerBar}
+              onChange={(e) => setBeatsPerBar(Number(e.target.value))}
+              className="px-2.5 py-1.5 rounded-lg border border-border-subtle bg-surface-container-low font-mono text-on-surface"
+            >
+              <option value={3}>3/4</option>
+              <option value={4}>4/4</option>
+              <option value={6}>6/8</option>
+            </select>
+          </label>
+          <div className="flex items-center gap-1.5" aria-label="Beat indicator">
+            {Array.from({ length: beatsPerBar }, (_, i) => {
+              const beat = i + 1;
+              const isLit = metronomeOn && activeBeat === beat;
+              return (
+                <span
+                  key={beat}
+                  className={`w-6 h-6 rounded-md text-xs font-mono font-bold flex items-center justify-center border ${
+                    isLit
+                      ? beat === 1
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-sky-600 text-white border-sky-600'
+                      : 'bg-surface-container-low text-on-surface-variant border-border-subtle'
+                  }`}
+                >
+                  {beat}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 pt-1">
+          {[
+            { label: 'C Major', notes: ['C4', 'E4', 'G4'] },
+            { label: 'A Minor', notes: ['A3', 'C4', 'E4'] },
+            { label: 'G Major', notes: ['G3', 'B3', 'D4'] },
+            { label: 'F Major', notes: ['F3', 'A3', 'C4'] },
+            { label: 'D Minor', notes: ['D4', 'F4', 'A4'] },
+            { label: 'E7', notes: ['E3', 'G#3', 'B3', 'D4'] },
+          ].map((chord) => (
+            <button
+              key={chord.label}
+              type="button"
+              onClick={() => {
+                void playChord(chord.label, chord.notes);
+              }}
+              className="px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-container-low hover:border-sky-500 text-xs font-semibold text-on-surface cursor-pointer"
+            >
+              {chord.label}
             </button>
           ))}
         </div>

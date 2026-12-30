@@ -1839,6 +1839,66 @@
           "answer": "Es compatible con Google Calendar, Outlook, Apple Calendar y cualquier gestor estándar."
         }
       ]
+    },
+    "geo-area-distance": {
+      "guideTitle": "Guía de Área de Polígonos, Perímetro y Buffer GIS",
+      "guideDesc": "Calcula área geodésica de terrenos, techos y campos en m², hectáreas, acres y dunams desde coordenadas GPS.",
+      "formulaHeading": "Cálculo geodésico",
+      "formulaLines": [
+        "Área sobre elipsoide WGS84 via @turf/area",
+        "Exportación local GeoJSON, CSV de lados y ZIP"
+      ],
+      "faq": [
+        {
+          "question": "¿Se envían mis coordenadas a algún servidor?",
+          "answer": "No. Todo se calcula localmente en tu navegador."
+        }
+      ]
+    },
+    "flight-distance-calculator": {
+      "guideTitle": "Guía de Distancia de Vuelo, Duración y Horario DST",
+      "guideDesc": "Estima distancia ortodrómica, duración ajustada por viento, desfase horario y CO₂ entre 48 aeropuertos.",
+      "formulaHeading": "Fórmulas de vuelo",
+      "formulaLines": [
+        "Distancia calculada con @turf/distance (km, mi, NM)",
+        "Duración con factor de viento este/oeste y margen de maniobra"
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué los vuelos hacia el oeste duran más?",
+          "answer": "Las corrientes en chorro suelen soplar de oeste a este."
+        }
+      ]
+    },
+    "lunar-zodiac-calendar": {
+      "guideTitle": "Guía de Calendario Lunar Chino y Zodíaco",
+      "guideDesc": "Convierte fechas gregorianas y lunaires chinas (1901–2099) con animal zodiacal, elemento, BaZi y términos solares.",
+      "formulaHeading": "Sistema lunar",
+      "formulaLines": [
+        "Mes lunar sincronizado con luna nueva",
+        "Ciclo de 60 años combinando 5 elementos y 12 signos"
+      ],
+      "faq": [
+        {
+          "question": "¿Cuándo empieza el Año Nuevo Chino?",
+          "answer": "Entre el 21 de enero y el 20 de febrero cada año."
+        }
+      ]
+    },
+    "image-ocr-reader": {
+      "guideTitle": "Guía de Lector OCR Privado y Extractor de Recibos",
+      "guideDesc": "Extrae texto, importes, fechas y correos de capturas e imágenes localmente mediante Tesseract.js WebAssembly.",
+      "formulaHeading": "Flujo privado",
+      "formulaLines": [
+        "Procesamiento local en Web Worker sin subir imágenes",
+        "Detección automática de importes, fechas y correos"
+      ],
+      "faq": [
+        {
+          "question": "¿Las imágenes se suben a un servidor?",
+          "answer": "No. Permanecen en la memoria local de tu dispositivo."
+        }
+      ]
     }
   },
   "assistant": {

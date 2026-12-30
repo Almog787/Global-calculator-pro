@@ -1835,6 +1835,66 @@
           "answer": "Directement dans Google Calendar, Outlook, Apple Calendar ou tout agenda compatible iCalendar."
         }
       ]
+    },
+    "geo-area-distance": {
+      "guideTitle": "Guide Surface de Polygone, Périmètre & Buffer SIG",
+      "guideDesc": "Calculez des surfaces géodésiques en m², hectares, acres et dunams à partir de coordonnées GPS.",
+      "formulaHeading": "Méthode géodésique",
+      "formulaLines": [
+        "Surface calculée via @turf/area sur WGS84",
+        "Export local GeoJSON, CSV des côtés et ZIP"
+      ],
+      "faq": [
+        {
+          "question": "Mes coordonnées sont-elles envoyées sur un serveur ?",
+          "answer": "Non, tout est calculé localement dans le navigateur."
+        }
+      ]
+    },
+    "flight-distance-calculator": {
+      "guideTitle": "Guide Distance de Vol, Durée & Décalage Horaire",
+      "guideDesc": "Estimez distance orthodromique, durée ajustée, décalage DST et CO₂ entre 48 aéroports mondiaux.",
+      "formulaHeading": "Calcul aérien",
+      "formulaLines": [
+        "Distance géodésique via @turf/distance (km, mi, NM)",
+        "Durée ajustée au vent est/ouest avec marge sol"
+      ],
+      "faq": [
+        {
+          "question": "Pourquoi les vols vers l’ouest sont-ils plus longs ?",
+          "answer": "Le courant-jet souffle majoritairement d’ouest en est."
+        }
+      ]
+    },
+    "lunar-zodiac-calendar": {
+      "guideTitle": "Guide Calendrier Lunaire Chinois & Zodiaque",
+      "guideDesc": "Convertissez dates grégoriennes et lunaires chinoises (1901–2099) avec signe, élément et termes solaires.",
+      "formulaHeading": "Fonctionnement",
+      "formulaLines": [
+        "Chaque mois débute à la nouvelle lune",
+        "Cycle sexagésimal combinant éléments et signes"
+      ],
+      "faq": [
+        {
+          "question": "Quand tombe le Nouvel An chinois ?",
+          "answer": "Entre le 21 janvier et le 20 février."
+        }
+      ]
+    },
+    "image-ocr-reader": {
+      "guideTitle": "Guide OCR Privé & Extracteur de Reçus",
+      "guideDesc": "Extrayez texte, montants, dates et e-mails de vos photos localement via Tesseract.js WebAssembly.",
+      "formulaHeading": "Traitement local",
+      "formulaLines": [
+        "Reconnaissance exécutée dans un Web Worker local",
+        "Extraction automatique des montants et dates"
+      ],
+      "faq": [
+        {
+          "question": "Les images quittent-elles mon appareil ?",
+          "answer": "Non, le traitement reste 100 % local."
+        }
+      ]
     }
   },
   "assistant": {

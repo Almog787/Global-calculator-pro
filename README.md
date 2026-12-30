@@ -4,7 +4,7 @@
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://globalcalcpro.com)
 [![Widgets Hub](https://img.shields.io/badge/Widgets-Embed%20Calculators-00A86B?style=for-the-badge&logo=html5&logoColor=white)](https://globalcalcpro.com/widgets)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Vitest Tests](https://img.shields.io/badge/Tests-348%2B%20(51%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
+[![Vitest Tests](https://img.shields.io/badge/Tests-361%2B%20(52%20Suites)-brightgreen?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/Almog787/Global-calculator-pro)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](https://globalcalcpro.com)
@@ -30,7 +30,7 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
   - [📐 Mathematics, Statistics & Science](#-mathematics-statistics--science)
   - [🩺 Health, Fitness & Medical](#-health-fitness--medical)
   - [⚡ Daily Utility & Conversions](#-daily-utility--conversions)
-- [🔗 Full SEO Sitemap Catalog (84 Calculators)](#-full-seo-sitemap-catalog-84-calculators)
+- [🔗 Full SEO Sitemap Catalog (88 Calculators)](#-full-seo-sitemap-catalog-88-calculators)
 - [🧰 Developer Ecosystem & Recommended Open-Source SEO Tools](#-developer-ecosystem--recommended-open-source-seo-tools)
 - [❓ Frequently Asked Questions (FAQ)](#-frequently-asked-questions-faq)
 - [🛠️ Developer Quick Start](#️-developer-quick-start)
@@ -122,7 +122,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
 - 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
-- 🧪 **Rigorously Tested**: 348+ Vitest unit tests across 51 suites, mathematical fuzzing suites, and boundary condition checks.
+- 🧪 **Rigorously Tested**: 361+ Vitest unit tests across 52 suites, mathematical fuzzing suites, and boundary condition checks.
 
 ---
 
@@ -189,7 +189,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 
 ---
 
-## 🔗 Full SEO Sitemap Catalog (84 Calculators)
+## 🔗 Full SEO Sitemap Catalog (88 Calculators)
 
 - **[3D Suitcase, Trunk & Container Packing Planner](https://globalcalcpro.com/calculators/packing3d-planner)** - Free online 3d suitcase, trunk & container packing planner for precise calculations.
 - **[Age & Milestone Birthday Calculator](https://globalcalcpro.com/age-calculator)** - Calculate exact chronological age in years, months, days, hours, and next birthday.
@@ -204,6 +204,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Capital Gains Tax Calculator](https://globalcalcpro.com/calculators/capital-gains-tax)** - Calculate real and nominal capital gains tax on stocks, crypto, real estate, and investments with inflation indexation adjustment and tax loss carryforward.
 - **[Car Finance vs Lease vs Cash Calculator](https://globalcalcpro.com/calculators/car-finance-lease)** - Compare financing a car loan, leasing, or paying in full cash. Evaluate monthly payments, retained equity, depreciation, and net lifetime costs.
 - **[Chain encoding, decoding, Regex, JSON/CSV, hashing, and timestamp steps in real time.](https://globalcalcpro.com/calculators/data-recipe-studio)** - Free online chain encoding, decoding, regex, json/csv, hashing, and timestamp steps in real time. for precise calculations.
+- **[Chinese Lunar Calendar, Zodiac & 24 Solar Terms Converter](https://globalcalcpro.com/calculators/lunar-zodiac-calendar)** - Free online chinese lunar calendar, zodiac & 24 solar terms converter for precise calculations.
 - **[Circle Sector & Arc Length Calculator](https://globalcalcpro.com/calculators/circle-sector)** - Free online circle sector calculator. Compute arc length, sector area, chord length, and segment area from radius and central angle in degrees or radians with interactive SVG diagram.
 - **[Client-Side Text & Code Diff Checker](https://globalcalcpro.com/calculators/text-diff-tool)** - Free online client-side text & code diff checker for precise calculations.
 - **[Color Contrast Checker (WCAG 2.x / APCA) & OKLCH Converter](https://globalcalcpro.com/calculators/color-contrast)** - Free online color contrast checker (wcag 2.x / apca) & oklch converter for precise calculations.
@@ -222,6 +223,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Extractive Article Summarizer (TextRank & TF-IDF)](https://globalcalcpro.com/calculators/textrank-summarizer)** - Free online extractive article summarizer (textrank & tf-idf) for precise calculations.
 - **[Fair Shift & Duty Roster Scheduler (Backtracking CSP)](https://globalcalcpro.com/calculators/shift-roster-scheduler)** - Free online fair shift & duty roster scheduler (backtracking csp) for precise calculations.
 - **[Fitness Macros, Body Fat (US Navy) & 1RM Calculator](https://globalcalcpro.com/calculators/fitness-macros)** - Free online fitness macros, body fat (us navy) & 1rm calculator for precise calculations.
+- **[Flight Distance, Duration & Airport Timezone Calculator](https://globalcalcpro.com/calculators/flight-distance-calculator)** - Free online flight distance, duration & airport timezone calculator for precise calculations.
 - **[Freelance Net Income Calculator](https://globalcalcpro.com/calculators/freelance-net-income)** - Calculate your actual take-home pay after business expenses and estimated taxes.
 - **[Fuel Split Calculator](https://globalcalcpro.com/calculators/fuel-split)** - Calculate and split travel costs fairly among passengers.
 - **[Generate SHA-256, SHA-512, MD5, CRC32, HMAC, Base64, Base64URL, Hex, and URL encodings instantly.](https://globalcalcpro.com/calculators/hash-encoding-lab)** - Free online generate sha-256, sha-512, md5, crc32, hmac, base64, base64url, hex, and url encodings instantly. for precise calculations.
@@ -230,6 +232,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Instrument Tuner & Audio Frequency Spectrum (FFT)](https://globalcalcpro.com/calculators/fft-instrument-tuner)** - Free online instrument tuner & audio frequency spectrum (fft) for precise calculations.
 - **[International Phone Formatter, Validator & WhatsApp Link Generator](https://globalcalcpro.com/calculators/phone-formatter)** - Free online international phone formatter, validator & whatsapp link generator for precise calculations.
 - **[Investment Metrics Calculator (NPV, IRR, XIRR, WACC & CAGR)](https://globalcalcpro.com/calculators/investment-metrics)** - Free online investment metrics calculator (npv, irr, xirr, wacc & cagr) for precise calculations.
+- **[Land, Roof & Polygon Area Calculator (GIS / Turf.js)](https://globalcalcpro.com/calculators/geo-area-distance)** - Free online land, roof & polygon area calculator (gis / turf.js) for precise calculations.
 - **[Linear Regression & Correlation Calculator](https://globalcalcpro.com/calculators/linear-regression)** - Free online linear regression calculator. Enter bivariate data points (X, Y) to find the best fit line equation y = mx + b, Pearson correlation coefficient (r), coefficient of determination (R²), and scatter plot graph.
 - **[Margin & Markup Calculator](https://globalcalcpro.com/calculators/margin)** - Quickly calculate your gross profit margin and markup from cost and revenue. Or calculate target selling price based on your desired profit margin.
 - **[Material Cutting Stock & Panel Optimizer](https://globalcalcpro.com/calculators/material-cutting-optimizer)** - Free online material cutting stock & panel optimizer for precise calculations.
@@ -246,6 +249,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - **[Print Label, Sticker & Card Sheet Layout Generator](https://globalcalcpro.com/calculators/print-label-layout)** - Free online print label, sticker & card sheet layout generator for precise calculations.
 - **[Printable Sudoku & Multilingual Word Search Generator](https://globalcalcpro.com/calculators/puzzle-worksheet-generator)** - Free online printable sudoku & multilingual word search generator for precise calculations.
 - **[Private Browser Image Compressor & Resizer](https://globalcalcpro.com/calculators/image-compressor-resizer)** - Free online private browser image compressor & resizer for precise calculations.
+- **[Private Image-to-Text OCR Reader & Receipt Extractor](https://globalcalcpro.com/calculators/image-ocr-reader)** - Free online private image-to-text ocr reader & receipt extractor for precise calculations.
 - **[Project & Course Dependency Planner (Topological Sort + CPM)](https://globalcalcpro.com/calculators/dependency-topo-planner)** - Free online project & course dependency planner (topological sort + cpm) for precise calculations.
 - **[Purchasing Power Calculator](https://globalcalcpro.com/calculators/purchasing-power)** - Free online purchasing power calculator for precise calculations.
 - **[QR Poster, Wi-Fi Sign & vCard Print Studio](https://globalcalcpro.com/calculators/qr-poster-studio)** - Free online qr poster, wi-fi sign & vcard print studio for precise calculations.
@@ -356,7 +360,7 @@ npm run build
 │   │   ├── math/            # Financial, algebraic, geometric, and fuzzing engines
 │   │   └── widgets/         # Widgets catalog and code generation utilities
 │   ├── pages/               # Top-level view controllers and Widgets Hub
-│   │   └── calculators/     # 84 precision calculator implementations
+│   │   └── calculators/     # 88 precision calculator implementations
 │   └── locales/             # Multilingual dictionaries (EN, HE, ES, FR, AR, RU)
 └── public/                  # Manifest, icons, sitemaps, and robots.txt
 ```

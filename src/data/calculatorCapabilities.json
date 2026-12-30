@@ -4036,5 +4036,197 @@
         "Экспортирует готовые файлы календаря .ics и сжатые ссылки на расписание"
       ]
     }
+  },
+  "geo-area-distance": {
+    "bestFor": {
+      "en": "Best for architects, landowners, farmers, and surveyors calculating exact geodesic polygon area, perimeter, edge lengths, and buffer zones from GPS coordinates.",
+      "he": "מיועד לאדריכלים, בעלי קרקעות, חקלאים ומודדים לחישוב שטח פוליגון גאודזי במ״ר ודונם, היקף, אורכי צלעות ומעטפת בטיחות לפי נקודות GPS.",
+      "es": "Ideal para arquitectos, agricultores y topógrafos que calculan área geodésica, perímetro, lados y buffer desde coordenadas GPS.",
+      "fr": "Idéal pour architectes, agriculteurs et géomètres calculant surface géodésique, périmètre, côtés et zones tampons GPS.",
+      "ar": "مثالي للمهندسين المعماريين والمزارعين والمساحين لحساب مساحة الأراضي والمحيط ونطاق الأمان من إحداثيات GPS.",
+      "ru": "Подходит для архитекторов, землевладельцев и геодезистов для расчета площади, периметра и буферных зон по GPS."
+    },
+    "features": {
+      "en": [
+        "Computes exact geodesic polygon area via modular @turf/area in m², dunam, hectares, acres, and sq ft",
+        "Calculates perimeter, individual edge segment lengths, centroid, and bounding box locally",
+        "Generates configurable metric safety buffers with @turf/buffer and live SVG preview",
+        "Exports GeoJSON, edge CSV tables, and JSON summaries inside a one-click ZIP pack"
+      ],
+      "he": [
+        "מחשב שטח גאודזי מדויק באמצעות @turf/area במ״ר, דונם, הקטר, אקר ורגל רבוע",
+        "מחשב היקף כולל, אורך כל צלע, מרכז גאוגרפי ותצוגת SVG ישירה בדפדפן",
+        "יוצר מעטפת רדיוס ביטחון (Buffer) במטרים באמצעות @turf/buffer",
+        "מייצא קובץ GeoJSON, טבלת צלעות CSV ודוח JSON בתוך חבילת ZIP בלחיצה אחת"
+      ],
+      "es": [
+        "Calcula área geodésica exacta mediante @turf/area en m², dunam, hectáreas, acres y pies²",
+        "Obtiene perímetro total, longitud de cada lado, centroide y vista previa SVG local",
+        "Genera zonas de influencia configurables en metros con @turf/buffer",
+        "Exporta GeoJSON, CSV de lados y resumen JSON en un paquete ZIP instantáneo"
+      ],
+      "fr": [
+        "Calcule la surface géodésique exacte via @turf/area en m², dunam, hectares, acres et sq ft",
+        "Fournit périmètre, longueur de chaque côté, centroïde et aperçu SVG local",
+        "Génère une zone tampon réglable en mètres avec @turf/buffer",
+        "Exporte GeoJSON, CSV des côtés et synthèse JSON dans une archive ZIP"
+      ],
+      "ar": [
+        "يحسب المساحة الجيوديسية الدقيقة عبر @turf/area بالمتر المربع والدونم والهكتار والفدان",
+        "يستخرج المحيط الكلي وأطوال الأضلاع والمركز الهندسي مع معاينة SVG محلية",
+        "ينشئ نطاق أمان قابل للضبط بالأمتار باستخدام @turf/buffer",
+        "يصدّر GeoJSON وجدول الأضلاع CSV وملخص JSON ضمن حزمة ZIP بضغطة واحدة"
+      ],
+      "ru": [
+        "Точно вычисляет геодезическую площадь через @turf/area в м², дунамах, гектарах и акрах",
+        "Определяет периметр, длины всех сторон, центроид и строит SVG-схему полигона",
+        "Формирует настраиваемую буферную зону в метрах через @turf/buffer",
+        "Экспортирует GeoJSON, CSV сторон и JSON-сводку одним ZIP-архивом"
+      ]
+    }
+  },
+  "flight-distance-calculator": {
+    "bestFor": {
+      "en": "Best for travelers, aviation planners, and remote teams estimating flight distance, jetstream-adjusted duration, timezone difference, and carbon footprint between hubs.",
+      "he": "מיועד למטיילים, מתכנני טיסות וצוותים בינלאומיים לחישוב מרחק אווירי, זמן טיסה משוער, הפרש שעות מודע שעון קיץ ופליטת CO₂.",
+      "es": "Ideal para viajeros y equipos internacionales que estiman distancia aérea, duración, cambio horario DST y CO₂ entre aeropuertos.",
+      "fr": "Idéal pour voyageurs et équipes internationales estimant distance aérienne, durée, décalage DST et CO₂ entre aéroports.",
+      "ar": "مثالي للمسافرين والفرق الدولية لتقدير مسافة الطيران والمدة وفارق التوقيت الصيفي وبصمة الكربون بين المطارات.",
+      "ru": "Подходит для путешественников и международных команд для оценки дистанции полета, времени, разницы DST и CO₂."
+    },
+    "features": {
+      "en": [
+        "Covers 48 curated major international airports (IATA/ICAO, coordinates, elevation, and IANA timezone)",
+        "Computes geodesic great-circle distance in km, miles, and nautical miles via @turf/distance",
+        "Adjusts flight duration estimates for eastbound tailwind and westbound headwind patterns",
+        "Shows DST-aware timezone shifts, initial compass bearing, CO₂ estimate, and ZIP trip export"
+      ],
+      "he": [
+        "כולל 48 שדות תעופה בינלאומיים מרכזיים (IATA/ICAO, קואורדינטות, גובה ואזור זמן)",
+        "מחשב מרחק מעגל גדול (Great-Circle) בק״מ, מיילים ומייל ימי באמצעות @turf/distance",
+        "מתאים את זמן הטיסה המשוער לרוח גב מזרחה ורוח פנים מערבה",
+        "מציג הפרש שעות מודע שעון קיץ, כיוון מצפני, הערכת CO₂ וייצוא ZIP"
+      ],
+      "es": [
+        "Incluye 48 aeropuertos internacionales clave (IATA/ICAO, coordenadas, altitud y huso horario)",
+        "Calcula distancia ortodrómica en km, millas y millas náuticas mediante @turf/distance",
+        "Ajusta la duración estimada según vientos a favor hacia el este o en contra hacia el oeste",
+        "Muestra desfase DST, rumbo inicial, CO₂ estimado y descarga de ruta en ZIP"
+      ],
+      "fr": [
+        "Regroupe 48 grands aéroports internationaux (IATA/ICAO, coordonnées, altitude et fuseau)",
+        "Calcule la distance orthodromique en km, miles et milles nautiques via @turf/distance",
+        "Ajuste la durée estimée selon le courant-jet est/ouest",
+        "Affiche le décalage DST, le cap initial, l’estimation CO₂ et un export ZIP"
+      ],
+      "ar": [
+        "يشمل 48 مطاراً دولياً رئيسياً مع رموز IATA/ICAO والإحداثيات والارتفاع والمنطقة الزمنية",
+        "يحسب المسافة الجوية بالكيلومتر والميل والميل البحري عبر @turf/distance",
+        "يعدل مدة الرحلة التقديرية وفق اتجاه الرياح شرقاً وغرباً",
+        "يعرض فارق التوقيت الصيفي والاتجاه الأولي وتقدير CO₂ مع تنزيل ZIP"
+      ],
+      "ru": [
+        "Содержит 48 крупных аэропортов мира (IATA/ICAO, координаты, высоту и часовой пояс)",
+        "Вычисляет ортодромическое расстояние в км, милях и морских милях через @turf/distance",
+        "Корректирует время полета с учетом восточных попутных и западных встречных ветров",
+        "Показывает сдвиг DST, начальный курс, оценку CO₂ и выгрузку маршрута в ZIP"
+      ]
+    }
+  },
+  "lunar-zodiac-calendar": {
+    "bestFor": {
+      "en": "Best for international families, cultural planners, and curious users converting Gregorian and Chinese Lunar birthdays, Zodiac signs, elements, and Solar Terms.",
+      "he": "מיועד למשפחות בינלאומיות, חובבי אסטרולוגיה ומתכנני אירועים להמרת תאריכי לידה ומועדים בין הלוח הגרגוריאני ללוח הירח הסיני.",
+      "es": "Ideal para familias globales y curiosos culturales que convierten cumpleaños y fechas entre el calendario gregoriano y lunar chino.",
+      "fr": "Idéal pour convertir anniversaires et dates entre les calendriers grégorien et lunaire chinois avec signe et éléments.",
+      "ar": "مثالي لتحويل التواريخ وأعياد الميلاد بين التقويم الميلادي والقمري الصيني واكتشاف البرج والعنصر والفصول الشمسية.",
+      "ru": "Подходит для точного перевода дат и дней рождения между григорианским и китайским лунным календарем."
+    },
+    "features": {
+      "en": [
+        "Performs bidirectional Gregorian ↔ Chinese Lunar conversion from 1901 through 2099",
+        "Identifies leap months, Chinese Zodiac animal, Five Elements, and Yin/Yang polarity",
+        "Displays traditional BaZi GanZhi pillars (Year, Month, Day), NaYin, and Julian Day",
+        "Lists previous/next 24 JieQi solar terms and 12-year recurring zodiac cycles locally"
+      ],
+      "he": [
+        "מבצע המרה דו־כיוונית מדויקת בין תאריך לועזי לסיני/ירחי בין השנים 1901–2099",
+        "מזהה חודש מעובר, מזל סיני, אחד מחמשת היסודות וקוטביות Yin/Yang",
+        "מציג עמודי BaZi מסורתיים (שנה, חודש, יום), NaYin ויום יוליאני",
+        "מחשב את עונות השמש הקרובות (24 JieQi) ומחזורי השנים של אותו מזל"
+      ],
+      "es": [
+        "Realiza conversión bidireccional gregoriano ↔ lunar chino entre 1901 y 2099",
+        "Identifica mes bisiesto, animal del zodíaco, cinco elementos y polaridad Yin/Yang",
+        "Muestra pilares BaZi (año, mes, día), NaYin y día juliano",
+        "Enumera los 24 términos solares (JieQi) cercanos y ciclos de 12 años"
+      ],
+      "fr": [
+        "Assure la conversion bidirectionnelle grégorien ↔ lunaire chinois de 1901 à 2099",
+        "Identifie mois intercalaire, signe zodiacal, cinq éléments et polarité Yin/Yang",
+        "Affiche les piliers BaZi (année, mois, jour), NaYin et jour julien",
+        "Indique les termes solaires JieQi encadrants et les cycles de 12 ans"
+      ],
+      "ar": [
+        "ينفذ تحويلاً ثنائي الاتجاه بين الميلادي والقمري الصيني من 1901 حتى 2099",
+        "يكتشف الشهر الكبيس والبرج الصيني والعناصر الخمسة والقطبية Yin/Yang",
+        "يعرض أعمدة BaZi التقليدية (السنة والشهر واليوم) واليوم اليولياني",
+        "يوضح الفصول الشمسية القريبة (24 JieQi) ودورات الـ12 سنة لنفس البرج"
+      ],
+      "ru": [
+        "Выполняет двусторонний перевод дат (григорианский ↔ лунный) за 1901–2099 годы",
+        "Определяет високосные месяцы, знак зодиака, пять стихий и полярность Инь/Ян",
+        "Показывает столпы Бацзы (год, месяц, день), На Инь и юлианский день",
+        "Рассчитывает ближайшие из 24 солнечных сезонов JieQi и 12-летний цикл знака"
+      ]
+    }
+  },
+  "image-ocr-reader": {
+    "bestFor": {
+      "en": "Best for accountants, freelancers, and privacy-conscious users extracting text, receipt amounts, dates, and emails from screenshots without uploading images.",
+      "he": "מיועד לעצמאים, רואי חשבון ומשתמשים השומרים על פרטיות לחילוץ טקסט, סכומי קבלות, תאריכים ודוא״ל מתמונות ללא העלאה לשרת.",
+      "es": "Ideal para autónomos y profesionales que extraen texto, importes de facturas, fechas y correos de imágenes sin subirlas a servidores.",
+      "fr": "Idéal pour indépendants et comptables extrayant texte, montants de reçus, dates et e-mails sans téléverser les images.",
+      "ar": "مثالي للمحاسبين والمستقلين لاستخراج النصوص ومبالغ الفواتير والتواريخ من الصور دون رفعها لأي خادم.",
+      "ru": "Подходит для бухгалтеров, фрилансеров и всех, кому нужно извлекать текст и суммы с чеков локально без загрузки фото."
+    },
+    "features": {
+      "en": [
+        "Runs Tesseract.js WebAssembly OCR lazily in a browser Web Worker with live progress bar",
+        "Supports English, Hebrew, combined English+Hebrew, Spanish, French, Arabic, and Russian",
+        "Automatically parses monetary amounts, largest receipt total, dates, and emails from OCR text",
+        "Exports raw text and structured JSON receipt fields together inside a local ZIP archive"
+      ],
+      "he": [
+        "מריץ OCR מבוסס WebAssembly בתוך Web Worker בטעינה עצלה עם מד התקדמות חי",
+        "תומך בעברית, אנגלית, עברית+אנגלית משולב, ספרדית, צרפתית, ערבית ורוסית",
+        "מאתר אוטומטית סכומים כספיים, הסכום המרבי, תאריכים וכתובות דוא״ל מתוך הטקסט",
+        "מייצא את הטקסט המלא ונתוני הקבלה בקובץ ZIP מקומי בלחיצה אחת"
+      ],
+      "es": [
+        "Ejecuta OCR WebAssembly en un Web Worker bajo demanda con barra de progreso en vivo",
+        "Admite inglés, hebreo, inglés+hebreo, español, francés, árabe y ruso",
+        "Detecta automáticamente importes, total mayor, fechas y correos desde el texto leído",
+        "Descarga texto y campos estructurados en un único archivo ZIP local"
+      ],
+      "fr": [
+        "Exécute l’OCR WebAssembly dans un Web Worker à la demande avec progression en direct",
+        "Gère anglais, hébreu, anglais+hébreu, espagnol, français, arabe et russe",
+        "Extrait automatiquement montants, total principal, dates et e-mails du texte reconnu",
+        "Exporte le texte brut et le JSON structuré dans une archive ZIP locale"
+      ],
+      "ar": [
+        "يشغل محرك OCR عبر WebAssembly في Web Worker عند الطلب مع شريط تقدم مباشر",
+        "يدعم الإنجليزية والعبرية والجمع بينهما والإسبانية والفرنسية والعربية والروسية",
+        "يستخرج تلقائياً المبالغ المالية وأعلى مبلغ والتواريخ والبريد الإلكتروني",
+        "يصدّر النص الخام والبيانات المستخرجة بصيغة JSON داخل ملف ZIP محلي"
+      ],
+      "ru": [
+        "Запускает WebAssembly OCR в Web Worker по запросу с живым индикатором прогресса",
+        "Поддерживает английский, иврит, английский+иврит, испанский, французский, арабский и русский",
+        "Автоматически находит суммы, максимальный итог, даты и email в распознанном тексте",
+        "Выгружает текст и структурированный JSON в локальный ZIP-архив"
+      ]
+    }
   }
 }
