@@ -65,6 +65,16 @@
   - **אזעקות שווא / כבר תוקנו לפני כן:** `canonical /en` מול הפניה (תקין מקומית: `/` הוא הקנוני ו־`/en/*` מפנה), ייצוא `xlsx` (מומש ללא חולשות דרך `xlsxCore.ts` על `JSZip`), כפילות GTM/`gtag.js` ו־`og:image` (הוסרה קודם), ו־`dist/` כבר מופיע ב־`.gitignore`.
 - **אבטחת אקסל (`2026-12-30`):** `src/lib/export/xlsxCore.ts` כולל הגנת CWE-1236 (Formula Injection), חסימת `__proto__`/`constructor`/`prototype`, חסימת `.xls` בינארי ישן, ומגבלת פתיחה של 50 MB נגד Zip Bomb.
 - **תקינות CI/Actions (`2026-12-30`):** כל 4 ה־workflows (`deploy.yml`, `qa.yml`, `seo-post-deploy.yml`, `main-maintenance.yml`) תקינים על Node 22, `npm ci --dry-run` עובר, ו־`update-exchange-rates.js` משתמש ב־`[skip ci]`.
+- **בדיקת הפניות ו־GSC חיה (`2026-12-31`):**
+  - **תוקן מקומית:** הוסף מערך `redirects` מלא (`301`) ל־`vercel.json` ול־`firebase.json` (כולל `/en`, `/en/all`, `/en/*`, `/all`, `.html`, `/pension`, `/capital-gains`, וכתובות הבלוג הישנות) כדי שלא יחזירו 404 או Soft 404; והושלמו הנתיבים החסרים (`/pension`, `/capital-gains`, `/about/`, `/contact/` וכו') ב־`legacyRedirectMap` ב־`scripts/prerender.js` עבור GitHub Pages.
+  - **כבר תקין מקומית (הפער נובע מגרסה ישנה באוויר):** `index.html` ו־`dist/index.html` כבר מגדירים `canonical: https://globalcalcpro.com/`, `BreadcrumbList` של Home מצביע ל־`https://globalcalcpro.com/` (לא `/en/all`), אין `SearchAction`, ואין `global-preloader` ריק.
+  - **נדרש ב־GSC (ידני):** לבדוק `פעולות ידניות` ו־`הסרות` (Removals), לצפות בצילום מסך של `הצגת הדף שנסרק`, לבדוק `sc-domain:globalcalcpro.com`, ולדחוף את הקומיט הנוכחי כדי להחליף את הגרסה הישנה שעדיין רצה באוויר.
+- **תיקוני HTML מרונדר ומיקוד נושאי (`2026-12-31`):**
+  - בוטלה כפילות שם המותג ב־`<title>` (`SEO.tsx`, `prerender.js`, `Footer.tsx`, `en.json` — הכל מאוחד ל־`GlobalCalc Pro`).
+  - מטבע ברירת המחדל בעמוד הבית הותאם לשפה (`$` ו־`$350,000` באנגלית, `€` ו־`€300,000` בספרדית/צרפתית, `₪` ו־`₪1,200,000` בעברית).
+  - הוסרו 5 הקישורים החיצוניים הלא קשורים של PCB/SPICE (`Tracespace`, `KiCanvas`, `Qucs-S`, `Repath Sim`, `PCB ReTrace`) מ־`Footer.tsx`.
+  - שורת `Popular:` ב־Hero ו־`meta description` / `keywords` הוחזרו לליבת המוצר (`Mortgage`, `Compound Interest`, `Net Salary`, `VAT`, `BMI`, `Unit Converter`).
+  - תוקנה כפילות `id="header-search-input"` ב־`SearchBar.tsx` באמצעות `useId()`.
 
 ---
 

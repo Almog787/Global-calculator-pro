@@ -316,7 +316,7 @@ function resolveGuideAndBenchmark(unlocalizedPath, calc) {
 // Route metadata resolver
 function getRouteMetadata(route, lang) {
   const t = locales[lang]?.ui || locales.en.ui;
-  const siteName = "Global Calc Pro";
+  const siteName = "GlobalCalc Pro";
   const unlocalizedPath =
     lang === DEFAULT_LANG
       ? route === "/en"
@@ -630,7 +630,7 @@ function createSchemaJsonLd(
   dateModified = null,
 ) {
   const isApp = schemaType === "WebApplication" || schemaType === "SoftwareApplication";
-  const siteName = "Global Calc Pro";
+  const siteName = "GlobalCalc Pro";
   const baseUrl = "https://globalcalcpro.com";
   const cleanTitle = title.replace(/ \| Global ?Calc ?Pro/gi, "").replace(/ – GlobalCalc ?Pro.*/g, "").trim();
 
@@ -1426,7 +1426,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
 // Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
 const rootTitle = "GlobalCalc Pro – Free Financial, Mortgage & Math Suite";
 const rootDesc =
-  "Multi-lingual financial, mortgage, QR poster, tire size, air fryer, health, and math calculators running 100% locally in your browser with Decimal.js precision and offline PWA.";
+  "Free online mortgage, compound interest, salary, VAT, BMI, and unit converter calculators with high-precision Decimal.js math — 100% private in your browser across 6 languages.";
 const rootJsonLd = createSchemaJsonLd(
   rootTitle,
   rootDesc,
@@ -1435,7 +1435,7 @@ const rootJsonLd = createSchemaJsonLd(
   "CollectionPage",
   "/all",
   null,
-  ["GlobalCalc Pro", "calculators", "qr poster studio", "tire size comparator", "air fryer converter", "mortgage calculator", "math"],
+  ["mortgage calculator", "compound interest", "salary calculator", "vat calculator", "bmi calculator", "unit converter", "financial calculators"],
   [],
   [],
   resolveDateModified("/all", null),
@@ -1444,7 +1444,7 @@ const rootJsonLd = createSchemaJsonLd(
 const rootShellMeta = {
   title: rootTitle,
   description: rootDesc,
-  keywords: ["QR Poster Studio", "Tire Size Comparator", "Air Fryer Converter", "AC BTU Estimator", "Print Label Layout", "Mortgage Calculator", "Decimal.js"],
+  keywords: ["Mortgage Calculator", "Compound Interest", "Salary Calculator", "VAT Calculator", "BMI Calculator", "Unit Converter", "Decimal.js"],
   schemaType: "CollectionPage",
   category: null,
   calc: null,
@@ -1519,6 +1519,13 @@ const legacyRedirectMap = {
   "/tip": "/tip-calculator",
   "/salary": "/salary-calculator",
   "/age": "/age-calculator",
+  "/pension": "/calculators/retirement-planner",
+  "/pension/": "/calculators/retirement-planner",
+  "/pension-calculator": "/calculators/retirement-planner",
+  "/retirement-planner": "/calculators/retirement-planner",
+  "/capital-gains": "/calculators/capital-gains-tax",
+  "/capital-gains/": "/calculators/capital-gains-tax",
+  "/capital-gains-tax": "/calculators/capital-gains-tax",
   "/privacy": "/privacy-policy",
   "/privacy/": "/privacy-policy",
   "/privacy.html": "/privacy-policy",
@@ -1526,7 +1533,9 @@ const legacyRedirectMap = {
   "/terms/": "/terms-of-service",
   "/terms.html": "/terms-of-service",
   "/about-us": "/about",
+  "/about/": "/about",
   "/contact-us": "/contact",
+  "/contact/": "/contact",
   "/suggest-feature": "/suggest",
   "/2026/04/12/tech-as-your-personal-time-machine": "/calculators/download-time",
   "/2026/04/18/iran-negotiations-global-economy-impact": "/calculators/inflation",

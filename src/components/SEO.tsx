@@ -61,7 +61,7 @@ const SEO: React.FC<SEOProps> = ({
   howTo,
 }) => {
   const location = useLocation();
-  const siteName = 'Global Calc Pro';
+  const siteName = 'GlobalCalc Pro';
   const baseUrl = 'https://globalcalcpro.com';
   const notifyChildSeo = useContext(SeoOverrideContext);
 
@@ -168,7 +168,7 @@ const SEO: React.FC<SEOProps> = ({
 
   const hasExplicitBrand =
     /\|\s*Global\s*Calc\s*Pro\s*$/i.test(effectiveRawTitle) ||
-    /^Global\s+Calculator\s+Pro\b/i.test(effectiveRawTitle.trim());
+    /^Global\s*(?:Calc|Calculator)\s+Pro\b/i.test(effectiveRawTitle.trim());
   const normalizedTitleBase = effectiveRawTitle.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
   const defaultTitle = hasExplicitBrand ? effectiveRawTitle.trim() : `${normalizedTitleBase} | ${siteName}`;
 
@@ -195,9 +195,8 @@ const SEO: React.FC<SEOProps> = ({
     new Set([
       ...keywords,
       ...(matchedCalc?.tags || []),
-      ...(cleanPageTitle ? [cleanPageTitle] : []),
     ])
-  ).filter(Boolean);
+  ).filter((kw) => kw && kw.length <= 60).slice(0, 12);
 
   // Organization Schema
   const organizationSchema = {

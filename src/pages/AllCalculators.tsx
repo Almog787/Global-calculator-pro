@@ -50,10 +50,22 @@ export default function AllCalculators() {
   });
   const [activeFamilyFilter, setActiveFamilyFilter] = useState<AlgorithmicFamilyId | "all">("all");
 
-  // Interactive Mortgage Mini-Card State in Bento Grid (local state avoids polluting canonical URLs)
-  const [mortgageAmount, setMortgageAmount] = useState<number>(1200000);
+  // Interactive Mortgage Mini-Card State in Bento Grid (localized defaults; local state avoids polluting canonical URLs)
+  const currencyConfig =
+    lang === 'he'
+      ? { symbol: '₪', defaultLoan: 1200000 }
+      : lang === 'es' || lang === 'fr'
+        ? { symbol: '€', defaultLoan: 300000 }
+        : { symbol: '$', defaultLoan: 350000 };
+  const [mortgageAmount, setMortgageAmount] = useState<number>(currencyConfig.defaultLoan);
   const [mortgageRate, setMortgageRate] = useState<number>(4.5);
   const mortgageYears = 25;
+
+  useEffect(() => {
+    setMortgageAmount(
+      lang === 'he' ? 1200000 : lang === 'es' || lang === 'fr' ? 300000 : 350000
+    );
+  }, [lang]);
 
   // Interactive 3D Glassmorphism Parallax Motion Values (Proposal 1)
   const mouseX = useMotionValue(0);
@@ -377,8 +389,8 @@ export default function AllCalculators() {
     ? localizePath(`/category/${activeCategory}`, lang)
     : localizePath('/all', lang);
   const seoKeywords = activeHub
-    ? Array.from(new Set([seoTitle, ...filtered.map((c) => getCalculatorTitle(c, t, lang))].filter(Boolean))).slice(0, 15)
-    : ['calculators', 'qr poster generator', 'tire size comparison', 'air fryer converter', 'ac btu calculator', 'finance', 'math'];
+    ? Array.from(new Set([seoTitle, ...filtered.map((c) => getCalculatorTitle(c, t, lang))].filter(Boolean))).slice(0, 12)
+    : ['mortgage calculator', 'compound interest', 'salary calculator', 'vat calculator', 'bmi calculator', 'unit converter', 'financial calculators'];
 
   const hubUiLabels: Record<string, { workflow: string; insight: string; toolsCount: string }> = {
     en: { workflow: 'Recommended Calculation Workflow:', insight: 'Expert Insight:', toolsCount: 'Tools in this category' },
@@ -516,34 +528,30 @@ export default function AllCalculators() {
                 <span className="font-bold text-secondary text-xs me-1">{isRtl ? 'חיפושים נפוצים:' : 'Popular:'}</span>
                 {[
                   {
-                    label: isRtl ? 'סטודיו שלטי QR' : 'QR Poster Studio',
-                    path: localizePath('/calculators/qr-poster-studio', lang),
-                    featured: true,
-                  },
-                  {
-                    label: isRtl ? 'השוואת צמיגים' : 'Tire Size Comparator',
-                    path: localizePath('/calculators/tire-size-comparator', lang),
-                    featured: true,
-                  },
-                  {
-                    label: isRtl ? 'המרת אייר פרייר' : 'Air Fryer Converter',
-                    path: localizePath('/calculators/air-fryer-converter', lang),
-                  },
-                  {
-                    label: isRtl ? 'מזגן לפי חדר BTU' : 'AC BTU Estimator',
-                    path: localizePath('/calculators/ac-btu-estimator', lang),
-                  },
-                  {
-                    label: isRtl ? 'מדבקות A4 להדפסה' : 'Print Label Layout',
-                    path: localizePath('/calculators/print-label-layout', lang),
-                  },
-                  {
                     label: isRtl ? 'משכנתא' : 'Mortgage',
                     path: localizePath('/mortgage-calculator', lang),
+                    featured: true,
+                  },
+                  {
+                    label: isRtl ? 'ריבית דריבית' : 'Compound Interest',
+                    path: localizePath('/compound-interest', lang),
+                    featured: true,
                   },
                   {
                     label: isRtl ? 'שכר נטו' : 'Net Salary',
                     path: localizePath('/salary-calculator', lang),
+                  },
+                  {
+                    label: isRtl ? 'מע״מ' : 'VAT Calculator',
+                    path: localizePath('/calculators/vat', lang),
+                  },
+                  {
+                    label: isRtl ? 'BMI ומשקל' : 'BMI Calculator',
+                    path: localizePath('/bmi-calculator', lang),
+                  },
+                  {
+                    label: isRtl ? 'המרת יחידות' : 'Unit Converter',
+                    path: localizePath('/unit-converter', lang),
                   },
                 ].map((chip) => (
                   <Link
@@ -608,7 +616,7 @@ export default function AllCalculators() {
                 className="absolute -bottom-4 ltr:-left-4 rtl:-right-4 z-30 flex items-center gap-3 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-white dark:border-neutral-700 p-3 px-4 rounded-xl shadow-2xl pointer-events-none"
               >
                 <div className="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400 font-bold text-lg shadow-inner">
-                  ₪
+                  {currencyConfig.symbol}
                 </div>
                 <div>
                   <div className="text-[10px] text-text-muted font-bold uppercase tracking-wider">{isRtl ? 'חישובים שבוצעו' : 'Total Calculated'}</div>
@@ -1324,7 +1332,7 @@ export default function AllCalculators() {
                       {currText.loanAmountLabel}
                     </label>
                     <div className="input-focus-ring flex items-center border border-border-subtle rounded-lg bg-surface py-2 px-3">
-                      <span className="text-text-muted font-bold ml-1.5 ltr:mr-1.5 ltr:ml-0">₪</span>
+                      <span className="text-text-muted font-bold ml-1.5 ltr:mr-1.5 ltr:ml-0">{currencyConfig.symbol}</span>
                       <input
                         id="quick-mortgage-amount"
                         aria-label={currText.loanAmountLabel}
@@ -1365,7 +1373,7 @@ export default function AllCalculators() {
                       {currText.monthlyEstLabel}
                     </span>
                     <div className="font-display-xl text-3xl sm:text-display-xl text-secondary-fixed font-extrabold tracking-tight">
-                      <CountUp to={estimatedMonthly} prefix="₪" duration={0.6} />
+                      <CountUp to={estimatedMonthly} prefix={currencyConfig.symbol} duration={0.6} />
                     </div>
                   </div>
                 </div>

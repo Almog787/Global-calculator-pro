@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import { searchCalculators, getCalculatorTitle, getCalculatorDescription, CalculatorMeta } from "../data/calculators";
 import { useI18n } from "../contexts/i18n";
@@ -18,6 +18,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const ref = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const inputId = useId();
   const navigate = useNavigate();
   const { t, lang } = useI18n();
 
@@ -273,7 +274,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
         </span>
         <input
           ref={inputRef}
-          id="header-search-input"
+          id={inputId}
           aria-label={defaultPlaceholder}
           type="search"
           autoComplete="off"

@@ -1,7 +1,7 @@
 {
   "ui": {
     "dir": "ltr",
-    "title": "GlobalCalc",
+    "title": "GlobalCalc Pro",
     "calculate": "Calculate",
     "result": "Result",
     "allTools": "All Tools",
@@ -119,7 +119,7 @@
     "pwaPromoStep1": "Tap the share menu or browser menu (⋮)",
     "pwaPromoStep2": "Select \"Add to Home Screen\" or \"Install App\"",
     "libraryTitle": "Calculator Library",
-    "librarySubtitle": "Find the perfect tool for your calculations with instant, privacy-focused client-side computing."
+    "librarySubtitle": "Free online mortgage, compound interest, salary, VAT, BMI, and unit converter calculators with high-precision Decimal.js math — 100% private in your browser."
   },
   "guides": {
     "car-tco-calculator": {
