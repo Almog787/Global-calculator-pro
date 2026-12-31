@@ -116,7 +116,7 @@
 
 1. **Git Push & Deploy:** לדחוף את הקומיט ל־GitHub Pages כדי שהדומיין החי `globalcalcpro.com` יריץ את שלב 1, שלב 2 ו־`sitemap.xml` הממוקד (71 כתובות).
 2. **Cloudflare Cache & אימות 301 חי:** לבצע `Purge Everything` ולאמת ב־`httpstatus.io` שהפניות הקצה מחזירות `301` נקי על `/en/*`, `/fr/index.html`, `/he/` וסלאש סופי.
-3. **ניתוק `globalcalcpro.blogspot.com` והסרת דף לא קשור ב־GSC:** לבקש הסרה זמנית ב־GSC של `/2026/04/08/hormuz-strait-iran-global-economy/` ולהפריד מיתוג/קישורים מהבלוגספוט הישן.
+3. **הסרת נתיב לא קשור ב־GSC (במידה ומופיע תחת `globalcalcpro.com`):** לבקש הסרה זמנית רק עבור כתובות לא רצויות תחת `globalcalcpro.com` עצמו (כגון `/2026/04/08/hormuz-strait-iran-global-economy/`). הערה: **`globalcalcpro.blogspot.com` אינו חלק מהנכס ואינו בבעלות המשתמש — זהו אתר אחר עצמאי** ואין לבצע לגביו שום פעולה.
 4. **Google Search Console (`sc-domain:globalcalcpro.com`):**
    - לבדוק `פעולות ידניות` ו־`הסרות`, להגיש מחדש את `https://globalcalcpro.com/sitemap.xml` (71 כתובות Tier 1), ולוודא `Success` ללא שגיאות.
    - לבקש אינדוקס ממוקד ל־10 עמודי דגל בלבד (אחד ביום/בסבבים קטנים): `/`, `/he/all`, `/he/mortgage-calculator`, `/he/salary-calculator`, `/he/calculators/purchase-appreciation-tax`, `/he/calculators/severance-pay`, `/he/calculators/stock-options-rsu`, `/calculators/vat`, `/calculators/investment-metrics`, `/calculators/color-contrast`.
