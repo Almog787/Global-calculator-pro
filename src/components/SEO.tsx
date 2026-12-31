@@ -106,12 +106,8 @@ const SEO: React.FC<SEOProps> = ({
   // Determine current pathname safely (unprefixed English default)
   const currentPath = location ? location.pathname : '/';
   const searchStr = location?.search || '';
-  const hasSearchParams =
-    searchStr.includes('search=') ||
-    searchStr.includes('q=') ||
-    searchStr.includes('embed=true') ||
-    searchStr.includes('z=');
-  const isNoIndex = noindex || hasSearchParams;
+  const hasQueryParams = Boolean(searchStr && searchStr !== '?');
+  const isNoIndex = noindex || hasQueryParams;
 
   // Extract language (unprefixed defaults to 'en')
   const validLangs = ['en', 'he', 'es', 'fr', 'ar', 'ru'];
@@ -237,7 +233,6 @@ const SEO: React.FC<SEOProps> = ({
     description: effectiveDescription,
     inLanguage: currentLang,
     dateModified: resolvedDateModified,
-    ...(effectiveKeywords.length > 0 ? { keywords: effectiveKeywords.join(', ') } : {}),
     isPartOf: {
       '@id': `${baseUrl}/#website`
     },
@@ -497,7 +492,6 @@ const SEO: React.FC<SEOProps> = ({
       <title data-rh="true">{defaultTitle}</title>
       <meta data-rh="true" name="title" content={defaultTitle} />
       <meta data-rh="true" name="description" content={effectiveDescription} />
-      {effectiveKeywords.length > 0 && <meta data-rh="true" name="keywords" content={effectiveKeywords.join(', ')} />}
 
       {/* Canonical Link */}
       <link data-rh="true" rel="canonical" href={finalCanonicalUrl} />

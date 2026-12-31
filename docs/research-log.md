@@ -75,6 +75,11 @@
   - הוסרו 5 הקישורים החיצוניים הלא קשורים של PCB/SPICE (`Tracespace`, `KiCanvas`, `Qucs-S`, `Repath Sim`, `PCB ReTrace`) מ־`Footer.tsx`.
   - שורת `Popular:` ב־Hero ו־`meta description` / `keywords` הוחזרו לליבת המוצר (`Mortgage`, `Compound Interest`, `Net Salary`, `VAT`, `BMI`, `Unit Converter`).
   - תוקנה כפילות `id="header-search-input"` ב־`SearchBar.tsx` באמצעות `useId()`.
+- **שכבת SEO סטטית מלאה ל־GitHub Pages (`2026-12-31`):**
+  - `scripts/prerender.js`: כל כתובת `/en/*`, `/en`, `/en/all`, `/all` ו־`/{lang}/index.html` פולטת כעת גם קובץ `.html` וגם תואם `/index.html` עם `noindex, follow`, `<link rel="canonical">` מדויק ו־`meta http-equiv="refresh"` מוחלט. דפי `/suggest` (בכל 6 השפות + `/index.html`) ו־`404.html` מוגדרים `noindex, nofollow` כבר ב־HTML הסטטי.
+  - `SEO.tsx`: הוחל `noindex, follow` דינמי בכל פרמטר שאילתה (`?calc=`, `?category=`, `?mode=`, `?wa=`, `?embed=`, `?z=` וכו') תוך שמירה על `canonical` נקי; הוסר תג `meta name="keywords"` ו־`WebPage.keywords`.
+  - `src/config/seoFocus.json` + `scripts/generate-sitemap.js`: הוגדר מצב `SITEMAP_MODE=focused` (ברירת מחדל להתאוששות) שממקד את `sitemap.xml` בעמודי הליבה (Tier 1 באנגלית ובעברית, ללא 300+ `/guides/*` וללא `/suggest`), עם אפשרות הרחבה מלאה דרך `SITEMAP_MODE=full`.
+  - `scripts/verify-dist-seo.js`: הורחב לשער אוטומטי קשיח שבודק כפילות `id`, כפילות שם מותג ב־`<title>`, תיאורים גנריים, היעדר `/en/` ו־`/index.html`, היעדר קישורי PCB/SPICE, היעדר `₪` בעמוד הבית באנגלית, וכל קובצי ה־`noindex`/הפניה הסטטיים ב־`dist/`.
 
 ---
 

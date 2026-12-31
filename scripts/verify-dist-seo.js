@@ -3,6 +3,7 @@ import path from "path";
 
 const distDir = path.resolve("dist");
 const sitemapPath = path.resolve("public/sitemap.xml");
+const seoFocusPath = path.resolve("src/config/seoFocus.json");
 
 if (!fs.existsSync(distDir) || !fs.existsSync(sitemapPath)) {
   console.error("Error: dist/ or public/sitemap.xml not found. Run npm run build first.");
@@ -11,6 +12,10 @@ if (!fs.existsSync(distDir) || !fs.existsSync(sitemapPath)) {
 
 const sitemap = fs.readFileSync(sitemapPath, "utf8");
 const locMatches = [...sitemap.matchAll(/<loc>(https:\/\/globalcalcpro\.com([^<]*))<\/loc>/g)];
+const seoFocus = fs.existsSync(seoFocusPath)
+  ? JSON.parse(fs.readFileSync(seoFocusPath, "utf8"))
+  : {};
+const sitemapMode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || "focused").toLowerCase();
 
 const errors = [];
 const resolvedPaths = new Set();
@@ -31,12 +36,10 @@ function distPathExists(href) {
   return exists;
 }
 
-const seenTitles = new Map();
-const seenDescs = new Map();
-const seenFeatureLists = new Map();
-const expectedHreflangs = ["en", "he", "es", "fr", "ar", "ru", "x-default"];
-const sitemapLocSet = new Set(locMatches.map((m) => m[1]));
-const pageHreflangMap = new Map();
+function urlToDistFile(fullUrl) {
+  const relPath = fullUrl.replace("https://globalcalcpro.com", "").replace(/^\//, "");
+  return relPath === "" ? path.join(distDir, "index.html") : path.join(distDir, `${relPath}.html`);
+}
 
 function extractVisibleTextLength(html) {
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -50,6 +53,48 @@ function extractVisibleTextLength(html) {
     .replace(/\s+/g, " ")
     .trim();
   return stripped.length;
+}
+
+function findDuplicateIds(html) {
+  const seen = new Set();
+  const dups = [];
+  for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+    const id = m[1];
+    if (seen.has(id)) dups.push(id);
+    seen.add(id);
+  }
+  return dups;
+}
+
+function walkHtmlFiles(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtmlFiles(full, acc);
+    else if (entry.name.endsWith(".html")) acc.push(full);
+  }
+  return acc;
+}
+
+const seenTitles = new Map();
+const seenDescs = new Map();
+const seenFeatureLists = new Map();
+const expectedHreflangs = ["en", "he", "es", "fr", "ar", "ru", "x-default"];
+const sitemapLocSet = new Set(locMatches.map((m) => m[1]));
+const pageHreflangMap = new Map();
+
+// Guard against invalid URLs inside sitemap.xml itself
+for (const m of locMatches) {
+  const fullUrl = m[1];
+  const rel = m[2];
+  if (rel === "/en" || rel === "/en/" || rel.startsWith("/en/")) {
+    errors.push(`Sitemap contains /en/ URL: ${fullUrl}`);
+  }
+  if (rel.includes("/index.html") || rel.includes("?")) {
+    errors.push(`Sitemap contains index.html or query param: ${fullUrl}`);
+  }
+  if (rel !== "/" && rel.endsWith("/")) {
+    errors.push(`Sitemap contains trailing-slash URL: ${fullUrl}`);
+  }
 }
 
 for (const m of locMatches) {
@@ -79,13 +124,30 @@ for (const m of locMatches) {
     errors.push(`HTML lang/dir mismatch on ${relPath}: got lang="${htmlTagMatch?.[1]}" dir="${htmlTagMatch?.[2]}", expected lang="${lang}" dir="${expectedDir}"`);
   }
 
-  // 2. Check exactly 1 canonical matching fullUrl and zero query params in canonical / og:url
+  // 2. Duplicate DOM ids
+  const dupIds = findDuplicateIds(html);
+  if (dupIds.length > 0) {
+    errors.push(`Duplicate HTML id attribute(s) on ${relPath || "/"}: ${[...new Set(dupIds)].join(", ")}`);
+  }
+
+  // 3. No PCB & SPICE links / off-topic footer clutter
+  if (/PCB &amp; SPICE|PCB & SPICE|tracespace\.io|kicanvas\.org|qucs-s-web|repath-sim|pcb-retrace/i.test(html)) {
+    errors.push(`Off-topic PCB/SPICE reference found on ${relPath || "/"}`);
+  }
+
+  // 4. English homepage must never leak ILS shekel symbol
+  if (isRootHome && html.includes("₪")) {
+    errors.push(`English homepage dist/index.html contains Israeli Shekel symbol (₪)`);
+  }
+
+  // 5. Check exactly 1 canonical matching fullUrl and zero query params / /en/ / /index.html
   const canonicalMatches = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]*)"/gi)];
   if (canonicalMatches.length !== 1 || canonicalMatches[0][1] !== fullUrl) {
     errors.push(`Canonical issue on ${relPath}: count=${canonicalMatches.length}, href="${canonicalMatches[0]?.[1]}", expected="${fullUrl}"`);
   }
-  if (canonicalMatches[0]?.[1]?.includes("?")) {
-    errors.push(`Canonical URL contains query params on ${relPath}: "${canonicalMatches[0][1]}"`);
+  const canonicalVal = canonicalMatches[0]?.[1] || "";
+  if (canonicalVal.includes("?") || canonicalVal.includes("/en/") || canonicalVal.includes("/index.html")) {
+    errors.push(`Invalid canonical URL on ${relPath}: "${canonicalVal}"`);
   }
   const ogUrlMatch = html.match(/<meta\s+property="og:url"\s+content="([^"]*)"/i);
   if (ogUrlMatch?.[1]?.includes("?")) {
@@ -98,14 +160,20 @@ for (const m of locMatches) {
     errors.push(`Sitemap URL ${relPath} contains redirect directive (meta refresh or location.replace)!`);
   }
 
-  // 3. Check all 7 hreflang tags (en, he, es, fr, ar, ru, x-default) with no duplicates & record for symmetry check
+  // 6. Check all 7 hreflang tags (en, he, es, fr, ar, ru, x-default) with no duplicates & valid prerendered targets
   const hreflangMatches = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)];
   const foundLangs = hreflangMatches.map((x) => x[1]);
   const alternateUrls = new Map();
   for (const x of hreflangMatches) {
-    alternateUrls.set(x[1], x[2]);
-    if (!sitemapLocSet.has(x[2])) {
-      errors.push(`Hreflang "${x[1]}" on ${relPath} targets non-sitemap URL: "${x[2]}"`);
+    const targetUrl = x[2];
+    alternateUrls.set(x[1], targetUrl);
+    if (targetUrl.includes("/en/") || targetUrl.includes("/index.html")) {
+      errors.push(`Hreflang "${x[1]}" on ${relPath} contains /en/ or /index.html: "${targetUrl}"`);
+    }
+    if (sitemapMode === "full" && !sitemapLocSet.has(targetUrl)) {
+      errors.push(`Hreflang "${x[1]}" on ${relPath} targets non-sitemap URL: "${targetUrl}"`);
+    } else if (!fs.existsSync(urlToDistFile(targetUrl))) {
+      errors.push(`Hreflang "${x[1]}" on ${relPath} targets missing prerendered HTML: "${targetUrl}"`);
     }
   }
   pageHreflangMap.set(fullUrl, alternateUrls);
@@ -121,7 +189,7 @@ for (const m of locMatches) {
     errors.push(`Inconsistent x-default on ${relPath}: got "${xDefaultMatch?.[2]}", expected "https://globalcalcpro.com/"`);
   }
 
-  // 4. Check unique non-empty title & meta description >= 50 chars
+  // 7. Check unique non-empty title (no double brand!) & non-generic meta description >= 50 chars
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const titleText = titleMatch ? titleMatch[1].trim() : "";
   if (!titleText || titleText.length < 10) {
@@ -131,6 +199,10 @@ for (const m of locMatches) {
   } else {
     seenTitles.set(titleText, relPath);
   }
+  const brandCount = (titleText.match(/Global\s*Calc\s*Pro/gi) || []).length;
+  if (brandCount > 1) {
+    errors.push(`Duplicate brand name in <title> (${brandCount}x) on ${relPath || "/"}: "${titleText}"`);
+  }
 
   const descMatches = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"/gi)];
   if (descMatches.length !== 1) {
@@ -139,6 +211,8 @@ for (const m of locMatches) {
     const descText = descMatches[0][1].trim();
     if (descText.length < 50) {
       errors.push(`Meta description too short (${descText.length} chars) on ${relPath}: "${descText}"`);
+    } else if (/Free online .+ for precise calculations/i.test(descText)) {
+      errors.push(`Generic placeholder meta description on ${relPath}: "${descText}"`);
     } else if (seenDescs.has(descText)) {
       errors.push(`Duplicate meta description on ${relPath} (also on ${seenDescs.get(descText)})`);
     } else {
@@ -146,12 +220,12 @@ for (const m of locMatches) {
     }
   }
 
-  // 5. Ensure indexable sitemap pages are NOT noindex / noarchive / nocache / nosnippet
+  // 8. Ensure indexable sitemap pages are NOT noindex / noarchive / nocache / nosnippet
   if (/content="[^"]*(noindex|noarchive|nocache|nosnippet)/i.test(html)) {
     errors.push(`Sitemap URL ${relPath} contains restrictive directive (noindex/noarchive/nocache/nosnippet)!`);
   }
 
-  // 6. Check visible <h1>, prerendered body text (>= 200 chars), and crawlable <a href> before JS
+  // 9. Check visible <h1>, prerendered body text (>= 200 chars), and crawlable <a href> before JS
   if (!/<h1\b[^>]*>[\s\S]+?<\/h1>/i.test(html)) {
     errors.push(`Missing visible <h1> in prerendered HTML: ${relPath}`);
   }
@@ -164,14 +238,15 @@ for (const m of locMatches) {
     errors.push(`Missing crawlable <a href> links in prerendered HTML: ${relPath}`);
   }
 
-  // 7. Check JSON-LD schemas
+  // 10. Check JSON-LD schemas
   const ldMatches = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   if (ldMatches.length !== 1) {
     errors.push(`Expected 1 JSON-LD script on ${relPath}, found ${ldMatches.length}`);
   } else {
     try {
       const json = JSON.parse(ldMatches[0][1]);
-      const types = (json["@graph"] || []).map((x) => x["@type"]);
+      const graph = json["@graph"] || [];
+      const types = graph.map((x) => x["@type"]);
       const isGuide = unlocalizedRelPath.startsWith("guides/");
       const isCalc =
         !isRootHome &&
@@ -190,7 +265,13 @@ for (const m of locMatches) {
       if ((unlocalizedRelPath === "privacy-policy" || unlocalizedRelPath === "terms-of-service") && types.includes("WebApplication")) {
         errors.push(`Legal page should not emit WebApplication schema: ${relPath}`);
       }
-      const webApp = (json["@graph"] || []).find((x) => x["@type"] === "WebApplication");
+      const breadcrumbNode = graph.find((x) => x["@type"] === "BreadcrumbList");
+      for (const item of breadcrumbNode?.itemListElement || []) {
+        if (typeof item.item === "string" && (item.item.includes("/en/") || item.item.includes("/index.html"))) {
+          errors.push(`BreadcrumbList item contains /en/ or /index.html on ${relPath || "/"}: "${item.item}"`);
+        }
+      }
+      const webApp = graph.find((x) => x["@type"] === "WebApplication");
       if (webApp) {
         if (!webApp.license || !webApp.license.endsWith("/terms-of-service")) {
           errors.push(`WebApplication missing valid license URL on ${relPath}`);
@@ -249,7 +330,7 @@ for (const m of locMatches) {
     }
   }
 
-  // 8. Check internal links (existence + never link to redirecting legacy paths)
+  // 11. Check internal links (existence + never link to redirecting legacy paths / /index.html)
   for (const linkMatch of html.matchAll(/<a\s+[^>]*href="([^"]*)"/gi)) {
     const href = linkMatch[1];
     if (href.startsWith("/") && !href.startsWith("//") && !distPathExists(href)) {
@@ -260,21 +341,23 @@ for (const m of locMatches) {
       href === "/en" ||
       href === "/en/" ||
       href.startsWith("/en/") ||
+      href.includes("/index.html") ||
       /^\/(he|es|fr|ar|ru)\/?$/.test(href)
     ) {
-      errors.push(`Internal link points to redirecting URL "${href}" inside ${relPath}.html`);
+      errors.push(`Internal link points to redirecting or /index.html URL "${href}" inside ${relPath}.html`);
     }
   }
 }
 
-// Check noindex pages (/404.html, /suggest.html, /{lang}/suggest.html, and legacy hub redirects)
+// Check static noindex, nofollow pages (/404.html, /suggest.html, /suggest/index.html, /{lang}/suggest*)
+let noindexStubCount = 0;
 const h404Path = path.join(distDir, "404.html");
 if (!fs.existsSync(h404Path)) {
   errors.push("Missing dist/404.html");
 } else {
   const h404 = fs.readFileSync(h404Path, "utf8");
-  if (!h404.includes("noindex") || h404.includes('content="index,')) {
-    errors.push("dist/404.html must be strictly noindex and not index,follow");
+  if (!/content="noindex,\s*nofollow"/i.test(h404) || h404.includes('content="index,')) {
+    errors.push("dist/404.html must be strictly noindex, nofollow");
   }
   if (h404.includes('rel="canonical"')) {
     errors.push("dist/404.html must not contain a canonical link");
@@ -282,51 +365,57 @@ if (!fs.existsSync(h404Path)) {
   if (h404.includes('property="og:url"') || h404.includes('href="/all"')) {
     errors.push("dist/404.html must not leak homepage og:url or link to redirecting /all");
   }
+  noindexStubCount++;
 }
 
-{
-  const enSuggestPath = path.join(distDir, "suggest.html");
-  if (fs.existsSync(enSuggestPath)) {
-    const suggestHtml = fs.readFileSync(enSuggestPath, "utf8");
-    if (!suggestHtml.includes("noindex") || suggestHtml.includes('content="index,')) {
-      errors.push("dist/suggest.html must be strictly noindex and not index,follow");
+for (const suggestRel of [
+  "suggest.html",
+  "suggest/index.html",
+  ...["he", "es", "fr", "ar", "ru"].flatMap((l) => [`${l}/suggest.html`, `${l}/suggest/index.html`]),
+]) {
+  const full = path.join(distDir, suggestRel);
+  if (!fs.existsSync(full)) {
+    errors.push(`Missing static noindex stub: dist/${suggestRel}`);
+  } else {
+    const html = fs.readFileSync(full, "utf8");
+    if (!/content="noindex,\s*nofollow"/i.test(html) || html.includes('content="index,')) {
+      errors.push(`dist/${suggestRel} must be strictly noindex, nofollow`);
     }
-  }
-  for (const legacyRootRedirect of [
-    path.join(distDir, "en", "index.html"),
-    path.join(distDir, "en", "all.html"),
-    path.join(distDir, "all.html"),
-  ]) {
-    if (fs.existsSync(legacyRootRedirect)) {
-      const html = fs.readFileSync(legacyRootRedirect, "utf8");
-      if (!html.includes("noindex") || !html.includes("url=/")) {
-        errors.push(`${path.relative(distDir, legacyRootRedirect)} must be a noindex redirect to /`);
-      }
-      if (html.includes('rel="canonical"')) {
-        errors.push(`${path.relative(distDir, legacyRootRedirect)} mixes noindex with rel="canonical"`);
-      }
-    }
+    noindexStubCount++;
   }
 }
 
-for (const lang of ["he", "es", "fr", "ar", "ru"]) {
-  const suggestPath = path.join(distDir, lang, "suggest.html");
-  if (fs.existsSync(suggestPath)) {
-    const suggestHtml = fs.readFileSync(suggestPath, "utf8");
-    if (!suggestHtml.includes("noindex") || suggestHtml.includes('content="index,')) {
-      errors.push(`dist/${lang}/suggest.html must be strictly noindex and not index,follow`);
-    }
+// Check EVERY file under dist/en/** plus dist/all.html, dist/all/index.html, dist/{lang}/index.html has static noindex + meta refresh + clean canonical
+const enDir = path.join(distDir, "en");
+const enRedirectFiles = fs.existsSync(enDir) ? walkHtmlFiles(enDir) : [];
+const extraRedirectFiles = [
+  path.join(distDir, "all.html"),
+  path.join(distDir, "all", "index.html"),
+  ...["he", "es", "fr", "ar", "ru"].map((l) => path.join(distDir, l, "index.html")),
+];
+
+for (const f of [...enRedirectFiles, ...extraRedirectFiles]) {
+  const rel = path.relative(distDir, f);
+  if (!fs.existsSync(f)) {
+    errors.push(`Missing required redirect stub: dist/${rel}`);
+    continue;
   }
-  const langIndexPath = path.join(distDir, lang, "index.html");
-  if (fs.existsSync(langIndexPath)) {
-    const langIndexHtml = fs.readFileSync(langIndexPath, "utf8");
-    if (!langIndexHtml.includes("noindex") || !langIndexHtml.includes(`url=/${lang}/all`)) {
-      errors.push(`dist/${lang}/index.html must be a noindex redirect to /${lang}/all`);
-    }
-    if (langIndexHtml.includes('rel="canonical"')) {
-      errors.push(`dist/${lang}/index.html mixes noindex with rel="canonical"`);
-    }
+  const html = fs.readFileSync(f, "utf8");
+  if (!/name="robots"\s+content="noindex,\s*follow"/i.test(html)) {
+    errors.push(`Redirect stub dist/${rel} missing static <meta name="robots" content="noindex, follow">`);
   }
+  const refreshMatch = html.match(/http-equiv="refresh"\s+content="0;\s*url=([^"]+)"/i);
+  if (!refreshMatch || !refreshMatch[1].startsWith("https://globalcalcpro.com/")) {
+    errors.push(`Redirect stub dist/${rel} missing absolute meta refresh to clean canonical`);
+  }
+  const canMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  if (!canMatch || canMatch[1].includes("/en/") || canMatch[1].includes("/index.html")) {
+    errors.push(`Redirect stub dist/${rel} missing valid clean <link rel="canonical">`);
+  }
+  if (refreshMatch && canMatch && refreshMatch[1] !== canMatch[1]) {
+    errors.push(`Redirect stub dist/${rel} refresh URL (${refreshMatch[1]}) != canonical (${canMatch[1]})`);
+  }
+  noindexStubCount++;
 }
 
 // Check dist/robots.txt
@@ -351,17 +440,26 @@ if (!fs.existsSync(swPath)) {
   }
 }
 
-// Check hreflang symmetry (reciprocal return tags across every language cluster)
+// Check hreflang symmetry directly from dist/ HTML (works identically in both focused & full sitemap modes)
 for (const [sourceUrl, alternates] of pageHreflangMap.entries()) {
   for (const [altLang, targetUrl] of alternates.entries()) {
     if (altLang === "x-default") continue;
-    const targetAlternates = pageHreflangMap.get(targetUrl);
+    let targetAlternates = pageHreflangMap.get(targetUrl);
     if (!targetAlternates) {
-      errors.push(`Hreflang symmetry broken: ${sourceUrl} -> ${targetUrl} missing in scanned pages`);
+      const targetFile = urlToDistFile(targetUrl);
+      if (fs.existsSync(targetFile)) {
+        const targetHtml = fs.readFileSync(targetFile, "utf8");
+        targetAlternates = new Map(
+          [...targetHtml.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]*)"\s+href="([^"]*)"/gi)].map((x) => [x[1], x[2]]),
+        );
+        pageHreflangMap.set(targetUrl, targetAlternates);
+      }
+    }
+    if (!targetAlternates) {
+      errors.push(`Hreflang symmetry broken: ${sourceUrl} -> ${targetUrl} missing in dist/`);
       continue;
     }
-    const returnMatches = [...targetAlternates.values()].includes(sourceUrl);
-    if (!returnMatches) {
+    if (![...targetAlternates.values()].includes(sourceUrl)) {
       errors.push(`Hreflang symmetry broken: ${targetUrl} does not link back to ${sourceUrl}`);
     }
   }
@@ -369,10 +467,10 @@ for (const [sourceUrl, alternates] of pageHreflangMap.entries()) {
 
 if (errors.length > 0) {
   console.error(`❌ SEO & Link Verification Failed (${errors.length} issues):`);
-  errors.slice(0, 25).forEach((e) => console.error(`  - ${e}`));
+  errors.slice(0, 30).forEach((e) => console.error(`  - ${e}`));
   process.exit(1);
 }
 
 console.log(
-  `✅ Verified ${locMatches.length} sitemap URLs (unique titles/descriptions >=50 chars, clean canonicals, symmetric 7-hreflang matrix, >=200 char prerendered body + crawlable links, H1, JSON-LD, noindex guards, sw.js & internal links) with 0 errors.`,
+  `✅ Verified ${locMatches.length} sitemap URLs (mode=${sitemapMode}) and ${noindexStubCount} static noindex/redirect stubs (zero duplicate IDs, zero double brands, clean canonicals, symmetric 7-hreflang matrix, no PCB/SPICE, no ₪ on EN root, sw.js & internal links) with 0 errors.`,
 );

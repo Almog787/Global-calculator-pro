@@ -73,8 +73,12 @@ function parseSitemapLocs(xml) {
 
 function computeExpectedSitemapCount(langCount) {
   const calcsSrc = readTextSafe('src/data/calculators.ts');
-  const dynamicPaths = [...calcsSrc.matchAll(/path:\s*['"]([^'"]+)['"]/g)].map((m) => m[1]);
-  const staticNonHomePaths = [
+  const calcArrMatch = /export const calculators[^=]*=\s*(\[[\s\S]*?^\];)/m.exec(calcsSrc);
+  const calculatorsList = calcArrMatch ? new Function(`return ${calcArrMatch[1].replace(/;$/, '')}`)() : [];
+  const idToPath = new Map(calculatorsList.map((c) => [c.id, c.path]));
+  const dynamicPaths = calculatorsList.map((c) => c.path);
+  const staticPaths = [
+    '/all',
     '/percentage-finder',
     '/compound-interest',
     '/mortgage-calculator',
@@ -95,12 +99,33 @@ function computeExpectedSitemapCount(langCount) {
     '/about',
     '/widgets',
   ];
+  const focusPath = path.join(ROOT, 'src/config/seoFocus.json');
+  const seoFocus = fs.existsSync(focusPath) ? JSON.parse(fs.readFileSync(focusPath, 'utf8')) : {};
+  const excludePaths = new Set(seoFocus.sitemap?.excludePaths || ['/suggest']);
+  const mode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || 'focused').toLowerCase();
+
+  if (mode === 'focused') {
+    const langs = seoFocus.sitemap?.focusedLangs || ['en', 'he'];
+    let total = 0;
+    for (const lang of langs) {
+      const tierSet = new Set(staticPaths);
+      for (const ids of Object.values(seoFocus.tier1?.[lang] || {})) {
+        if (!Array.isArray(ids)) continue;
+        for (const id of ids) {
+          const p = idToPath.get(id);
+          if (p) tierSet.add(p);
+        }
+      }
+      total += [...tierSet].filter((p) => !excludePaths.has(p)).length;
+    }
+    return total;
+  }
+
   const nichePath = path.join(ROOT, 'src/data/programmaticNichePages.json');
   const nichePages = fs.existsSync(nichePath) ? JSON.parse(fs.readFileSync(nichePath, 'utf8')) : [];
   const nichePaths = nichePages.map((p) => `/guides/${p.slug}`);
-  const uniquePaths = new Set([...staticNonHomePaths, ...dynamicPaths, ...nichePaths]);
-  // Homepage: "/" (en) + "/{lang}/all" for each non-default language (total = langCount)
-  return (1 + uniquePaths.size) * langCount;
+  const uniquePaths = new Set([...staticPaths, ...dynamicPaths, ...nichePaths].filter((p) => !excludePaths.has(p)));
+  return uniquePaths.size * langCount;
 }
 
 function runNodeScript(relScript) {

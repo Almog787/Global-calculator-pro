@@ -61,6 +61,11 @@
     "/mortgage-calculator-old",
     "/salary-calculator-old"
   ],
+  "sitemap": {
+    "mode": "focused",
+    "focusedLangs": ["en", "he"],
+    "excludePaths": ["/suggest"]
+  },
   "manualLastUpdated": {
     "default": "2026-04-30",
     "home": "2026-12-30",

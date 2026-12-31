@@ -5,16 +5,16 @@ import { execFileSync } from "child_process";
 const calculatorsPath = path.resolve("src/data/calculators.ts");
 const content = fs.readFileSync(calculatorsPath, "utf8");
 
-// Extract all path properties cleanly
-const pathRegex = /path:\s*['"]([^'"]+)['"]/g;
-let match;
-const dynamicPaths = [];
-
-while ((match = pathRegex.exec(content)) !== null) {
-  dynamicPaths.push(match[1]);
+// Parse canonical calculator id -> path map directly from calculators.ts
+const calcArrMatch = /export const calculators[^=]*=\s*(\[[\s\S]*?^\];)/m.exec(content);
+if (!calcArrMatch) {
+  throw new Error("[generate-sitemap] Could not locate calculators array in src/data/calculators.ts");
 }
+const calculatorsList = new Function(`return ${calcArrMatch[1].replace(/;$/, "")}`)();
+const idToPath = new Map(calculatorsList.map((c) => [c.id, c.path]));
+const dynamicPaths = calculatorsList.map((c) => c.path);
 
-// Predefined general public-index paths (excluding /suggest and root redirect)
+// Predefined general public-index paths (excluding /suggest and root redirects)
 const staticPaths = [
   "/all",
   "/percentage-finder",
@@ -44,19 +44,41 @@ const nichePages = fs.existsSync(nichePagesPath)
   : [];
 const nichePaths = nichePages.map((p) => `/guides/${p.slug}`);
 
-const rawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths, ...nichePaths]));
-const languages = ["en", "he", "es", "fr", "ar", "ru"];
+const allLanguages = ["en", "he", "es", "fr", "ar", "ru"];
 const baseUrl = "https://globalcalcpro.com";
 
-// Resolve accurate per-file lastmod date (avoids noisy daily date bumps on unchanged pages)
+// Load seoFocus.json (phased recovery mode, excludePaths, manual dates)
 const seoFocusPath = path.resolve("src/config/seoFocus.json");
 const seoFocus = fs.existsSync(seoFocusPath)
   ? JSON.parse(fs.readFileSync(seoFocusPath, "utf8"))
   : { manualLastUpdated: { default: "2026-04-30" } };
 const manualDates = seoFocus.manualLastUpdated || {};
 const FALLBACK_DATE = manualDates.default || "2026-04-30";
-const gitDateCache = new Map();
+const excludePaths = new Set(seoFocus.sitemap?.excludePaths || ["/suggest"]);
+const sitemapMode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || "focused").toLowerCase();
+const activeLanguages =
+  sitemapMode === "full"
+    ? allLanguages
+    : (seoFocus.sitemap?.focusedLangs || ["en", "he"]).filter((l) => allLanguages.includes(l));
 
+function collectTier1Paths(lang) {
+  const clusters = seoFocus.tier1?.[lang] || {};
+  const tierPaths = new Set(staticPaths);
+  for (const ids of Object.values(clusters)) {
+    if (!Array.isArray(ids)) continue;
+    for (const id of ids) {
+      const p = idToPath.get(id);
+      if (p) tierPaths.add(p);
+    }
+  }
+  return Array.from(tierPaths).filter((p) => !excludePaths.has(p));
+}
+
+const fullRawPaths = Array.from(new Set([...staticPaths, ...dynamicPaths, ...nichePaths])).filter(
+  (p) => !excludePaths.has(p),
+);
+
+const gitDateCache = new Map();
 function getGitLastMod(relFilePath, fallbackKey) {
   const cacheKey = `${relFilePath}::${fallbackKey || ""}`;
   if (gitDateCache.has(cacheKey)) return gitDateCache.get(cacheKey);
@@ -120,13 +142,14 @@ function buildLocalizedUrl(lang, p) {
 
 const urlEntries = [];
 
-for (const lang of languages) {
-  for (const p of rawPaths) {
+for (const lang of activeLanguages) {
+  const pathsForLang = sitemapMode === "full" ? fullRawPaths : collectTier1Paths(lang);
+  for (const p of pathsForLang) {
     const loc = buildLocalizedUrl(lang, p);
     const lastmod = resolveLastModForPath(p);
 
     let hreflangLinks = "";
-    for (const altLang of languages) {
+    for (const altLang of allLanguages) {
       hreflangLinks += `\n    <xhtml:link rel="alternate" hreflang="${altLang}" href="${buildLocalizedUrl(altLang, p)}"/>`;
     }
     const xDefaultUrl = buildLocalizedUrl("en", p);
@@ -146,4 +169,6 @@ ${urlEntries.join("\n")}
 `;
 
 fs.writeFileSync(path.resolve("public/sitemap.xml"), sitemapContent);
-console.log(`Generated sitemap with ${urlEntries.length} canonical URLs.`);
+console.log(
+  `Generated sitemap (mode=${sitemapMode}, langs=${activeLanguages.join(",")}) with ${urlEntries.length} canonical URLs.`,
+);

@@ -346,7 +346,7 @@ function getRouteMetadata(route, lang) {
     return {
       title: titles[lang] || titles.en,
       description: descs[lang] || descs.en,
-      keywords: [t.libraryTitle, t.catFinance, t.catRealEstate, t.catHealth, t.catMath, "online calculators", "Global Calc Pro"].filter(Boolean),
+      keywords: [t.libraryTitle, t.catFinance, t.catRealEstate, t.catHealth, t.catMath, "online calculators", "GlobalCalc Pro"].filter(Boolean),
       schemaType: "CollectionPage",
       category: null,
       calc: null,
@@ -360,7 +360,7 @@ function getRouteMetadata(route, lang) {
     return {
       title: `${pageTitle} | ${siteName}`,
       description: pageDesc,
-      keywords: [pageTitle, t.catFinance, t.catRealEstate, t.catHealth, t.catMath, t.catTech, t.catLifestyle, "Global Calc Pro"].filter(Boolean),
+      keywords: [pageTitle, t.catFinance, t.catRealEstate, t.catHealth, t.catMath, t.catTech, t.catLifestyle, "GlobalCalc Pro"].filter(Boolean),
       schemaType: "CollectionPage",
       category: null,
       calc: null,
@@ -475,27 +475,27 @@ function getRouteMetadata(route, lang) {
     const catTemplates = {
       en: {
         title: `${hubTitle || localizedCat + " Calculators"} | ${siteName}`,
-        desc: hubSub || `Explore all verified ${localizedCat.toLowerCase()} calculators and tools on Global Calc Pro. Free, fast, and accurate.`,
+        desc: hubSub || `Explore all verified ${localizedCat.toLowerCase()} calculators and tools on GlobalCalc Pro. Free, fast, and accurate.`,
       },
       he: {
         title: `${hubTitle || "מחשבוני " + localizedCat} | ${siteName}`,
-        desc: hubSub || `גלו את כל מחשבוני ה${localizedCat} המקצועיים ב-Global Calc Pro. חישוב מהיר, מדויק ובחינם.`,
+        desc: hubSub || `גלו את כל מחשבוני ה${localizedCat} המקצועיים ב-GlobalCalc Pro. חישוב מהיר, מדויק ובחינם.`,
       },
       es: {
         title: `${hubTitle || "Calculadoras de " + localizedCat} | ${siteName}`,
-        desc: hubSub || `Explora todas las calculadoras y herramientas verificadas de ${localizedCat} en Global Calc Pro. Gratis y precisas.`,
+        desc: hubSub || `Explora todas las calculadoras y herramientas verificadas de ${localizedCat} en GlobalCalc Pro. Gratis y precisas.`,
       },
       fr: {
         title: `${hubTitle || "Calculatrices " + localizedCat} | ${siteName}`,
-        desc: hubSub || `Découvrez toutes les calculatrices ${localizedCat} vérifiées sur Global Calc Pro. Gratuites, rapides et précises.`,
+        desc: hubSub || `Découvrez toutes les calculatrices ${localizedCat} vérifiées sur GlobalCalc Pro. Gratuites, rapides et précises.`,
       },
       ar: {
         title: `${hubTitle || "حاسبات " + localizedCat} | ${siteName}`,
-        desc: hubSub || `استكشف جميع حاسبات وأدوات ${localizedCat} المعتمدة على Global Calc Pro مجاناً وبدقة عالية.`,
+        desc: hubSub || `استكشف جميع حاسبات وأدوات ${localizedCat} المعتمدة على GlobalCalc Pro مجاناً وبدقة عالية.`,
       },
       ru: {
         title: `${hubTitle || `Калькуляторы: ${localizedCat}`} | ${siteName}`,
-        desc: hubSub || `Все проверенные онлайн-калькуляторы категории «${localizedCat}» на Global Calc Pro. Бесплатно, быстро и точно.`,
+        desc: hubSub || `Все проверенные онлайн-калькуляторы категории «${localizedCat}» на GlobalCalc Pro. Бесплатно, быстро и точно.`,
       },
     };
     const tmpl = catTemplates[lang] || catTemplates.en;
@@ -544,8 +544,8 @@ function getRouteMetadata(route, lang) {
       title: `${t.aboutTitle || "About Us"} | ${siteName}`,
       description:
         t.aboutDesc ||
-        "Learn more about Global Calc Pro and our mission to provide accurate, accessible mathematical tools for everyone.",
-      keywords: [t.aboutTitle, "Global Calc Pro", "Decimal.js", "client-side calculators"].filter(Boolean),
+        "Learn more about GlobalCalc Pro and our mission to provide accurate, accessible mathematical tools for everyone.",
+      keywords: [t.aboutTitle, "GlobalCalc Pro", "Decimal.js", "client-side calculators"].filter(Boolean),
       schemaType: "AboutPage",
       category: null,
       calc: null,
@@ -557,8 +557,8 @@ function getRouteMetadata(route, lang) {
       title: `${t.contactTitle || "Contact Us"} | ${siteName}`,
       description:
         t.contactDesc ||
-        "Get in touch with the Global Calc Pro engineering team for support, feedback, or custom calculator requests.",
-      keywords: [t.contactTitle, "Global Calc Pro", "support", "feedback"].filter(Boolean),
+        "Get in touch with the GlobalCalc Pro engineering team for support, feedback, or custom calculator requests.",
+      keywords: [t.contactTitle, "GlobalCalc Pro", "support", "feedback"].filter(Boolean),
       schemaType: "ContactPage",
       category: null,
       calc: null,
@@ -570,8 +570,8 @@ function getRouteMetadata(route, lang) {
       title: `${t.privacyTitle || "Privacy Policy"} | ${siteName}`,
       description:
         t.privacyDesc ||
-        "Global Calc Pro privacy policy, client-side data security, and privacy commitments.",
-      keywords: [t.privacyTitle, "privacy", "client-side", "Global Calc Pro"].filter(Boolean),
+        "GlobalCalc Pro privacy policy, client-side data security, and privacy commitments.",
+      keywords: [t.privacyTitle, "privacy", "client-side", "GlobalCalc Pro"].filter(Boolean),
       schemaType: "WebPage",
       category: null,
       calc: null,
@@ -583,8 +583,8 @@ function getRouteMetadata(route, lang) {
       title: `${t.termsTitle || "Terms of Service"} | ${siteName}`,
       description:
         t.termsDesc ||
-        "Terms of service and usage guidelines for Global Calc Pro online calculations.",
-      keywords: [t.termsTitle, "terms of service", "Global Calc Pro"].filter(Boolean),
+        "Terms of service and usage guidelines for GlobalCalc Pro online calculations.",
+      keywords: [t.termsTitle, "terms of service", "GlobalCalc Pro"].filter(Boolean),
       schemaType: "WebPage",
       category: null,
       calc: null,
@@ -596,7 +596,7 @@ function getRouteMetadata(route, lang) {
       title: `${t.suggestionsTitle || "Suggest a Calculator"} | ${siteName}`,
       description:
         t.suggestionsDesc ||
-        "Suggest a new calculator, feature, or improvement for Global Calc Pro.",
+        "Suggest a new calculator, feature, or improvement for GlobalCalc Pro.",
       keywords: [t.suggestionsTitle, "suggest calculator"].filter(Boolean),
       schemaType: "WebPage",
       category: null,
@@ -608,7 +608,7 @@ function getRouteMetadata(route, lang) {
   return {
     title: `${t.libraryTitle || siteName} | ${siteName}`,
     description: t.librarySubtitle || "Free, instant online tools and calculators for everyday decisions.",
-    keywords: ["calculators", "Global Calc Pro"],
+    keywords: ["calculators", "GlobalCalc Pro"],
     schemaType: "WebPage",
     category: null,
     calc: null,
@@ -690,7 +690,6 @@ function createSchemaJsonLd(
       description: description,
       inLanguage: lang,
       ...(dateModified ? { dateModified } : {}),
-      ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
       isPartOf: {
         "@id": `${baseUrl}/#website`,
       },
@@ -1199,21 +1198,23 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
 }
 
 function buildRedirectHtml(targetPath, lang = "en") {
-  const targetUrl = `https://globalcalcpro.com${targetPath}`;
+  const cleanTarget = targetPath.startsWith("/") ? targetPath : `/${targetPath}`;
+  const targetUrl = `https://globalcalcpro.com${cleanTarget}`;
   const isRtl = lang === "he" || lang === "ar";
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${isRtl ? "rtl" : "ltr"}">
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, follow">
-  <meta name="bingbot" content="noindex, follow">
   <meta name="googlebot" content="noindex, follow">
-  <title>Redirecting to ${targetPath}...</title>
-  <meta http-equiv="refresh" content="0; url=${targetPath}">
-  <script>window.location.replace('${targetPath}');</script>
+  <meta name="bingbot" content="noindex, follow">
+  <link rel="canonical" href="${targetUrl}" />
+  <title>Redirecting to ${escapeHtml(targetUrl)}...</title>
+  <meta http-equiv="refresh" content="0; url=${targetUrl}">
+  <script>window.location.replace('${targetUrl}');</script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding: 50px;">
-  <p>Redirecting to <a href="${targetPath}">${targetUrl}</a>...</p>
+  <p>Redirecting to <a href="${targetUrl}">${targetUrl}</a>...</p>
 </body>
 </html>`;
 }
@@ -1287,11 +1288,11 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
 
   // Deprecated meta name="keywords" intentionally omitted (ignored by modern search engines)
 
-  // Handle noindex pages (like /suggest)
+  // Handle noindex pages (like /suggest -> strictly noindex, nofollow)
   if (meta.noindex) {
     customHtml = customHtml.replace(
       /<meta name="(robots|googlebot|bingbot)" content="[^"]*"/gi,
-      `<meta name="$1" content="noindex, follow"`,
+      `<meta name="$1" content="noindex, nofollow"`,
     );
   }
 
@@ -1404,23 +1405,41 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
     fs.writeFileSync(outFile, customHtml);
     canonicalOutFiles.add(path.resolve(outFile));
 
-    // Emit noindex redirect shells for legacy /en/<subpath> URLs so unprefixed canonical wins without 404
+    // Emit /suggest/index.html twin as well (strictly noindex, nofollow) so trailing-slash crawls never 404 or index
+    if (meta.noindex && unlocalizedPath === "/suggest") {
+      const suggestIndexDir = path.join(distPath, route.replace(/^\//, ""));
+      if (!fs.existsSync(suggestIndexDir)) fs.mkdirSync(suggestIndexDir, { recursive: true });
+      fs.writeFileSync(path.join(suggestIndexDir, "index.html"), customHtml);
+    }
+
+    // Emit noindex redirect shells (both .html and /index.html) for legacy /en/<subpath> URLs so GitHub Pages always guides crawlers to the clean canonical
     if (lang === DEFAULT_LANG) {
-      const legacyEnHtmlFile = path.join(distPath, "en", `${unlocalizedPath.replace(/^\//, "")}.html`);
+      const relEnSub = unlocalizedPath.replace(/^\//, "");
+      const legacyHtml = buildRedirectHtml(route, "en");
+      const legacyEnHtmlFile = path.join(distPath, "en", `${relEnSub}.html`);
+      const legacyEnIndexFile = path.join(distPath, "en", relEnSub, "index.html");
       const legacyEnDir = path.dirname(legacyEnHtmlFile);
       if (!fs.existsSync(legacyEnDir)) fs.mkdirSync(legacyEnDir, { recursive: true });
-      fs.writeFileSync(legacyEnHtmlFile, buildRedirectHtml(route, "en"));
+      fs.writeFileSync(legacyEnHtmlFile, legacyHtml);
+      if (!fs.existsSync(path.dirname(legacyEnIndexFile))) fs.mkdirSync(path.dirname(legacyEnIndexFile), { recursive: true });
+      fs.writeFileSync(legacyEnIndexFile, legacyHtml);
     }
   }
 }
 
-// Emit noindex redirects for legacy English hub routes (/en, /en/all, /all -> /)
+// Emit noindex redirects (both .html and /index.html) for legacy English hub routes (/en, /en/, /en/all, /all -> /)
 {
-  const enDir = path.join(distPath, "en");
-  if (!fs.existsSync(enDir)) fs.mkdirSync(enDir, { recursive: true });
-  fs.writeFileSync(path.join(enDir, "index.html"), buildRedirectHtml("/", "en"));
-  fs.writeFileSync(path.join(enDir, "all.html"), buildRedirectHtml("/", "en"));
-  fs.writeFileSync(path.join(distPath, "all.html"), buildRedirectHtml("/", "en"));
+  const rootRedirectHtml = buildRedirectHtml("/", "en");
+  for (const target of [
+    path.join(distPath, "en", "index.html"),
+    path.join(distPath, "en", "all.html"),
+    path.join(distPath, "en", "all", "index.html"),
+    path.join(distPath, "all.html"),
+    path.join(distPath, "all", "index.html"),
+  ]) {
+    if (!fs.existsSync(path.dirname(target))) fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, rootRedirectHtml);
+  }
 }
 
 // Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
