@@ -3,10 +3,6 @@ name: Deploy static content to Pages
 on:
   push:
     branches: ['main', 'master']
-    paths-ignore:
-      - 'playwright-report/**'
-      - 'lychee/**'
-      - '.fabric-report/**'
   workflow_dispatch:
 
 permissions:
