@@ -310,6 +310,33 @@ for (const m of locMatches) {
         }
         if (!html.includes('data-section="eeat-seal"')) {
           errors.push(`Calculator route missing static E-E-A-T attribution seal on ${relPath}`);
+        } else {
+          const eeatMatch = html.match(/<section[^>]*data-section="eeat-seal"[^>]*>([\s\S]*?)<\/section>/i);
+          const eeatText = eeatMatch ? eeatMatch[1] : "";
+          const isMortgageLike = /mortgage|auto-loan|refinance/i.test(unlocalizedRelPath);
+          const isTipLike = /tip-calculator/i.test(unlocalizedRelPath);
+          const isAgeOrDateLike = /age-calculator|date-difference/i.test(unlocalizedRelPath);
+          const isPregnancyLike = /pregnancy-calculator/i.test(unlocalizedRelPath);
+          const isBmrLike = /\/bmr$|fitness-macros/i.test(unlocalizedRelPath);
+          const isPeltierLike = /peltier/i.test(unlocalizedRelPath);
+          if (!isMortgageLike && /Spitzer|amortization models|לוחות סילוקין תקניים \(שפיצר/i.test(eeatText)) {
+            errors.push(`Mismatched mortgage/Spitzer methodology leaked into eeat-seal on ${relPath}`);
+          }
+          if (!isTipLike && /hospitality benchmarks|תקני אירוח/i.test(eeatText)) {
+            errors.push(`Mismatched hospitality methodology leaked into eeat-seal on ${relPath}`);
+          }
+          if (!isAgeOrDateLike && /date-time delta/i.test(eeatText)) {
+            errors.push(`Mismatched date-time delta methodology leaked into eeat-seal on ${relPath}`);
+          }
+          if (!isPregnancyLike && /Naegele|כלל נייגלה/i.test(eeatText)) {
+            errors.push(`Mismatched pregnancy/Naegele methodology leaked into eeat-seal on ${relPath}`);
+          }
+          if (!isBmrLike && /Mifflin-St Jeor/i.test(eeatText)) {
+            errors.push(`Mismatched BMR/Mifflin-St Jeor methodology leaked into eeat-seal on ${relPath}`);
+          }
+          if (!isPeltierLike && /Peltier/i.test(eeatText)) {
+            errors.push(`Mismatched Peltier methodology leaked into eeat-seal on ${relPath}`);
+          }
         }
         if (!html.includes('data-section="comparison"')) {
           errors.push(`Calculator route missing cross-calculator comparison matrix on ${relPath}`);

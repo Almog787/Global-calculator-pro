@@ -1,6 +1,7 @@
 import React from 'react';
 import { useI18n } from '../contexts/i18n';
 import eeatAttribution from '../data/eeatAttribution.json';
+import { getManualLastUpdated } from '../config/seoFocus';
 
 export interface ExpertReviewInfo {
   reviewerName?: string;
@@ -13,6 +14,7 @@ export interface ExpertReviewInfo {
 
 interface ExpertReviewBoxProps {
   category?: 'finance' | 'health' | 'math' | 'lifestyle' | 'real-estate' | 'tech';
+  calcId?: string;
   customReview?: ExpertReviewInfo;
   className?: string;
 }
@@ -30,21 +32,29 @@ const labels = eeatAttribution.labels as Record<
   { verifiedBy: string; lastUpdated: string; methodology: string; standard: string; editorialTitle: string }
 >;
 const categoryReviewers = eeatAttribution.categoryReviewers as Record<string, Record<string, ReviewerLocale>>;
+const calculatorMethodologies = (
+  (eeatAttribution as { calculatorMethodologies?: Record<string, Record<string, string>> }).calculatorMethodologies || {}
+);
 
-export default function ExpertReviewBox({ category = 'finance', customReview, className = '' }: ExpertReviewBoxProps) {
+export default function ExpertReviewBox({ category = 'finance', calcId, customReview, className = '' }: ExpertReviewBoxProps) {
   const { lang } = useI18n();
 
-  const currentDate = new Date();
-  const currentMonth = (monthNames[lang] || monthNames.en)[currentDate.getMonth()];
-  const currentYear = currentDate.getFullYear();
-  const defaultLastUpdated = `${currentMonth} ${currentYear}`;
+  const manualDateStr = getManualLastUpdated(calcId || 'default');
+  const parsedMatch = /^(\d{4})-(\d{2})-\d{2}$/.exec(manualDateStr);
+  const resolvedYear = parsedMatch ? Number(parsedMatch[1]) : 2026;
+  const resolvedMonthIdx = parsedMatch ? Math.max(0, Math.min(11, Number(parsedMatch[2]) - 1)) : 3;
+  const resolvedMonth = (monthNames[lang] || monthNames.en)[resolvedMonthIdx];
+  const defaultLastUpdated = `${resolvedMonth} ${resolvedYear}`;
 
   const localizedReviewer =
     categoryReviewers[category]?.[lang] || categoryReviewers[category]?.en || categoryReviewers.finance.en;
+  const calcSpecificMethodology = calcId
+    ? calculatorMethodologies[calcId]?.[lang] || calculatorMethodologies[calcId]?.en
+    : undefined;
 
   const reviewerRole = customReview?.reviewerRole || localizedReviewer.role;
   const certBadge = customReview?.standards || localizedReviewer.cert;
-  const methodologyText = customReview?.methodology || localizedReviewer.methodology;
+  const methodologyText = customReview?.methodology || calcSpecificMethodology || localizedReviewer.methodology;
   const ymylNotice = localizedReviewer.ymylNotice || '';
   const lastUpdatedText = customReview?.lastUpdated || defaultLastUpdated;
 

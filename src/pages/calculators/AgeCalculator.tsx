@@ -215,7 +215,7 @@ export default function AgeCalculator() {
 
       <CalculatorCapabilities calcId="age" />
 
-      <ExpertReviewBox category="lifestyle" className="max-w-4xl mx-auto mt-8" />
+      <ExpertReviewBox category="lifestyle" calcId="age" className="max-w-4xl mx-auto mt-8" />
 
       <CalculatorComparison calcId="age" />
 

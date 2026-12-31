@@ -93,6 +93,7 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
     }
 
     const categories = ['finance', 'real-estate', 'health', 'math', 'lifestyle', 'tech'];
+    const forbiddenCategoryTerms = /Spitzer|amortization models|לוחות סילוקין|hospitality benchmarks|תקני אירוח|date-time delta|Naegele|כלל נייגלה|Mifflin-St Jeor|Peltier|Cap Rate/i;
     for (const cat of categories) {
       for (const lang of SUPPORTED_LANGUAGES) {
         const rev = eeat.categoryReviewers?.[cat]?.[lang];
@@ -100,7 +101,14 @@ describe('Prerendering & Metadata Registry Unit Tests', () => {
         expect(rev.role?.trim().length).toBeGreaterThan(3);
         expect(rev.cert?.trim().length).toBeGreaterThan(3);
         expect(rev.methodology?.trim().length).toBeGreaterThan(10);
+        expect(rev.methodology, `Mismatched calc-specific term in categoryReviewers.${cat}.${lang}`).not.toMatch(forbiddenCategoryTerms);
         expect(rev.ymylNotice?.trim().length).toBeGreaterThan(10);
+      }
+    }
+    for (const [calcId, localizedMap] of Object.entries(eeat.calculatorMethodologies || {})) {
+      const map = localizedMap as Record<string, string>;
+      for (const lang of SUPPORTED_LANGUAGES) {
+        expect(map[lang]?.trim().length, `Missing calculatorMethodologies.${calcId}.${lang}`).toBeGreaterThan(15);
       }
     }
 

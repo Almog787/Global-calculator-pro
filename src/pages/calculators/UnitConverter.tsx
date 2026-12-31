@@ -349,7 +349,7 @@ export default function UnitConverter() {
 
       <CalculatorCapabilities calcId="unit" />
 
-      <ExpertReviewBox category="math" className="mt-8" />
+      <ExpertReviewBox category="math" calcId="unit" className="mt-8" />
 
       <CalculatorComparison calcId="unit" />
 

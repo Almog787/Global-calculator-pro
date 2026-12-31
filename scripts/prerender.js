@@ -1106,14 +1106,22 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
       eeatAttribution.categoryReviewers?.[meta.category]?.[lang] ||
       eeatAttribution.categoryReviewers?.[meta.category]?.en ||
       eeatAttribution.categoryReviewers?.finance?.en;
-    const now = new Date();
+    const calcSpecificMethodology = meta.calc?.id
+      ? eeatAttribution.calculatorMethodologies?.[meta.calc.id]?.[lang] ||
+        eeatAttribution.calculatorMethodologies?.[meta.calc.id]?.en
+      : null;
+    const methodologyText = calcSpecificMethodology || rev?.methodology || "";
+    const resolvedIsoDate = resolveDateModified(unlocalizedPath, meta.calc);
+    const dateParts = /^(\d{4})-(\d{2})-\d{2}$/.exec(resolvedIsoDate);
     const mNames = eeatAttribution.monthNames?.[lang] || eeatAttribution.monthNames?.en;
-    const updatedLabel = `${mNames[now.getMonth()]} ${now.getFullYear()}`;
+    const updatedLabel = dateParts
+      ? `${mNames[Math.max(0, Math.min(11, Number(dateParts[2]) - 1))]} ${dateParts[1]}`
+      : resolvedIsoDate;
     if (eLabels && rev) {
       eeatHtml = `<section data-section="eeat-seal" aria-label="${escapeHtml(eLabels.editorialTitle)}" style="margin-top:20px;padding:16px;background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;border-radius:12px;">
         <div style="font-size:0.85rem;color:#94a3b8;font-weight:700;">${escapeHtml(eLabels.verifiedBy)} <strong style="color:#fff;">${escapeHtml(rev.role)}</strong> (${escapeHtml(rev.cert)})</div>
         <div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;"><strong>${escapeHtml(eLabels.lastUpdated)}</strong> ${escapeHtml(updatedLabel)}</div>
-        <p style="font-size:0.85rem;color:#cbd5e1;margin:8px 0 0 0;line-height:1.55;"><strong>${escapeHtml(eLabels.methodology)}</strong> ${escapeHtml(rev.methodology)}</p>
+        <p style="font-size:0.85rem;color:#cbd5e1;margin:8px 0 0 0;line-height:1.55;"><strong>${escapeHtml(eLabels.methodology)}</strong> ${escapeHtml(methodologyText)}</p>
         ${rev.ymylNotice ? `<p style="font-size:0.8rem;color:#94a3b8;margin:8px 0 0 0;padding-top:8px;border-top:1px solid #1e293b;line-height:1.5;">${escapeHtml(rev.ymylNotice)}</p>` : ""}
       </section>`;
     }

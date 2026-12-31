@@ -183,7 +183,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
       )}
 
       {/* Expert Review & Freshness Verification Box (E-E-A-T Seal) */}
-      <ExpertReviewBox category={effectiveCategory} />
+      <ExpertReviewBox category={effectiveCategory} calcId={matchedCalc?.id || guideKey} />
 
       {/* Tool-Specific Capabilities & Ideal Use Cases */}
       {matchedCalc && <CalculatorCapabilities calcId={matchedCalc.id} variant="embedded" />}

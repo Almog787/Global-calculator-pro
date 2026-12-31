@@ -93,6 +93,11 @@
   - `scripts/generate-sitemap.js`: נוספה תמיכה ב־`SITEMAP_MODE=tier1` ככינוי ל־`focused`.
   - `scripts/verify-dist-seo.js`: הוקשחו שערי הרגרסיה ב־`dist/` לבדיקת וריאנטים שגויים של שם המותג, סריקת `material-symbols-outlined` גם ב־HTML הבנוי, ואיסור פרמטרי שאילתה (למעט `rel="nofollow"`) או סלאש סופי ב־`hreflang`, `BreadcrumbList` וקישורים פנימיים.
   - אימות מלא: `npm test` (`52/52` קבצים, `362/362` בדיקות), `npm run build` (`875` דפים סטטיים), `npm run verify:seo` (`71` כתובות `sitemap` + `311` קובצי `noindex`/הפניה — `0` שגיאות), ו־`npm run fabric:check -- --strict` (`status=clean | blockers=0 | drift=0`).
+- **שלב 1 מתוך 2 — תיקון שורש Scaled Content וחותמות תאריך אמינות (`2026-12-31`):**
+  - זוהה המקור המדויק בדוח האבחון: `src/data/eeatAttribution.json` הדביק מתודולוגיה קטגוריאלית שגויה (כמו `Spitzer/amortization` ב־`/salary-calculator` ו־`hospitality/intake/date-time delta` ב־`/calculators/purchasing-power`).
+  - נוקו כל 6 תיאורי המתודולוגיה של הקטגוריות בכל 6 השפות (`he`, `en`, `es`, `fr`, `ar`, `ru`), ונוספה מפת `calculatorMethodologies` ייעודית ל־19 מחשבוני הדגל (`mortgage`, `salary`, `compound`, `purchasing-power`, `vat`, `currency-converter`, `bmi`, `bmr`, `pregnancy-calculator`, `age`, `tip`, `unit`, `car-tco-calculator`, `pdf-toolkit`, `color-contrast`, `retirement-planner`, `capital-gains-tax`, `investment-metrics`, `roi`).
+  - `ExpertReviewBox.tsx` + `CalculatorGuide.tsx` + `CalculatorWrapper.tsx` + `AgeCalculator.tsx` + `UnitConverter.tsx` + `scripts/prerender.js`: מחוברים ל־`calcId` ולתאריך העדכון האמיתי מ־`seoFocus.json` (`getManualLastUpdated` / `resolveDateModified`) במקום תאריך הבנייה הנוכחי (`new Date()`), לסנכרון מלא בין HTML גלוי, `JSON-LD dateModified` ו־`sitemap.xml`.
+  - נעילת רגרסיה קבועה: נוספו בדיקות `eeat-seal` ב־`scripts/verify-dist-seo.js` ו־`src/lib/seo/prerender.test.ts` שמונעות דליפת `Spitzer`, `hospitality`, `date-time delta`, `Naegele`, `Mifflin-St Jeor` או `Peltier` לדפים לא קשורים.
 
 ---
 

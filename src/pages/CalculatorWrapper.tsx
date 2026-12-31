@@ -251,6 +251,7 @@ export default function CalculatorWrapper() {
           <CalculatorBenchmarkCard guideKey={guideKey} calcId={calcData.id} />
           <ExpertReviewBox
             category={calcData.category || 'finance'}
+            calcId={calcData.id}
             className="max-w-4xl mx-auto mt-8"
           />
           <CalculatorComparison calcId={calcData.id} />

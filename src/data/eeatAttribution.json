@@ -10,275 +10,429 @@
   "labels": {
     "he": {
       "verifiedBy": "נבדק ואושר מקצועית על ידי:",
-      "lastUpdated": "עודכן לחודש:",
+      "lastUpdated": "עודכן לאחרונה:",
       "methodology": "מתודולוגיית החישוב והדיוק:",
       "standard": "תקן אמינות E-E-A-T",
-      "editorialTitle": "בקרת איכות, דיוק מתמטי ומתודולוגיית YMYL"
+      "editorialTitle": "בקרת איכות, דיוק מתמטי ומתודולוגיה"
     },
     "en": {
-      "verifiedBy": "Expertly Verified & Reviewed by:",
-      "lastUpdated": "Last Updated for:",
+      "verifiedBy": "Reviewed by:",
+      "lastUpdated": "Last Updated:",
       "methodology": "Calculation Methodology & Accuracy:",
-      "standard": "E-E-A-T Quality Standard",
+      "standard": "Calculation Standards",
       "editorialTitle": "Editorial Verification, Precision & Methodology"
     },
     "es": {
-      "verifiedBy": "Revisado y Verificado por Expertos:",
-      "lastUpdated": "Actualizado para:",
+      "verifiedBy": "Revisado por:",
+      "lastUpdated": "Última actualización:",
       "methodology": "Metodología y Precisión:",
-      "standard": "Estándar E-E-A-T",
+      "standard": "Estándares de cálculo",
       "editorialTitle": "Verificación Editorial, Precisión y Metodología"
     },
     "fr": {
-      "verifiedBy": "Vérifié et Validé par des Experts :",
+      "verifiedBy": "Vérifié par :",
       "lastUpdated": "Dernière mise à jour :",
       "methodology": "Méthodologie et Précision :",
-      "standard": "Norme E-E-A-T",
+      "standard": "Normes de calcul",
       "editorialTitle": "Vérification Éditoriale, Précision et Méthodologie"
     },
     "ar": {
-      "verifiedBy": "تم التدقيق والمراجعة من قبل الخبراء:",
-      "lastUpdated": "تم التحديث لشهر:",
-      "methodology": "منهجية الحساب ومستوى الدقة:",
-      "standard": "معيار الجودة E-E-A-T",
+      "verifiedBy": "تمت المراجعة بواسطة:",
+      "lastUpdated": "آخر تحديث:",
+      "methodology": "منهجية الحساب والدقة:",
+      "standard": "معايير الحساب",
       "editorialTitle": "المراجعة التحريرية والدقة الحسابية والمنهجية"
     },
     "ru": {
-      "verifiedBy": "Проверено и подтверждено экспертами:",
-      "lastUpdated": "Актуально на:",
+      "verifiedBy": "Проверено:",
+      "lastUpdated": "Обновлено:",
       "methodology": "Методология расчетов и точность:",
-      "standard": "Стандарт качества E-E-A-T",
+      "standard": "Стандарты расчетов",
       "editorialTitle": "Редакционная проверка, точность и методология"
     }
   },
   "categoryReviewers": {
     "finance": {
       "he": {
-        "role": "צוות אנליסטים פיננסיים ואקטואריה",
-        "cert": "בדיקת דיוק מתמטי מוסמכת",
-        "methodology": "לוחות סילוקין תקניים (שפיצר/קרן שווה), ריבית אפקטיבית דריבית, והצמדה למדד בדיוק Decimal.js.",
+        "role": "צוות הניתוח הפיננסי של GlobalCalc Pro",
+        "cert": "בדיקות יחידה אוטומטיות",
+        "methodology": "נוסחאות פיננסיות תקניות בדיוק עשרוני גבוה (Decimal.js) המבוצעות מקומית בדפדפן, ללא שמירת נתוני קלט בשרת.",
         "ymylNotice": "התוצאות מיועדות לתכנון והשוואה פיננסית בלבד ואינן מהוות ייעוץ השקעות, מס או ייעוץ משפטי אישי."
       },
       "en": {
-        "role": "Financial & Actuarial Analysis Team",
-        "cert": "Mathematically Verified & Certified",
-        "methodology": "Standard amortization models (Spitzer/Straight-line), compound interest logic, and Decimal.js high precision.",
+        "role": "GlobalCalc Pro Financial Review Team",
+        "cert": "Unit-Tested Math Engine",
+        "methodology": "Standard financial formulas computed locally in your browser with Decimal.js arbitrary-precision arithmetic and automated unit tests.",
         "ymylNotice": "All outputs are informational modeling estimates and do not replace licensed financial, tax, or investment advice."
       },
       "es": {
-        "role": "Equipo de Análisis Financiero y Actuarial",
-        "cert": "Verificado y Certificado Matemáticamente",
-        "methodology": "Fórmulas de amortización estándar, interés compuesto y motor de alta precisión Decimal.js.",
+        "role": "Equipo de Revisión Financiera de GlobalCalc Pro",
+        "cert": "Motor probado con tests",
+        "methodology": "Fórmulas financieras estándar calculadas localmente en tu navegador con aritmética decimal de alta precisión (Decimal.js).",
         "ymylNotice": "Los resultados son simulaciones informativas y no sustituyen el asesoramiento financiero o fiscal profesional."
       },
       "fr": {
-        "role": "Équipe d'Analyse Financière et Actuarielle",
-        "cert": "Vérification Mathématique Certifiée",
-        "methodology": "Tableaux d'amortissement officiels, intérêts composés et moteur de calcul haute précision Decimal.js.",
+        "role": "Équipe Financière GlobalCalc Pro",
+        "cert": "Moteur vérifié par tests",
+        "methodology": "Formules financières standard exécutées localement dans votre navigateur avec calcul décimal haute précision (Decimal.js).",
         "ymylNotice": "Ces résultats sont fournis à titre informatif et ne remplacent pas un conseil financier, fiscal ou patrimonial."
       },
       "ar": {
-        "role": "فريق التحليل المالي والرياضي",
-        "cert": "تم التحقق والتدقيق الرياضي المعتمد",
-        "methodology": "جداول الاستهلاك الرسمية، وحسابات الفائدة المركبة، ومحرك الدقة العالية Decimal.js.",
+        "role": "فريق المراجعة المالية في GlobalCalc Pro",
+        "cert": "محرك حسابي مختبر",
+        "methodology": "معادلات مالية قياسية تُحسب محلياً داخل المتصفح بدقة عشرية عالية (Decimal.js) واختبارات آلية مستمرة.",
         "ymylNotice": "النتائج تقديرية لأغراض التخطيط المالي ولا تغني عن استشارة مستشار مالي أو ضريبي مرخص."
       },
       "ru": {
-        "role": "Группа финансового и актуарного анализа",
-        "cert": "Математическая точность подтверждена",
-        "methodology": "Стандартные модели амортизации, формулы сложного процента и высокоточная арифметика Decimal.js.",
+        "role": "Команда финансового анализа GlobalCalc Pro",
+        "cert": "Тестируемый движок",
+        "methodology": "Стандартные финансовые формулы, рассчитываемые локально в браузере с высокой десятичной точностью (Decimal.js).",
         "ymylNotice": "Расчеты носят информационный характер и не заменяют индивидуальную финансовую или налоговую консультацию."
       }
     },
     "real-estate": {
       "he": {
-        "role": "אנליסט שוק הנדל״ן ומומחה מימון משכנתאות",
-        "cert": "תאימות להנחיות בנק ישראל ורשות המסים",
-        "methodology": "מדרגות מס רכישה עדכניות 2026, דמי היוון, מודל תשואת Cap Rate והשוואת שכירות מול רכישה.",
-        "ymylNotice": "חישובי המשכנתא, התשואה והמיסוי מבוססים על נתוני קלט ומדרגות ייחוס ואינם מהווים חוות דעת משפטית או שמאית."
+        "role": "צוות הניתוח הפיננסי והנדל״ן של GlobalCalc Pro",
+        "cert": "בדיקות יחידה אוטומטיות",
+        "methodology": "מודלי חישוב נדל״ן ומימון בדיוק עשרוני גבוה (Decimal.js) בהתאם לנוסחאות מקובלות ונתוני הקלט של המשתמש.",
+        "ymylNotice": "התוצאות מבוססות על נתוני קלט ופרמטרי ייחוס ואינן מהוות חוות דעת משפטית, שמאית או הצעת אשראי."
       },
       "en": {
-        "role": "Real Estate & Mortgage Advisory Team",
-        "cert": "Regulatory & Banking Standard Verified",
-        "methodology": "Current tax tiers, Cap Rate valuation equations, and multi-variable rent vs. buy algorithms.",
-        "ymylNotice": "Property tax, Cap Rate, and mortgage scenarios are modeling tools and not legal, appraisal, or lending commitments."
+        "role": "GlobalCalc Pro Real Estate Review Team",
+        "cert": "Unit-Tested Math Engine",
+        "methodology": "Property and real-estate financing formulas computed client-side with Decimal.js precision based strictly on your input parameters.",
+        "ymylNotice": "Property tax, yield, and mortgage scenarios are modeling tools and not legal, appraisal, or lending commitments."
       },
       "es": {
-        "role": "Equipo de Asesoría Inmobiliaria e Hipotecaria",
-        "cert": "Verificado según Normativas Financieras",
-        "methodology": "Tablas fiscales vigentes, modelos Cap Rate y algoritmos avanzados de compra vs. alquiler.",
+        "role": "Equipo Inmobiliario de GlobalCalc Pro",
+        "cert": "Motor probado con tests",
+        "methodology": "Fórmulas inmobiliarias y de financiación ejecutadas localmente con precisión decimal (Decimal.js) según los datos introducidos.",
         "ymylNotice": "Las simulaciones hipotecarias y fiscales son orientativas y no constituyen oferta vinculante ni asesoría legal."
       },
       "fr": {
-        "role": "Équipe d'Expertise Immobilière et Prêts",
-        "cert": "Conforme aux Normes Bancaires",
-        "methodology": "Barèmes fiscaux récents, calculs de rendement Cap Rate et simulation achat vs location.",
+        "role": "Équipe Immobilière GlobalCalc Pro",
+        "cert": "Moteur vérifié par tests",
+        "methodology": "Formules immobilières et de financement exécutées côté client avec précision décimale (Decimal.js) selon vos paramètres.",
         "ymylNotice": "Les simulations immobilières et fiscales sont fournies à titre indicatif sans valeur d'offre de prêt ou d'avis juridique."
       },
       "ar": {
-        "role": "فريق الاستشارات العقارية وقروض الإسكان",
-        "cert": "مطابق للمعايير المصرفية والضريبية",
-        "methodology": "شرائح الضرائب الحديثة، معادلات العائد الرأسمالي Cap Rate، ومقارنة الإيجار مقابل الشراء.",
+        "role": "فريق العقارات في GlobalCalc Pro",
+        "cert": "محرك حسابي مختبر",
+        "methodology": "معادلات التمويل والعقار المحسوبة محلياً بدقة عشرية عالية (Decimal.js) وفق المدخلات التي يحددها المستخدم.",
         "ymylNotice": "تقديرات العقارات والتمويل استرشادية ولا تُعد التزاماً تمويلياً أو استشارة قانونية متخصصة."
       },
       "ru": {
-        "role": "Эксперты по недвижимости и ипотечному финансированию",
-        "cert": "Проверено по банковским и налоговым стандартам",
-        "methodology": "Актуальные налоговые шкалы, расчет доходности Cap Rate и модели сравнения аренды с покупкой.",
+        "role": "Команда недвижимости GlobalCalc Pro",
+        "cert": "Тестируемый движок",
+        "methodology": "Формулы расчета недвижимости и финансирования, выполняемые локально в браузере с точностью Decimal.js.",
         "ymylNotice": "Расчеты носят справочный характер и не являются публичной офертой банка или юридическим заключением."
       }
     },
     "health": {
       "he": {
-        "role": "ייעוץ מומחה פיזיולוגיה ורפואה מונעת",
-        "cert": "תאימות לפרוטוקול WHO ו-ACOG",
-        "methodology": "נוסחאות Mifflin-St Jeor ל-BMR, כלל נייגלה ו-ACOG לשבועות הריון, וחתכי BMI רשמיים של ארגון הבריאות העולמי.",
+        "role": "צוות התוכן והמדדים של GlobalCalc Pro",
+        "cert": "נוסחאות מדעיות תקניות",
+        "methodology": "חישובים המבוססים על נוסחאות ייחוס ציבוריות ומקובלות ומבוצעים באופן פרטי לחלוטין בדפדפן.",
         "ymylNotice": "המידע הבריאותי הינו לידיעה כללית בלבד ואינו מהווה אבחון רפואי או תחליף להתייעצות עם רופא או תזונאי מוסמך."
       },
       "en": {
-        "role": "Physiology & Preventive Health Clinical Review",
-        "cert": "WHO & ACOG Protocol Verified",
-        "methodology": "Mifflin-St Jeor equation for BMR, Naegele's rule for gestational milestones, and official WHO BMI cutoffs.",
-        "ymylNotice": "Health metrics and gestational estimates are for educational screening only and do not substitute qualified medical advice."
+        "role": "GlobalCalc Pro Health Metrics Team",
+        "cert": "Published Reference Formulas",
+        "methodology": "Calculations based on widely published public reference formulas, executed privately inside your browser with zero data upload.",
+        "ymylNotice": "Health metrics and estimates are for educational reference only and do not substitute qualified medical advice."
       },
       "es": {
-        "role": "Equipo de Revisión Fisiológica y Salud",
-        "cert": "Verificado según Protocolos OMS y ACOG",
-        "methodology": "Ecuaciones Mifflin-St Jeor para TMB, regla de Naegele para embarazo y clasificación oficial OMS.",
-        "ymylNotice": "Los indicadores clínicos son informativos y no sustituyen el diagnóstico ni la orientación de un médico o nutricionista."
+        "role": "Equipo de Salud de GlobalCalc Pro",
+        "cert": "Fórmulas de referencia",
+        "methodology": "Cálculos basados en fórmulas de referencia públicas y ejecutados de forma privada en tu navegador.",
+        "ymylNotice": "Los indicadores de salud son informativos y no sustituyen el diagnóstico ni la orientación de un médico o nutricionista."
       },
       "fr": {
-        "role": "Équipe Médicale et Physiologique",
-        "cert": "Protocoles OMS et ACOG Vérifiés",
-        "methodology": "Équation de Mifflin-St Jeor, règle de Naegele pour la grossesse et seuils officiels OMS.",
+        "role": "Équipe Santé GlobalCalc Pro",
+        "cert": "Formules de référence",
+        "methodology": "Calculs basés sur des formules publiques reconnues et exécutés localement dans votre navigateur.",
         "ymylNotice": "Ces indicateurs sont strictement informatifs et ne remplacent pas une consultation médicale ou diététique."
       },
       "ar": {
-        "role": "فريق المراجعة الفسيولوجية والصحية",
-        "cert": "مطابق لبروتوكولات منظمة الصحة العالمية و ACOG",
-        "methodology": "معادلة Mifflin-St Jeor لمعدل الأيض، وقاعدة Naegele لمراحل الحمل، وتصنيفات منظمة الصحة العالمية.",
+        "role": "فريق المؤشرات الصحية في GlobalCalc Pro",
+        "cert": "معادلات مرجعية معتمدة",
+        "methodology": "حسابات مبنية على معادلات مرجعية علمية منشورة تُنفذ بخصوصية تامة داخل متصفحك.",
         "ymylNotice": "المؤشرات الصحية للأغراض التوعوية فقط ولا تغني عن استشارة الطبيب أو أخصائي التغذية المختص."
       },
       "ru": {
-        "role": "Экспертная группа по физиологии и профилактической медицине",
-        "cert": "Проверено по стандартам ВОЗ и ACOG",
-        "methodology": "Формула Миффлина-Сан Жеора для BMR, правило Негеле для срока беременности и классификация ИМТ ВОЗ.",
+        "role": "Команда показателей здоровья GlobalCalc Pro",
+        "cert": "Справочные формулы",
+        "methodology": "Расчеты основаны на общепринятых научных формулах и выполняются приватно в вашем браузере.",
         "ymylNotice": "Результаты предназначены для ознакомления и не заменяют профессиональную медицинскую диагностику или консультацию врача."
       }
     },
     "math": {
       "he": {
-        "role": "צוות מתמטיקה שימושית ומדעי הנתונים",
-        "cert": "דיוק אלגוריתמי עשרוני מושלם (Decimal Precision)",
-        "methodology": "שימוש במנוע חישוב שברים עשרוניים ברוחב פס גבוה למניעת שגיאות נקודה צפה (Floating-point precision errors).",
-        "ymylNotice": "כל החישובים מבוצעים מקומית בדפדפן בזמן אמת תוך שמירה על דיוק עשרוני וללא שמירת נתונים בשרת."
+        "role": "צוות המתמטיקה השימושית של GlobalCalc Pro",
+        "cert": "דיוק עשרוני Decimal.js",
+        "methodology": "שימוש במנוע חישוב עשרוני בדיוק גבוה למניעת שגיאות נקודה צפה (IEEE 754) עם בדיקות יחידה אוטומטיות.",
+        "ymylNotice": "כל החישובים מבוצעים מקומית בדפדפן בזמן אמת תוך שמירה על דיוק דטרמיניסטי וללא שמירת נתונים בשרת."
       },
       "en": {
-        "role": "Applied Mathematics & Computational Science Team",
-        "cert": "Precision Arithmetic Engine Verified",
+        "role": "GlobalCalc Pro Applied Math Team",
+        "cert": "Precision Arithmetic Engine",
         "methodology": "High-precision decimal arithmetic engine preventing IEEE 754 floating-point rounding discrepancies.",
         "ymylNotice": "Computations execute deterministically in your browser with unit-tested numerical routines and zero server tracking."
       },
       "es": {
-        "role": "Equipo de Matemática Aplicada y Computación",
+        "role": "Equipo de Matemáticas de GlobalCalc Pro",
         "cert": "Precisión Decimal Verificada",
         "methodology": "Motor de alta precisión aritmética que elimina errores de redondeo en punto flotante.",
         "ymylNotice": "Todos los cálculos se ejecutan en tu navegador mediante algoritmos verificados sin almacenar tus datos."
       },
       "fr": {
-        "role": "Équipe de Mathématiques Appliquées",
-        "cert": "Précision Arithmétique Certifiée",
+        "role": "Équipe Mathématiques GlobalCalc Pro",
+        "cert": "Précision Arithmétique",
         "methodology": "Moteur de calcul décimal évitant les erreurs d'arrondi en virgule flottante.",
         "ymylNotice": "Les calculs sont exécutés localement dans votre navigateur avec des formules validées et sans collecte de données."
       },
       "ar": {
-        "role": "فريق الرياضيات التطبيقية والحوسبة",
-        "cert": "دقة حسابية متناهية ومعتمدة",
-        "methodology": "محرك حسابي عالي الدقة يمنع أخطاء التقريب في الفواصل العشرية.",
+        "role": "فريق الرياضيات في GlobalCalc Pro",
+        "cert": "دقة حسابية عالية",
+        "methodology": "محرك حسابي عالي الدقة يمنع أخطاء التقريب في الفواصل العشرية (IEEE 754).",
         "ymylNotice": "يتم تنفيذ المعادلات محلياً بالكامل داخل المتصفح وفق خوارزميات مختبرة ودون تخزين بياناتك."
       },
       "ru": {
-        "role": "Группа прикладной математики и анализа данных",
-        "cert": "Точность вычислений подтверждена",
+        "role": "Команда прикладной математики GlobalCalc Pro",
+        "cert": "Точность Decimal.js",
         "methodology": "Движок десятичной арифметики повышенной точности для исключения ошибок округления IEEE 754.",
         "ymylNotice": "Все вычисления выполняются локально в браузере на основе протестированных математических алгоритмов."
       }
     },
     "lifestyle": {
       "he": {
-        "role": "צוות מחקר ומומחיות יומיומית",
-        "cert": "בדיקת מהימנות ומדדי נוחות",
-        "methodology": "נוסחאות מותאמות לתקני אירוח, מדדי צריכה מומלצים ומחשבוני זמן מדויקים.",
-        "ymylNotice": "מדדי יוקר מחיה, זמן וצריכה מוצגים לצורך תכנון יומיומי והשוואה מקומית מהירה."
+        "role": "צוות הכלים היומיומיים של GlobalCalc Pro",
+        "cert": "בדיקות איכות אוטומטיות",
+        "methodology": "חישובים דטרמיניסטיים מקומיים המבוססים על יחידות מידה, נוסחאות שימושיות ופרמטרי ייחוס שקופים.",
+        "ymylNotice": "התוצאות מיועדות לתכנון יומיומי מהיר ולהשוואה אישית בהתאם לנתונים שהזנת."
       },
       "en": {
-        "role": "Lifestyle & Daily Utility Research Team",
-        "cert": "Standardized Reference Verified",
-        "methodology": "Industry hospitality benchmarks, recommended intake metrics, and exact date-time delta algorithms.",
-        "ymylNotice": "Time, dining, travel, and relocation indexes provide transparent reference baselines for everyday planning."
+        "role": "GlobalCalc Pro Utility Review Team",
+        "cert": "Unit-Tested Calculations",
+        "methodology": "Deterministic client-side calculations using transparent formulas, standard unit factors, and your custom inputs.",
+        "ymylNotice": "Outputs provide transparent reference estimates for everyday planning and comparison."
       },
       "es": {
-        "role": "Equipo de Utilidades y Vida Diaria",
-        "cert": "Estandarizado y Verificado",
-        "methodology": "Normas de servicio habituales, cálculos de consumo y algoritmos de tiempo exactos.",
-        "ymylNotice": "Los índices de tiempo, consumo y coste de vida son referencias prácticas para planificación diaria."
+        "role": "Equipo de Utilidades de GlobalCalc Pro",
+        "cert": "Cálculos verificados",
+        "methodology": "Cálculos deterministas locales basados en fórmulas transparentes y factores estándar según tus datos.",
+        "ymylNotice": "Los resultados son referencias prácticas para la planificación y comparación diaria."
       },
       "fr": {
-        "role": "Équipe Pratique et Mode de Vie",
-        "cert": "Vérifié selon les Standards du Secteur",
-        "methodology": "Normes de pourboire et consommation recommandées avec calculs temporels précis.",
-        "ymylNotice": "Les calculs de dates, consommation et coût de la vie servent de repères fiables au quotidien."
+        "role": "Équipe Utilitaires GlobalCalc Pro",
+        "cert": "Calculs vérifiés",
+        "methodology": "Calculs déterministes côté client fondés sur des formules transparentes et des facteurs normalisés.",
+        "ymylNotice": "Les résultats servent de repères pratiques pour la planification quotidienne."
       },
       "ar": {
-        "role": "فريق المعايير الحياتية والأدوات اليومية",
-        "cert": "معتمد وفق المعايير القياسية",
-        "methodology": "معايير الخدمة والاستهلاك الموصى بها مع خوارزميات حساب زمني دقيقة.",
-        "ymylNotice": "توفر هذه الأدوات مؤشرات عملية دقيقة للتخطيط اليومي والزمني ومقارنات المعيشة."
+        "role": "فريق الأدوات اليومية في GlobalCalc Pro",
+        "cert": "حسابات مختبرة",
+        "methodology": "حسابات محلية دقيقة مبنية على معادلات شفافة ومعايير قياس قياسية وفق مدخلاتك.",
+        "ymylNotice": "توفر هذه الأدوات مؤشرات عملية للتخطيط اليومي والمقارنة السريعة."
       },
       "ru": {
-        "role": "Редакционная группа повседневных и прикладных сервисов",
-        "cert": "Проверено по отраслевым стандартам",
-        "methodology": "Актуальные нормы сервиса, точные календарные алгоритмы и индексы стоимости жизни.",
-        "ymylNotice": "Инструменты предназначены для удобного бытового планирования и наглядного сравнения показателей."
+        "role": "Команда прикладных инструментов GlobalCalc Pro",
+        "cert": "Проверенные расчеты",
+        "methodology": "Детерминированные локальные вычисления на основе прозрачных формул и стандартных коэффициентов.",
+        "ymylNotice": "Инструменты предназначены для удобного бытового планирования и наглядного сравнения."
       }
     },
     "tech": {
       "he": {
-        "role": "צוות הנדסת תוכנה ומערכות חישוב",
-        "cert": "בדיקת תאימות בינארית והנדסית",
-        "methodology": "מודלים תרמודינמיים (Peltier), חישובי רוחב פס וקצבי העברת נתונים בינאריים מדויקים.",
-        "ymylNotice": "חישובי SI, תרמודינמיקה ולוגיקה בינארית נבדקים לפי תקני הנדסה בינלאומיים."
+        "role": "צוות ההנדסה והתוכנה של GlobalCalc Pro",
+        "cert": "עיבוד מקומי 100% בדפדפן",
+        "methodology": "אלגוריתמים דטרמיניסטיים בתקני אינטרנט ותעשייה המבוצעים בצד הלקוח בלבד ללא העלאת קבצים לשרת.",
+        "ymylNotice": "העיבוד מתבצע מקומית במכשיר שלך כדי לשמור על מהירות, פרטיות ודיוק עקבי."
       },
       "en": {
-        "role": "Software Engineering & Systems Team",
-        "cert": "Binary & Engineering Standards Verified",
-        "methodology": "Thermodynamic equations (Peltier), throughput bandwidth modeling, and bitwise logic engines.",
-        "ymylNotice": "Engineering constants, IEC/SI unit factors, and 32-bit bitwise operations adhere to standard reference specifications."
+        "role": "GlobalCalc Pro Engineering Team",
+        "cert": "100% Client-Side Execution",
+        "methodology": "Deterministic, unit-tested algorithms adhering to standard web and engineering specifications inside your browser.",
+        "ymylNotice": "Processing runs locally on your device with zero server uploads or external data retention."
       },
       "es": {
-        "role": "Equipo de Ingeniería de Software y Sistemas",
-        "cert": "Estándares de Ingeniería Verificados",
-        "methodology": "Ecuaciones termodinámicas, modelos de ancho de banda y lógica binaria exacta.",
-        "ymylNotice": "Las conversiones SI/IEC y operaciones binarias siguen especificaciones técnicas estándar."
+        "role": "Equipo de Ingeniería de GlobalCalc Pro",
+        "cert": "Ejecución 100% local",
+        "methodology": "Algoritmos deterministas probados que cumplen especificaciones técnicas estándar directamente en tu navegador.",
+        "ymylNotice": "El procesamiento se realiza en tu dispositivo sin subir archivos ni datos a servidores."
       },
       "fr": {
-        "role": "Équipe Ingénierie et Systèmes",
-        "cert": "Standards d'Ingénierie Validés",
-        "methodology": "Formules thermodynamiques, calculs de bande passante et logique binaire exacte.",
-        "ymylNotice": "Les conversions SI/IEC et opérations binaires respectent les spécifications techniques officielles."
+        "role": "Équipe Ingénierie GlobalCalc Pro",
+        "cert": "Exécution 100% locale",
+        "methodology": "Algorithmes déterministes testés conformes aux spécifications techniques standard directement dans le navigateur.",
+        "ymylNotice": "Le traitement s'effectue localement sur votre appareil sans aucun envoi de données."
       },
       "ar": {
-        "role": "فريق هندسة البرمجيات والأنظمة",
-        "cert": "مطابق للمعايير الهندسية والتقنية",
-        "methodology": "معادلات الديناميكا الحرارية، ونماذج سرعة نقل البيانات، ومحركات المنطق الثنائي.",
-        "ymylNotice": "تلتزم التحويلات الهندسية والعمليات الثنائية بالثوابت والمعايير الدولية المعتمدة."
+        "role": "فريق الهندسة في GlobalCalc Pro",
+        "cert": "تنفيذ محلي بالكامل",
+        "methodology": "خوارزميات حتمية مختبرة تلتزم بالمعايير التقنية والهندسية القياسية داخل متصفحك.",
+        "ymylNotice": "تتم المعالجة محلياً على جهازك دون رفع الملفات أو تخزينها على أي خادم."
       },
       "ru": {
-        "role": "Команда программной и системной инженерии",
-        "cert": "Проверено по инженерным и бинарным стандартам",
-        "methodology": "Термодинамические модели (Пельтье), расчет пропускной способности и точная побитовая логика.",
-        "ymylNotice": "Инженерные коэффициенты СИ/МЭК и поразрядные операции соответствуют международным стандартам."
+        "role": "Инженерная команда GlobalCalc Pro",
+        "cert": "100% локальное выполнение",
+        "methodology": "Детерминированные тестируемые алгоритмы по стандартным техническим спецификациям прямо в браузере.",
+        "ymylNotice": "Обработка выполняется локально на вашем устройстве без загрузки файлов на сервер."
       }
+    }
+  },
+  "calculatorMethodologies": {
+    "mortgage": {
+      "he": "לוחות סילוקין תקניים (שפיצר וקרן שווה), ריבית חודשית אפקטיבית, מדד וסיכום ריבית כוללת בדיוק Decimal.js.",
+      "en": "Standard monthly amortization schedules (annuity/Spitzer and equal-principal), effective interest breakdown, and Decimal.js precision.",
+      "es": "Tablas de amortización mensual estándar (sistema francés y cuota de capital constante) con precisión Decimal.js.",
+      "fr": "Tableaux d'amortissement mensuel standard (annuités constantes et capital constant) calculés avec Decimal.js.",
+      "ar": "جداول الاستهلاك الشهرية القياسية (الأقساط الثابتة والمتناقصة) وحساب إجمالي الفائدة بدقة Decimal.js.",
+      "ru": "Стандартные графики аннуитетного и дифференцированного погашения ипотеки с точностью Decimal.js."
+    },
+    "salary": {
+      "he": "חישוב ברוטו-נטו ליחידות שכר שעתיות, חודשיות ושנתיות לפי ניכוי מס, ביטוחים והפרשות פנסיוניות שהוגדרו.",
+      "en": "Progressive tax-bracket deductions, payroll contributions, and hourly/monthly/annual gross-to-net conversion using your selected rates.",
+      "es": "Conversión de salario bruto a neto por hora, mes y año aplicando tramos fiscales y cotizaciones configurables.",
+      "fr": "Conversion brut/net horaire, mensuelle et annuelle selon les tranches fiscales et cotisations sélectionnées.",
+      "ar": "تحويل الراتب الإجمالي إلى الصافي بالساعة والشهر والسنة مع احتساب شرائح الضريبة والاستقطاعات المحددة.",
+      "ru": "Конвертация зарплаты брутто/нетто (час, месяц, год) с учетом налоговых ставок и заданных удержаний."
+    },
+    "compound": {
+      "he": "נוסחת ריבית דריבית תקופתית עם הפקדות חודשיות/שנתיות, שווי ריאלי מנוכה אינפלציה וריבית אפקטיבית (APY).",
+      "en": "Periodic compounding formula with recurring contributions, inflation-adjusted real value, and effective annual yield (APY).",
+      "es": "Fórmula de capitalización compuesta periódica con aportaciones recurrentes, ajuste por inflación y rendimiento efectivo.",
+      "fr": "Formule de capitalisation composée périodique avec versements réguliers, inflation et rendement effectif annuel.",
+      "ar": "معادلة الفائدة المركبة الدورية مع الإيداعات المنتظمة وتعديل التضخم والعائد السنوي الفعلي.",
+      "ru": "Формула сложных процентов с регулярными пополнениями, учетом инфляции и эффективной годовой доходностью."
+    },
+    "purchasing-power": {
+      "he": "השוואת מדדי יוקר מחיה, שכירות, מצרכים והכנסה נטו שוות ערך בין ערים גלובליות לפי מקדמי סל מקומיים.",
+      "en": "City-to-city cost-of-living index ratios covering rent, groceries, utilities, and equivalent net-salary purchasing power.",
+      "es": "Índices comparativos de coste de vida entre ciudades: alquiler, alimentación y salario neto equivalente.",
+      "fr": "Indices comparatifs du coût de la vie entre villes : loyer, alimentation et pouvoir d'achat net équivalent.",
+      "ar": "مؤشرات مقارنة تكلفة المعيشة بين المدن وتشمل الإيجار والغذاء والراتب الصافي المكافئ.",
+      "ru": "Сравнительные индексы стоимости жизни по городам: аренда, продукты и эквивалентный чистый доход."
+    },
+    "vat": {
+      "he": "חישובי הוספת מע״מ וחילוץ מע״מ ממחיר כולל לפי שיעורים רשמיים של 27 מדינות האיחוד האירופי, ישראל ושיעור מותאם אישית.",
+      "en": "Forward VAT addition and reverse tax extraction across official EU-27 member rates, Israel, and custom tax percentages.",
+      "es": "Cálculo directo e inverso de IVA para los 27 países de la UE, Israel y tipos personalizados.",
+      "fr": "Calcul direct et inversé de TVA selon les taux officiels des 27 pays de l'UE, d'Israël ou d'un taux libre.",
+      "ar": "إضافة واستخراج ضريبة القيمة المضافة للأسعار الشاملة وغير الشاملة وفق نسب دول الاتحاد الأوروبي الـ27 وإسرائيل ونسب مخصصة.",
+      "ru": "Прямой и обратный расчет НДС по официальным ставкам 27 стран ЕС, Израиля и пользовательским процентам."
+    },
+    "currency-converter": {
+      "he": "המרת מטבעות חוץ, קריפטו ומתכות יקרות לפי שערי חליפין יומיים שמורים מקומית עם בדיקת שער צולב.",
+      "en": "Cross-rate conversion across fiat currencies, crypto, and precious metals using cached daily FX rates.",
+      "es": "Conversión de tipos cruzados entre divisas fiduciarias, criptomonedas y metales preciosos con tasas diarias actualizadas.",
+      "fr": "Conversion en taux croisés entre devises fiat, cryptomonnaies et métaux précieux selon les taux quotidiens.",
+      "ar": "تحويل أسعار الصرف المتقاطعة بين العملات الورقية والرقمية والمعادن الثمينة باستخدام أسعار الصرف اليومية.",
+      "ru": "Кросс-курсовая конвертация фиатных валют, криптовалют и драгоценных металлов по ежедневным курсам."
+    },
+    "bmi": {
+      "he": "חישוב מדד מסת הגוף (משקל חלקי גובה בריבוע) וסיווג לפי טווחי הייחוס הרשמיים של ארגון הבריאות העולמי (WHO).",
+      "en": "Body Mass Index (weight ÷ height²) evaluated against official World Health Organization (WHO) adult cutoff categories.",
+      "es": "Índice de masa corporal (peso ÷ altura²) clasificado según los rangos oficiales para adultos de la OMS.",
+      "fr": "Indice de masse corporelle (poids ÷ taille²) évalué selon les seuils officiels de l'OMS.",
+      "ar": "مؤشر كتلة الجسم (الوزن ÷ مربع الطول) وفق التصنيفات الرسمية لمنظمة الصحة العالمية (WHO).",
+      "ru": "Индекс массы тела (вес ÷ рост²) по официальной классификации Всемирной организации здравоохранения (ВОЗ)."
+    },
+    "bmr": {
+      "he": "הערכת קצב חילוף חומרים בסיסי (BMR) והוצאה קלורית יומית (TDEE) לפי נוסחת Mifflin-St Jeor ומכפילי פעילות.",
+      "en": "Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) computed with Mifflin-St Jeor and activity multipliers.",
+      "es": "Tasa metabólica basal (TMB) y gasto energético diario (TDEE) mediante la ecuación Mifflin-St Jeor y factores de actividad.",
+      "fr": "Métabolisme de base (MB) et dépense énergétique totale (TDEE) selon Mifflin-St Jeor et le niveau d'activité.",
+      "ar": "معدل الأيض الأساسي (BMR) والإنفاق اليومي للطاقة (TDEE) عبر معادلة Mifflin-St Jeor ومعاملات النشاط.",
+      "ru": "Базовый обмен (BMR) и суточный расход калорий (TDEE) по формуле Миффлина-Сан Жеора с коэффициентами активности."
+    },
+    "pregnancy-calculator": {
+      "he": "תאריך לידה משוער, שבוע הריון וטרימסטר לפי כלל נייגלה (280 יום מוסת אחרונה), תאריך התעברות או החזרת עוברים (IVF).",
+      "en": "Estimated due date, gestational week, and trimester using Naegele's rule (280 days from LMP), conception, or IVF transfer dates.",
+      "es": "Fecha probable de parto, semana de gestación y trimestre mediante regla de Naegele (LMP), concepción o FIV.",
+      "fr": "Date prévue d'accouchement, semaine et trimestre via la règle de Naegele (DDR), conception ou transfert FIV.",
+      "ar": "موعد الولادة المتوقع وأسبوع الحمل والثلث وفق قاعدة Naegele (280 يوماً) أو الإخصاب أو نقل الأجنة (IVF).",
+      "ru": "Предполагаемая дата родов, срок и триместр по правилу Негеле (280 дней), дате зачатия или переноса ЭКО."
+    },
+    "age": {
+      "he": "חישוב הפרש קלנדרי מדויק בשנים, חודשים וימים מתאריך הלידה כולל התחשבות בשנים מעוברות ואורך חודשים משתנה.",
+      "en": "Exact calendar-delta calculation in years, months, and days accounting for varying month lengths and leap years.",
+      "es": "Cálculo exacto de diferencia en años, meses y días considerando años bisiestos y duración real de cada mes.",
+      "fr": "Calcul calendaire exact en années, mois et jours tenant compte des années bissextiles et des longueurs de mois.",
+      "ar": "حساب الفرق الزمني الدقيق بالسنوات والأشهر والأيام مع مراعاة السنوات الكبيسة وأطوال الأشهر.",
+      "ru": "Точный календарный расчет возраста в годах, месяцах и днях с учетом високосных лет и длины месяцев."
+    },
+    "tip": {
+      "he": "חישוב אחוזי תשר, חלוקת חשבון שווה בין סועדים ועיגול סכומים לפי מנהגי אירוח ומטבע נבחר.",
+      "en": "Percentage tip calculation, equal or custom bill splitting per guest, and rounding rules for hospitality dining.",
+      "es": "Cálculo porcentual de propina, división equitativa de cuenta por comensal y redondeo práctico.",
+      "fr": "Calcul du pourboire en pourcentage, partage équitable de l'addition et arrondis pratiques.",
+      "ar": "حساب نسبة الإكرامية وتقسيم الفاتورة بالتساوي بين الأشخاص مع قواعد التقريب المناسبة.",
+      "ru": "Расчет чаевых в процентах, равное разделение счета между гостями и удобное округление."
+    },
+    "unit": {
+      "he": "מקדמי המרה תקניים של SI ומערכת אימפריאלית לאורך, משקל, נפח, שטח, מהירות, לחץ וטמפרטורה בדיוק עשרוני.",
+      "en": "Standard SI and Imperial conversion factors for length, mass, volume, area, speed, pressure, and temperature.",
+      "es": "Factores de conversión estándar SI e Imperiales para longitud, masa, volumen, área, velocidad, presión y temperatura.",
+      "fr": "Facteurs de conversion officiels SI et impériaux pour longueur, masse, volume, surface, vitesse, pression et température.",
+      "ar": "معاملات التحويل القياسية للنظام الدولي والإمبراطوري للطول والوزن والحجم والمساحة والسرعة والضغط والحرارة.",
+      "ru": "Стандартные коэффициенты перевода СИ и имперских единиц длины, массы, объема, площади, скорости, давления и температуры."
+    },
+    "car-tco-calculator": {
+      "he": "ניתוח עלות בעלות כוללת לרכב (TCO): ירידת ערך, דלק או קוט״ש, ביטוח, רישוי, תחזוקה, מימון ונקודת איזון.",
+      "en": "Total Cost of Ownership (TCO) modeling combining depreciation, fuel or kWh energy, insurance, taxes, maintenance, and break-even analysis.",
+      "es": "Modelo de coste total de propiedad (TCO): depreciación, energía (combustible/kWh), seguro, impuestos, mantenimiento y punto de equilibrio.",
+      "fr": "Modèle de coût total de possession (TCO) intégrant décote, énergie, assurance, taxes, entretien et seuil de rentabilité.",
+      "ar": "نموذج التكلفة الإجمالية لامتلاك السيارة (TCO) شاملاً الاستهلاك والوقود/الكهرباء والتأمين والضرائب والصيانة ونقطة التعادل.",
+      "ru": "Расчет полной стоимости владения авто (TCO): амортизация, топливо/кВт·ч, страховка, налоги, ТО и точка окупаемости."
+    },
+    "pdf-toolkit": {
+      "he": "מיזוג, פיצול, סיבוב, חותמות מים ועריכת מטא-דאטה של קובצי PDF באמצעות ספריית pdf-lib (MIT) מקומית בדפדפן.",
+      "en": "Client-side PDF merging, splitting, rotation, watermarking, and metadata editing powered by pdf-lib (MIT) with zero file uploads.",
+      "es": "Fusión, división, rotación, marca de agua y edición de metadatos PDF de forma local mediante pdf-lib (MIT).",
+      "fr": "Fusion, découpage, rotation, filigrane et édition de métadonnées PDF côté client via pdf-lib (MIT).",
+      "ar": "دمج وتقسيم وتدوير وإضافة علامة مائية وتعديل بيانات PDF محلياً داخل المتصفح عبر مكتبة pdf-lib.",
+      "ru": "Объединение, разделение, поворот, водяные знаки и метаданные PDF локально в браузере с помощью pdf-lib (MIT)."
+    },
+    "color-contrast": {
+      "he": "חישוב בהירות יחסית ויחס ניגודיות לפי תקן WCAG 2.1/2.2 והמרות צבע בין HEX, RGB, HSL ומרחב OKLCH.",
+      "en": "WCAG 2.1/2.2 relative luminance and contrast ratio equations alongside HEX, RGB, HSL, and OKLCH color conversions.",
+      "es": "Cálculo de luminancia relativa y contraste WCAG 2.1/2.2 con conversiones entre HEX, RGB, HSL y OKLCH.",
+      "fr": "Calcul de luminance relative et contraste WCAG 2.1/2.2 avec conversions HEX, RGB, HSL et OKLCH.",
+      "ar": "حساب الإضاءة النسبية ونسبة التباين وفق معيار WCAG 2.1/2.2 مع التحويل بين HEX وRGB وHSL وOKLCH.",
+      "ru": "Расчет относительной яркости и контрастности WCAG 2.1/2.2 с конвертацией HEX, RGB, HSL и OKLCH."
+    },
+    "retirement-planner": {
+      "he": "סימולציית צבירה לפרישה לפי הפקדות חודשיות, דמי ניהול, תשואה ממוצעת, מקדם קצבה ואינפלציה משוערת.",
+      "en": "Retirement corpus projection modeling monthly contributions, management fees, expected return, inflation, and safe withdrawal estimates.",
+      "es": "Proyección de ahorro para jubilación con aportaciones mensuales, comisiones, rentabilidad esperada, inflación y retiro sostenible.",
+      "fr": "Projection du capital retraite intégrant cotisations mensuelles, frais de gestion, rendement, inflation et taux de retrait.",
+      "ar": "محاكاة مدخرات التقاعد مع احتساب المساهمات الشهرية والرسوم والعائد المتوقع والتضخم ومعدل السحب الآمن.",
+      "ru": "Моделирование пенсионных накоплений с учетом взносов, комиссий, доходности, инфляции и безопасного изъятия."
+    },
+    "capital-gains-tax": {
+      "he": "חישוב רווח הון נומינלי וריאלי בניכוי מדד/עלויות עסקה, קיזוז הפסדים ושיעור מס רווח הון לפי הגדרת המשתמש.",
+      "en": "Nominal and inflation-adjusted capital gains calculation with cost-basis adjustments, loss offsets, and configured tax rates.",
+      "es": "Cálculo de plusvalía nominal y real con ajustes de base de coste, compensación de pérdidas y tipo impositivo configurable.",
+      "fr": "Calcul des plus-values nominales et réelles avec frais, compensation des pertes et taux d'imposition paramétrable.",
+      "ar": "حساب الأرباح الرأسمالية الاسمية والحقيقية مع تعديل التكلفة ومقاصة الخسائر ومعدل الضريبة المحدد.",
+      "ru": "Расчет номинальной и реальной прибыли на капитал с учетом затрат, сальдирования убытков и заданной ставки налога."
+    },
+    "investment-metrics": {
+      "he": "חישוב ערך נוכחי נקי (NPV), שיעור תשואה פנימי (IRR/XIRR) וזמן החזר השקעה מתוך סדרת תזרימי מזומנים בדיוק נומרי.",
+      "en": "Net Present Value (NPV), Internal Rate of Return (IRR/XIRR via iterative root finding), and payback period on cash-flow series.",
+      "es": "Valor Actual Neto (VAN/NPV), Tasa Interna de Retorno (TIR/XIRR) y periodo de recuperación sobre series de flujos de caja.",
+      "fr": "Valeur Actuelle Nette (VAN/NPV), Taux de Rentabilité Interne (TRI/XIRR) et délai de récupération sur flux de trésorerie.",
+      "ar": "صافي القيمة الحالية (NPV) ومعدل العائد الداخلي (IRR/XIRR) وفترة الاسترداد لسلاسل التدفقات النقدية.",
+      "ru": "Чистая приведенная стоимость (NPV), внутренняя норма доходности (IRR/XIRR) и срок окупаемости денежных потоков."
+    },
+    "roi": {
+      "he": "חישוב תשואה כוללת על ההשקעה (ROI) ותשואה שנתית מורכבת (CAGR) מהון התחלתי, ערך סופי ומשך תקופת ההשקעה.",
+      "en": "Total Return on Investment (ROI) and Compound Annual Growth Rate (CAGR) derived from initial cost, final value, and holding period.",
+      "es": "Retorno total de la inversión (ROI) y tasa de crecimiento anual compuesta (CAGR) según inversión inicial, valor final y plazo.",
+      "fr": "Retour sur investissement global (ROI) et taux de croissance annuel composé (TCAC/CAGR) selon le montant et la durée.",
+      "ar": "إجمالي العائد على الاستثمار (ROI) ومعدل النمو السنوي المركب (CAGR) بناءً على التكلفة الأولية والقيمة النهائية والمدة.",
+      "ru": "Общая рентабельность инвестиций (ROI) и среднегодовой темп роста (CAGR) по начальной стоимости, итогу и сроку."
     }
   }
 }
