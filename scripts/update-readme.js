@@ -6,73 +6,61 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DOMAIN = 'https://globalcalcpro.com';
-const CALCS_DIR = path.join(__dirname, '../src/pages/calculators');
+const CALCULATORS_PATH = path.join(__dirname, '../src/data/calculators.ts');
 const README_PATH = path.join(__dirname, '../README.md');
 
-// Define known core calculators with custom top-level paths
-const staticCalculators = [
-  { path: '/mortgage-calculator', title: 'Mortgage & Loan Amortization Calculator', category: 'Finance', desc: 'Calculate home loan payments, interest breakdowns, and amortization schedules.' },
-  { path: '/compound-interest', title: 'Compound Interest & Wealth Planner', category: 'Finance', desc: 'Forecast investment growth, monthly DCA compounding, and retirement targets.' },
-  { path: '/salary-calculator', title: 'Salary Gross-to-Net Take-Home Calculator', category: 'Finance', desc: 'Convert gross salary to net pay with income tax, social security, and health deductions.' },
-  { path: '/percentage-finder', title: 'Percentage & Discount Calculator', category: 'Math', desc: 'Solve complex percentage calculations, discounts, price markups, and differences.' },
-  { path: '/unit-converter', title: 'Universal Unit Converter', category: 'Conversion', desc: 'High-precision conversion across length, weight, volume, temperature, and speed.' },
-  { path: '/bmi-calculator', title: 'BMI (Body Mass Index) & Healthy Weight', category: 'Health', desc: 'Calculate Body Mass Index and find recommended healthy weight ranges.' },
-  { path: '/tip-calculator', title: 'Tip & Fair Bill Splitter', category: 'Daily Life', desc: 'Calculate restaurant gratuity and split bills equally among diners.' },
-  { path: '/age-calculator', title: 'Age & Milestone Birthday Calculator', category: 'Daily Life', desc: 'Calculate exact chronological age in years, months, days, hours, and next birthday.' }
-];
+// Fail-fast parse of the single source of truth registry (src/data/calculators.ts)
+if (!fs.existsSync(CALCULATORS_PATH)) {
+  throw new Error(`[update-readme] Missing required registry file: ${CALCULATORS_PATH}`);
+}
+const registrySource = fs.readFileSync(CALCULATORS_PATH, 'utf8');
 
-// Dynamically read calculators from /calculators directory
-const dynamicCalculators = [];
-if (fs.existsSync(CALCS_DIR)) {
-  const files = fs.readdirSync(CALCS_DIR);
-  for (const file of files) {
-    if (file.endsWith('.tsx')) {
-      const baseName = file.replace('.tsx', '');
-      
-      // Skip files already in staticCalculators (normalize hyphens/case so e.g. MortgageCalculator matches /mortgage-calculator)
-      const normalizedBase = baseName.toLowerCase();
-      const isStatic = staticCalculators.some(
-        (sc) => sc.path.replace(/^\//, '').replace(/-/g, '').toLowerCase() === normalizedBase
-      );
-      if (isStatic) continue;
-
-      const slug = baseName.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
-      const content = fs.readFileSync(path.join(CALCS_DIR, file), 'utf8');
-      
-      let title = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' Calculator';
-      const titleMatch = content.match(/title:\s*'([^']+)'/);
-      if (titleMatch) title = titleMatch[1];
-      
-      let desc = `Free online ${title.toLowerCase()} for precise calculations.`;
-      const descMatch = content.match(/description:\s*'([^']+)'/);
-      if (descMatch) desc = descMatch[1];
-
-      // Assign categories based on keywords
-      let category = 'Utility';
-      const lower = (slug + ' ' + title + ' ' + desc).toLowerCase();
-      if (lower.match(/tax|vat|salary|mortgage|interest|loan|credit|debt|roi|margin|stock|equity|severance|pension|break-even|savings|inflation|cap-rate|finance/)) {
-        category = 'Finance & Real Estate';
-      } else if (lower.match(/matrix|linear|equation|regression|z-score|complex|quadratic|triangle|circle|bitwise|binary|math|cutting|packing|topo|dependency|sudoku|puzzle/)) {
-        category = 'Math & Science';
-      } else if (lower.match(/bmi|pregnancy|bmr|health|sleep|water/)) {
-        category = 'Health & Medical';
-      } else if (lower.match(/dedup|diff|textrank|route|palette|compressor|tuner|roster|shift|label/)) {
-        category = 'Algorithmic & Browser Tools';
-      }
-
-      dynamicCalculators.push({
-        path: `/calculators/${slug}`,
-        slug,
-        title,
-        desc,
-        category
-      });
-    }
-  }
+const dtMatch = /export const dynamicTranslations[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(registrySource);
+if (!dtMatch) {
+  throw new Error('[update-readme] Could not locate dynamicTranslations in src/data/calculators.ts');
+}
+let dynamicTranslations;
+try {
+  dynamicTranslations = new Function(`return ${dtMatch[1].replace(/;$/, '')}`)();
+} catch (err) {
+  throw new Error(`[update-readme] Failed to parse dynamicTranslations: ${err.message}`);
 }
 
-// Combine and sort
-const allCalculators = [...staticCalculators, ...dynamicCalculators].sort((a, b) => a.title.localeCompare(b.title));
+const calcArrMatch = /export const calculators[^=]*=\s*(\[[\s\S]*?^\];)/m.exec(registrySource);
+if (!calcArrMatch) {
+  throw new Error('[update-readme] Could not locate calculators array in src/data/calculators.ts');
+}
+let registryCalculators;
+try {
+  registryCalculators = new Function(`return ${calcArrMatch[1].replace(/;$/, '')}`)();
+} catch (err) {
+  throw new Error(`[update-readme] Failed to parse calculators array: ${err.message}`);
+}
+if (!Array.isArray(registryCalculators) || registryCalculators.length === 0) {
+  throw new Error('[update-readme] Parsed calculators list is empty.');
+}
+
+// Build catalog strictly from canonical paths, clean English titles, and real descriptions
+const seenPaths = new Set();
+const allCalculators = registryCalculators
+  .filter((calc) => {
+    if (!calc?.path || seenPaths.has(calc.path)) return false;
+    seenPaths.add(calc.path);
+    return true;
+  })
+  .map((calc) => {
+    const en = dynamicTranslations[calc.id]?.en;
+    const title = (en?.title || calc.fallbackTitle || calc.id).trim();
+    const desc = (en?.description || calc.description || `Online ${title}.`).trim();
+    return {
+      path: calc.path,
+      slug: calc.id,
+      title,
+      desc,
+      category: calc.category || 'utility',
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
 
 // Dynamically count unit test files and test cases in src/
 function countUnitTests(dir) {
@@ -101,7 +89,7 @@ const linkList = allCalculators.map(calc =>
   `- **[${calc.title}](${DOMAIN}${calc.path})** - ${calc.desc}`
 ).join('\n');
 
-const readmeTemplate = `# Global Calc Pro 🧮
+const readmeTemplate = `# GlobalCalc Pro 🧮
 ### Next-Gen Open-Source Calculator Engine & Free Embeddable Widgets Suite
 
 [![Official Website](https://img.shields.io/badge/Website-globalcalcpro.com-0066FF?style=for-the-badge&logo=googlechrome&logoColor=white)](${DOMAIN})
@@ -113,9 +101,9 @@ const readmeTemplate = `# Global Calc Pro 🧮
 [![PWA Ready](https://img.shields.io/badge/PWA-Offline%20First-purple?style=for-the-badge&logo=pwa&logoColor=white)](${DOMAIN})
 [![i18n Ready](https://img.shields.io/badge/Languages-EN%20%7C%20HE%20%7C%20ES%20%7C%20FR%20%7C%20AR%20%7C%20RU-orange?style=for-the-badge)](${DOMAIN})
 
-**[Global Calc Pro](https://globalcalcpro.com)** is an open-source, high-performance web suite of precision online calculators, financial modeling tools, and **[free embeddable calculator widgets](https://globalcalcpro.com/widgets)** for webmasters, developers, and bloggers. 
+**[GlobalCalc Pro](https://globalcalcpro.com)** is an open-source, high-performance web suite of precision online calculators, financial modeling tools, and **[free embeddable calculator widgets](https://globalcalcpro.com/widgets)** for webmasters, developers, and bloggers. 
 
-Built with a zero-latency, client-side first architecture, Global Calc Pro delivers arbitrary-precision math (powered by \`Decimal.js\`), interactive visual charts, offline Progressive Web App (PWA) capabilities, and full Right-to-Left (RTL) localization across 6 major languages: **English, Hebrew, Spanish, French, Arabic, and Russian**.
+Built with a zero-latency, client-side first architecture, GlobalCalc Pro delivers arbitrary-precision math (powered by \`Decimal.js\`), interactive visual charts, offline Progressive Web App (PWA) capabilities, and full Right-to-Left (RTL) localization across 6 major languages: **English, Hebrew, Spanish, French, Arabic, and Russian**.
 
 ---
 
@@ -154,13 +142,13 @@ Built with a zero-latency, client-side first architecture, Global Calc Pro deliv
 
 ## 🧩 Embed Calculator Widgets on Any Website
 
-You can embed any calculator from Global Calc Pro directly into your blog, documentation, WordPress site, Webflow, Shopify, or SaaS portal for free with a single line of HTML or React code!
+You can embed any calculator from GlobalCalc Pro directly into your blog, documentation, WordPress site, Webflow, Shopify, or SaaS portal for free with a single line of HTML or React code!
 
 ### 1. Simple HTML / Iframe Embed
 Copy and paste this snippet into any webpage:
 
 \`\`\`html
-<!-- Global Calc Pro: Mortgage & Loan Amortization Widget -->
+<!-- GlobalCalc Pro: Mortgage & Loan Amortization Widget -->
 <iframe 
   src="https://globalcalcpro.com/mortgage-calculator?embed=true" 
   width="100%" 
@@ -194,7 +182,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
       width="100%"
       height={height}
       className="w-full max-w-4xl mx-auto rounded-2xl border-0 shadow-lg"
-      title="Global Calc Pro Widget"
+      title="GlobalCalc Pro Widget"
       loading="lazy"
     />
   );
@@ -223,7 +211,7 @@ export const CalculatorWidget: React.FC<CalculatorWidgetProps> = ({
 - 🌐 **Native Multi-Language & RTL Engine**: Complete linguistic and directional parity for English, Hebrew (RTL), Spanish, French, Arabic (RTL), and Russian.
 - 📊 **Dynamic Data Visualizations**: Real-time interactive charts powered by Chart.js and Recharts with responsive canvas rendering.
 - 📱 **100% Offline-First PWA**: Service workers cache assets so all calculators function completely without an internet connection.
-- 📥 **Export to Excel (.xlsx) & CSV**: Download amortization schedules, VAT breakdowns, or investment projections instantly.
+- 📥 **Export to Excel (.xlsx) & CSV**: Zero-CVE pure-\`JSZip\` OOXML \`.xlsx\` engine (no legacy \`xlsx\` dependency) for amortization schedules, VAT breakdowns, and investment projections.
 - 🔒 **Privacy First & Zero Telemetry**: All calculations happen 100% locally in the user's browser. No private financial data ever touches a server.
 - 🧪 **Rigorously Tested**: ${testCaseCount}+ Vitest unit tests across ${testFileCount} suites, mathematical fuzzing suites, and boundary condition checks.
 
@@ -315,28 +303,28 @@ To help developers, webmasters, and creators monetize websites and optimize sear
 ## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><b>1. Is Global Calc Pro free to use and embed on external websites?</b></summary>
-<p>Yes! Global Calc Pro is 100% open-source under the MIT license. You can embed any calculator widget into your commercial or non-commercial website, blog, or application free of charge using our responsive iframe or React components.</p>
+<summary><b>1. Is GlobalCalc Pro free to use and embed on external websites?</b></summary>
+<p>Yes! GlobalCalc Pro is 100% open-source under the MIT license. You can embed any calculator widget into your commercial or non-commercial website, blog, or application free of charge using our responsive iframe or React components.</p>
 </details>
 
 <details>
-<summary><b>2. How does Global Calc Pro achieve zero floating-point arithmetic errors?</b></summary>
-<p>Standard JavaScript numbers use IEEE 754 double-precision binary floating-point representation, causing known issues like <code>0.1 + 0.2 = 0.30000000000000004</code>. Global Calc Pro utilizes <code>Decimal.js</code> for arbitrary-precision decimal arithmetic across all financial, mortgage, and tax computations.</p>
+<summary><b>2. How does GlobalCalc Pro achieve zero floating-point arithmetic errors?</b></summary>
+<p>Standard JavaScript numbers use IEEE 754 double-precision binary floating-point representation, causing known issues like <code>0.1 + 0.2 = 0.30000000000000004</code>. GlobalCalc Pro utilizes <code>Decimal.js</code> for arbitrary-precision decimal arithmetic across all financial, mortgage, and tax computations.</p>
 </details>
 
 <details>
-<summary><b>3. Does Global Calc Pro collect user data or calculation history on servers?</b></summary>
-<p>No. Global Calc Pro is architected with a 100% client-side execution model. All inputs, financial simulations, and calculation history records reside strictly in the user's browser local storage and memory. No telemetry or server-side logging is performed.</p>
+<summary><b>3. Does GlobalCalc Pro collect user data or calculation history on servers?</b></summary>
+<p>No. GlobalCalc Pro is architected with a 100% client-side execution model. All inputs, financial simulations, and calculation history records reside strictly in the user's browser local storage and memory. No telemetry or server-side logging is performed.</p>
 </details>
 
 <details>
 <summary><b>4. Can I use the calculators offline without an internet connection?</b></summary>
-<p>Yes. Global Calc Pro is a compliant Progressive Web App (PWA) equipped with service workers and local asset caching. Once loaded, all mathematical engines run fully offline.</p>
+<p>Yes. GlobalCalc Pro is a compliant Progressive Web App (PWA) equipped with service workers and local asset caching. Once loaded, all mathematical engines run fully offline.</p>
 </details>
 
 <details>
 <summary><b>5. Which languages and regional formats are supported?</b></summary>
-<p>Global Calc Pro supports 6 languages with native Right-to-Left (RTL) layout switching and localized currencies: English (USD, EUR, GBP), Hebrew (ILS / ש״ח), Spanish, French, Arabic, and Russian.</p>
+<p>GlobalCalc Pro supports 6 languages with native Right-to-Left (RTL) layout switching and localized currencies: English (USD, EUR, GBP), Hebrew (ILS / ש״ח), Spanish, French, Arabic, and Russian.</p>
 </details>
 
 ---
@@ -372,7 +360,7 @@ npm run build
 │   ├── components/          # Reusable UI, SEO tags, Charts, and Layout components
 │   ├── contexts/            # i18n localization, Calculation History, URL state
 │   ├── lib/                 # Mathematical engines, Decimal.js logic, Vitest tests
-│   │   ├── export/          # Excel (.xlsx) and CSV comprehensive exporters
+│   │   ├── export/          # Pure-JSZip OOXML (.xlsx), ZIP bundle, and CSV exporters
 │   │   ├── math/            # Financial, algebraic, geometric, and fuzzing engines
 │   │   └── widgets/         # Widgets catalog and code generation utilities
 │   ├── pages/               # Top-level view controllers and Widgets Hub
@@ -393,7 +381,7 @@ To suggest a new calculator or widget, open a **[Widget Request Issue](https://g
 
 ## ⭐ Star the Project
 
-If you find **Global Calc Pro** or its embeddable widgets useful for your website, project, or studies, please give us a **Star** on GitHub! It helps more developers and webmasters discover free, open-source calculator tools.
+If you find **GlobalCalc Pro** or its embeddable widgets useful for your website, project, or studies, please give us a **Star** on GitHub! It helps more developers and webmasters discover free, open-source calculator tools.
 
 ---
 
@@ -401,7 +389,7 @@ If you find **Global Calc Pro** or its embeddable widgets useful for your websit
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-© 2026 **Global Calc Pro** — Precision Mathematical Tools for Everyone.
+© 2026 **GlobalCalc Pro** — Precision Mathematical Tools for Everyone.
 `;
 
 fs.writeFileSync(README_PATH, readmeTemplate);

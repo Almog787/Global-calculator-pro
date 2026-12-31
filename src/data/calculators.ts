@@ -1231,7 +1231,7 @@ export const calculators: CalculatorMeta[] = [
     path: "/calculators/purchasing-power",
     fallbackTitle: "Global Purchasing Power & Relocation Calculator",
     description: "Compare cost of living, rent, groceries, and equivalent net salary across major global cities.",
-    category: "lifestyle",
+    category: "finance",
     tags: ["purchasing power", "cost of living", "relocation", "salary converter", "expat", "cities", "rent comparison", "כוח קנייה", "עלות מחייה", "רילוקיישן", "תל אביב", "סינגפור", "לונדון", "ניו יורק"],
   },
   {

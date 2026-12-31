@@ -1,0 +1,88 @@
+# יומן מחקר, שילובים והחלטות — GlobalCalc Pro
+
+> **קובץ חי ואחיד** שמרכז את מצב האתר, מאגרי GitHub שנבדקו/שולבו/נדחו, החלטות SEO ואבטחה, ומשימות פתוחות. כל שינוי משמעותי (שילוב מאגר, ביקורת טכנית או עדכון אסטרטגיית SEO) מתווסף לכאן כדי למנוע כפילויות ולשמור הקשר רציף בין שיחות.
+
+**עודכן לאחרונה:** `2026-12-31`
+
+---
+
+## 1. תמונת מצב עדכנית של האתר
+
+| מדד | ערך מאומת |
+| :--- | :--- |
+| מחשבונים פעילים | **88** (מסונכרנים בין קבצים, רישום ו־6 שפות) |
+| שפות פעילות | `en`, `he`, `es`, `fr`, `ar`, `ru` |
+| כתובות ב־`sitemap.xml` | **864** (ללא `noindex`) |
+| דפי HTML סטטיים (Prerender) | **875** |
+| בדיקות יחידה | **52 קבצים / 362 טסטים** (`tsc`, `eslint`, `vitest`) |
+| משקל PWA Precache (`dist/sw.js`) | **14 קבצים / ~912 KiB** (צומצם מ־261 קבצים / ~16 MB) |
+| חולשות `high`/`critical` ב־`npm audit` | **0** |
+| מותג מאוחד | `GlobalCalc Pro` (ללא שינוי `metadata.json`) |
+
+---
+
+## 2. מאגרי GitHub וחבילות — משולב מול מדולג
+
+### שולבו (2026-12-28 עד 2026-12-30)
+
+| תאריך | מאגר / חבילה | שימוש באתר | אסטרטגיית טעינה |
+| :--- | :--- | :--- | :--- |
+| `2026-12-28` | `hopding/pdf-lib` (`pdf-lib`) | `pdf-toolkit` (מיזוג, פיצול, מילוי טפסים וחותמת מים בדפדפן) | צ׳אנק נפרד |
+| `2026-12-28` | `mebjas/html5-qrcode` (`html5-qrcode`) | סורק QR וברקודים ממצלמה/תמונה | צ׳אנק נפרד |
+| `2026-12-28` | `libphonenumber-js`, `eu-vat-rates-data`, `sql.js`, `qrcode` | `phone-formatter`, `vat`, `sqlite-csv-explorer`, `qr-poster-studio` | מודולרי / WASM במטמון דינמי |
+| `2026-12-29` | `ggaabe/rrule-temporal` + `temporal-polyfill` + `@lbd-sh/date-tz` | `timezone-meeting-planner` (אזורים, DST, `.ics` חוזר RFC 5545) | צ׳אנק נפרד |
+| `2026-12-29` | `pieroxy/lz-string` (`lz-string`) | קישורי שיתוף מצב קצרים `?z=` עם הגנת `noindex` | משותף קל־משקל |
+| `2026-12-29` | `syllable` | `readability-analyzer` (Flesch, Fog, SMOG, זמני קריאה) | צ׳אנק נפרד |
+| `2026-12-29` | `diff-match-patch` | `text-diff-tool` (השוואת טקסט וקוד פרטית) | צ׳אנק נפרד |
+| `2026-12-30` | `turfjs/turf` (מודולרי: `@turf/area`, `bbox`, `buffer`, `centroid`, `distance`, `helpers`, `length`) | `geo-area-distance` (שטח מגרש/פוליגון, היקף, חיץ ו־GeoJSON) | צ׳אנק נפרד (ללא מונולית) |
+| `2026-12-30` | `mwgg/Airports` *(תת־מאגר נבחר של 48 שדות תעופה)* + `@turf/distance` | `flight-distance-calculator` (מרחק, רוח סילון, הפרש שעות, CO₂) | ~5 KB בלבד במקום 10 MB |
+| `2026-12-30` | `Stuk/jszip` (`jszip`) | `src/lib/export/zipBundle.ts` + כפתור `ZIP Pack` + מנוע `.xlsx` OOXML (`xlsxCore.ts`) | צ׳אנק משותף עצל (~96 KB) |
+| `2026-12-30` | `naptha/tesseract.js` (`tesseract.js`) | `image-ocr-reader` + `receiptParser.ts` (חילוץ סכומים/תאריכים/אימיילים) | טעינה עצלה בלחיצה (`await import()`) |
+| `2026-12-30` | `tonejs/tone.js` (`tone`) | שדרוג `fft-instrument-tuner` (מטרונום BPM ונגינת אקורדים) | טעינה עצלה בלחיצה (`await import()`) |
+| `2026-12-30` | `6tail/lunar-typescript` (`lunar-typescript`) | `lunar-zodiac-calendar` (לוח סיני ירחי דו־כיווני, מזלות, יסודות, 24 תקופות שמש) | צ׳אנק נפרד |
+
+### נדחו / הוסרו בכוונה
+
+| תאריך | מאגר / חבילה | סיבה |
+| :--- | :--- | :--- |
+| `2026-12-30` | `datasets/population` | הימנעות מ־CSV שמתיישן, רעש ב־GitHub Actions ודפי מדינה דלים שפוגעים ב־SEO |
+| `2026-12-30` | קובץ `airports.json` המלא (~10 MB) | היה מכביד על Vite/PWA; הוחלף ב־48 מוקדי טיסה מרכזיים (~5 KB) |
+| `2026-12-30` | `xlsx` (SheetJS ב־npm) | הוסר בגלל חולשת `high` (Prototype Pollution / ReDoS ללא תיקון ב־npm) |
+| `2026-12-30` | `exceljs` | נבדק והוסר כי גרר `unzipper` (`high` Zip Slip); הוחלף ב־OOXML טהור על `JSZip` (0 חולשות) |
+
+---
+
+## 3. החלטות SEO, ביצועים, אנליטיקס ואבטחה
+
+- **אשכולות קישור פנימי (`src/config/seoFocus.json`):** `financeVat` נשמר טהור לעמודי כסף; כל הכלים הטכניים/גרפיים/GIS/OCR ממוקמים ב־`proDevTools`.
+- **`noindex` ממוקד בלבד:** מוחל רק על דפי כינוי (`aliases`), `404`, ודפי שיתוף עם `?z=` — מחשבונים משניים נשארים מאונדקסים לזנב ארוך.
+- **תאריכי `<lastmod>` אמיתיים:** שליפה מ־`git log -1 --format=%cs` ב־CI (`fetch-depth: 0`) ועדכון ידני לליבה ב־`seoFocus.json`.
+- **אחידות מותג ו־Schema (`2026-12-30`):** איחוד `GlobalCalc Pro` ב־`index.html`, `prerender.js`, `AllCalculators.tsx` ו־`README.md`; `Organization.logo` עודכן ל־`ImageObject` רסטרי (`icon-512.jpg`, 512×512); הוספו `og:image:width/height` (1200×630); הוסרו `SearchAction` ו־`meta name="keywords"`.
+- **מדידה נקייה (`2026-12-30`):** הוסרה טעינה כפולה של `gtag.js` (`G-VBS74DCCQ8`) כך ש־`GTM-P88SNBVB` הוא הטוען היחיד ב־`index.html`.
+- **אופטימיזציית מדיה ו־PWA (`2026-12-30` / `2026-12-31`):** נוצרו אייקוני PNG חדים (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) וכן `icon-maskable-512.png` (עם שוליים בטוחים על `#2563eb`) למניפסט ו־Workbox. `icon-512.jpg` נשאר עבור `Organization.logo` (`ImageObject`). `og-image.jpg` (93 KB), `hero-proposal-1.jpg` (63 KB).
+- **ביקורת HTML עומק מלאה (`2026-12-31` — 8 ממצאים נבדקו מול הקוד המקומי):**
+  - **תוקנו אמיתיים:** (1) `scripts/prerender.js` הוקשח עם `throw new Error` במקום `catch` שקט; (2) `scripts/update-readme.js` הועבר לקריאה ישירה מ־`src/data/calculators.ts` (תוקן קישור שבור `packing3d-planner` → `packing-3d-planner`, תוקנה כותרת `data-recipe-studio`, הוחלפו כל מופעי `Global Calc Pro` ב־`GlobalCalc Pro`, ועודכן תיאור OOXML טהור על `JSZip`); (3) 7 חבילות `@types/*` הועברו ל־`devDependencies` ב־`package.json` (`googleapis` נשאר ב־`dependencies` עבור `seo-post-deploy.yml`); (4) אייקוני PWA PNG + `maskable`; (5) `purchasing-power` סווג מחדש מ־`lifestyle` → `finance`.
+  - **אזעקות שווא / כבר תוקנו לפני כן:** `canonical /en` מול הפניה (תקין מקומית: `/` הוא הקנוני ו־`/en/*` מפנה), ייצוא `xlsx` (מומש ללא חולשות דרך `xlsxCore.ts` על `JSZip`), כפילות GTM/`gtag.js` ו־`og:image` (הוסרה קודם), ו־`dist/` כבר מופיע ב־`.gitignore`.
+- **אבטחת אקסל (`2026-12-30`):** `src/lib/export/xlsxCore.ts` כולל הגנת CWE-1236 (Formula Injection), חסימת `__proto__`/`constructor`/`prototype`, חסימת `.xls` בינארי ישן, ומגבלת פתיחה של 50 MB נגד Zip Bomb.
+- **תקינות CI/Actions (`2026-12-30`):** כל 4 ה־workflows (`deploy.yml`, `qa.yml`, `seo-post-deploy.yml`, `main-maintenance.yml`) תקינים על Node 22, `npm ci --dry-run` עובר, ו־`update-exchange-rates.js` משתמש ב־`[skip ci]`.
+
+---
+
+## 4. פתוח למעקב אנושי
+
+1. **Git Push / Deploy:** לדחוף את כל העדכונים האחרונים ל־GitHub Pages כדי שהדומיין החי `globalcalcpro.com` יציג את השלד הנקי, האייקונים המוקטנים ו־88 המחשבונים.
+2. **בדיקת GTM:** לוודא ש־GA4 (`G-VBS74DCCQ8`) מוגדר ומדווח פעם אחת בלבד בתוך מיכל `GTM-P88SNBVB`.
+3. **Google Search Console:** לבקש אינדוקס ממוקד ל־10–15 מחשבוני דגל בעברית ובאנגלית במקום דחיפה המונית של מאות עמודים בבת אחת.
+4. **סמכות GitHub → דומיין:** לוודא ששדה `Website` במאגר GitHub מכוון ל־`https://globalcalcpro.com`.
+5. **סוד אופציונלי:** אם רוצים להריץ ידנית את `google-indexing` ב־`seo-post-deploy.yml`, להגדיר `GOOGLE_SERVICE_ACCOUNT_KEY` ב־GitHub Secrets.
+6. **מוצר / רפקטור (אופציונלי עתידי):** לוקליזציה ישראלית עמוקה יותר, משפטי תובנה דטרמיניסטיים מתחת לתוצאות, הרחבת השוואות A מול B במחשבוני העוגן, העברת מילוני `COPY` מקומיים (`PdfToolkit.tsx`, `PregnancyCalculator.tsx`) למערכת ה־i18n המרכזית, ושקילת `noindex` ל־`demo-canvas-studio`.
+
+---
+
+## 5. נוהל עדכון הקובץ
+
+בכל מחקר חדש, בדיקת אתר או שילוב ספרייה:
+1. לבדוק בסעיף 2 שמאגר/חבילה לא שולבו או נדחו בעבר.
+2. לעדכן את טבלת המצב (סעיף 1) אם השתנה מספר המחשבונים, הבדיקות או ה־SEO.
+3. להוסיף שורה חדשה עם תאריך מדויק בפורמט `YYYY-MM-DD`, סיבת החלטה ואסטרטגיית טעינה.
+4. להעביר פריטים שהושלמו מסעיף 4 לסעיף 3.

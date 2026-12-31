@@ -152,40 +152,48 @@ const calculatorsPath = path.resolve(__dirname, "../src/data/calculators.ts");
 let calculatorsList = [];
 let dynamicTranslations = {};
 
-if (fs.existsSync(calculatorsPath)) {
-  const content = fs.readFileSync(calculatorsPath, "utf8");
+if (!fs.existsSync(calculatorsPath)) {
+  throw new Error(`[Prerender] Missing required registry file: ${calculatorsPath}`);
+}
+const content = fs.readFileSync(calculatorsPath, "utf8");
 
-  const dtMatch = /export const dynamicTranslations[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(content);
-  if (dtMatch) {
-    try {
-      dynamicTranslations = new Function(`return ${dtMatch[1].replace(/;$/, "")}`)();
-    } catch {
-      // ignore fallback
-    }
-  }
+const dtMatch = /export const dynamicTranslations[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(content);
+if (!dtMatch) {
+  throw new Error("[Prerender] Could not locate dynamicTranslations in src/data/calculators.ts");
+}
+try {
+  dynamicTranslations = new Function(`return ${dtMatch[1].replace(/;$/, "")}`)();
+} catch (err) {
+  throw new Error(`[Prerender] Failed to parse dynamicTranslations: ${err.message}`);
+}
 
-  const calcArrMatch = /export const calculators[^=]*=\s*(\[[\s\S]*?^\];)/m.exec(content);
-  if (calcArrMatch) {
-    try {
-      calculatorsList = new Function(`return ${calcArrMatch[1].replace(/;$/, "")}`)();
-    } catch {
-      // ignore fallback
-    }
-  }
+const calcArrMatch = /export const calculators[^=]*=\s*(\[[\s\S]*?^\];)/m.exec(content);
+if (!calcArrMatch) {
+  throw new Error("[Prerender] Could not locate calculators array in src/data/calculators.ts");
+}
+try {
+  calculatorsList = new Function(`return ${calcArrMatch[1].replace(/;$/, "")}`)();
+} catch (err) {
+  throw new Error(`[Prerender] Failed to parse calculators array: ${err.message}`);
+}
+if (!Array.isArray(calculatorsList) || calculatorsList.length === 0) {
+  throw new Error("[Prerender] Parsed calculators list is empty.");
 }
 
 const categoryHubsPath = path.resolve(__dirname, "../src/data/categoryHubs.ts");
 let categoryHubsData = {};
-if (fs.existsSync(categoryHubsPath)) {
-  const hubsContent = fs.readFileSync(categoryHubsPath, "utf8");
-  const hubsMatch = /export const categoryHubsData[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(hubsContent);
-  if (hubsMatch) {
-    try {
-      categoryHubsData = new Function(`return ${hubsMatch[1].replace(/;$/, "")}`)();
-    } catch {
-      // ignore fallback
-    }
-  }
+if (!fs.existsSync(categoryHubsPath)) {
+  throw new Error(`[Prerender] Missing required hubs file: ${categoryHubsPath}`);
+}
+const hubsContent = fs.readFileSync(categoryHubsPath, "utf8");
+const hubsMatch = /export const categoryHubsData[^=]*=\s*(\{[\s\S]*?^\};)/m.exec(hubsContent);
+if (!hubsMatch) {
+  throw new Error("[Prerender] Could not locate categoryHubsData in src/data/categoryHubs.ts");
+}
+try {
+  categoryHubsData = new Function(`return ${hubsMatch[1].replace(/;$/, "")}`)();
+} catch (err) {
+  throw new Error(`[Prerender] Failed to parse categoryHubsData: ${err.message}`);
 }
 
 const benchmarksPath = path.resolve(__dirname, "../src/data/benchmarks.json");
