@@ -55,7 +55,7 @@ export default function ExpertReviewBox({ category = 'finance', customReview, cl
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800/80 pb-3.5">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/30 shadow-inner">
-            <span className="material-symbols-outlined text-[22px]">verified_user</span>
+            <span className="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">verified_user</span>
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -75,7 +75,7 @@ export default function ExpertReviewBox({ category = 'finance', customReview, cl
 
         {/* Freshness Badge */}
         <div className="flex items-center gap-2 text-xs font-medium text-slate-300 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700/60 shrink-0 self-start md:self-auto">
-          <span className="material-symbols-outlined text-blue-400 text-[16px]">schedule</span>
+          <span className="material-symbols-outlined text-blue-400 text-[16px]" aria-hidden="true" translate="no">schedule</span>
           <span>
             <span className="text-slate-400">{currentLabels.lastUpdated} </span>
             <strong className="text-white font-semibold">{lastUpdatedText}</strong>
@@ -84,7 +84,7 @@ export default function ExpertReviewBox({ category = 'finance', customReview, cl
       </div>
 
       <div className="mt-3.5 pt-1 text-xs text-slate-300 leading-relaxed flex items-start gap-2">
-        <span className="material-symbols-outlined text-slate-400 text-[16px] shrink-0 mt-0.5">analytics</span>
+        <span className="material-symbols-outlined text-slate-400 text-[16px] shrink-0 mt-0.5" aria-hidden="true" translate="no">analytics</span>
         <div>
           <span className="font-semibold text-slate-200">{currentLabels.methodology} </span>
           <span className="text-slate-400">{methodologyText}</span>
@@ -93,7 +93,7 @@ export default function ExpertReviewBox({ category = 'finance', customReview, cl
 
       {ymylNotice && (
         <div className="mt-2.5 pt-2.5 border-t border-slate-800/70 text-[11px] text-slate-400 leading-relaxed flex items-start gap-2">
-          <span className="material-symbols-outlined text-slate-500 text-[15px] shrink-0 mt-0.5">policy</span>
+          <span className="material-symbols-outlined text-slate-500 text-[15px] shrink-0 mt-0.5" aria-hidden="true" translate="no">policy</span>
           <span>{ymylNotice}</span>
         </div>
       )}

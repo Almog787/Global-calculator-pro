@@ -366,7 +366,7 @@ ${lang === 'he' ? 'הפרש ורווח עודף' : 'Difference & Extra Returns'}
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <span className="material-symbols-outlined text-[18px]">compare_arrows</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">compare_arrows</span>
             <span>{modeLabels.compare}</span>
           </button>
         </div>

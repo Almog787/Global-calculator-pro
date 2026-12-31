@@ -41,7 +41,7 @@ export default function CopyButton({ textToCopy, label = 'Copy', className = '' 
           : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200 hover:text-stone-900'
       } ${className}`}
     >
-      <span className="material-symbols-outlined text-[16px]">
+      <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">
         {copied ? 'check' : 'content_copy'}
       </span>
       <span>{copied ? 'Copied!' : label}</span>

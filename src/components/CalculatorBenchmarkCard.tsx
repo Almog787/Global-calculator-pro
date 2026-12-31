@@ -73,7 +73,7 @@ export default function CalculatorBenchmarkCard({ guideKey, calcId }: Calculator
     <section className="max-w-4xl mx-auto mt-8 bg-surface-container-lowest border border-border-subtle rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
       {directAnswerText && (
         <div className="p-4 sm:p-5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-blue-950 flex items-start gap-3.5 shadow-xs">
-          <span className="material-symbols-outlined text-blue-600 text-[24px] shrink-0 mt-0.5">verified</span>
+          <span className="material-symbols-outlined text-blue-600 text-[24px] shrink-0 mt-0.5" aria-hidden="true" translate="no">verified</span>
           <div className="text-xs sm:text-sm leading-relaxed">
             <span className="font-bold block mb-1 text-blue-900">{labels.directAnswer}</span>
             <p className="text-stone-700 leading-relaxed">{directAnswerText}</p>
@@ -85,7 +85,7 @@ export default function CalculatorBenchmarkCard({ guideKey, calcId }: Calculator
         <div className="space-y-4">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
-              <span className="material-symbols-outlined text-blue-600 text-[20px]">table_chart</span>
+              <span className="material-symbols-outlined text-blue-600 text-[20px]" aria-hidden="true" translate="no">table_chart</span>
               <span>{tableTitle || labels.quickReference}</span>
             </h2>
             {tableDesc && <p className="text-xs sm:text-sm text-stone-500 mt-1">{tableDesc}</p>}
@@ -122,7 +122,7 @@ export default function CalculatorBenchmarkCard({ guideKey, calcId }: Calculator
 
       {expertTip && (
         <div className="p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-950 flex items-start gap-3.5 shadow-xs">
-          <span className="material-symbols-outlined text-amber-600 text-[24px] shrink-0 mt-0.5">lightbulb</span>
+          <span className="material-symbols-outlined text-amber-600 text-[24px] shrink-0 mt-0.5" aria-hidden="true" translate="no">lightbulb</span>
           <div className="text-xs sm:text-sm leading-relaxed">
             <span className="font-bold block mb-1 text-amber-900">{labels.expertAdvice}</span>
             <p className="text-stone-700 leading-relaxed">{expertTip}</p>

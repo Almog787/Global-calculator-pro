@@ -48,7 +48,7 @@ export default function ContactUs() {
 
       {isSubmitted ? (
         <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-center space-y-4">
-          <span className="material-symbols-outlined text-5xl text-emerald-600">check_circle</span>
+          <span className="material-symbols-outlined text-5xl text-emerald-600" aria-hidden="true" translate="no">check_circle</span>
           <p className="font-semibold text-xl">{t.messageSentSuccess}</p>
           <div className="pt-2">
             <button

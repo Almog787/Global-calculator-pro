@@ -78,7 +78,7 @@ export default function ScenarioPresets({
               </div>
               <div className="mt-2 text-[10px] font-semibold text-blue-600 group-hover:text-blue-800 flex items-center gap-1">
                 <span>{lang === 'he' ? 'החל תרחיש' : lang === 'es' ? 'Aplicar' : lang === 'fr' ? 'Appliquer' : lang === 'ar' ? 'تطبيق' : lang === 'ru' ? 'Применить' : 'Apply Preset'}</span>
-                <span className="material-symbols-outlined text-[13px] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform">
+                <span className="material-symbols-outlined text-[13px] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" aria-hidden="true" translate="no">
                   arrow_forward
                 </span>
               </div>

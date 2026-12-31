@@ -65,7 +65,7 @@ export default function CalculatorCapabilities({ calcId, variant = 'standalone' 
     <div className="space-y-4">
       <div className="flex items-center gap-2.5">
         <span className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 border border-teal-200/70 flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-[19px]">auto_awesome</span>
+          <span className="material-symbols-outlined text-[19px]" aria-hidden="true" translate="no">auto_awesome</span>
         </span>
         <HeadingTag className="text-base sm:text-lg font-bold text-stone-900">
           {labels.heading}
@@ -90,7 +90,7 @@ export default function CalculatorCapabilities({ calcId, variant = 'standalone' 
                 key={idx}
                 className="flex items-start gap-2.5 p-3 rounded-xl bg-stone-50 border border-stone-200/80 text-xs sm:text-sm text-stone-800 leading-relaxed"
               >
-                <span className="material-symbols-outlined text-teal-600 text-[18px] shrink-0 mt-0.5">
+                <span className="material-symbols-outlined text-teal-600 text-[18px] shrink-0 mt-0.5" aria-hidden="true" translate="no">
                   check_circle
                 </span>
                 <span>{feat}</span>

@@ -31,7 +31,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           to={localizePath('/all', lang)}
           className="hover:text-primary transition-colors inline-flex items-center gap-1 text-stone-600 hover:underline"
         >
-          <span className="material-symbols-outlined text-[15px]">home</span>
+          <span className="material-symbols-outlined text-[15px]" aria-hidden="true" translate="no">home</span>
           <span>{homeLabel}</span>
         </Link>
         {items.map((item, index) => (
@@ -39,7 +39,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             key={index}
             className="flex items-center gap-1.5 text-stone-400"
           >
-            <span className="material-symbols-outlined text-[13px] text-stone-400 rtl:rotate-180 select-none">
+            <span className="material-symbols-outlined text-[13px] text-stone-400 rtl:rotate-180 select-none" aria-hidden="true" translate="no">
               chevron_right
             </span>
             {item.path ? (

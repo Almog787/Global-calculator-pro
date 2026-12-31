@@ -19,7 +19,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap gap-x-6 gap-y-3 md:justify-end items-center">
           <Link to={localizePath('/widgets', lang)} className="font-body-md text-sm text-secondary hover:underline font-semibold transition-colors flex items-center gap-1">
-            <span className="material-symbols-outlined text-[16px]">widgets</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">widgets</span>
             <span>{lang === 'he' ? 'ווידג\'טים להטמעה' : lang === 'es' ? 'Widgets Web' : lang === 'fr' ? 'Widgets d\'intégration' : lang === 'ar' ? 'أدوات التضمين' : lang === 'ru' ? 'Встраиваемые виджеты' : 'Embed Widgets'}</span>
           </Link>
           <Link to={localizePath('/about', lang)} className="font-body-md text-sm text-on-surface-variant hover:text-secondary hover:underline transition-colors">

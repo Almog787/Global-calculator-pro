@@ -80,6 +80,11 @@
   - `SEO.tsx`: הוחל `noindex, follow` דינמי בכל פרמטר שאילתה (`?calc=`, `?category=`, `?mode=`, `?wa=`, `?embed=`, `?z=` וכו') תוך שמירה על `canonical` נקי; הוסר תג `meta name="keywords"` ו־`WebPage.keywords`.
   - `src/config/seoFocus.json` + `scripts/generate-sitemap.js`: הוגדר מצב `SITEMAP_MODE=focused` (ברירת מחדל להתאוששות) שממקד את `sitemap.xml` בעמודי הליבה (Tier 1 באנגלית ובעברית, ללא 300+ `/guides/*` וללא `/suggest`), עם אפשרות הרחבה מלאה דרך `SITEMAP_MODE=full`.
   - `scripts/verify-dist-seo.js`: הורחב לשער אוטומטי קשיח שבודק כפילות `id`, כפילות שם מותג ב־`<title>`, תיאורים גנריים, היעדר `/en/` ו־`/index.html`, היעדר קישורי PCB/SPICE, היעדר `₪` בעמוד הבית באנגלית, וכל קובצי ה־`noindex`/הפניה הסטטיים ב־`dist/`.
+- **ממצאי סניפטים חיים ב־Google SERP (`2026-12-31`):**
+  - 10 עמודים חיים כבר מאונדקסים (כולל `/`, `/salary-calculator`, `/calculators/currency-converter`, `/category/finance`, `/category/math`, `/he/calculators/goal-savings`, `/he/calculators/retirement-planner`).
+  - **דליפת שמות אייקונים לאינדקס (`material-symbols-outlined`):** נוספו `aria-hidden="true"` ו־`translate="no"` לכל **89 האלמנטים** ב־22 קובצי `.tsx` (למשל `search`, `trending_up`, `check_circle`, `table_chart`, `verified_user`, `hub`, `calculate`), ונוסף שער אוטומטי ב־`verify-dist-seo.js` שמונע חזרה של הבעיה.
+  - **איחוד סופיות מותג ו־`<title>`:** הוסרה סיומת `| GlobalCalcPro` (ללא רווח) מכל 6 השפות ב־`CarTcoCalculator.tsx`, והוקשח ה־regex ב־`SEO.tsx` לתפוס `GlobalCalcPro`/`Global Calc Pro`/`Global Calculator Pro` וכן מפריד `-` בלי לייצר כותרת כפולה.
+  - **ספירת קטגוריית `finance`:** דינמית מול הרישום (`23` מחשבוני `finance`, `11` ב־`math`, סה״כ `88`). כתובות `?category=` כבר מפעילות `noindex, follow` ו־`canonical` נקי.
 
 ---
 

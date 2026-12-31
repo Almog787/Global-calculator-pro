@@ -191,7 +191,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
       {/* Direct Answer / AI Snippet Box */}
       {directAnswerText && (
         <div className="p-4 sm:p-5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-blue-950 flex items-start gap-3.5 shadow-xs">
-          <span className="material-symbols-outlined text-blue-600 text-[24px] shrink-0 mt-0.5">verified</span>
+          <span className="material-symbols-outlined text-blue-600 text-[24px] shrink-0 mt-0.5" aria-hidden="true" translate="no">verified</span>
           <div className="text-xs sm:text-sm leading-relaxed">
             <span className="font-bold block mb-1 text-blue-900">{labels.directAnswer}</span>
             <p className="text-stone-700 leading-relaxed">{directAnswerText}</p>
@@ -205,7 +205,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
-                <span className="material-symbols-outlined text-blue-600 text-[20px]">table_chart</span>
+                <span className="material-symbols-outlined text-blue-600 text-[20px]" aria-hidden="true" translate="no">table_chart</span>
                 {tableTitle || labels.quickReference}
               </h3>
               {tableDesc && <p className="text-xs sm:text-sm text-stone-500 mt-1">{tableDesc}</p>}
@@ -246,7 +246,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
                             onClick={() => onApplyPreset(row.preset!)}
                             className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition-colors"
                           >
-                            <span className="material-symbols-outlined text-[13px]">play_arrow</span>
+                            <span className="material-symbols-outlined text-[13px]" aria-hidden="true" translate="no">play_arrow</span>
                             {labels.applyPreset}
                           </button>
                         )}
@@ -266,7 +266,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200/80 pb-3.5">
             <div className="flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">assignment_turned_in</span>
               </span>
               <div>
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
@@ -284,7 +284,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
                 onClick={() => onApplyPreset(caseStudyPreset)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-800 bg-emerald-100/90 hover:bg-emerald-200 border border-emerald-300 shadow-xs transition-colors shrink-0"
               >
-                <span className="material-symbols-outlined text-[16px]">tune</span>
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">tune</span>
                 <span>{labels.applyPreset}</span>
               </button>
             )}
@@ -298,7 +298,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
             <div className="bg-white p-4 rounded-xl border border-stone-200 space-y-2 text-xs sm:text-sm">
               {caseStudyCalcs.map((item: string, idx: number) => (
                 <div key={idx} className="flex items-start gap-2 text-stone-700 leading-relaxed">
-                  <span className="material-symbols-outlined text-emerald-600 text-[16px] shrink-0 mt-0.5">check_circle</span>
+                  <span className="material-symbols-outlined text-emerald-600 text-[16px] shrink-0 mt-0.5" aria-hidden="true" translate="no">check_circle</span>
                   <span>{item}</span>
                 </div>
               ))}
@@ -307,7 +307,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
 
           {caseStudyTakeaway && (
             <div className="pt-2 flex items-start gap-2 text-xs sm:text-sm text-stone-800 font-semibold bg-emerald-50/60 p-3 rounded-xl border border-emerald-200/60">
-              <span className="material-symbols-outlined text-emerald-700 text-[18px] shrink-0 mt-0.5">tips_and_updates</span>
+              <span className="material-symbols-outlined text-emerald-700 text-[18px] shrink-0 mt-0.5" aria-hidden="true" translate="no">tips_and_updates</span>
               <div>
                 <span className="text-emerald-900 font-bold block mb-0.5">{labels.practicalTakeaway}</span>
                 <p className="text-stone-700 font-normal leading-relaxed">{caseStudyTakeaway}</p>
@@ -321,7 +321,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
       {(formulaFormula || formulaVars.length > 0) && (
         <div className="space-y-4">
           <h3 className="text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
-            <span className="material-symbols-outlined text-emerald-600 text-[20px]">functions</span>
+            <span className="material-symbols-outlined text-emerald-600 text-[20px]" aria-hidden="true" translate="no">functions</span>
             {formulaName || labels.formula}
           </h3>
 
@@ -364,7 +364,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
       {/* Expert E-E-A-T Insight Box */}
       {expertTip && (
         <div className="p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-950 flex items-start gap-3.5 shadow-xs">
-          <span className="material-symbols-outlined text-amber-600 text-[24px] shrink-0 mt-0.5">lightbulb</span>
+          <span className="material-symbols-outlined text-amber-600 text-[24px] shrink-0 mt-0.5" aria-hidden="true" translate="no">lightbulb</span>
           <div className="text-xs sm:text-sm leading-relaxed">
             <span className="font-bold block mb-1 text-amber-900">{labels.expertAdvice}</span>
             <p className="text-stone-700 leading-relaxed">{expertTip}</p>
@@ -389,7 +389,7 @@ export default function CalculatorGuide({ guideKey, category, onApplyPreset }: C
                   to={localizePath(c.path, lang)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 hover:bg-blue-50 text-stone-700 hover:text-blue-700 border border-stone-200 hover:border-blue-300 transition-all"
                 >
-                  <span className="material-symbols-outlined text-[14px]">calculate</span>
+                  <span className="material-symbols-outlined text-[14px]" aria-hidden="true" translate="no">calculate</span>
                   <span>{getCalculatorTitle(c, t, lang)}</span>
                 </Link>
               )

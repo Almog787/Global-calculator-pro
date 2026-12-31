@@ -59,7 +59,7 @@ export default function RelatedCalculators({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div>
           <h2 className="text-base font-bold tracking-tight text-stone-900 dark:text-stone-100 flex items-center gap-2">
-            <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-lg">
+            <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-lg" aria-hidden="true" translate="no">
               hub
             </span>
             <span>{sectionHeading}</span>
@@ -77,7 +77,7 @@ export default function RelatedCalculators({
             className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:underline transition-colors shrink-0"
           >
             <span>{viewCategoryLabel}</span>
-            <span className="material-symbols-outlined text-[14px] rtl:rotate-180">
+            <span className="material-symbols-outlined text-[14px] rtl:rotate-180" aria-hidden="true" translate="no">
               arrow_forward
             </span>
           </Link>
@@ -98,7 +98,7 @@ export default function RelatedCalculators({
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
                     {catName}
                   </span>
-                  <span className="material-symbols-outlined text-[15px] text-stone-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-180 transition-all">
+                  <span className="material-symbols-outlined text-[15px] text-stone-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 rtl:rotate-180 transition-all" aria-hidden="true" translate="no">
                     arrow_forward
                   </span>
                 </div>
@@ -112,7 +112,7 @@ export default function RelatedCalculators({
 
               <div className="mt-3 pt-3 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-[11px] text-stone-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 font-medium transition-colors">
                 <span>{lang === 'he' ? 'פתח מחשבון' : 'Open Calculator'}</span>
-                <span className="material-symbols-outlined text-[13px] rtl:rotate-180">
+                <span className="material-symbols-outlined text-[13px] rtl:rotate-180" aria-hidden="true" translate="no">
                   trending_flat
                 </span>
               </div>

@@ -162,11 +162,12 @@ const SEO: React.FC<SEOProps> = ({
     }
   }
 
-  const hasExplicitBrand =
-    /\|\s*Global\s*Calc\s*Pro\s*$/i.test(effectiveRawTitle) ||
-    /^Global\s*(?:Calc|Calculator)\s+Pro\b/i.test(effectiveRawTitle.trim());
-  const normalizedTitleBase = effectiveRawTitle.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
-  const defaultTitle = hasExplicitBrand ? effectiveRawTitle.trim() : `${normalizedTitleBase} | ${siteName}`;
+  const startsWithBrand = /^Global\s*(?:Calc|Calculator)\s*Pro\b/i.test(effectiveRawTitle.trim());
+  const normalizedTitleBase = effectiveRawTitle
+    .replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '')
+    .replace(/\s*-\s*Global\s*Calc\s*Pro$/gi, '')
+    .trim();
+  const defaultTitle = startsWithBrand ? normalizedTitleBase : `${normalizedTitleBase} | ${siteName}`;
 
   const googleAppCategoryMap: Record<string, string> = {
     finance: 'FinanceApplication',

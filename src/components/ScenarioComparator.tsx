@@ -107,7 +107,7 @@ export default function ScenarioComparator({
           onClick={handleCopyReport}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 border border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-800 active:scale-95 shadow-xs"
         >
-          <span className="material-symbols-outlined text-[18px]">
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">
             {copied ? 'check_circle' : 'content_copy'}
           </span>
           <span>
@@ -151,7 +151,7 @@ export default function ScenarioComparator({
           }`}
         >
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-2xl shrink-0 mt-0.5 text-current">
+            <span className="material-symbols-outlined text-2xl shrink-0 mt-0.5 text-current" aria-hidden="true" translate="no">
               {highlight.type === 'positive' ? 'verified' : highlight.type === 'warning' ? 'info' : 'analytics'}
             </span>
             <div className="space-y-1">

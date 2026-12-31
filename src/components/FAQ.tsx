@@ -65,7 +65,7 @@ export default function FAQ({ items, title }: FAQProps) {
                 aria-expanded={isOpen}
               >
                 <span className="font-semibold text-on-surface">{item.question}</span>
-                <span className={`material-symbols-outlined text-on-surface-variant transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
+                <span className={`material-symbols-outlined text-on-surface-variant transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" translate="no">
                   expand_more
                 </span>
               </button>

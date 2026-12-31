@@ -992,7 +992,7 @@ export default function WidgetsHub() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="p-2 rounded-xl bg-stone-100 text-stone-800 material-symbols-outlined text-[20px]">
+                    <span className="p-2 rounded-xl bg-stone-100 text-stone-800 material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">
                       {widget.icon}
                     </span>
                     <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
@@ -1008,7 +1008,7 @@ export default function WidgetsHub() {
                 </div>
                 <div className="mt-3 pt-2 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-emerald-700">
                   <span>{isSelected ? (lang === 'he' ? 'נבחר להטמעה ✓' : 'Selected ✓') : (lang === 'he' ? 'בחר מחשבון' : 'Select')}</span>
-                  <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">chevron_right</span>
                 </div>
               </button>
             );

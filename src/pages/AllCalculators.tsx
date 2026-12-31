@@ -428,7 +428,7 @@ export default function AllCalculators() {
             <div className="border-b border-border-subtle/80 pb-5">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-secondary/10 text-secondary border border-secondary/20">
-                  <span className="material-symbols-outlined text-[16px]">hub</span>
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">hub</span>
                   <span>{activeHub.title[lang] || activeHub.title.en}</span>
                 </div>
                 <span className="text-xs font-bold text-text-muted">
@@ -453,7 +453,7 @@ export default function AllCalculators() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {(activeHub.keyBenefits[lang] || activeHub.keyBenefits.en).map((benefit: string, idx: number) => (
                   <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low/70 border border-border-subtle text-xs sm:text-sm text-on-surface">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5" aria-hidden="true" translate="no">check_circle</span>
                     <span className="font-medium">{benefit}</span>
                   </div>
                 ))}
@@ -463,7 +463,7 @@ export default function AllCalculators() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
               {(activeHub.recommendedWorkflow?.[lang] || activeHub.recommendedWorkflow?.en) && (
                 <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 text-xs sm:text-sm text-blue-950 dark:text-blue-200 flex items-start gap-3">
-                  <span className="material-symbols-outlined text-blue-600 text-[22px] shrink-0 mt-0.5">route</span>
+                  <span className="material-symbols-outlined text-blue-600 text-[22px] shrink-0 mt-0.5" aria-hidden="true" translate="no">route</span>
                   <div>
                     <span className="font-bold block mb-1 text-blue-900 dark:text-blue-300">
                       {currHubUi.workflow}
@@ -477,7 +477,7 @@ export default function AllCalculators() {
 
               {(activeHub.expertQuote?.[lang] || activeHub.expertQuote?.en) && (
                 <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 text-xs sm:text-sm text-amber-950 dark:text-amber-200 flex items-start gap-3">
-                  <span className="material-symbols-outlined text-amber-600 text-[22px] shrink-0 mt-0.5">format_quote</span>
+                  <span className="material-symbols-outlined text-amber-600 text-[22px] shrink-0 mt-0.5" aria-hidden="true" translate="no">format_quote</span>
                   <div>
                     <span className="font-bold block mb-1 text-amber-900 dark:text-amber-300">
                       {currHubUi.insight}
@@ -564,7 +564,7 @@ export default function AllCalculators() {
                     }`}
                   >
                     <span>{chip.label}</span>
-                    <span className="material-symbols-outlined text-[12px] opacity-70">north_west</span>
+                    <span className="material-symbols-outlined text-[12px] opacity-70" aria-hidden="true" translate="no">north_west</span>
                   </Link>
                 ))}
               </div>
@@ -574,15 +574,15 @@ export default function AllCalculators() {
             {/* Trust Badges */}
             <div className="flex flex-wrap items-center justify-center ltr:lg:justify-start rtl:lg:justify-start gap-4 sm:gap-6 text-xs text-on-surface-variant font-medium">
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-emerald-500 text-sm">verified</span>
+                <span className="material-symbols-outlined text-emerald-500 text-sm" aria-hidden="true" translate="no">verified</span>
                 {isRtl ? `${calculators.length}+ מחשבונים וכלים מקצועיים` : `${calculators.length}+ Professional Calculators & Tools`}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-teal-500 text-sm">bolt</span>
+                <span className="material-symbols-outlined text-teal-500 text-sm" aria-hidden="true" translate="no">bolt</span>
                 {isRtl ? 'חישוב בריאל-טיים' : 'Real-time Calculations'}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-blue-500 text-sm">lock</span>
+                <span className="material-symbols-outlined text-blue-500 text-sm" aria-hidden="true" translate="no">lock</span>
                 {isRtl ? 'ללא שמירת נתונים אישיים' : '100% Private & Anonymous'}
               </span>
             </div>
@@ -632,7 +632,7 @@ export default function AllCalculators() {
                 style={{ x: card3X, y: card3Y }}
                 className="absolute -top-4 ltr:-right-4 rtl:-left-4 z-30 flex items-center gap-2 bg-emerald-600 text-white backdrop-blur-xl p-2.5 px-3.5 rounded-xl shadow-2xl text-xs font-extrabold pointer-events-none border border-emerald-400/40"
               >
-                <span className="material-symbols-outlined text-sm">verified</span>
+                <span className="material-symbols-outlined text-sm" aria-hidden="true" translate="no">verified</span>
                 <span>{isRtl ? '100% דיוק מתמטי' : '100% Precision'}</span>
               </motion.div>
             </motion.div>
@@ -1312,14 +1312,14 @@ export default function AllCalculators() {
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <div className="flex items-center gap-2 text-secondary mb-1">
-                    <span className="material-symbols-outlined filled text-xl">account_balance</span>
+                    <span className="material-symbols-outlined filled text-xl" aria-hidden="true" translate="no">account_balance</span>
                     <span className="font-label-bold text-label-bold">{currText.finBadge}</span>
                   </div>
                   <h2 className="font-headline-md text-xl sm:text-headline-md text-primary-container group-hover:text-secondary transition-colors">
                     {currText.finTitle}
                   </h2>
                 </div>
-                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-all text-2xl">
+                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-all text-2xl" aria-hidden="true" translate="no">
                   {isRtl ? 'arrow_back' : 'arrow_forward'}
                 </span>
               </div>
@@ -1393,14 +1393,14 @@ export default function AllCalculators() {
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-secondary mb-1">
-                    <span className="material-symbols-outlined filled text-xl">favorite</span>
+                    <span className="material-symbols-outlined filled text-xl" aria-hidden="true" translate="no">favorite</span>
                     <span className="font-label-bold text-label-bold">{currText.healthBadge}</span>
                   </div>
                   <h2 className="font-headline-md text-xl text-primary-container group-hover:text-secondary transition-colors">
                     {currText.healthTitle}
                   </h2>
                 </div>
-                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">
+                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors" aria-hidden="true" translate="no">
                   {isRtl ? 'arrow_back' : 'arrow_forward'}
                 </span>
               </div>
@@ -1442,7 +1442,7 @@ export default function AllCalculators() {
                   className="w-full bg-surface text-primary-container border border-primary-container font-label-bold text-label-bold py-2.5 rounded-xl hover:bg-primary-container hover:text-on-primary transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   <span>{currText.bmiBtn}</span>
-                  <span className="material-symbols-outlined text-base">calculate</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true" translate="no">calculate</span>
                 </button>
               </div>
             </SpotlightCard>
@@ -1462,14 +1462,14 @@ export default function AllCalculators() {
               <div className="flex justify-between items-start mb-3 relative z-10">
                 <div>
                   <div className="flex items-center gap-2 text-secondary mb-1">
-                    <span className="material-symbols-outlined filled text-xl">real_estate_agent</span>
+                    <span className="material-symbols-outlined filled text-xl" aria-hidden="true" translate="no">real_estate_agent</span>
                     <span className="font-label-bold text-label-bold">{currText.realEstateBadge}</span>
                   </div>
                   <h2 className="font-headline-md text-xl text-primary-container group-hover:text-secondary transition-colors">
                     {currText.realEstateTitle}
                   </h2>
                 </div>
-                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">
+                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors" aria-hidden="true" translate="no">
                   {isRtl ? 'arrow_back' : 'arrow_forward'}
                 </span>
               </div>
@@ -1488,7 +1488,7 @@ export default function AllCalculators() {
                   className="w-full bg-surface text-primary-container border border-primary-container font-label-bold text-label-bold py-3 rounded-xl hover:bg-primary-container hover:text-on-primary transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                 >
                   <span>{currText.realEstateBtn}</span>
-                  <span className="material-symbols-outlined text-base">calculate</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true" translate="no">calculate</span>
                 </button>
               </div>
             </SpotlightCard>
@@ -1506,14 +1506,14 @@ export default function AllCalculators() {
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <div className="flex items-center gap-2 text-secondary mb-1">
-                    <span className="material-symbols-outlined filled text-xl">functions</span>
+                    <span className="material-symbols-outlined filled text-xl" aria-hidden="true" translate="no">functions</span>
                     <span className="font-label-bold text-label-bold">{currText.mathBadge}</span>
                   </div>
                   <h2 className="font-headline-md text-xl text-primary-container group-hover:text-secondary transition-colors">
                     {currText.mathTitle}
                   </h2>
                 </div>
-                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">
+                <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors" aria-hidden="true" translate="no">
                   {isRtl ? 'arrow_back' : 'arrow_forward'}
                 </span>
               </div>
@@ -1549,10 +1549,10 @@ export default function AllCalculators() {
             title={isRtl ? 'הרחב' : 'Expand'}
           >
              <div className="flex items-center gap-3">
-               <span className="material-symbols-outlined text-secondary text-2xl">apps</span>
+               <span className="material-symbols-outlined text-secondary text-2xl" aria-hidden="true" translate="no">apps</span>
                <h2 className="font-headline-md text-primary m-0 text-sm md:text-base font-bold">{t.pwaPromoTitle}</h2>
              </div>
-             <span className="material-symbols-outlined text-on-surface-variant">expand_more</span>
+             <span className="material-symbols-outlined text-on-surface-variant" aria-hidden="true" translate="no">expand_more</span>
           </section>
         ) : (
           <section className="mb-10 bg-surface-container-lowest text-on-surface rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 shadow-sm border border-border-subtle hover:border-secondary/50 transition-colors relative overflow-hidden">
@@ -1561,7 +1561,7 @@ export default function AllCalculators() {
               className="absolute top-4 right-4 rtl:right-auto rtl:left-4 z-20 w-8 h-8 flex items-center justify-center rounded-full bg-surface hover:bg-surface-container text-on-surface-variant transition-colors border border-border-subtle shadow-xs cursor-pointer"
               title={isRtl ? 'צמצם' : 'Collapse'}
             >
-              <span className="material-symbols-outlined text-lg">close</span>
+              <span className="material-symbols-outlined text-lg" aria-hidden="true" translate="no">close</span>
             </button>
 
             <div className="flex-grow z-10 text-center md:text-left rtl:md:text-right">
@@ -1570,22 +1570,22 @@ export default function AllCalculators() {
               
               <ul className="flex flex-col md:flex-row gap-3 md:gap-6 font-label-bold text-sm text-on-surface-variant mb-6">
                 <li className="flex items-center justify-center md:justify-start gap-2">
-                  <span className="material-symbols-outlined text-secondary text-lg">bolt</span>
+                  <span className="material-symbols-outlined text-secondary text-lg" aria-hidden="true" translate="no">bolt</span>
                   {(t as any).pwaPromoBen1 || 'Fast loading & offline'}
                 </li>
                 <li className="flex items-center justify-center md:justify-start gap-2">
-                  <span className="material-symbols-outlined text-secondary text-lg">no_sim</span>
+                  <span className="material-symbols-outlined text-secondary text-lg" aria-hidden="true" translate="no">no_sim</span>
                   {(t as any).pwaPromoBen2 || 'No app store needed'}
                 </li>
                 <li className="flex items-center justify-center md:justify-start gap-2">
-                  <span className="material-symbols-outlined text-secondary text-lg">sd_storage</span>
+                  <span className="material-symbols-outlined text-secondary text-lg" aria-hidden="true" translate="no">sd_storage</span>
                   {(t as any).pwaPromoBen3 || 'Minimal storage'}
                 </li>
               </ul>
               
               <div className="bg-secondary/5 border border-secondary/15 rounded-xl p-4 md:inline-block text-right rtl:text-right ltr:text-left">
                 <p className="font-label-bold text-secondary text-sm mb-1.5 flex items-center justify-center md:justify-start gap-1.5 font-bold">
-                  <span className="material-symbols-outlined text-base">download</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true" translate="no">download</span>
                   {isRtl ? 'איך מתקינים?' : 'How to install?'}
                 </p>
                 <ol className="font-body-md text-xs sm:text-sm list-decimal list-inside text-on-surface-variant space-y-1">
@@ -1650,14 +1650,14 @@ export default function AllCalculators() {
 
                 <div className="flex justify-between items-start mb-4 gap-3 pt-1">
                   <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border ${style.badgeBg} ${style.badgeBorder}`}>
-                    <span className={`material-symbols-outlined text-sm ${style.badgeText}`}>
+                    <span className={`material-symbols-outlined text-sm ${style.badgeText}`} aria-hidden="true" translate="no">
                       {style.icon}
                     </span>
                     <span className={`text-[11px] font-label-bold uppercase tracking-wider ${style.badgeText} whitespace-nowrap`}>
                       {categoryLabels[calc.category] || calc.category}
                     </span>
                   </div>
-                  <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform duration-300 shrink-0">
+                  <span className="material-symbols-outlined text-outline-variant group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform duration-300 shrink-0" aria-hidden="true" translate="no">
                     {isRtl ? 'arrow_back' : 'arrow_forward'}
                   </span>
                 </div>

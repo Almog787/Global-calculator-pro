@@ -41,7 +41,7 @@ export default function SuggestFeature() {
 
       <div>
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold rounded-full mb-3">
-          <span className="material-symbols-outlined text-sm">lightbulb</span>
+          <span className="material-symbols-outlined text-sm" aria-hidden="true" translate="no">lightbulb</span>
           {t.suggestionsTitle || 'Suggest a Feature'}
         </div>
         <h1 className="text-3xl md:text-4xl font-headline text-stone-900 tracking-tight mb-3 font-bold">
@@ -54,7 +54,7 @@ export default function SuggestFeature() {
 
       {isSubmitted ? (
         <div className="p-8 bg-blue-50 border border-blue-200 rounded-2xl text-stone-800 text-center space-y-4">
-          <span className="material-symbols-outlined text-5xl text-blue-600">check_circle</span>
+          <span className="material-symbols-outlined text-5xl text-blue-600" aria-hidden="true" translate="no">check_circle</span>
           <h2 className="font-bold text-xl text-stone-900">
             {t.suggestionSuccess || 'Thank you for your suggestion!'}
           </h2>
@@ -134,7 +134,7 @@ export default function SuggestFeature() {
             type="submit"
             className="w-full px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2"
           >
-            <span className="material-symbols-outlined text-lg">send</span>
+            <span className="material-symbols-outlined text-lg" aria-hidden="true" translate="no">send</span>
             {t.submitGithubIssue || 'Submit Suggestion'}
           </button>
         </form>

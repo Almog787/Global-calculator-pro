@@ -465,6 +465,25 @@ for (const [sourceUrl, alternates] of pageHreflangMap.entries()) {
   }
 }
 
+// Check JSX Material Symbols icons have aria-hidden="true" and translate="no" so icon ligature text never leaks into SERP snippets
+function walkTsxFiles(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkTsxFiles(full, acc);
+    else if (entry.name.endsWith(".tsx") && !entry.name.endsWith(".test.tsx")) acc.push(full);
+  }
+  return acc;
+}
+for (const tsxFile of walkTsxFiles(path.resolve("src"))) {
+  const src = fs.readFileSync(tsxFile, "utf8");
+  for (const m of src.matchAll(/<span(\s+(?:(?!>)[\s\S])*?material-symbols-outlined(?:(?!>)[\s\S])*?)>/g)) {
+    const attrs = m[1];
+    if (!/\baria-hidden="true"/.test(attrs) || !/\btranslate="no"/.test(attrs)) {
+      errors.push(`Material Symbols icon missing aria-hidden="true" or translate="no" in ${path.relative(process.cwd(), tsxFile)}`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`❌ SEO & Link Verification Failed (${errors.length} issues):`);
   errors.slice(0, 30).forEach((e) => console.error(`  - ${e}`));

@@ -182,7 +182,7 @@ export default function NotFound() {
               transition={{ duration: 0.4 }}
               className="w-20 h-20 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-6 shadow-lg backdrop-blur-md"
             >
-              <span className="material-symbols-outlined text-4xl">search_off</span>
+              <span className="material-symbols-outlined text-4xl" aria-hidden="true" translate="no">search_off</span>
             </motion.div>
 
             {/* Big 404 Code Badge */}
@@ -216,7 +216,7 @@ export default function NotFound() {
                 to={localizePath('/all', lang)}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-on-secondary font-bold text-sm rounded-xl shadow-md hover:bg-on-secondary-container transition-all active:scale-95 border border-[#005144]"
               >
-                <span className="material-symbols-outlined text-lg">home</span>
+                <span className="material-symbols-outlined text-lg" aria-hidden="true" translate="no">home</span>
                 <span>{text.backHome}</span>
               </Link>
 
@@ -224,7 +224,7 @@ export default function NotFound() {
                 to={localizePath('/suggest', lang)}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold text-sm rounded-xl border border-border-subtle/80 transition-all active:scale-95"
               >
-                <span className="material-symbols-outlined text-lg text-teal-600">add_circle</span>
+                <span className="material-symbols-outlined text-lg text-teal-600" aria-hidden="true" translate="no">add_circle</span>
                 <span>{text.suggestCalc}</span>
               </Link>
             </div>
@@ -234,7 +234,7 @@ export default function NotFound() {
         {/* Quick Links Matrix */}
         <section className="mb-8">
           <h2 className="text-lg sm:text-xl font-bold text-on-surface mb-6 flex items-center gap-2">
-            <span className="material-symbols-outlined text-teal-600">auto_awesome</span>
+            <span className="material-symbols-outlined text-teal-600" aria-hidden="true" translate="no">auto_awesome</span>
             <span>{text.popularTitle}</span>
           </h2>
 
@@ -246,12 +246,12 @@ export default function NotFound() {
                 className="group bg-surface-container-lowest border border-border-subtle/80 hover:border-teal-500/50 p-5 rounded-2xl shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-4"
               >
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center border shrink-0 ${item.color}`}>
-                  <span className="material-symbols-outlined text-xl">{item.icon}</span>
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true" translate="no">{item.icon}</span>
                 </div>
                 <div className="flex-grow min-w-0">
                   <h3 className="font-bold text-base text-on-surface group-hover:text-primary transition-colors flex items-center justify-between">
                     <span className="truncate">{item.title}</span>
-                    <span className="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                    <span className="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" translate="no">
                       {isRtl ? 'arrow_back' : 'arrow_forward'}
                     </span>
                   </h3>

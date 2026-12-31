@@ -183,7 +183,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
     return (
       <div className="relative w-full" ref={ref}>
         <div className="w-full relative input-focus-ring bg-surface-container-lowest rounded-2xl border border-border-subtle transition-all duration-300 shadow-md hover:shadow-lg focus-within:shadow-lg">
-          <span className="material-symbols-outlined absolute right-4 rtl:right-4 rtl:left-auto left-auto ltr:left-4 ltr:right-auto top-1/2 -translate-y-1/2 text-secondary text-2xl pointer-events-none">
+          <span className="material-symbols-outlined absolute right-4 rtl:right-4 rtl:left-auto left-auto ltr:left-4 ltr:right-auto top-1/2 -translate-y-1/2 text-secondary text-2xl pointer-events-none" aria-hidden="true" translate="no">
             search
           </span>
           <input
@@ -206,7 +206,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
         {/* Quick Search Chips */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-3 text-xs sm:text-sm text-text-muted">
           <span className="font-medium text-on-surface-variant flex items-center gap-1">
-            <span className="material-symbols-outlined text-[16px] text-secondary">trending_up</span>
+            <span className="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true" translate="no">trending_up</span>
             <DecryptedText
               text={popularSearchesMap[lang] || popularSearchesMap.en}
               speed={30}
@@ -248,7 +248,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
                           {getCalculatorDescription(calc, t, lang)}
                         </div>
                       </div>
-                      <span className="material-symbols-outlined text-outline group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform">
+                      <span className="material-symbols-outlined text-outline group-hover:text-secondary rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform" aria-hidden="true" translate="no">
                         {t.dir === 'rtl' ? 'arrow_back' : 'arrow_forward'}
                       </span>
                     </button>
@@ -270,7 +270,7 @@ export default function SearchBar({ placeholder, isHero = false, onSelect }: Sea
     <div className="relative w-full" ref={ref}>
       <div className="relative">
         <span className="absolute inset-y-0 right-3 rtl:right-3 rtl:left-auto ltr:left-3 ltr:right-auto flex items-center pointer-events-none text-outline">
-          <span className="material-symbols-outlined text-[18px]">search</span>
+          <span className="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">search</span>
         </span>
         <input
           ref={inputRef}

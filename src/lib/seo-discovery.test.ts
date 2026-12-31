@@ -76,32 +76,45 @@ describe('SEO & AI Knowledge Discovery Suite', () => {
   describe('sitemap.xml Multilingual Coverage', () => {
     const sitemapPath = path.join(rootDir, 'public/sitemap.xml');
     const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
+    const seoFocus = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/config/seoFocus.json'), 'utf8'));
+    const sitemapMode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || 'focused').toLowerCase();
+    const expectedLangs: string[] = sitemapMode === 'full' ? validLanguages : (seoFocus.sitemap?.focusedLangs || ['en', 'he']);
 
-    it('should include all 6 language endpoints for /widgets in sitemap.xml', () => {
-      for (const lang of validLanguages) {
+    it('should include active-mode language endpoints and 6-language hreflang alternates for /widgets in sitemap.xml', () => {
+      for (const lang of expectedLangs) {
         const expected = lang === 'en'
           ? 'https://globalcalcpro.com/widgets'
           : `https://globalcalcpro.com/${lang}/widgets`;
         expect(sitemapContent).toContain(`<loc>${expected}</loc>`);
       }
+      for (const lang of validLanguages) {
+        const expectedAlt = lang === 'en'
+          ? 'https://globalcalcpro.com/widgets'
+          : `https://globalcalcpro.com/${lang}/widgets`;
+        expect(sitemapContent).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${expectedAlt}"/>`);
+      }
     });
 
-    it('should include all 6 language endpoints for new flagship calculators in sitemap.xml', () => {
-      const flagshipPaths = [
-        '/calculators/retirement-planner',
-        '/calculators/capital-gains-tax',
-        '/calculators/car-finance-lease',
-        '/calculators/scientific-unit-engine',
-        '/calculators/pregnancy-calculator',
-      ];
-
-      for (const lang of validLanguages) {
-        for (const fp of flagshipPaths) {
-          const expected = lang === 'en'
-            ? `https://globalcalcpro.com${fp}`
-            : `https://globalcalcpro.com/${lang}${fp}`;
-          expect(sitemapContent).toContain(`<loc>${expected}</loc>`);
+    it('should include Tier-1 flagship calculators cleanly with zero /en/, /suggest, or thin /guides/ in focused mode', () => {
+      if (sitemapMode === 'full') {
+        const flagshipPaths = [
+          '/calculators/retirement-planner',
+          '/calculators/capital-gains-tax',
+          '/calculators/car-finance-lease',
+        ];
+        for (const lang of validLanguages) {
+          for (const fp of flagshipPaths) {
+            const expected = lang === 'en' ? `https://globalcalcpro.com${fp}` : `https://globalcalcpro.com/${lang}${fp}`;
+            expect(sitemapContent).toContain(`<loc>${expected}</loc>`);
+          }
         }
+      } else {
+        expect(sitemapContent).toContain('<loc>https://globalcalcpro.com/</loc>');
+        expect(sitemapContent).toContain('<loc>https://globalcalcpro.com/mortgage-calculator</loc>');
+        expect(sitemapContent).toContain('<loc>https://globalcalcpro.com/he/calculators/retirement-planner</loc>');
+        expect(sitemapContent).not.toContain('<loc>https://globalcalcpro.com/en/');
+        expect(sitemapContent).not.toContain('/suggest</loc>');
+        expect(sitemapContent).not.toContain('/guides/');
       }
     });
 

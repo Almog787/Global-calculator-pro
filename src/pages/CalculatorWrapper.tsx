@@ -211,7 +211,7 @@ export default function CalculatorWrapper() {
                     key={idx}
                     className="flex items-start gap-2 p-3 rounded-xl bg-surface-container-low border border-border-subtle/70 text-xs sm:text-sm text-on-surface"
                   >
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">
+                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5" aria-hidden="true" translate="no">
                       check_circle
                     </span>
                     <span>{pt}</span>
@@ -224,7 +224,7 @@ export default function CalculatorWrapper() {
             <div className="pt-2 space-y-2.5">
               {overviewContent.formulaHeading && (
                 <h3 className="text-base sm:text-lg font-bold text-on-surface flex items-center gap-2">
-                  <span className="material-symbols-outlined text-emerald-600 text-[20px]">functions</span>
+                  <span className="material-symbols-outlined text-emerald-600 text-[20px]" aria-hidden="true" translate="no">functions</span>
                   <span>{overviewContent.formulaHeading}</span>
                 </h3>
               )}

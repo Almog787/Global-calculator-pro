@@ -387,7 +387,7 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
                 : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <span className="material-symbols-outlined text-[18px]">compare_arrows</span>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true" translate="no">compare_arrows</span>
             <span>{modeLabels.compare}</span>
           </button>
         </div>
@@ -396,7 +396,7 @@ ${lang === 'he' ? 'הפרש וחיסכון' : 'Difference & Savings'}:
         <div className="mb-6 p-4 rounded-2xl bg-stone-50/80 border border-stone-200/90">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
             <span className="text-xs font-bold uppercase tracking-wider text-stone-600 flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[16px]">public</span>
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">public</span>
               <span>{lang === 'he' ? 'שוק ומשטר ריבית מקומי:' : 'Market & Mortgage Regime:'}</span>
             </span>
 

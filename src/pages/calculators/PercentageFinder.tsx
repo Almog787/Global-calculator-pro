@@ -309,7 +309,7 @@ export default function PercentageFinder() {
             </div>
             <div className="flex items-center gap-2 self-start sm:self-auto">
               <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                <span className="material-symbols-outlined text-[14px] mr-1">bolt</span>
+                <span className="material-symbols-outlined text-[14px] mr-1" aria-hidden="true" translate="no">bolt</span>
                 Instant Calculation
               </span>
             </div>
@@ -505,7 +505,7 @@ export default function PercentageFinder() {
                   className="px-3 py-2 bg-stone-200 text-stone-700 hover:bg-stone-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                   title="Swap values"
                 >
-                  <span className="material-symbols-outlined text-[16px]">swap_horiz</span>
+                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true" translate="no">swap_horiz</span>
                   <span>{isHebrew ? 'החלף' : 'Swap'}</span>
                 </button>
               </div>
@@ -736,7 +736,7 @@ export default function PercentageFinder() {
       <section className="w-full bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-2xl p-6 sm:p-8 md:p-10 shadow-md border border-stone-700 mb-10 space-y-6">
         <div className="border-b border-stone-700 pb-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-3">
-            <span className="material-symbols-outlined text-[14px]">calculate</span>
+            <span className="material-symbols-outlined text-[14px]" aria-hidden="true" translate="no">calculate</span>
             {isHebrew ? 'מדריך שימוש במקש האחוזים' : 'Calculator Guide'}
           </div>
           <h2 className="text-2xl sm:text-3xl font-headline font-bold text-white tracking-tight">

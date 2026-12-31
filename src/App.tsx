@@ -173,7 +173,7 @@ function App() {
                   className="md:hidden w-10 h-10 rounded-lg border border-border-subtle bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
                   aria-label="Toggle menu"
                 >
-                  <span className="material-symbols-outlined text-[22px]">
+                  <span className="material-symbols-outlined text-[22px]" aria-hidden="true" translate="no">
                     {isMobileMenuOpen ? 'close' : 'menu'}
                   </span>
                 </button>
@@ -240,7 +240,7 @@ function App() {
                   title={historyLabel}
                   className="hidden lg:flex relative items-center justify-center w-10 h-10 rounded-lg border border-border-subtle bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-all cursor-pointer shrink-0"
                 >
-                  <span className="material-symbols-outlined text-[20px]">history</span>
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">history</span>
                   {recentCount > 0 && (
                     <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
                       {recentCount > 9 ? '9+' : recentCount}
@@ -255,7 +255,7 @@ function App() {
                   title={t.suggestionsTitle || 'Suggest a Feature'}
                   className="font-label-bold text-xs xl:text-[13px] bg-secondary text-on-secondary px-2.5 xl:px-3.5 py-2 rounded-lg hover:bg-on-secondary-container transition-all duration-200 active:scale-95 border border-[#005144] whitespace-nowrap hidden sm:flex items-center gap-1.5 h-10 shrink-0"
                 >
-                  <span className="material-symbols-outlined text-sm sm:text-base">add_circle</span>
+                  <span className="material-symbols-outlined text-sm sm:text-base" aria-hidden="true" translate="no">add_circle</span>
                   <span className="hidden 2xl:inline">{t.suggestionsTitle || 'Suggest a Feature'}</span>
                   <span className="2xl:hidden">
                     {lang === 'he' ? 'הצעה' : lang === 'es' ? 'Sugerir' : lang === 'fr' ? 'Suggérer' : lang === 'ar' ? 'اقترح' : lang === 'ru' ? 'Идея' : 'Suggest'}
@@ -275,7 +275,7 @@ function App() {
                 aria-label={historyLabel}
                 className="relative flex items-center justify-center w-10 h-10 rounded-lg border border-border-subtle bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-all cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[20px]">history</span>
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true" translate="no">history</span>
                 {recentCount > 0 && (
                   <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
                     {recentCount > 9 ? '9+' : recentCount}
@@ -303,7 +303,7 @@ function App() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-secondary text-on-secondary font-label-bold text-sm transition-colors mt-2"
                   >
-                    <span className="material-symbols-outlined text-base">add_circle</span>
+                    <span className="material-symbols-outlined text-base" aria-hidden="true" translate="no">add_circle</span>
                     <span>{t.suggestionsTitle || 'Suggest a Feature'}</span>
                   </Link>
                 </div>
@@ -399,7 +399,7 @@ function App() {
               className="text-secondary hover:underline flex items-center gap-1 font-bold"
             >
               <span>{lang === 'he' ? 'פתח במחשבון המלא' : lang === 'es' ? 'Calculadora completa' : lang === 'fr' ? 'Calculatrice complète' : lang === 'ar' ? 'الآلة الحاسبة الكاملة' : lang === 'ru' ? 'Открыть полный калькулятор' : 'Full Calculator'}</span>
-              <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+              <span className="material-symbols-outlined text-[14px]" aria-hidden="true" translate="no">open_in_new</span>
             </a>
           </div>
         )}
