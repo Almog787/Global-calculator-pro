@@ -1,6 +1,6 @@
 ---
 name: 🚀 Feature Request
-about: Suggest an idea or enhancement for Global Calc Pro
+about: Suggest an idea or enhancement for GlobalCalc Pro
 title: "[FEATURE]: "
 labels: ["enhancement"]
 assignees: ''

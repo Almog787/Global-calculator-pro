@@ -12,10 +12,10 @@
 | :--- | :--- |
 | מחשבונים פעילים | **88** (מסונכרנים בין קבצים, רישום ו־6 שפות) |
 | שפות פעילות | `en`, `he`, `es`, `fr`, `ar`, `ru` |
-| כתובות ב־`sitemap.xml` | **864** (ללא `noindex`) |
-| דפי HTML סטטיים (Prerender) | **875** |
+| כתובות ב־`sitemap.xml` | **71** (`mode=focused` — Tier 1 ב־`en`/`he`, ללא `/guides/*` וללא `/suggest`) |
+| דפי HTML סטטיים (Prerender) | **875** (כולל **311** קובצי `noindex`/הפניה סטטיים) |
 | בדיקות יחידה | **52 קבצים / 362 טסטים** (`tsc`, `eslint`, `vitest`) |
-| משקל PWA Precache (`dist/sw.js`) | **14 קבצים / ~912 KiB** (צומצם מ־261 קבצים / ~16 MB) |
+| משקל PWA Precache (`dist/sw.js`) | **16 קבצים / ~1,244 KiB** (צומצם מ־261 קבצים / ~16 MB) |
 | חולשות `high`/`critical` ב־`npm audit` | **0** |
 | מותג מאוחד | `GlobalCalc Pro` (ללא שינוי `metadata.json`) |
 
@@ -99,16 +99,30 @@
   - `ExpertReviewBox.tsx` + `CalculatorGuide.tsx` + `CalculatorWrapper.tsx` + `AgeCalculator.tsx` + `UnitConverter.tsx` + `scripts/prerender.js`: מחוברים ל־`calcId` ולתאריך העדכון האמיתי מ־`seoFocus.json` (`getManualLastUpdated` / `resolveDateModified`) במקום תאריך הבנייה הנוכחי (`new Date()`), לסנכרון מלא בין HTML גלוי, `JSON-LD dateModified` ו־`sitemap.xml`.
   - נעילת רגרסיה קבועה: נוספו בדיקות `eeat-seal` ב־`scripts/verify-dist-seo.js` ו־`src/lib/seo/prerender.test.ts` שמונעות דליפת `Spitzer`, `hospitality`, `date-time delta`, `Naegele`, `Mifflin-St Jeor` או `Peltier` לדפים לא קשורים.
 
+- **שלב 2 מתוך 2 — ניקוי המאגר ואיחוד תוכנית השקה (`2026-12-31`):**
+  - **קבצים שהוסרו (אפס הפניות בקוד/בדיקות/workflows):**
+    - `public/apple-touch-icon.jpg` (הוחלף ב־`public/apple-touch-icon.png`)
+    - `public/icon-192.jpg` (הוחלף ב־`public/icon-192.png`)
+    - `GROWTH_PLAYBOOK.md` (מדריך ישן מהתקופה שלפני התאוששות האינדקס; הסעיפים הפעילים מוזגו לכאן)
+    - `.github/REPO_SEO_GUIDE.md` (מדריך מיושן עם `82 calculators` ו־`Global Calc Pro`)
+  - **סונכרנו:** `.github/repository-metadata.json` (`88 calculators`) ו־`.github/ISSUE_TEMPLATE/feature_request.md` (`GlobalCalc Pro`).
+  - **נשמרו בכוונה (נמצאו בשימוש פעיל):** `public/icon-512.jpg` (`Organization.logo`), כל תמונות `public/images/*` (`AllCalculators.tsx`), `public/fonts/*`, `public/wasm/sql-wasm.wasm`, `public/ads.txt`, `public/robots.txt`, `public/llms.txt`, `public/llms-full.txt`, `public/data/rates.json`, `public/291ae546ee464af38e99c3e29a626ab7.txt` (IndexNow), `CONTRIBUTING.md`, `firebase.json`, `vercel.json`, `tailwind.config.js`, `postcss.config.js`, ו־`.github/workflows/README.md`.
+
 ---
 
-## 4. פתוח למעקב אנושי
+## 4. פתוח למעקב חיצוני (שלב 2 מחוץ למאגר)
 
-1. **Git Push / Deploy:** לדחוף את כל העדכונים האחרונים ל־GitHub Pages כדי שהדומיין החי `globalcalcpro.com` יציג את השלד הנקי, האייקונים המוקטנים ו־88 המחשבונים.
-2. **בדיקת GTM:** לוודא ש־GA4 (`G-VBS74DCCQ8`) מוגדר ומדווח פעם אחת בלבד בתוך מיכל `GTM-P88SNBVB`.
-3. **Google Search Console:** לבקש אינדוקס ממוקד ל־10–15 מחשבוני דגל בעברית ובאנגלית במקום דחיפה המונית של מאות עמודים בבת אחת.
-4. **סמכות GitHub → דומיין:** לוודא ששדה `Website` במאגר GitHub מכוון ל־`https://globalcalcpro.com`.
-5. **סוד אופציונלי:** אם רוצים להריץ ידנית את `google-indexing` ב־`seo-post-deploy.yml`, להגדיר `GOOGLE_SERVICE_ACCOUNT_KEY` ב־GitHub Secrets.
-6. **מוצר / רפקטור (אופציונלי עתידי):** לוקליזציה ישראלית עמוקה יותר, משפטי תובנה דטרמיניסטיים מתחת לתוצאות, הרחבת השוואות A מול B במחשבוני העוגן, העברת מילוני `COPY` מקומיים (`PdfToolkit.tsx`, `PregnancyCalculator.tsx`) למערכת ה־i18n המרכזית, ושקילת `noindex` ל־`demo-canvas-studio`.
+> פעולות הדורשות גישה חיצונית לחשבונות GitHub / Cloudflare / GSC / Blogspot ואינן ניתנות להרצה מתוך הקוד:
+
+1. **Git Push & Deploy:** לדחוף את הקומיט ל־GitHub Pages כדי שהדומיין החי `globalcalcpro.com` יריץ את שלב 1, שלב 2 ו־`sitemap.xml` הממוקד (71 כתובות).
+2. **Cloudflare Cache & אימות 301 חי:** לבצע `Purge Everything` ולאמת ב־`httpstatus.io` שהפניות הקצה מחזירות `301` נקי על `/en/*`, `/fr/index.html`, `/he/` וסלאש סופי.
+3. **ניתוק `globalcalcpro.blogspot.com` והסרת דף לא קשור ב־GSC:** לבקש הסרה זמנית ב־GSC של `/2026/04/08/hormuz-strait-iran-global-economy/` ולהפריד מיתוג/קישורים מהבלוגספוט הישן.
+4. **Google Search Console (`sc-domain:globalcalcpro.com`):**
+   - לבדוק `פעולות ידניות` ו־`הסרות`, להגיש מחדש את `https://globalcalcpro.com/sitemap.xml` (71 כתובות Tier 1), ולוודא `Success` ללא שגיאות.
+   - לבקש אינדוקס ממוקד ל־10 עמודי דגל בלבד (אחד ביום/בסבבים קטנים): `/`, `/he/all`, `/he/mortgage-calculator`, `/he/salary-calculator`, `/he/calculators/purchase-appreciation-tax`, `/he/calculators/severance-pay`, `/he/calculators/stock-options-rsu`, `/calculators/vat`, `/calculators/investment-metrics`, `/calculators/color-contrast`.
+5. **השוואת Bing Webmaster Tools / IndexNow ומוניטור GTM:** לבדוק אינדוקס מקביל ב־Bing (`seo-post-deploy.yml` שולח IndexNow אוטומטית) ולוודא ש־GA4 (`G-VBS74DCCQ8`) מדווח פעם אחת בתוך `GTM-P88SNBVB`.
+6. **GitHub Authority & הרחבה הדרגתית:** לוודא ששדה `Website` במאגר מכוון ל־`https://globalcalcpro.com`, להשיג 3–5 אזכורים/קישורים חיצוניים אותנטיים מקהילות פיננסים/נדל״ן/מפתחים, ולהמתין 2–4 שבועות של עלייה בחשיפות לפני החזרת `SITEMAP_MODE=full`.
+7. **מוצר / רפקטור (אופציונלי עתידי):** הגדרת `GOOGLE_SERVICE_ACCOUNT_KEY` (אופציונלי להרצה ידנית של `google-indexing`), לוקליזציה ישראלית עמוקה יותר, העברת מילוני `COPY` מקומיים (`PdfToolkit.tsx`, `PregnancyCalculator.tsx`) למערכת i18n, הפעלת שותפויות/AdSense (`src/config/monetization.ts`) רק אחרי ~50–100 קליקים אורגניים ליום, ושקילת `noindex` ל־`demo-canvas-studio`.
 
 ---
 
