@@ -448,7 +448,11 @@ function getRouteMetadata(route, lang) {
   if (matchedCalc) {
     const calcMeta = dynamicTranslations[matchedCalc.id]?.[lang] || dynamicTranslations[matchedCalc.id]?.en;
     const pageH1 = calcMeta?.title || matchedCalc.fallbackTitle || matchedCalc.id;
-    const pageTitle = calcMeta?.seoTitle || `${pageH1} | ${siteName}`;
+    const rawTitle = (calcMeta?.seoTitle || pageH1)
+      .replace(/\s*[-–|]\s*Calculator Library\s*(?:[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro)?$/gi, "")
+      .replace(/(?:\s*[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro)+$/gi, "")
+      .trim();
+    const pageTitle = `${rawTitle} | ${siteName}`;
     const pageDesc = calcMeta?.description || matchedCalc.description || "";
     const cat = matchedCalc.category || null;
     const catName = cat && categoryLabels[cat] ? categoryLabels[cat][lang] || categoryLabels[cat].en : "";
@@ -1063,7 +1067,7 @@ function buildSemanticShell(route, lang, meta, guide, benchmark, resolvedFaqs = 
                 const scKeyMetric = sc.computedResult?.keyMetric?.[lang] || sc.computedResult?.keyMetric?.en || "";
                 const scSecondary = sc.computedResult?.secondaryMetric?.[lang] || sc.computedResult?.secondaryMetric?.en || "";
                 return `<li style="padding:10px 12px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;">
-                  <a href="${localizePath(escapeHtml(sc.path), lang)}" style="font-weight:700;color:#1d4ed8;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(scTitle)}</a>
+                  <a href="${localizePath(escapeHtml(sc.path), lang)}" rel="nofollow" style="font-weight:700;color:#1d4ed8;text-decoration:none;display:block;margin-bottom:4px;">${escapeHtml(scTitle)}</a>
                   <p style="margin:0 0 6px 0;font-size:0.85rem;color:#57534e;line-height:1.45;">${escapeHtml(scDesc)}</p>
                   ${scKeyMetric ? `<div style="font-size:0.8rem;font-weight:700;color:#0f766e;">${escapeHtml(scKeyMetric)}${scSecondary ? ` · ${escapeHtml(scSecondary)}` : ""}</div>` : ""}
                 </li>`;
@@ -1445,7 +1449,7 @@ for (const { lang, unlocalizedPath, route } of allRoutes) {
 // Ensure the root dist/index.html is self-canonical at https://globalcalcpro.com/ with full crawlable HTML
 const rootTitle = "GlobalCalc Pro – Free Financial, Mortgage & Math Suite";
 const rootDesc =
-  "Free online mortgage, compound interest, salary, VAT, BMI, and unit converter calculators with high-precision Decimal.js math — 100% private in your browser across 6 languages.";
+  "Free online mortgage, compound interest, salary, VAT, BMI, and unit converter calculators with high-precision Decimal.js math — 100% private in your browser.";
 const rootJsonLd = createSchemaJsonLd(
   rootTitle,
   rootDesc,

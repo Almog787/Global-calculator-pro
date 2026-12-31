@@ -204,7 +204,7 @@ function App() {
               <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
                 {/* Search Bar */}
                 <div className="hidden lg:block w-36 xl:w-44 2xl:w-56 shrink-0">
-                  <SearchBar />
+                  <SearchBar id="header-search-input-desktop" />
                 </div>
 
                 {/* PWA Install Action */}
@@ -267,7 +267,7 @@ function App() {
             {/* Mobile Search Bar */}
             <div className="lg:hidden px-4 pb-3 w-full max-w-container-max mx-auto flex items-center gap-2">
               <div className="flex-1">
-                <SearchBar />
+                <SearchBar id="header-search-input-mobile" />
               </div>
               <button
                 type="button"

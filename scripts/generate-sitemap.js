@@ -55,7 +55,8 @@ const seoFocus = fs.existsSync(seoFocusPath)
 const manualDates = seoFocus.manualLastUpdated || {};
 const FALLBACK_DATE = manualDates.default || "2026-04-30";
 const excludePaths = new Set(seoFocus.sitemap?.excludePaths || ["/suggest"]);
-const sitemapMode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || "focused").toLowerCase();
+const rawSitemapMode = (process.env.SITEMAP_MODE || seoFocus.sitemap?.mode || "focused").toLowerCase();
+const sitemapMode = rawSitemapMode === "tier1" ? "focused" : rawSitemapMode;
 const activeLanguages =
   sitemapMode === "full"
     ? allLanguages

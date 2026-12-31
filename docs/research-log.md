@@ -85,6 +85,14 @@
   - **דליפת שמות אייקונים לאינדקס (`material-symbols-outlined`):** נוספו `aria-hidden="true"` ו־`translate="no"` לכל **89 האלמנטים** ב־22 קובצי `.tsx` (למשל `search`, `trending_up`, `check_circle`, `table_chart`, `verified_user`, `hub`, `calculate`), ונוסף שער אוטומטי ב־`verify-dist-seo.js` שמונע חזרה של הבעיה.
   - **איחוד סופיות מותג ו־`<title>`:** הוסרה סיומת `| GlobalCalcPro` (ללא רווח) מכל 6 השפות ב־`CarTcoCalculator.tsx`, והוקשח ה־regex ב־`SEO.tsx` לתפוס `GlobalCalcPro`/`Global Calc Pro`/`Global Calculator Pro` וכן מפריד `-` בלי לייצר כותרת כפולה.
   - **ספירת קטגוריית `finance`:** דינמית מול הרישום (`23` מחשבוני `finance`, `11` ב־`math`, סה״כ `88`). כתובות `?category=` כבר מפעילות `noindex, follow` ו־`canonical` נקי.
+- **סבב השלמת אחידות SEO מקיף (`2026-12-31`):**
+  - `src/data/calculators.ts` + `scripts/prerender.js` + `src/components/SEO.tsx` + `src/components/SEO.test.ts`: תוקנו 6 סיומות `| GlobalCalcPro` שנשארו ב־`car-tco-calculator`, הוקשח ניקוי שמות מותג וסיומת `- Calculator Library`, וסונכרן `SEO.test.ts` ל־`GlobalCalc Pro` ולוגו `icon-512.jpg`.
+  - `index.html` + `metadata.json` + `scripts/prerender.js`: תיאור עמוד הבית קוצר ל־157 תווים ממוקדים בהתאמה מלאה ל־`src/locales/en.json`, ועודכן שלד ה־HTML המקדים (`nav` + `h1` + `p`) להתמקד ב־Mortgage, Compound Interest, Net Salary, VAT, BMI ו־Unit Converter.
+  - `src/components/SearchBar.tsx` + `src/App.tsx`: הוגדרו מזהי `id` ייחודיים מפורשים (`header-search-input-desktop` ו־`header-search-input-mobile`) וסודרו תגיות החיפוש הפופולריות בכל 6 השפות לפי סדר מחשבוני הדגל.
+  - `scripts/prerender.js`: נוסף `rel="nofollow"` ל־16 קישורי התרחישים הפרמטריים (`?principal=...`, `?amount=...`) כדי למנוע זחילת כפילויות query-string.
+  - `scripts/generate-sitemap.js`: נוספה תמיכה ב־`SITEMAP_MODE=tier1` ככינוי ל־`focused`.
+  - `scripts/verify-dist-seo.js`: הוקשחו שערי הרגרסיה ב־`dist/` לבדיקת וריאנטים שגויים של שם המותג, סריקת `material-symbols-outlined` גם ב־HTML הבנוי, ואיסור פרמטרי שאילתה (למעט `rel="nofollow"`) או סלאש סופי ב־`hreflang`, `BreadcrumbList` וקישורים פנימיים.
+  - אימות מלא: `npm test` (`52/52` קבצים, `362/362` בדיקות), `npm run build` (`875` דפים סטטיים), `npm run verify:seo` (`71` כתובות `sitemap` + `311` קובצי `noindex`/הפניה — `0` שגיאות), ו־`npm run fabric:check -- --strict` (`status=clean | blockers=0 | drift=0`).
 
 ---
 

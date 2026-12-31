@@ -1,6 +1,6 @@
 {
   "name": "Global Calculator Pro",
-  "description": "Multi-lingual financial, mortgage, compound interest, health, and math online calculators with high-precision Decimal math, Excel export, offline PWA, and embeddable widgets.",
+  "description": "Free online mortgage, compound interest, salary, VAT, BMI, and unit converter calculators with high-precision Decimal.js math — 100% private in your browser.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

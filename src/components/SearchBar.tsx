@@ -6,70 +6,72 @@ import { localizePath } from "../lib/seo/routesMetadata";
 import DecryptedText from "./DecryptedText";
 
 interface SearchBarProps {
+  id?: string;
   placeholder?: string;
   isHero?: boolean;
   onSelect?: () => void;
 }
 
-export default function SearchBar({ placeholder, isHero = false, onSelect }: SearchBarProps) {
+export default function SearchBar({ id, placeholder, isHero = false, onSelect }: SearchBarProps) {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [results, setResults] = useState<CalculatorMeta[]>([]);
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const ref = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const inputId = useId();
+  const generatedId = useId();
+  const inputId = id || generatedId;
   const navigate = useNavigate();
   const { t, lang } = useI18n();
 
   const trendingTagsMap: Record<string, Array<{ label: string; path: string }>> = {
     he: [
       { label: 'משכנתא', path: '/mortgage-calculator' },
-      { label: 'מע"מ אירופה 27', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'מאקרו ו-1RM', path: '/calculators/fitness-macros' },
-      { label: 'ניגודיות WCAG', path: '/calculators/color-contrast' },
       { label: 'ברוטו לנטו', path: '/salary-calculator' },
+      { label: 'ריבית דריבית', path: '/compound-interest' },
+      { label: 'מע"מ', path: '/calculators/vat' },
+      { label: 'BMI', path: '/bmi-calculator' },
+      { label: 'המרת יחידות', path: '/unit-converter' },
     ],
     en: [
       { label: 'Mortgage', path: '/mortgage-calculator' },
-      { label: 'EU VAT', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'Macros & 1RM', path: '/calculators/fitness-macros' },
-      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
-      { label: 'Salary', path: '/salary-calculator' },
+      { label: 'Net Salary', path: '/salary-calculator' },
+      { label: 'Compound Interest', path: '/compound-interest' },
+      { label: 'VAT', path: '/calculators/vat' },
+      { label: 'BMI', path: '/bmi-calculator' },
+      { label: 'Unit Converter', path: '/unit-converter' },
     ],
     es: [
       { label: 'Hipoteca', path: '/mortgage-calculator' },
-      { label: 'IVA UE', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'Macros y 1RM', path: '/calculators/fitness-macros' },
-      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'Salario Neto', path: '/salary-calculator' },
+      { label: 'Interés Compuesto', path: '/compound-interest' },
+      { label: 'IVA', path: '/calculators/vat' },
+      { label: 'IMC', path: '/bmi-calculator' },
+      { label: 'Conversor', path: '/unit-converter' },
     ],
     fr: [
       { label: 'Prêt Immobilier', path: '/mortgage-calculator' },
-      { label: 'TVA UE', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'Macros & 1RM', path: '/calculators/fitness-macros' },
-      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
-      { label: 'Salaire Brut/Net', path: '/salary-calculator' },
+      { label: 'Salaire Net', path: '/salary-calculator' },
+      { label: 'Intérêts Composés', path: '/compound-interest' },
+      { label: 'TVA', path: '/calculators/vat' },
+      { label: 'IMC', path: '/bmi-calculator' },
+      { label: 'Convertisseur', path: '/unit-converter' },
     ],
     ar: [
       { label: 'الرهن العقاري', path: '/mortgage-calculator' },
-      { label: 'ضريبة أوروبا VAT', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'الماكروز و 1RM', path: '/calculators/fitness-macros' },
-      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'الراتب الصافي', path: '/salary-calculator' },
+      { label: 'الفائدة المركبة', path: '/compound-interest' },
+      { label: 'ضريبة VAT', path: '/calculators/vat' },
+      { label: 'مؤشر الكتلة', path: '/bmi-calculator' },
+      { label: 'محول الوحدات', path: '/unit-converter' },
     ],
     ru: [
       { label: 'Ипотека', path: '/mortgage-calculator' },
-      { label: 'НДС ЕС', path: '/calculators/vat' },
-      { label: 'NPV / IRR / XIRR', path: '/calculators/investment-metrics' },
-      { label: 'Макросы и 1RM', path: '/calculators/fitness-macros' },
-      { label: 'WCAG / OKLCH', path: '/calculators/color-contrast' },
       { label: 'Зарплата Net', path: '/salary-calculator' },
+      { label: 'Сложный процент', path: '/compound-interest' },
+      { label: 'НДС', path: '/calculators/vat' },
+      { label: 'ИМТ', path: '/bmi-calculator' },
+      { label: 'Конвертер', path: '/unit-converter' },
     ],
   };
 

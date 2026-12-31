@@ -151,7 +151,10 @@ const SEO: React.FC<SEOProps> = ({
   if (matchedCalc && currentLang !== 'en') {
     const dynLoc = (dynamicTranslations as Record<string, Record<string, { title: string; description: string; seoTitle?: string }>>)[matchedCalc.id]?.[currentLang];
     const dynEn = (dynamicTranslations as Record<string, Record<string, { title: string; description: string; seoTitle?: string }>>)[matchedCalc.id]?.en;
-    const strippedInputTitle = title.replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '').trim();
+    const strippedInputTitle = title
+      .replace(/\s*[-–|]\s*Calculator Library\s*(?:[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro)?$/gi, '')
+      .replace(/\s*[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro$/gi, '')
+      .trim();
     const enCandidates = [matchedCalc.fallbackTitle, dynEn?.title].filter(Boolean) as string[];
     if ((dynLoc?.seoTitle || dynLoc?.title) && enCandidates.some((enT) => strippedInputTitle === enT || strippedInputTitle.startsWith(enT))) {
       effectiveRawTitle = dynLoc.seoTitle || dynLoc.title;
@@ -162,12 +165,15 @@ const SEO: React.FC<SEOProps> = ({
     }
   }
 
-  const startsWithBrand = /^Global\s*(?:Calc|Calculator)\s*Pro\b/i.test(effectiveRawTitle.trim());
+  const startsWithBrand = /^Global\s*Calc(?:ulator)?\s*Pro\b/i.test(effectiveRawTitle.trim());
   const normalizedTitleBase = effectiveRawTitle
-    .replace(/\s*\|\s*Global\s*Calc\s*Pro/gi, '')
-    .replace(/\s*-\s*Global\s*Calc\s*Pro$/gi, '')
+    .replace(/\s*[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro\s*[-–|]\s*Calculator Library\s*[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro$/gi, '')
+    .replace(/\s*[-–|]\s*Calculator Library\s*(?:[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro)?$/gi, '')
+    .replace(/(?:\s*[-–|]\s*Global\s*Calc(?:ulator)?\s*Pro)+$/gi, '')
     .trim();
-  const defaultTitle = startsWithBrand ? normalizedTitleBase : `${normalizedTitleBase} | ${siteName}`;
+  const defaultTitle = startsWithBrand
+    ? normalizedTitleBase.replace(/^Global\s*Calc(?:ulator)?\s*Pro\b/i, siteName)
+    : `${normalizedTitleBase} | ${siteName}`;
 
   const googleAppCategoryMap: Record<string, string> = {
     finance: 'FinanceApplication',

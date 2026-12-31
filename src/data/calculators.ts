@@ -14,32 +14,32 @@ export const dynamicTranslations: Record<string, Record<string, { title: string;
   "car-tco-calculator": {
     en: {
       title: "Car TCO Calculator (Total Cost of Ownership) — Petrol, Hybrid & EV",
-      seoTitle: "Car TCO Calculator | Petrol vs Hybrid vs EV Cost Comparison | GlobalCalcPro",
+      seoTitle: "Car TCO Calculator | Petrol vs Hybrid vs EV Cost Comparison | GlobalCalc Pro",
       description: "Calculate true monthly and per-km car ownership costs. Compare petrol, hybrid, and electric cars with depreciation, fuel/kWh, insurance, tax, and break-even analysis.",
     },
     he: {
       title: "מחשבון עלות בעלות על רכב (TCO) — השוואת בנזין, היברידי וחשמלי",
-      seoTitle: "מחשבון עלות החזקת רכב (TCO) | השוואת בנזין מול חשמלי | GlobalCalcPro",
+      seoTitle: "מחשבון עלות החזקת רכב (TCO) | השוואת בנזין מול חשמלי | GlobalCalc Pro",
       description: "חשבו כמה באמת עולה להחזיק רכב בחודש ולק\"מ. השוו בין רכב בנזין, היברידי וחשמלי כולל ירידת ערך, דלק/חשמל, ביטוח, רישוי ונקודת איזון.",
     },
     es: {
       title: "Calculadora TCO de Coche (Costo Total de Propiedad) — Gasolina, Híbrido y Eléctrico",
-      seoTitle: "Calculadora TCO de Coche | Comparar Gasolina vs Eléctrico | GlobalCalcPro",
+      seoTitle: "Calculadora TCO de Coche | Comparar Gasolina vs Eléctrico | GlobalCalc Pro",
       description: "Calcula cuánto cuesta realmente mantener un coche al mes y por km. Compara gasolina, híbrido y eléctrico con depreciación, energía, seguro, impuestos y punto de equilibrio.",
     },
     fr: {
       title: "Calculateur TCO Auto (Coût Total de Possession) — Essence, Hybride & Électrique",
-      seoTitle: "Calculateur TCO Voiture | Essence vs Hybride vs Électrique | GlobalCalcPro",
+      seoTitle: "Calculateur TCO Voiture | Essence vs Hybride vs Électrique | GlobalCalc Pro",
       description: "Calculez le vrai coût mensuel et au km de votre voiture. Comparez essence, hybride et électrique avec décote, carburant/kWh, assurance, taxe et seuil de rentabilité.",
     },
     ar: {
       title: "حاسبة التكلفة الإجمالية لامتلاك السيارة (TCO) — بنزين وهجين وكهربائي",
-      seoTitle: "حاسبة تكلفة امتلاك السيارة (TCO) | مقارنة البنزين والكهرباء | GlobalCalcPro",
+      seoTitle: "حاسبة تكلفة امتلاك السيارة (TCO) | مقارنة البنزين والكهرباء | GlobalCalc Pro",
       description: "احسب التكلفة الحقيقية لامتلاك السيارة شهرياً ولكل كيلومتر. قارن بين البنزين والهجين والكهرباء شاملة الاستهلاك والوقود والتأمين والترخيص ونقطة التعادل.",
     },
     ru: {
       title: "Калькулятор полной стоимости владения авто (TCO) — бензин, гибрид и электро",
-      seoTitle: "Калькулятор стоимости владения авто (TCO) | Бензин или электромобиль | GlobalCalcPro",
+      seoTitle: "Калькулятор стоимости владения авто (TCO) | Бензин или электромобиль | GlobalCalc Pro",
       description: "Рассчитайте реальные расходы на автомобиль в месяц и на километр: амортизация, топливо или электричество, страховка, налог, ТО и точка окупаемости.",
     },
   },

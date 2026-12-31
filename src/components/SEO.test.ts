@@ -9,9 +9,9 @@ describe('SEO Schema & Graph Generator Suite', () => {
     const org = {
       '@type': 'Organization',
       '@id': `${baseUrl}/#organization`,
-      name: 'Global Calc Pro',
+      name: 'GlobalCalc Pro',
       url: baseUrl,
-      logo: `${baseUrl}/favicon.svg`
+      logo: `${baseUrl}/icon-512.jpg`
     };
 
     expect(org['@type']).toBe('Organization');
@@ -19,7 +19,7 @@ describe('SEO Schema & Graph Generator Suite', () => {
   });
 
   it('should build rich WebApplication schema with zero price offer', () => {
-    const defaultTitle = 'Mortgage Calculator | Global Calc Pro';
+    const defaultTitle = 'Mortgage Calculator | GlobalCalc Pro';
     const description = 'Calculate monthly payments and amortization schedules.';
     const finalCanonicalUrl = 'https://globalcalcpro.com/mortgage-calculator';
     const currentLang = 'en';

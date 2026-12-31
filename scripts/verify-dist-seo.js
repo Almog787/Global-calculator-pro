@@ -167,8 +167,8 @@ for (const m of locMatches) {
   for (const x of hreflangMatches) {
     const targetUrl = x[2];
     alternateUrls.set(x[1], targetUrl);
-    if (targetUrl.includes("/en/") || targetUrl.includes("/index.html")) {
-      errors.push(`Hreflang "${x[1]}" on ${relPath} contains /en/ or /index.html: "${targetUrl}"`);
+    if (targetUrl.includes("/en/") || targetUrl.includes("/index.html") || targetUrl.includes("?") || (targetUrl !== "https://globalcalcpro.com/" && targetUrl.endsWith("/"))) {
+      errors.push(`Hreflang "${x[1]}" on ${relPath} contains invalid URL format: "${targetUrl}"`);
     }
     if (sitemapMode === "full" && !sitemapLocSet.has(targetUrl)) {
       errors.push(`Hreflang "${x[1]}" on ${relPath} targets non-sitemap URL: "${targetUrl}"`);
@@ -199,9 +199,15 @@ for (const m of locMatches) {
   } else {
     seenTitles.set(titleText, relPath);
   }
-  const brandCount = (titleText.match(/Global\s*Calc\s*Pro/gi) || []).length;
-  if (brandCount > 1) {
-    errors.push(`Duplicate brand name in <title> (${brandCount}x) on ${relPath || "/"}: "${titleText}"`);
+  const brandMatches = titleText.match(/Global\s*Calc(?:ulator)?\s*Pro/gi) || [];
+  if (brandMatches.length > 1) {
+    errors.push(`Duplicate brand name in <title> (${brandMatches.length}x) on ${relPath || "/"}: "${titleText}"`);
+  }
+  if (brandMatches.some((b) => b !== "GlobalCalc Pro")) {
+    errors.push(`Non-standard brand variant in <title> on ${relPath || "/"}: "${titleText}"`);
+  }
+  if (/Calculator Library\s*[-–|]\s*Global/i.test(titleText) && unlocalizedRelPath !== "all" && !isRootHome) {
+    errors.push(`Unexpected "Calculator Library" brand suffix in <title> on ${relPath}: "${titleText}"`);
   }
 
   const descMatches = [...html.matchAll(/<meta\s+name="description"\s+content="([^"]*)"/gi)];
@@ -267,8 +273,14 @@ for (const m of locMatches) {
       }
       const breadcrumbNode = graph.find((x) => x["@type"] === "BreadcrumbList");
       for (const item of breadcrumbNode?.itemListElement || []) {
-        if (typeof item.item === "string" && (item.item.includes("/en/") || item.item.includes("/index.html"))) {
-          errors.push(`BreadcrumbList item contains /en/ or /index.html on ${relPath || "/"}: "${item.item}"`);
+        if (
+          typeof item.item === "string" &&
+          (item.item.includes("/en/") ||
+            item.item.includes("/index.html") ||
+            item.item.includes("?") ||
+            (item.item !== "https://globalcalcpro.com/" && item.item.endsWith("/")))
+        ) {
+          errors.push(`BreadcrumbList item contains invalid URL on ${relPath || "/"}: "${item.item}"`);
         }
       }
       const webApp = graph.find((x) => x["@type"] === "WebApplication");
@@ -330,9 +342,11 @@ for (const m of locMatches) {
     }
   }
 
-  // 11. Check internal links (existence + never link to redirecting legacy paths / /index.html)
-  for (const linkMatch of html.matchAll(/<a\s+[^>]*href="([^"]*)"/gi)) {
+  // 11. Check internal links (existence + never link to redirecting legacy paths / /index.html / followable query strings)
+  for (const linkMatch of html.matchAll(/<a\s+[^>]*href="([^"]*)"[^>]*>/gi)) {
+    const fullTag = linkMatch[0];
     const href = linkMatch[1];
+    const isNofollow = /\brel="[^"]*\bnofollow\b[^"]*"/i.test(fullTag);
     if (href.startsWith("/") && !href.startsWith("//") && !distPathExists(href)) {
       errors.push(`Broken internal link "${href}" inside ${relPath}.html`);
     }
@@ -342,9 +356,19 @@ for (const m of locMatches) {
       href === "/en/" ||
       href.startsWith("/en/") ||
       href.includes("/index.html") ||
+      (href.startsWith("/") && href.includes("?") && !isNofollow) ||
+      (href.startsWith("/") && href !== "/" && href.endsWith("/")) ||
       /^\/(he|es|fr|ar|ru)\/?$/.test(href)
     ) {
-      errors.push(`Internal link points to redirecting or /index.html URL "${href}" inside ${relPath}.html`);
+      errors.push(`Internal link points to redirecting, followable query-param, trailing-slash, or /index.html URL "${href}" inside ${relPath || "index"}.html`);
+    }
+  }
+
+  // 12. Check built HTML does not contain unhidden Material Symbols icons
+  for (const im of html.matchAll(/<span(\s+(?:(?!>)[\s\S])*?material-symbols-outlined(?:(?!>)[\s\S])*?)>/gi)) {
+    const attrs = im[1];
+    if (!/\baria-hidden="true"/i.test(attrs) || !/\btranslate="no"/i.test(attrs)) {
+      errors.push(`Built HTML Material Symbols icon missing aria-hidden="true" or translate="no" on ${relPath || "/"}`);
     }
   }
 }
